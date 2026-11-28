@@ -1,7 +1,7 @@
 #include "display.h"
-#include "hal/power/gauge.h"
 #include "core/wifi/webInterface.h" // for server
 #include "core/wifi/wg.h"           //for isConnectedWireguard to print wireguard lock
+#include "hal/power/gauge.h"
 #include "mykeyboard.h"
 #include "settings.h" //for timeStr
 #include "utils.h"
@@ -538,6 +538,13 @@ void padprintln(double n, int digits, int16_t padx) {
     tft.println(n, digits);
 }
 
+// Submenu marquee state, shared between drawSubmenu() (which computes it) and loopOptions()
+// (which re-draws the selected card whenever the scroll offset is due to change).
+static bool s_submenuMarqueeActive = false;  // selected label is too long and is scrolling
+static uint32_t s_submenuMarqueeNextMs = 0;  // millis() at which the scroll offset next changes
+static uint32_t s_submenuMarqueeStartMs = 0; // millis() when the current selection started
+static int s_submenuMarqueeIndex = -1;       // selection the marquee timing belongs to
+
 /*********************************************************************
 **  Function: loopOptions
 **  Where you choose among the options in menu
@@ -649,8 +656,10 @@ int loopOptions(
                 renderedByLambda = options[index].hover(options[index].hoverPointer, true);
 
             if (!renderedByLambda) {
-                if (menuType == MENU_TYPE_SUBMENU) drawSubmenu(index, options, subText);
-                else
+                if (menuType == MENU_TYPE_SUBMENU) {
+                    if (firstRender) s_submenuMarqueeIndex = -1; // restart marquee for a freshly opened menu
+                    drawSubmenu(index, options, subText);
+                } else
                     coord = drawOptions(
                         index,
                         options,
@@ -665,6 +674,13 @@ int loopOptions(
             if (firstRender) menuOpenTs = millis();
             firstRender = false;
             redraw = false;
+        }
+
+        // Submenu marquee: the selected label scrolls over time, so repaint just that card
+        // each time the scroll offset is due to change (no full-screen redraw / flicker).
+        if (menuType == MENU_TYPE_SUBMENU && !redraw && s_submenuMarqueeActive &&
+            static_cast<int32_t>(millis() - s_submenuMarqueeNextMs) >= 0) {
+            drawSubmenu(index, options, subText, true);
         }
 
 #if defined(HAS_TOUCH)
@@ -1149,12 +1165,20 @@ Opt_Coord drawOptions(
 ** Function name: drawSubmenu
 ** Description:   draw a modern styled submenu list.
 ***************************************************************************************/
-void drawSubmenu(int index, std::vector<Option> &options, const char *title) {
-    drawStatusBar();
+void drawSubmenu(int index, std::vector<Option> &options, const char *title, bool partial) {
+    // partial = true: only repaint the selected card (used to animate the marquee without flicker).
+    if (!partial) drawStatusBar();
 
     const int menuSize = static_cast<int>(options.size());
     if (menuSize <= 0) return;
     if (index < 0 || index >= menuSize) index = 0;
+
+    // Restart marquee timing when the selection changes.
+    if (index != s_submenuMarqueeIndex) {
+        s_submenuMarqueeIndex = index;
+        s_submenuMarqueeStartMs = millis();
+    }
+    s_submenuMarqueeActive = false;
 
     // Vertical submenu list: left aligned, bordered cards, gradient-like
     // backgrounds and a strong visual state for the currently selected item.
@@ -1162,15 +1186,35 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title) {
     // with TFT displays that do not provide a generic gradient primitive.
     const int outerX = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
     const int outerW = tftWidth - 2 * outerX;
+    const int cardMargin = outerX + 3; // distance from screen edge to card (left/right)
     const int contentTop = STATUS_BAR_HEIGHT + LH * FP + 5;
-    const int contentBottom = tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - 2;
+    const int contentBottom = tftHeight - cardMargin; // was: tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - 2
     const int contentH = contentBottom - contentTop;
 
-    const int itemH = FM * LH + 14;
-    const int itemGap = 5;
-    const int pitch = itemH + itemGap;
-    int visibleItems = contentH / pitch;
-    if (visibleItems < 1) visibleItems = 1;
+    // Always show at least 3 items
+    // Preferred sizing first, if fewer than 3 fit, shrink gap, then card height, then text size.
+    const int minVisible = min(3, menuSize);
+    const int textH = FM * LH;
+
+    int itemGap = 5;
+    int itemH = textH + 14;
+    int visibleItems = contentH / (itemH + itemGap);
+
+    if (visibleItems < minVisible) {
+        visibleItems = minVisible;
+        itemGap = 3;
+        itemH = (contentH - (visibleItems - 1) * itemGap) / visibleItems;
+        if (itemH < textH + 4) { // still too tight: minimum gap
+            itemGap = 1;
+            itemH = (contentH - (visibleItems - 1) * itemGap) / visibleItems;
+        }
+    }
+    // Final pass: gap stays fixed, cards grow so the list fills contentH exactly.
+    itemH = (contentH + itemGap) / visibleItems - itemGap;
+
+    const int inset = 1; // fill sits flush against the 1px border
+    const int radius = min(5, itemH / 2);
+    const int itemTextSize = itemH >= textH + 2 ? FM : FP;
 
     // Keep the selected item visible while scrolling through long submenus.
     int first = index - visibleItems / 2;
@@ -1178,18 +1222,18 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title) {
     if (first + visibleItems > menuSize) first = menuSize - visibleItems;
     if (first < 0) first = 0;
 
-    tft.fillRect(outerX, contentTop, outerW, contentH, bruceConfig.bgColor);
+    if (!partial) {
+        tft.fillRect(outerX, contentTop, outerW, contentH, bruceConfig.bgColor);
 
-    // Title.
-    tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-    tft.setTextSize(FP);
-    tft.setTextDatum(TL_DATUM);
-    tft.drawString(title, BORDER_PAD_X, STATUS_BAR_HEIGHT);
+        // Title.
+        tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+        tft.setTextSize(FP);
+        tft.setTextDatum(TL_DATUM);
+        tft.drawString(title, BORDER_PAD_X, STATUS_BAR_HEIGHT);
+    }
 
     auto rgb565 = [](uint8_t r, uint8_t g, uint8_t b) -> uint16_t {
-        return static_cast<uint16_t>(((r & 0xF8) << 8) |
-                                     ((g & 0xFC) << 3) |
-                                     (b >> 3));
+        return static_cast<uint16_t>(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3));
     };
 
     auto mixColor = [&](uint16_t a, uint16_t b, uint8_t amount) -> uint16_t {
@@ -1214,65 +1258,114 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title) {
         if (idx >= menuSize) break;
 
         const bool selected = idx == index;
+        if (partial && !selected) continue;
         const bool enabled = options[idx].enabled;
         const int x = outerX + 3;
-        const int y = contentTop + row * pitch;
+        const int y = contentTop + (row * (contentH + itemGap)) / visibleItems;
+        const int yNext = contentTop + ((row + 1) * (contentH + itemGap)) / visibleItems;
+        const int h = yNext - y - itemGap;
         const int w = outerW - 6;
-        const int h = itemH;
+
+        const uint16_t gradientStart =
+            enabled ? selected ? mixColor(background, primary, 150) : mixColor(background, primary, 15)
+                    : mixColor(background, TFT_DARKGREY, 30);
+        const uint16_t gradientEnd =
+            enabled ? selected ? mixColor(background, primary, 250) : mixColor(background, primary, 60)
+                    : mixColor(background, TFT_DARKGREY, 80);
+
+        const int innerX = x + inset;
+        const int innerY = y + inset;
+        const int innerW = w - 2 * inset;
+        const int innerH = h - 2 * inset;
+        const int bands = min(6, max(2, innerH));
+
+        const int r = radius;
+        const int midTop = y + r;
+        const int midH = h - 2 * r;
+        if (midH < r || midH < 2) {
+            // too short for a banded gradient: single rounded fill in the mid colour
+            tft.fillRoundRect(x, y, w, h, r, mixColor(gradientStart, gradientEnd, 128));
+        } else {
+            tft.fillRoundRect(x, y, w, 2 * r, r, mixColor(gradientStart, gradientEnd, 0));
+            tft.fillRoundRect(x, y + h - 2 * r, w, 2 * r, r, mixColor(gradientStart, gradientEnd, 255));
+            const int bands = min(6, midH);
+            for (int band = 0; band < bands; band++) {
+                const uint8_t amount = static_cast<uint8_t>((band * 255) / max(1, bands - 1));
+                const int y0 = midTop + (midH * band) / bands;
+                const int y1 = midTop + (midH * (band + 1)) / bands;
+                tft.fillRect(x, y0, w, y1 - y0, mixColor(gradientStart, gradientEnd, amount));
+            }
+        }
 
         uint16_t borderColor;
         if (!enabled) borderColor = TFT_DARKGREY;
-        else if (selected) borderColor = primary;
-        else borderColor = getColorVariation(secondary);
+        else if (selected) borderColor = secondary;
+        else borderColor = primary;
 
-        tft.drawRoundRect(x, y, w, h, 5, borderColor);
+        tft.drawRoundRect(x, y, w, h, radius, borderColor);
 
-        const uint16_t gradientStart = selected
-            ? mixColor(background, background, 45)
-            : mixColor(background, secondary, 18);
-        const uint16_t gradientEnd = selected
-            ? mixColor(background, background, 45)
-            : mixColor(background, secondary, 55);
+        tft.setTextSize(itemTextSize);
+        String text = options[idx].label;
 
-        const int innerX = x + 2;
-        const int innerY = y + 2;
-        const int innerW = w - 4;
-        const int innerH = h - 4;
-        const int bands = 6;
+        // Long labels: the selected item scrolls (marquee), the others are truncated with "..".
+        const int textX = x + 12;
+        const int textPadRight = 12;
+        const int charW = LW * itemTextSize;
+        const int maxChars = max(1, (w - (textX - x) - textPadRight) / charW);
+        const int textLen = static_cast<int>(text.length());
+        if (textLen > maxChars) {
+            if (selected) {
+                const int overflow = textLen - maxChars;
+                const uint32_t stepMs = 300;   // time per character shift
+                const uint32_t pauseMs = 1200; // hold at start and at end
+                const uint32_t period = 2 * pauseMs + overflow * stepMs;
+                // Time within the current scroll cycle, from when item was selected.
+                const uint32_t t = (millis() - s_submenuMarqueeStartMs) % period;
+                const int offset =
+                    t < pauseMs ? 0 : (t < pauseMs + overflow * stepMs ? (t - pauseMs) / stepMs : overflow);
+                text = text.substring(offset, offset + maxChars);
 
-        for (int band = 0; band < bands; band++) {
-            const uint8_t amount = static_cast<uint8_t>((band * 255) / (bands - 1));
-            const uint16_t bandColor = mixColor(gradientStart, gradientEnd, amount);
-            const int bandY = innerY + (innerH * band) / bands;
-            const int bandH = (innerH * (band + 1)) / bands - (innerH * band) / bands;
-            tft.fillRect(innerX, bandY, innerW, bandH, bandColor);
+                // Schedule the next redraw.
+                const uint32_t nextT = offset >= overflow ? period : pauseMs + (offset + 1) * stepMs;
+                s_submenuMarqueeActive = true;
+                s_submenuMarqueeNextMs = millis() - t + nextT;
+            } else if (maxChars > 2) {
+                text = text.substring(0, maxChars - 2) + "..";
+            } else {
+                text = text.substring(0, maxChars);
+            }
         }
 
-        // Keep exactly the same border size for selected and unselected items.
-        // Selection is indicated only by its different background gradient and font color.
-
-        tft.setTextSize(FM);
-        String text = options[idx].label;
-        uint16_t textColor = !enabled ? TFT_DARKGREY : (selected ? primary : secondary);
+        uint16_t textColor = !enabled ? TFT_DARKGREY : (selected ? background : primary);
         tft.setTextColor(textColor);
         tft.setTextDatum(ML_DATUM);
-        tft.drawString(text, x + 12, y + h / 2, SMOOTH_FONT);
+        tft.drawString(text, textX, y + h / 2, SMOOTH_FONT);
         tft.setTextDatum(TL_DATUM);
     }
 
+    if (partial) return; // marquee tick: nothing changed
+
     // Thin scrollbar on the right shows the current position in the submenu.
-    tft.fillRect(tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE, 0,
-                 BORDER_OFFSET_FROM_SCREEN_EDGE, tftHeight, background);
+    tft.fillRect(
+        tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE, 0, BORDER_OFFSET_FROM_SCREEN_EDGE, tftHeight, background
+    );
     const int indicatorH = max(4, tftHeight / menuSize);
     const int indicatorY = (index * (tftHeight - indicatorH)) / max(1, menuSize - 1);
-    tft.fillRoundRect(tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE, indicatorY,
-                      BORDER_OFFSET_FROM_SCREEN_EDGE, indicatorH, 2, primary);
+    tft.fillRoundRect(
+        tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE,
+        indicatorY,
+        BORDER_OFFSET_FROM_SCREEN_EDGE,
+        indicatorH,
+        2,
+        primary
+    );
 
 #if defined(HAS_TOUCH)
     tft.setTextColor(getColorVariation(bruceConfig.priColor), bruceConfig.bgColor);
     int escW = 5 * LW * FM + 4;
-    tft.drawString("[ x ]", tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW,
-                   BORDER_OFFSET_FROM_SCREEN_EDGE + 2, 1);
+    tft.drawString(
+        "[ x ]", tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW, BORDER_OFFSET_FROM_SCREEN_EDGE + 2, 1
+    );
     TouchFooter();
 #endif
 }
