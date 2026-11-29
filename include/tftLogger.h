@@ -118,29 +118,34 @@ public:
 
     void log_print(String s);
 
+    // The base class Print overloads are hidden by these declarations, and
+    // without default arguments a call like tft.print(rssi) would bind to
+    // print(char) (integral conversion), printing a single garbage glyph
+    // instead of the number. Keep the Arduino defaults so the numeric
+    // overloads stay selectable.
     size_t print(const String &s);
     size_t println(const String &s);
     size_t println(void);
 
     size_t println(char c);
-    size_t println(unsigned char b, int base);
-    size_t println(int n, int base);
-    size_t println(unsigned int n, int base);
-    size_t println(long n, int base);
-    size_t println(unsigned long n, int base);
-    size_t println(long long n, int base);
-    size_t println(unsigned long long n, int base);
-    size_t println(double n, int digits);
+    size_t println(unsigned char b, int base = DEC);
+    size_t println(int n, int base = DEC);
+    size_t println(unsigned int n, int base = DEC);
+    size_t println(long n, int base = DEC);
+    size_t println(unsigned long n, int base = DEC);
+    size_t println(long long n, int base = DEC);
+    size_t println(unsigned long long n, int base = DEC);
+    size_t println(double n, int digits = 2);
 
     size_t print(char c);
-    size_t print(unsigned char b, int base);
-    size_t print(int n, int base);
-    size_t print(unsigned int n, int base);
-    size_t print(long n, int base);
-    size_t print(unsigned long n, int base);
-    size_t print(long long n, int base);
-    size_t print(unsigned long long n, int base);
-    size_t print(double n, int digits);
+    size_t print(unsigned char b, int base = DEC);
+    size_t print(int n, int base = DEC);
+    size_t print(unsigned int n, int base = DEC);
+    size_t print(long n, int base = DEC);
+    size_t print(unsigned long n, int base = DEC);
+    size_t print(long long n, int base = DEC);
+    size_t print(unsigned long long n, int base = DEC);
+    size_t print(double n, int digits = 2);
     size_t printf(const char *format, ...);
 
 protected:
