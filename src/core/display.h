@@ -193,9 +193,9 @@ Opt_Coord drawOptions(
     bool firstRender = true, bool border = true, bool compact = false
 );
 
-void drawSubmenu(int index, std::vector<Option> &options, const char *title);
+void drawSubmenu(int index, std::vector<Option> &options, const char *title, bool partial = false);
 
-void drawStatusBar();
+void drawStatusBar(bool showBattery = true);
 void drawMainBorder(bool clear = true);
 void drawMainBorderWithTitle(const String &title, bool clear = true);
 void printTitle(const String &title);
