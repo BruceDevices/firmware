@@ -731,6 +731,9 @@ void TFT_eSPI::init(uint8_t tc)
 #elif defined (ST7796_DRIVER)
     #include "TFT_Drivers/ST7796_Init.h"
 
+#elif defined (FV_DISPLAY_G)
+    #include "TFT_Drivers/FV_Display_G_Init.h"
+
 #elif defined (ILI9486_DRIVER)
     #include "TFT_Drivers/ILI9486_Init.h"
 
@@ -848,6 +851,9 @@ void TFT_eSPI::setRotation(uint8_t m)
 
 #elif defined (ST7796_DRIVER)
     #include "TFT_Drivers/ST7796_Rotation.h"
+
+#elif defined (FV_DISPLAY_G)
+    #include "TFT_Drivers/FV_Display_G_Rotation.h"
 
 #elif defined (ILI9486_DRIVER)
     #include "TFT_Drivers/ILI9486_Rotation.h"

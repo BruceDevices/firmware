@@ -47,6 +47,14 @@ This repository includes custom PlatformIO environments in `boards/frank_vader.i
 | `fv_cardputer` | `m5stack-cardputer` | `Bruce-fv_cardputer.bin` |
 | `fv_m5stick` | `m5stack-sticks3` | `Bruce-fv_m5stick.bin` |
 | `fv_tembed` | `lilygo-t-embed` | `Bruce-fv_tembed.bin` |
+| `fv_n16r8_displayg` | `esp32-s3-n16r8-st7789v` | `Bruce-fv_n16r8_displayg.bin` |
+
+The `fv_n16r8_displayg` environment targets the ESP32-S3-N16R8 connected to
+the 3.5" 480x320 SPI "Display-G" panel. That panel's controller is
+ILI9486-compatible but needs 16-bit command words and a vendor init table;
+`FV_DISPLAY_G=1` selects that path. Wire the display by signal name to
+MOSI 13, MISO 4, SCK 12, CS 14, DC 17, RST 18, BL 5, and never feed its
+logic inputs 5 V.
 
 They add `FV_BUILD=1` (Frank Vader boot text, serial banner, and the
 `FV Profile` and `FV Character` menu entries) and `FV_SAFE_MENU=1` (hides the
@@ -68,6 +76,10 @@ board, identify its serial port, then follow the install method above,
 substituting the matching `Bruce-fv_<env>.bin` file. Authorized use only:
 use this firmware on hardware and networks you own or have written
 permission to test.
+
+If PlatformIO reports `Permission denied` on `/dev/ttyACM0`, add your user
+to the `dialout` group (`sudo usermod -aG dialout $USER`), log out and back
+in, then retry.
 
 ## :keyboard: Discord Server
 
