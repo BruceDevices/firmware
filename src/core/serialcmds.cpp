@@ -4,6 +4,7 @@
 #include "freertos/task.h"
 #include "utils.h"
 #include <globals.h>
+#include <mcp.h>
 
 QueueHandle_t cmdQueue = nullptr;
 QueueHandle_t rspQueue = nullptr;
@@ -11,8 +12,9 @@ TaskHandle_t serialcmdsTaskHandle;
 
 struct CmdPacket {
     char text[512]; // command size
+    bool mcp;       // fired from the MCP endpoint -> emit success/fail event
 };
-bool parseSerialCommand(const String &command, bool waitForResponse) {
+bool parseSerialCommand(const String &command, bool waitForResponse, bool mcp) {
     if (!cmdQueue || !rspQueue) {
         Serial.println("Command or response queue not initialized");
         return false;
@@ -20,6 +22,7 @@ bool parseSerialCommand(const String &command, bool waitForResponse) {
     CmdPacket packet;
     memset(&packet, 0, sizeof(packet));
     strncpy(packet.text, command.c_str(), sizeof(packet.text) - 1);
+    packet.mcp = mcp;
 
     // Enqueue the command packet for processing
     if (xQueueSend(cmdQueue, &packet, 0) != pdTRUE) {
@@ -40,6 +43,7 @@ void handleSerialCommands(SerialCli &serialCli) {
         if (xQueueReceive(cmdQueue, &packet, 0) == pdTRUE) {
             bool result = serialCli.parse(String(packet.text));
             xQueueSend(rspQueue, &result, 0);
+            if (packet.mcp) Mcp::event(result ? "cmd-ok" : "cmd-fail", String(packet.text));
             Serial.println("COMMAND: " + String(packet.text));
             Serial.printf("[CLI] Result: %s\n", result ? "TRUE" : "FALSE");
         }
@@ -48,14 +52,23 @@ void handleSerialCommands(SerialCli &serialCli) {
 
     String cmd_str = serialDevice->readStringUntil('\n');
     Serial.println("COMMAND: " + cmd_str);
+    String cmd_trimmed = cmd_str;
+    cmd_trimmed.trim();
+    // MCP JSON-RPC line (USB serial or BLE NUS transport)
+    if (cmd_trimmed.startsWith("{\"jsonrpc") || cmd_trimmed.startsWith("{ \"jsonrpc")) {
+        String resp = Mcp::handle(cmd_str, true);
+        if (resp.length() > 0) {
+            serialDevice->print(resp);
+            serialDevice->print("\n");
+        }
+        return; // no prompt / backToMenu for JSON-RPC lines
+    }
     serialCli.parse(cmd_str);
     serialDevice->print("# "); // prompt
 
     // forced menu redrawn if the command is not "nav" or "option"
     // it allows navigation commands to be executed without returning to the menu, while other commands will
     // return to the menu after execution.
-    String cmd_trimmed = cmd_str;
-    cmd_trimmed.trim();
     if (!cmd_trimmed.startsWith("nav") && !cmd_trimmed.startsWith("option")) { backToMenu(); }
 }
 
