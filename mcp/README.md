@@ -1,5 +1,14 @@
 # Bruce MCP — AI-agent control for your Bruce device
 
+> **DRAFT / NOT SAFE TO FLASH AS A RELEASE.** The last integrated App Store image
+> compiled but exceeded the T-Deck application partition. Hardware testing failed;
+> the full pre-test flash backup was restored and USB MCP ping responded again.
+> The integrity-pinned external-manifest redesign is incomplete, and generated
+> embedded tables are still an earlier integration snapshot. Do not regenerate
+> and flash this work-in-progress branch assuming it is release-ready.
+> See [validation and blockers](knowledge/APP_STORE_BUILD.md). Full compatible
+> board/peripheral testing is deferred until additional Bruce hardware arrives.
+
 `bruce-mcp` exposes the full Bruce serial CLI (WiFi, sub-GHz, RFID, IR,
 BadUSB, crypto, storage, wire tools, LED, sound, power, ...) as
 [Model Context Protocol](https://modelcontextprotocol.io) tools, so AI

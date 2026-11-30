@@ -1,0 +1,643 @@
+{
+  "app_id": "brucedevices_firmware_calculator_m5_stick_c1974761",
+  "slug": "BruceDevices/firmware/Calculator M5 Stick",
+  "name": "Calculator",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_calculator_m5_stick_c1974761",
+    "description": "Calculator — Utilities. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "calculate"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "left": {
+                  "type": "number"
+                },
+                "operator": {
+                  "type": "string",
+                  "enum": [
+                    "+",
+                    "-",
+                    "*",
+                    "/"
+                  ],
+                  "maxLength": 256
+                },
+                "right": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "left",
+                "operator",
+                "right"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Calculator M5 Stick",
+        "source": "M5stickcplus2_calculator.js",
+        "destination": "Calculator.js",
+        "install_path": "/BruceJS/Utilities/Calculator.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_calculator.js",
+        "sha256": "902ff0dfdc4714fa65aab9659269419040e51993527ed508dae1a4975427cb41",
+        "bytes": 10631
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "M5Stick.*",
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_calculator.js",
+      "sha256": "a5627b6e8fef1899d63955c8d112884799a03edf5e4815d92cfdae6edbc0df99",
+      "line_count": 398
+    }
+  },
+  "source_review": {
+    "slug": "BruceDevices/firmware/Calculator M5 Stick",
+    "app_id": "brucedevices_firmware_calculator_m5_stick_c1974761",
+    "name": "Calculator",
+    "category": "Utilities",
+    "tool_name": "bruce_app_brucedevices_firmware_calculator_m5_stick_c1974761",
+    "package_name": "bruce-app-brucedevices-firmware-calculator-m5-stick-c1974761",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Calculator",
+      "description": "Calculator",
+      "category": "Utilities",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "supported-devices": "M5Stick.*",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "M5stickcplus2_calculator.js",
+          "destination": "Calculator.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Calculator M5 Stick",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Calculator M5 Stick/metadata.json"
+    },
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "hardware": [
+      {
+        "catalog_supported_devices": "M5Stick.*",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "calculate",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "left": {
+              "type": "number"
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "+",
+                "-",
+                "*",
+                "/"
+              ]
+            },
+            "right": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "left",
+            "operator",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Map to upstream currentValue/previousValue/operator and calculate routine; reject division by zero and non-finite values. No expression eval.",
+        "output": "Numeric result or explicit arithmetic error.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 261,
+            "url": "https://github.com/BruceDevices/firmware/blob/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_calculator.js#L261",
+            "text": "function calculate() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "display.color",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 637,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 725,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          110
+        ]
+      },
+      {
+        "js_api": "display.drawFillRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 653,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 710,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          59,
+          74,
+          119,
+          329,
+          350
+        ]
+      },
+      {
+        "js_api": "display.drawRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 652,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 709,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          75,
+          120,
+          330
+        ]
+      },
+      {
+        "js_api": "display.drawString",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 646,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 706,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          68,
+          89,
+          133,
+          344,
+          354,
+          355,
+          357,
+          358
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          18
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          66,
+          77,
+          122,
+          332,
+          351
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          67,
+          78,
+          123,
+          333,
+          352,
+          376
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          17
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          364,
+          365,
+          384
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          364,
+          365,
+          380
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          364,
+          365,
+          388
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_calculator.js",
+      "sha256": "a5627b6e8fef1899d63955c8d112884799a03edf5e4815d92cfdae6edbc0df99",
+      "line_count": 398
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "BruceDevices/firmware at c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

@@ -1,5 +1,6 @@
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
 #include "interpreter.h"
+#include "core/mcp_app_lifecycle.h"
 #include "core/display.h"
 #include "core/utils.h"
 
@@ -27,6 +28,7 @@ static int js_interrupt_handler(JSContext *ctx, void *opaque) {
 }
 
 static void stopInterpreterTask() {
+    mcpAppLifecycleInterpreterStopped(interpreterTaskHandler);
     interpreter_state = -1;
     interpreterTaskHandler = NULL;
     vTaskDelete(NULL);

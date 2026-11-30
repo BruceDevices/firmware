@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_scifi_2_320x170_892bd001",
+  "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+  "name": "SciFi 2",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_scifi_2_320x170_892bd001",
+    "description": "SciFi 2 — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "theme.json",
+        "destination": "SciFi 2.json",
+        "install_path": "/Themes/SciFi 2/SciFi 2.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/theme.json",
+        "sha256": "8123ab065fd727fbc8efacde9c61935addfbc9507f31bbcfe609e96fc1947ddb",
+        "bytes": 399,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/SciFi 2/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/ble.png",
+        "sha256": "ee02e94f84a5fdee14745d0bd4237d737726cef396decd4729ef30f20bfb03dc",
+        "bytes": 40372,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/SciFi 2/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/clock.png",
+        "sha256": "b5e7cf8a8b531171a3eba1d5b2209d6b055385c0f60ff296a539c085d0bb3f29",
+        "bytes": 40383,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/SciFi 2/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/config.png",
+        "sha256": "fdcc7865e790cf6a47fcef985fe2677c4a5739854fa203c3c929ae799b23e587",
+        "bytes": 40387,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/SciFi 2/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/connect.png",
+        "sha256": "199efc1370ea2104df6a3a8de919bcdd34dcf4e1a0c07f6f79217ef05a3ba81a",
+        "bytes": 40396,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/SciFi 2/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/files.png",
+        "sha256": "eae6643f4e8a2929c1e00a8935ba4d931754528d72099269f9b769cd950a8399",
+        "bytes": 40361,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/SciFi 2/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/fm.png",
+        "sha256": "c4bd9d5797e11219f4d8826b1963573b1e9e8d3dfe5b36fa4e5a287d87c54534",
+        "bytes": 40381,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/SciFi 2/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/gps.png",
+        "sha256": "cf03c1c318f58ffdb2f5d592a62bda4babce7211bfc60ad2dcd3b818496d0d08",
+        "bytes": 40386,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/SciFi 2/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/interpreter.png",
+        "sha256": "f38eacf4a671f30ae4743e077e92bcf21697c2286f1fc88420f659880a29ba51",
+        "bytes": 40377,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/SciFi 2/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/ir.png",
+        "sha256": "7f9b5cf219a0c0fa7c4610f78e2704ed4196102274f107bbfe0b67af1cd37819",
+        "bytes": 40363,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/SciFi 2/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/nrf.png",
+        "sha256": "fb4bbfc3067eb340f572b68d1f0165819dc176fa7760c39ac8bab998869a0a53",
+        "bytes": 40395,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "others.png",
+        "destination": "others.png",
+        "install_path": "/Themes/SciFi 2/others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/others.png",
+        "sha256": "293ad300e13888d8345a9084856b158df0b7ebe90080e0619bc0a00a6e3ac967",
+        "bytes": 40373,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/SciFi 2/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/rf.png",
+        "sha256": "18da906c006bbce4a525b3dc4c6574d960eadbfa6f95246f4dddf19767c52189",
+        "bytes": 40375,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/SciFi 2/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/rfid.png",
+        "sha256": "f81a97bc49332d3861db69ff0936aced3ff637d6f88c6ef71d740bad948cb857",
+        "bytes": 40395,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "install_path": "/Themes/SciFi 2/wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/wifi.png",
+        "sha256": "291730ab29b1833309c02f9f29fe9a9974856386390a1e0b63d49e9b435be54c",
+        "bytes": 40374,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_scifi_2_320x170_892bd001",
+    "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+    "name": "SciFi 2",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "SciFi 2",
+      "description": "A futuristic science fiction theme for Bruce featuring clean lines and space-age design elements that transform your interface into a high-tech command center. By peppemas_65088",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/SciFi 2 320x170/",
+      "files": [
+        {
+          "source": "theme.json",
+          "destination": "SciFi 2.json"
+        },
+        "ble.png",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "others.png",
+        "rf.png",
+        "rfid.png",
+        "wifi.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/SciFi 2 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "theme.json",
+        "destination": "SciFi 2.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/theme.json",
+        "install_path": "/Themes/SciFi 2/SciFi 2.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/ble.png",
+        "install_path": "/Themes/SciFi 2/ble.png"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/clock.png",
+        "install_path": "/Themes/SciFi 2/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/config.png",
+        "install_path": "/Themes/SciFi 2/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/connect.png",
+        "install_path": "/Themes/SciFi 2/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/files.png",
+        "install_path": "/Themes/SciFi 2/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/fm.png",
+        "install_path": "/Themes/SciFi 2/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/gps.png",
+        "install_path": "/Themes/SciFi 2/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/interpreter.png",
+        "install_path": "/Themes/SciFi 2/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/ir.png",
+        "install_path": "/Themes/SciFi 2/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/nrf.png",
+        "install_path": "/Themes/SciFi 2/nrf.png"
+      },
+      {
+        "source": "others.png",
+        "destination": "others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/others.png",
+        "install_path": "/Themes/SciFi 2/others.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/rf.png",
+        "install_path": "/Themes/SciFi 2/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/rfid.png",
+        "install_path": "/Themes/SciFi 2/rfid.png"
+      },
+      {
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/wifi.png",
+        "install_path": "/Themes/SciFi 2/wifi.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_scifi_2_320x170_892bd001",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-scifi-2-320x170-892bd001",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/SciFi%202%20320x170/theme.json",
+          "sha256": "8123ab065fd727fbc8efacde9c61935addfbc9507f31bbcfe609e96fc1947ddb",
+          "data": {
+            "wifi": "wifi.png",
+            "ble": "ble.png",
+            "rf": "rf.png",
+            "rfid": "rfid.png",
+            "fm": "fm.png",
+            "ir": "ir.png",
+            "files": "files.png",
+            "gps": "gps.png",
+            "nrf": "nrf.png",
+            "interpreter": "interpreter.png",
+            "clock": "clock.png",
+            "others": "others.png",
+            "connect": "connect.png",
+            "config": "config.png",
+            "priColor": "ffff",
+            "secColor": "ffff",
+            "bgColor": "0000",
+            "border": 0,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "wifi.png",
+        "resolved_path": "/Themes/SciFi 2/wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "ble.png",
+        "resolved_path": "/Themes/SciFi 2/ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "rf.png",
+        "resolved_path": "/Themes/SciFi 2/rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "rfid.png",
+        "resolved_path": "/Themes/SciFi 2/rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "fm.png",
+        "resolved_path": "/Themes/SciFi 2/fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "ir.png",
+        "resolved_path": "/Themes/SciFi 2/ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "files.png",
+        "resolved_path": "/Themes/SciFi 2/files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "gps.png",
+        "resolved_path": "/Themes/SciFi 2/gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "nrf.png",
+        "resolved_path": "/Themes/SciFi 2/nrf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "interpreter.png",
+        "resolved_path": "/Themes/SciFi 2/interpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "clock.png",
+        "resolved_path": "/Themes/SciFi 2/clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "others.png",
+        "resolved_path": "/Themes/SciFi 2/others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "connect.png",
+        "resolved_path": "/Themes/SciFi 2/connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "config.png",
+        "resolved_path": "/Themes/SciFi 2/config.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_flipper_color_3_0a0d1c97",
+  "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+  "name": "Flipper Color",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_flipper_color_3_0a0d1c97",
+    "description": "Flipper Color — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "theme.json",
+        "destination": "Flipper Color.json",
+        "install_path": "/Themes/Flipper Color/Flipper Color.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/theme.json",
+        "sha256": "f909148eb0f022a20d3d64980640fb2ca12970726f0b66d197097b269c341ba4",
+        "bytes": 399,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/Flipper Color/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/ble.png",
+        "sha256": "4696936c78687784c7e3afece64f914872ef00385d9bf73d3d6c1aa8c842adf5",
+        "bytes": 2874,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/Flipper Color/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/clock.png",
+        "sha256": "ab211141d437c10a2fb5fc7bb3d6975556aa610107ada40be6a43b1509fc3638",
+        "bytes": 2520,
+        "width": 292,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/Flipper Color/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/config.png",
+        "sha256": "5a1bd1559a9b2539a7fbba4783fc469dc0eed329fc1f89b80631ce2e79583b50",
+        "bytes": 2920,
+        "width": 292,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/Flipper Color/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/connect.png",
+        "sha256": "1c7cddfe337e35e20c40606a79f74abcdc48b2825b027a7802c7e352de65e3bf",
+        "bytes": 2946,
+        "width": 305,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/Flipper Color/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/files.png",
+        "sha256": "0849813fc3f9dc94ec40150f2972e1d44ef9c060b85a65d3ee007c7a54952d3f",
+        "bytes": 2084,
+        "width": 292,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/Flipper Color/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/fm.png",
+        "sha256": "a6ac1ca531ad0964c876e178a043b69a9b25e8145cdf88c70ac8e867c320820a",
+        "bytes": 2948,
+        "width": 305,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/Flipper Color/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/gps.png",
+        "sha256": "2c778a414c80828ed71b86ae2ead164215aa7673c10d12a17d272444908f3c2d",
+        "bytes": 2871,
+        "width": 304,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/Flipper Color/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/interpreter.png",
+        "sha256": "ccb6547509d988a922d9cb6eff942af7efd410f33eacfcbad3ff65b89464830f",
+        "bytes": 1993,
+        "width": 294,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/Flipper Color/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/ir.png",
+        "sha256": "1df748d3473f3248099df27b950cb8741e07ca6a6b1bf5dd0ccd826f3e8cc673",
+        "bytes": 2914,
+        "width": 291,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/Flipper Color/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/nrf.png",
+        "sha256": "35e519c3c204e319d1e5b96d018d90f7c242e795a11d03f1cbbe1b8f20032636",
+        "bytes": 3380,
+        "width": 303,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "others.png",
+        "destination": "others.png",
+        "install_path": "/Themes/Flipper Color/others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/others.png",
+        "sha256": "ba7ef827c51f2762c7c3b966edf5ef9a014720c42ea2123391f3f24d467e729c",
+        "bytes": 2937,
+        "width": 299,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/Flipper Color/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/rf.png",
+        "sha256": "5724191bcf3bad75246f404e654fc263893b21e35d0083ef9233b83c763d4aea",
+        "bytes": 2887,
+        "width": 301,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/Flipper Color/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/rfid.png",
+        "sha256": "bec9839f82817ca2ffb2d6e5331c3b8da2163339dd7775852e4457616640fe5e",
+        "bytes": 2349,
+        "width": 292,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "install_path": "/Themes/Flipper Color/wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/wifi.png",
+        "sha256": "7edbe7f96a30ce77a5831b29306e41b17de61a6123266feb803622e2ccaf4027",
+        "bytes": 1868,
+        "width": 306,
+        "height": 147,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_flipper_color_3_0a0d1c97",
+    "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+    "name": "Flipper Color",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Flipper Color",
+      "description": "Colorful Flipper theme. Third place on first Bruce Theme contest! By MrHacker",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Flipper Color 320x170/",
+      "files": [
+        {
+          "source": "theme.json",
+          "destination": "Flipper Color.json"
+        },
+        "ble.png",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "others.png",
+        "rf.png",
+        "rfid.png",
+        "wifi.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Flipper Color 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "theme.json",
+        "destination": "Flipper Color.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/theme.json",
+        "install_path": "/Themes/Flipper Color/Flipper Color.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/ble.png",
+        "install_path": "/Themes/Flipper Color/ble.png"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/clock.png",
+        "install_path": "/Themes/Flipper Color/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/config.png",
+        "install_path": "/Themes/Flipper Color/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/connect.png",
+        "install_path": "/Themes/Flipper Color/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/files.png",
+        "install_path": "/Themes/Flipper Color/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/fm.png",
+        "install_path": "/Themes/Flipper Color/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/gps.png",
+        "install_path": "/Themes/Flipper Color/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/interpreter.png",
+        "install_path": "/Themes/Flipper Color/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/ir.png",
+        "install_path": "/Themes/Flipper Color/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/nrf.png",
+        "install_path": "/Themes/Flipper Color/nrf.png"
+      },
+      {
+        "source": "others.png",
+        "destination": "others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/others.png",
+        "install_path": "/Themes/Flipper Color/others.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/rf.png",
+        "install_path": "/Themes/Flipper Color/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/rfid.png",
+        "install_path": "/Themes/Flipper Color/rfid.png"
+      },
+      {
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/wifi.png",
+        "install_path": "/Themes/Flipper Color/wifi.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_flipper_color_3_0a0d1c97",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-flipper-color-3-0a0d1c97",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Flipper%20Color%20320x170/theme.json",
+          "sha256": "f909148eb0f022a20d3d64980640fb2ca12970726f0b66d197097b269c341ba4",
+          "data": {
+            "wifi": "wifi.png",
+            "ble": "ble.png",
+            "rf": "rf.png",
+            "rfid": "rfid.png",
+            "fm": "fm.png",
+            "ir": "ir.png",
+            "files": "files.png",
+            "gps": "gps.png",
+            "nrf": "nrf.png",
+            "interpreter": "interpreter.png",
+            "clock": "clock.png",
+            "others": "others.png",
+            "connect": "connect.png",
+            "config": "config.png",
+            "priColor": "0000",
+            "secColor": "0000",
+            "bgColor": "0xfc45",
+            "border": 0,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "wifi.png",
+        "resolved_path": "/Themes/Flipper Color/wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "ble.png",
+        "resolved_path": "/Themes/Flipper Color/ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "rf.png",
+        "resolved_path": "/Themes/Flipper Color/rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "rfid.png",
+        "resolved_path": "/Themes/Flipper Color/rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "fm.png",
+        "resolved_path": "/Themes/Flipper Color/fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "ir.png",
+        "resolved_path": "/Themes/Flipper Color/ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "files.png",
+        "resolved_path": "/Themes/Flipper Color/files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "gps.png",
+        "resolved_path": "/Themes/Flipper Color/gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "nrf.png",
+        "resolved_path": "/Themes/Flipper Color/nrf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "interpreter.png",
+        "resolved_path": "/Themes/Flipper Color/interpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "clock.png",
+        "resolved_path": "/Themes/Flipper Color/clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "others.png",
+        "resolved_path": "/Themes/Flipper Color/others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "connect.png",
+        "resolved_path": "/Themes/Flipper Color/connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "config.png",
+        "resolved_path": "/Themes/Flipper Color/config.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

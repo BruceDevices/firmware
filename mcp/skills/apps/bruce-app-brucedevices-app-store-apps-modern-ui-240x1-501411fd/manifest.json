@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_modern_ui_240x1_501411fd",
+  "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+  "name": "Modern UI",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_modern_ui_240x1_501411fd",
+    "description": "Modern UI — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "Theme.json",
+        "destination": "Modern UI.json",
+        "install_path": "/Themes/Modern UI/Modern UI.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/Theme.json",
+        "sha256": "a47ddd143d84b16af6b5889db6bcf5f4ec6f14a35214bfe01adafd14f7f74ca7",
+        "bytes": 417,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/Modern UI/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/ble.png",
+        "sha256": "fcaea42f54502e48f1963646038288583ef62c6e8df0b8c91cd336d80934bcd2",
+        "bytes": 6193,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/Modern UI/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/clock.png",
+        "sha256": "2080a490130913d51df4512837da67ab1095ea5458c8c935e8ba811173080e6f",
+        "bytes": 6174,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/Modern UI/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/config.png",
+        "sha256": "7ed3fe19bfce1423e7cdf552c7faa7ec16fad42c86eaf17b24551559c95871d4",
+        "bytes": 6206,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/Modern UI/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/connect.png",
+        "sha256": "1991b02eed41e37939d3c2aacaac9b17375544175a4f21c80fe4bb766434af6f",
+        "bytes": 6187,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/Modern UI/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/files.png",
+        "sha256": "5fb72d9ef9ceb1af22eb9465715e61d18e9ae313581594daa13ee913e8c04756",
+        "bytes": 6241,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/Modern UI/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/fm.png",
+        "sha256": "c1d7e5322b4f7cc4dc51e83605a5d3866222a5070905108b763dcbf1890262ff",
+        "bytes": 6225,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/Modern UI/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/gps.png",
+        "sha256": "5943d940c89d87a9f53c1dba6795ae3da5a968a538e3fb16585f90771df073a5",
+        "bytes": 6142,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/Modern UI/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/interpreter.png",
+        "sha256": "9f631f197ef67ad484d7499523b5d695ca84ad8b8fad7fcf785f240ab0c6c448",
+        "bytes": 6222,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/Modern UI/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/ir.png",
+        "sha256": "4cf378db0841fe38da9e4f975ada9de71acc89a11974ed8f905120d891bf75f1",
+        "bytes": 6210,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/Modern UI/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/nrf.png",
+        "sha256": "1204ed0e1c3756aa29fe99180801d689b4b41cd9d8bfbfd0f289a4d82eebbbea",
+        "bytes": 6204,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "other.png",
+        "destination": "other.png",
+        "install_path": "/Themes/Modern UI/other.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/other.png",
+        "sha256": "6b34edac86b18962523699c40f24067bd94d44fe936624127476189eeea0eab8",
+        "bytes": 6182,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/Modern UI/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/rf.png",
+        "sha256": "9c1c3bcbd970a9f7951f7fab40ab25ef8b427435318f61dad38f0f9a8bc2914f",
+        "bytes": 6228,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/Modern UI/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/rfid.png",
+        "sha256": "a86b8f197d8ef9def4b47dcb3b5b948f168b82c8f71f2388c6a0100269073f4b",
+        "bytes": 6183,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "install_path": "/Themes/Modern UI/wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/wifi.png",
+        "sha256": "4f380c1aa89d58f4bebae411545edae34aab315220f62ad95c62bdc842cd0d61",
+        "bytes": 6171,
+        "width": 200,
+        "height": 100,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_modern_ui_240x1_501411fd",
+    "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+    "name": "Modern UI",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Modern UI",
+      "description": "Awesome Modern UI for Bruce! This theme took part in the first Bruce Themes contest! By HakD",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "240x135",
+      "path": "/Themes/Modern UI 240x135/",
+      "files": [
+        {
+          "source": "Theme.json",
+          "destination": "Modern UI.json"
+        },
+        "ble.png",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "other.png",
+        "rf.png",
+        "rfid.png",
+        "wifi.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+      "lastUpdated": 1770861456,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Modern UI 240x135/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme.json",
+        "destination": "Modern UI.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/Theme.json",
+        "install_path": "/Themes/Modern UI/Modern UI.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/ble.png",
+        "install_path": "/Themes/Modern UI/ble.png"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/clock.png",
+        "install_path": "/Themes/Modern UI/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/config.png",
+        "install_path": "/Themes/Modern UI/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/connect.png",
+        "install_path": "/Themes/Modern UI/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/files.png",
+        "install_path": "/Themes/Modern UI/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/fm.png",
+        "install_path": "/Themes/Modern UI/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/gps.png",
+        "install_path": "/Themes/Modern UI/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/interpreter.png",
+        "install_path": "/Themes/Modern UI/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/ir.png",
+        "install_path": "/Themes/Modern UI/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/nrf.png",
+        "install_path": "/Themes/Modern UI/nrf.png"
+      },
+      {
+        "source": "other.png",
+        "destination": "other.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/other.png",
+        "install_path": "/Themes/Modern UI/other.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/rf.png",
+        "install_path": "/Themes/Modern UI/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/rfid.png",
+        "install_path": "/Themes/Modern UI/rfid.png"
+      },
+      {
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/wifi.png",
+        "install_path": "/Themes/Modern UI/wifi.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_modern_ui_240x1_501411fd",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-modern-ui-240x1-501411fd",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Modern%20UI%20240x135/Theme.json",
+          "sha256": "a47ddd143d84b16af6b5889db6bcf5f4ec6f14a35214bfe01adafd14f7f74ca7",
+          "data": {
+            "ble": "ble.png",
+            "rf": "rf.png",
+            "connect": "connect.png",
+            "config": "config.png",
+            "wifi": "wifi.png",
+            "rfid": "rfid.png",
+            "ir": "ir.png",
+            "fm": "fm.png",
+            "files": "files.png",
+            "gps": "gps.png",
+            "nrf": "nrf.png",
+            "interpreter": "interpreter.png",
+            "others": "other.png",
+            "clock": "clock.png",
+            "priColor": "ffff",
+            "secColor": "ffff",
+            "bgColor": "0000",
+            "border": 1,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "ble",
+        "value": "ble.png",
+        "resolved_path": "/Themes/Modern UI/ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "rf.png",
+        "resolved_path": "/Themes/Modern UI/rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "connect.png",
+        "resolved_path": "/Themes/Modern UI/connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "config.png",
+        "resolved_path": "/Themes/Modern UI/config.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "wifi",
+        "value": "wifi.png",
+        "resolved_path": "/Themes/Modern UI/wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "rfid.png",
+        "resolved_path": "/Themes/Modern UI/rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "ir.png",
+        "resolved_path": "/Themes/Modern UI/ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "fm.png",
+        "resolved_path": "/Themes/Modern UI/fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "files.png",
+        "resolved_path": "/Themes/Modern UI/files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "gps.png",
+        "resolved_path": "/Themes/Modern UI/gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "nrf.png",
+        "resolved_path": "/Themes/Modern UI/nrf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "interpreter.png",
+        "resolved_path": "/Themes/Modern UI/interpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "other.png",
+        "resolved_path": "/Themes/Modern UI/other.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "clock.png",
+        "resolved_path": "/Themes/Modern UI/clock.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

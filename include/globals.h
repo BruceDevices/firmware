@@ -242,7 +242,9 @@ void inputLockInit();
 void inputLock();
 void inputUnlock();
 
+void mcpAppsPoll();
 extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
+    mcpAppsPoll();
     if (!btn) return false;
 #ifdef HAS_ENCODER
     // NextPress/PrevPress here are rotary-encoder-derived, not raw mechanical

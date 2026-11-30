@@ -1,0 +1,713 @@
+{
+  "app_id": "koua29_bruce_grille_theme_grille_88c4ac8e",
+  "slug": "koua29/bruce-grille-theme/Grille",
+  "name": "Grille",
+  "commit": "0285e50ae45f3a09fff51ef1b95123cc43c9ffc5",
+  "tool": {
+    "name": "bruce_app_koua29_bruce_grille_theme_grille_88c4ac8e",
+    "description": "Grille — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Theme_Grille.json",
+        "destination": "Grille.json",
+        "install_path": "/Themes/Grille/Grille.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Theme_Grille.json",
+        "sha256": "21c0cbbc8ea4a7ee7475b5214149cde4ba32f7657f4dc59881defa7efc409b43",
+        "bytes": 500,
+        "json_valid": true
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "install_path": "/Themes/Grille/Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Wifi.png",
+        "sha256": "c787417ed4e3209d2917e7a791b3ce97a7820a28dc54cd3e7a958629ea2b0ed1",
+        "bytes": 13157,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "install_path": "/Themes/Grille/Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Ble.png",
+        "sha256": "b3bf1a07078f5ab0b6a4d6af7eca1480b0d48d6a20d5a2ecc117d77a87795bae",
+        "bytes": 13204,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "install_path": "/Themes/Grille/Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Rf.png",
+        "sha256": "44546abfa822b8a40febf4ec16695fa78ad282079312625b652fed43e0b080f2",
+        "bytes": 13182,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "install_path": "/Themes/Grille/Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Nrf24.png",
+        "sha256": "7ff1a553118f18cac437229db5324464103b1bcb3f3d5889821f75b35ea0e806",
+        "bytes": 13170,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "install_path": "/Themes/Grille/Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Lora.png",
+        "sha256": "2fd9147434aaf9496bae55a418429123a1773445f08a4dd72e8f06517cac9ce7",
+        "bytes": 13261,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "install_path": "/Themes/Grille/Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Fm.png",
+        "sha256": "8c8ac7be34ab0ce471a9706026a25c4a71f0318ddf6b2d82a3f0db3e1e85e9a4",
+        "bytes": 13227,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "install_path": "/Themes/Grille/Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Ir.png",
+        "sha256": "de77cf985443de2116f623bc6a9bc3ce652aebf57cfd7cb2b7da2234bcf423e0",
+        "bytes": 13229,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "install_path": "/Themes/Grille/Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Eth.png",
+        "sha256": "72ce0610d28c1364528faaf88c3deb85a7f87458953365fdf955cdc07ff6bfbb",
+        "bytes": 13277,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "install_path": "/Themes/Grille/Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Gps.png",
+        "sha256": "1dfa6929779b4be078cff31e05a36cde47eae2aaa9935d3150291526ad7e1400",
+        "bytes": 13096,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "install_path": "/Themes/Grille/Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Rfid.png",
+        "sha256": "2e9e6e97d928bb6d92fe74ab9802cfc88b80b2005c7cd5f4a1ebf480d748d2c5",
+        "bytes": 13128,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Files.png",
+        "destination": "Files.png",
+        "install_path": "/Themes/Grille/Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Files.png",
+        "sha256": "a298dcff5d2f9266ec5a43716b1740cbe450c145a85d160a26de5e836c5a42b4",
+        "bytes": 13200,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Js.png",
+        "destination": "Js.png",
+        "install_path": "/Themes/Grille/Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Js.png",
+        "sha256": "abb94b9640d02318255bd5b45bc5e89b052b8cf4d22ee0af463ff8af9ca8d51f",
+        "bytes": 13149,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "install_path": "/Themes/Grille/Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Clock.png",
+        "sha256": "bb08f840d4ac6d727c8a0df12079a0a5f100cd4320f3bd24ea5c99981d456905",
+        "bytes": 12965,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Others.png",
+        "destination": "Others.png",
+        "install_path": "/Themes/Grille/Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Others.png",
+        "sha256": "6333fdd113ae41411407c15b46dd8d392d87998300392094333bdb832c513a91",
+        "bytes": 13010,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Config.png",
+        "destination": "Config.png",
+        "install_path": "/Themes/Grille/Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Config.png",
+        "sha256": "633c8ced5eb87bc8518f92c309b7394c9fdb1e40250938ed2f78bc0f6791bd0e",
+        "bytes": 13019,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-grille-theme/Grille",
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "install_path": "/Themes/Grille/Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Connect.png",
+        "sha256": "d6cbe1f7143cae611648f0085bb3d440393fe85bec177cd3ab1c3319212d3e6f",
+        "bytes": 13020,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "koua29_bruce_grille_theme_grille_88c4ac8e",
+    "slug": "koua29/bruce-grille-theme/Grille",
+    "name": "Grille",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "0285e50ae45f3a09fff51ef1b95123cc43c9ffc5",
+    "catalog_metadata": {
+      "name": "Grille",
+      "description": "Minimal 4x4 grid of Material icons; the current menu is inverted in a filled circle.",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "0285e50ae45f3a09fff51ef1b95123cc43c9ffc5",
+      "owner": "koua29",
+      "repo": "bruce-grille-theme",
+      "supported-screen-size": "320x170",
+      "path": "/Grille/140px/",
+      "files": [
+        {
+          "source": "Theme_Grille.json",
+          "destination": "Grille.json"
+        },
+        "Wifi.png",
+        "Ble.png",
+        "Rf.png",
+        "Nrf24.png",
+        "Lora.png",
+        "Fm.png",
+        "Ir.png",
+        "Eth.png",
+        "Gps.png",
+        "Rfid.png",
+        "Files.png",
+        "Js.png",
+        "Clock.png",
+        "Others.png",
+        "Config.png",
+        "Connect.png"
+      ],
+      "slug": "koua29/bruce-grille-theme/Grille",
+      "lastUpdated": 1787777603,
+      "metadataPath": "repositories/koua29/bruce-grille-theme/Grille/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme_Grille.json",
+        "destination": "Grille.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Theme_Grille.json",
+        "install_path": "/Themes/Grille/Grille.json"
+      },
+      {
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Wifi.png",
+        "install_path": "/Themes/Grille/Wifi.png"
+      },
+      {
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Ble.png",
+        "install_path": "/Themes/Grille/Ble.png"
+      },
+      {
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Rf.png",
+        "install_path": "/Themes/Grille/Rf.png"
+      },
+      {
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Nrf24.png",
+        "install_path": "/Themes/Grille/Nrf24.png"
+      },
+      {
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Lora.png",
+        "install_path": "/Themes/Grille/Lora.png"
+      },
+      {
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Fm.png",
+        "install_path": "/Themes/Grille/Fm.png"
+      },
+      {
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Ir.png",
+        "install_path": "/Themes/Grille/Ir.png"
+      },
+      {
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Eth.png",
+        "install_path": "/Themes/Grille/Eth.png"
+      },
+      {
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Gps.png",
+        "install_path": "/Themes/Grille/Gps.png"
+      },
+      {
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Rfid.png",
+        "install_path": "/Themes/Grille/Rfid.png"
+      },
+      {
+        "source": "Files.png",
+        "destination": "Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Files.png",
+        "install_path": "/Themes/Grille/Files.png"
+      },
+      {
+        "source": "Js.png",
+        "destination": "Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Js.png",
+        "install_path": "/Themes/Grille/Js.png"
+      },
+      {
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Clock.png",
+        "install_path": "/Themes/Grille/Clock.png"
+      },
+      {
+        "source": "Others.png",
+        "destination": "Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Others.png",
+        "install_path": "/Themes/Grille/Others.png"
+      },
+      {
+        "source": "Config.png",
+        "destination": "Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Config.png",
+        "install_path": "/Themes/Grille/Config.png"
+      },
+      {
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Connect.png",
+        "install_path": "/Themes/Grille/Connect.png"
+      }
+    ],
+    "tool_name": "bruce_app_koua29_bruce_grille_theme_grille_88c4ac8e",
+    "skill_name": "bruce-app-koua29-bruce-grille-theme-grille-88c4ac8e",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "koua29/bruce-grille-theme/Grille",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/koua29/bruce-grille-theme/0285e50ae45f3a09fff51ef1b95123cc43c9ffc5/Grille/140px/Theme_Grille.json",
+          "sha256": "21c0cbbc8ea4a7ee7475b5214149cde4ba32f7657f4dc59881defa7efc409b43",
+          "data": {
+            "wifi": "Wifi.png",
+            "ble": "Ble.png",
+            "rf": "Rf.png",
+            "nrf": "Nrf24.png",
+            "lora": "Lora.png",
+            "fm": "Fm.png",
+            "ir": "Ir.png",
+            "ethernet": "Eth.png",
+            "gps": "Gps.png",
+            "rfid": "Rfid.png",
+            "files": "Files.png",
+            "interpreter": "Js.png",
+            "clock": "Clock.png",
+            "others": "Others.png",
+            "config": "Config.png",
+            "connect": "Connect.png",
+            "priColor": "0000",
+            "secColor": "7bcf",
+            "bgColor": "ffff",
+            "border": 0,
+            "label": 0,
+            "name": "Grille",
+            "author": "koua29"
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "Wifi.png",
+        "resolved_path": "/Themes/Grille/Wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "Ble.png",
+        "resolved_path": "/Themes/Grille/Ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "Rf.png",
+        "resolved_path": "/Themes/Grille/Rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "Nrf24.png",
+        "resolved_path": "/Themes/Grille/Nrf24.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "lora",
+        "value": "Lora.png",
+        "resolved_path": "/Themes/Grille/Lora.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "Fm.png",
+        "resolved_path": "/Themes/Grille/Fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "Ir.png",
+        "resolved_path": "/Themes/Grille/Ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ethernet",
+        "value": "Eth.png",
+        "resolved_path": "/Themes/Grille/Eth.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "Gps.png",
+        "resolved_path": "/Themes/Grille/Gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "Rfid.png",
+        "resolved_path": "/Themes/Grille/Rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "Files.png",
+        "resolved_path": "/Themes/Grille/Files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "Js.png",
+        "resolved_path": "/Themes/Grille/Js.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "Clock.png",
+        "resolved_path": "/Themes/Grille/Clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "Others.png",
+        "resolved_path": "/Themes/Grille/Others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "Config.png",
+        "resolved_path": "/Themes/Grille/Config.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "Connect.png",
+        "resolved_path": "/Themes/Grille/Connect.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

@@ -1,0 +1,772 @@
+{
+  "app_id": "emericklaw_bruce_tone_generator_app_tone_ge_9729bbfe",
+  "slug": "emericklaw/Bruce-Tone-Generator-App/Tone Generator",
+  "name": "Tone Generator",
+  "commit": "3d3f98cd55a9671a1a0879b980b3a06356a81172",
+  "tool": {
+    "name": "bruce_app_emericklaw_bruce_tone_generator_app_tone_ge_9729bbfe",
+    "description": "Tone Generator — Audio. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "play_note"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "note": {
+                  "type": "string",
+                  "enum": [
+                    "C1",
+                    "C#1",
+                    "D1",
+                    "D#1",
+                    "E1",
+                    "F1",
+                    "F#1",
+                    "G1",
+                    "G#1",
+                    "A1",
+                    "A#1",
+                    "B1",
+                    "C2",
+                    "C#2",
+                    "D2",
+                    "D#2",
+                    "E2",
+                    "F2",
+                    "F#2",
+                    "G2",
+                    "G#2",
+                    "A2",
+                    "A#2",
+                    "B2",
+                    "C3",
+                    "C#3",
+                    "D3",
+                    "D#3",
+                    "E3",
+                    "F3",
+                    "F#3",
+                    "G3",
+                    "G#3",
+                    "A3",
+                    "A#3",
+                    "B3",
+                    "C4",
+                    "C#4",
+                    "D4",
+                    "D#4",
+                    "E4",
+                    "F4",
+                    "F#4",
+                    "G4",
+                    "G#4",
+                    "A4",
+                    "A#4",
+                    "B4",
+                    "C5",
+                    "C#5",
+                    "D5",
+                    "D#5",
+                    "E5",
+                    "F5",
+                    "F#5",
+                    "G5",
+                    "G#5",
+                    "A5",
+                    "A#5",
+                    "B5",
+                    "C6",
+                    "C#6",
+                    "D6",
+                    "D#6",
+                    "E6",
+                    "F6",
+                    "F#6",
+                    "G6",
+                    "G#6",
+                    "A6",
+                    "A#6",
+                    "B6",
+                    "C7",
+                    "C#7",
+                    "D7",
+                    "D#7",
+                    "E7",
+                    "F7",
+                    "F#7",
+                    "G7",
+                    "G#7",
+                    "A7",
+                    "A#7",
+                    "B7",
+                    "C8",
+                    "C#8",
+                    "D8",
+                    "D#8",
+                    "E8",
+                    "F8",
+                    "F#8",
+                    "G8",
+                    "G#8",
+                    "A8",
+                    "A#8",
+                    "B8",
+                    "C9",
+                    "C#9",
+                    "D9",
+                    "D#9",
+                    "E9",
+                    "F9",
+                    "F#9",
+                    "G9",
+                    "G#9",
+                    "A9",
+                    "A#9",
+                    "B9"
+                  ],
+                  "maxLength": 4
+                },
+                "duration_ms": {
+                  "type": "integer",
+                  "minimum": 200,
+                  "maximum": 5000
+                }
+              },
+              "required": [
+                "note",
+                "duration_ms"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "emericklaw/Bruce-Tone-Generator-App/Tone Generator",
+        "source": "Tone Generator.js",
+        "destination": "Tone Generator.js",
+        "install_path": "/BruceJS/Audio/Tone Generator.js",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Tone-Generator-App/3d3f98cd55a9671a1a0879b980b3a06356a81172/Tone%20Generator.js",
+        "sha256": "5b375acb54738f0c18db3ce3478602212b916a778a047c8aa0d0344a1e03bfcc",
+        "bytes": 10105
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/emericklaw/Bruce-Tone-Generator-App",
+      "commit": "3d3f98cd55a9671a1a0879b980b3a06356a81172",
+      "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Tone-Generator-App/3d3f98cd55a9671a1a0879b980b3a06356a81172/Tone%20Generator.js",
+      "sha256": "5b375acb54738f0c18db3ce3478602212b916a778a047c8aa0d0344a1e03bfcc",
+      "line_count": 304
+    }
+  },
+  "source_review": {
+    "slug": "emericklaw/Bruce-Tone-Generator-App/Tone Generator",
+    "app_id": "emericklaw_bruce_tone_generator_app_tone_ge_9729bbfe",
+    "name": "Tone Generator",
+    "category": "Audio",
+    "tool_name": "bruce_app_emericklaw_bruce_tone_generator_app_tone_ge_9729bbfe",
+    "package_name": "bruce-app-emericklaw-bruce-tone-generator-app-tone-ge-9729bbfe",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Tone Generator",
+      "description": "Tone generator that can play different frequencies/musical notes with customisable duration",
+      "category": "Audio",
+      "version": "1.0.0",
+      "commit": "3d3f98cd55a9671a1a0879b980b3a06356a81172",
+      "owner": "emericklaw",
+      "repo": "Bruce-Tone-Generator-App",
+      "path": "/",
+      "files": [
+        "Tone Generator.js"
+      ],
+      "slug": "emericklaw/Bruce-Tone-Generator-App/Tone Generator",
+      "lastUpdated": 1769395239,
+      "metadataPath": "repositories/emericklaw/Bruce-Tone-Generator-App/Tone Generator/metadata.json"
+    },
+    "dependencies": [
+      "audio",
+      "display",
+      "keyboard"
+    ],
+    "hardware": [
+      "Speaker or configured buzzer; soundEnabled true; audio firmware build",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "play_note",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 200
+            }
+          },
+          "required": [
+            "note",
+            "duration_ms"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Validate note against exact frequencies[] table in source; select existing note, not arbitrary frequency. Duration follows adjustDuration; integer milliseconds.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 224,
+            "url": "https://github.com/emericklaw/Bruce-Tone-Generator-App/blob/3d3f98cd55a9671a1a0879b980b3a06356a81172/Tone%20Generator.js#L224",
+            "text": "function playTone() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "audio.tone",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 347,
+            "arity": 3,
+            "native": "native_tone",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/audio_js.cpp",
+                "line": 18,
+                "declaration": "JSValue native_tone(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          230
+        ]
+      },
+      {
+        "js_api": "display.color",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 637,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 725,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      {
+        "js_api": "display.drawText",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 645,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 705,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          177,
+          183,
+          186,
+          191,
+          193,
+          200,
+          203,
+          210
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          170
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          157
+        ]
+      },
+      {
+        "js_api": "display.setTextAlign",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 644,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 704,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          172,
+          181,
+          196,
+          208,
+          216
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          176,
+          182,
+          184,
+          190,
+          192,
+          199,
+          202,
+          209
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          175,
+          180,
+          197,
+          207,
+          215
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          156,
+          158
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          247
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          263
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          283
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          253
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/emericklaw/Bruce-Tone-Generator-App",
+      "commit": "3d3f98cd55a9671a1a0879b980b3a06356a81172",
+      "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Tone-Generator-App/3d3f98cd55a9671a1a0879b980b3a06356a81172/Tone%20Generator.js",
+      "sha256": "5b375acb54738f0c18db3ce3478602212b916a778a047c8aa0d0344a1e03bfcc",
+      "line_count": 304
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "emericklaw/Bruce-Tone-Generator-App at 3d3f98cd55a9671a1a0879b980b3a06356a81172",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

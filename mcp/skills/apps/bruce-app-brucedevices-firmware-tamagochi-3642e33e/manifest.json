@@ -1,0 +1,333 @@
+{
+  "app_id": "brucedevices_firmware_tamagochi_3642e33e",
+  "slug": "BruceDevices/firmware/Tamagochi",
+  "name": "Tamagochi",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_tamagochi_3642e33e",
+    "description": "Tamagochi — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "next"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Tamagochi",
+        "source": "tamagochi.js",
+        "destination": "Tamagochi.js",
+        "install_path": "/BruceJS/Games/Tamagochi.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/tamagochi.js",
+        "sha256": "d436158d870a13de53a24d2ec226e6317a5674939c9236869f12915f2780cc93",
+        "bytes": 10604
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "next opens choice menu: Pet, Feed, Clean, Heart, Settings, New Pet, Exit. Exit saves pet. New Pet runs storage remove JS-scripts/bruce_0.sub and storage remove pet.json; block that destructive action without explicit backup and approval.",
+    "ui_keys": [
+      "next"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Tamagochi",
+      "name": "Tamagochi",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/tamagochi.js",
+      "bytes": 10604,
+      "sha256": "d436158d870a13de53a24d2ec226e6317a5674939c9236869f12915f2780cc93"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_tamagochi_3642e33e",
+    "slug": "BruceDevices/firmware/Tamagochi",
+    "name": "Tamagochi",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Tamagochi",
+      "description": "Tamagochi virtual pet",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "tamagochi.js",
+          "destination": "Tamagochi.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Tamagochi",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Tamagochi/metadata.json"
+    },
+    "files": [
+      {
+        "source": "tamagochi.js",
+        "destination": "Tamagochi.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/tamagochi.js",
+        "install_path": "/BruceJS/Games/Tamagochi.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_tamagochi_3642e33e",
+    "skill_name": "bruce-app-brucedevices-firmware-tamagochi-3642e33e",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Tamagochi",
+      "name": "Tamagochi",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/tamagochi.js",
+      "bytes": 10604,
+      "sha256": "d436158d870a13de53a24d2ec226e6317a5674939c9236869f12915f2780cc93"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "next opens choice menu: Pet, Feed, Clean, Heart, Settings, New Pet, Exit. Exit saves pet. New Pet runs storage remove JS-scripts/bruce_0.sub and storage remove pet.json; block that destructive action without explicit backup and approval.",
+    "dependencies": [
+      "dialog",
+      "display",
+      "keyboard",
+      "serial",
+      "storage"
+    ],
+    "evidence": [
+      {
+        "line": 3,
+        "text": "var dbStore = {fs: \"sd\", path: \"/pet.json\"}; // fs can be \"sd\" or \"littlefs\""
+      },
+      {
+        "line": 103,
+        "text": "    storage.write(dbStore, jsonString);"
+      },
+      {
+        "line": 111,
+        "text": "    data = storage.read(dbStore);"
+      },
+      {
+        "line": 264,
+        "text": "  if (keyboard.getNextPress()) {"
+      },
+      {
+        "line": 322,
+        "text": "        serialCmd(\"storage remove JS-scripts/bruce_0.sub\");"
+      },
+      {
+        "line": 323,
+        "text": "        serialCmd(\"storage remove pet.json\");"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "next"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

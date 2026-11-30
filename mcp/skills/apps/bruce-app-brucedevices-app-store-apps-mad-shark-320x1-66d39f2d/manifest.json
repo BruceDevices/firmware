@@ -1,0 +1,490 @@
+{
+  "app_id": "brucedevices_app_store_apps_mad_shark_320x1_66d39f2d",
+  "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+  "name": "Mad Shark",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_mad_shark_320x1_66d39f2d",
+    "description": "Mad Shark — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "theme.json",
+        "destination": "Mad Shark.json",
+        "install_path": "/Themes/Mad Shark/Mad Shark.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/theme.json",
+        "sha256": "f39f182abf3414663f0a50edbf8bd58bee517b5d6f022f626c1292c4112664d3",
+        "bytes": 398,
+        "json_valid": false
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/Mad Shark/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/ble.png",
+        "sha256": "567b9c26d2234a4c8afc4b452e00e27f53b0ae0eb244ebfc6e6c7a8f16932c2c",
+        "bytes": 4287,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "install_path": "/Themes/Mad Shark/boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/boot.gif",
+        "sha256": "2f705d4c96a6cd184186fc30692508585cd60e754e0abf1b4c73e6c31a5f8b1a",
+        "bytes": 670332,
+        "width": 301,
+        "height": 152,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/Mad Shark/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/clock.png",
+        "sha256": "57efafe89bf02fa09a547d2ac12f8771df58cab351a32942787f90ec6e3f164b",
+        "bytes": 4257,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/Mad Shark/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/config.png",
+        "sha256": "237580327d511c6706cb47c4b6aee9ac1bcee07b9de1f20477415b8c97d72f78",
+        "bytes": 4560,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/Mad Shark/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/connect.png",
+        "sha256": "4cb543b1312824627f63e26865be92c797f99b0d1e083a699e0c8d36c035a79a",
+        "bytes": 4713,
+        "width": 305,
+        "height": 154,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/Mad Shark/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/files.png",
+        "sha256": "572d701c9362ad6cbf7e74d9891c715d328efc88f8e4e12b1cd9c6e41760eebb",
+        "bytes": 4017,
+        "width": 304,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/Mad Shark/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/fm.png",
+        "sha256": "cc4aaa069ea3fd0ed1e9a757c2ec8a955db38c92efd5c12405e3d89b103f53ab",
+        "bytes": 5673,
+        "width": 304,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/Mad Shark/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/gps.png",
+        "sha256": "83049ffce112479f00c00dca211c38a5793d4ddccaba86b09918947d1da7fa0a",
+        "bytes": 4080,
+        "width": 304,
+        "height": 155,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/Mad Shark/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/interpreter.png",
+        "sha256": "380bf3bf4102b437266fa0ba6d17b7a95c1fd728628f22c1e7643df369a31617",
+        "bytes": 4467,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/Mad Shark/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/ir.png",
+        "sha256": "95a974a1b5213058f057bf0afa996770fa9cdd4c324320906aec8daf13683a60",
+        "bytes": 4794,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/Mad Shark/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/nrf.png",
+        "sha256": "2ce1f0b726d362fa7fe8b8473c54ce172d846f470064013377fed911a61f2d71",
+        "bytes": 4863,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "others.png",
+        "destination": "others.png",
+        "install_path": "/Themes/Mad Shark/others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/others.png",
+        "sha256": "0f935dc2032c2f150c20685ce413c9f1cbcaf96dfcbce62cd6f4b9daa7fe2bbe",
+        "bytes": 4290,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/Mad Shark/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/rf.png",
+        "sha256": "8ef2e6e7dd08ee185f9b9098e5398010088094f188aa3c7f808f2a33a939af02",
+        "bytes": 4863,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/Mad Shark/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/rfid.png",
+        "sha256": "7cbed395f499a1bd62cae4149d69cc4ffb561e2b09dc18e3b611b95cd06a3046",
+        "bytes": 4566,
+        "width": 301,
+        "height": 152,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "blocked_reason": "Pinned theme JSON malformed; referenced wifi.gif absent",
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_mad_shark_320x1_66d39f2d",
+    "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+    "name": "Mad Shark",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Mad Shark",
+      "description": "Different looking sharks for your Bruce! By CrowKVRA",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Mad Shark 320x170/",
+      "files": [
+        {
+          "source": "theme.json",
+          "destination": "Mad Shark.json"
+        },
+        "ble.png",
+        "boot.gif",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "others.png",
+        "rf.png",
+        "rfid.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Mad Shark 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "theme.json",
+        "destination": "Mad Shark.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/theme.json",
+        "install_path": "/Themes/Mad Shark/Mad Shark.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/ble.png",
+        "install_path": "/Themes/Mad Shark/ble.png"
+      },
+      {
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/boot.gif",
+        "install_path": "/Themes/Mad Shark/boot.gif"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/clock.png",
+        "install_path": "/Themes/Mad Shark/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/config.png",
+        "install_path": "/Themes/Mad Shark/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/connect.png",
+        "install_path": "/Themes/Mad Shark/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/files.png",
+        "install_path": "/Themes/Mad Shark/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/fm.png",
+        "install_path": "/Themes/Mad Shark/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/gps.png",
+        "install_path": "/Themes/Mad Shark/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/interpreter.png",
+        "install_path": "/Themes/Mad Shark/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/ir.png",
+        "install_path": "/Themes/Mad Shark/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/nrf.png",
+        "install_path": "/Themes/Mad Shark/nrf.png"
+      },
+      {
+        "source": "others.png",
+        "destination": "others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/others.png",
+        "install_path": "/Themes/Mad Shark/others.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/rf.png",
+        "install_path": "/Themes/Mad Shark/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Mad%20Shark%20320x170/rfid.png",
+        "install_path": "/Themes/Mad Shark/rfid.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_mad_shark_320x1_66d39f2d",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-mad-shark-320x1-66d39f2d",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": false,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+      "files": [],
+      "error": "Extra data: line 21 column 2 (char 397)"
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [],
+    "blocker": "Extra data: line 21 column 2 (char 397)",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

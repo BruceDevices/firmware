@@ -1,0 +1,719 @@
+{
+  "app_id": "creeperrick_brucestore_cyber_hacker_v2_240x_a289cd29",
+  "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+  "name": "Cyber Hacker v2",
+  "commit": "be37af82c91b7ebe37deeb1c548928228cd1c7e1",
+  "tool": {
+    "name": "bruce_app_creeperrick_brucestore_cyber_hacker_v2_240x_a289cd29",
+    "description": "Cyber Hacker v2 — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Cyber_Hacker_Game.json",
+        "destination": "Cyber Hacker v2.json",
+        "install_path": "/Themes/Cyber Hacker v2/Cyber Hacker v2.json",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Cyber_Hacker_Game.json",
+        "sha256": "bd843f6a84fdfdf51ec5809ca9be97bccb1c78c0bc1a2eb5e745aa79f902f38e",
+        "bytes": 666,
+        "json_valid": true
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "BLE.gif",
+        "destination": "BLE.gif",
+        "install_path": "/Themes/Cyber Hacker v2/BLE.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/BLE.gif",
+        "sha256": "b24fcd3c14e86c8d43e2273e654e43c4bd668bd29f02d03ed33c1eb0e2f68812",
+        "bytes": 43465,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Clock.gif",
+        "destination": "Clock.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Clock.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Clock.gif",
+        "sha256": "bf557af4ad87bb7a808052696842c0da9e8da296018a06800bc0c9edde8ca2a4",
+        "bytes": 36063,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Config.gif",
+        "destination": "Config.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Config.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Config.gif",
+        "sha256": "9b3e7cf24d83193e76a2f2677e3f466cb6452a6e34313374a266e3364740ec57",
+        "bytes": 47758,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Connect.gif",
+        "destination": "Connect.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Connect.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Connect.gif",
+        "sha256": "08fe213ef66d853bfe5c87c26f8fe53b96974bcd601b87fe80145f0f9e3fb5cb",
+        "bytes": 53362,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Ethernet.gif",
+        "destination": "Ethernet.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Ethernet.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Ethernet.gif",
+        "sha256": "a68c9eb983524df08645a272da07a80519f426707e1a376dd96d403674bab289",
+        "bytes": 45604,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "FM.gif",
+        "destination": "FM.gif",
+        "install_path": "/Themes/Cyber Hacker v2/FM.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/FM.gif",
+        "sha256": "0b62867ea1e4cecb80c01549d862e027503b35a090f22e12394cf4b62c32e6b8",
+        "bytes": 41371,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Files.gif",
+        "destination": "Files.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Files.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Files.gif",
+        "sha256": "817226a701c8bdcf5ae596256b49dc56f7a6a599224116acfb4ae25d8a2fbbcc",
+        "bytes": 37081,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "GPS.gif",
+        "destination": "GPS.gif",
+        "install_path": "/Themes/Cyber Hacker v2/GPS.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/GPS.gif",
+        "sha256": "20395c6b39692d4863fe5cedb1ddbac5e4f46c0ea23edacd6e859eacc211552a",
+        "bytes": 45565,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "IR.gif",
+        "destination": "IR.gif",
+        "install_path": "/Themes/Cyber Hacker v2/IR.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/IR.gif",
+        "sha256": "94f998943293198174ee430fb0b2f36b0cbbdc5cc19a8b93b3a4f2876bea76dc",
+        "bytes": 38457,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "JSInterpreter1.gif",
+        "destination": "JSInterpreter1.gif",
+        "install_path": "/Themes/Cyber Hacker v2/JSInterpreter1.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/JSInterpreter1.gif",
+        "sha256": "123991c7062eb521ad46d0c2a28e453ba0d009af4ceb3018c07a1fca9eefe033",
+        "bytes": 41766,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "LoRa.gif",
+        "destination": "LoRa.gif",
+        "install_path": "/Themes/Cyber Hacker v2/LoRa.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/LoRa.gif",
+        "sha256": "e5414b8215786f810b743fccda110ac3313be5544300a1437ef9e4bb0e1d77c5",
+        "bytes": 38493,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "NRF24.gif",
+        "destination": "NRF24.gif",
+        "install_path": "/Themes/Cyber Hacker v2/NRF24.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/NRF24.gif",
+        "sha256": "b2c4e39662c9f859c4da4de33eb973c23f8379596000e8ac9d226aa8c4ae0f93",
+        "bytes": 40296,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "Others.gif",
+        "destination": "Others.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Others.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Others.gif",
+        "sha256": "811b23e614b287d4a172d079b2e419eafbfe55f3932598739d0a5772368d36b1",
+        "bytes": 39248,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "RF.gif",
+        "destination": "RF.gif",
+        "install_path": "/Themes/Cyber Hacker v2/RF.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/RF.gif",
+        "sha256": "3803e9193bf8aa014516d06054a44995c271169961e8c95af775d629f98cc790",
+        "bytes": 46080,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "RFID.gif",
+        "destination": "RFID.gif",
+        "install_path": "/Themes/Cyber Hacker v2/RFID.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/RFID.gif",
+        "sha256": "735731d3268e3d3dc0c095ed96a92aa10981fba9add23ac0f1978ec4a3a8f2ea",
+        "bytes": 44261,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+        "source": "WiFi.gif",
+        "destination": "WiFi.gif",
+        "install_path": "/Themes/Cyber Hacker v2/WiFi.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/WiFi.gif",
+        "sha256": "af41f63b60fbe4e7ab941832fcda84de8e256ac6ae8b5e6234488713485c517d",
+        "bytes": 46832,
+        "width": 240,
+        "height": 105,
+        "image_format": "GIF"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "creeperrick_brucestore_cyber_hacker_v2_240x_a289cd29",
+    "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+    "name": "Cyber Hacker v2",
+    "category": "Themes",
+    "version": "1.0.2",
+    "commit": "be37af82c91b7ebe37deeb1c548928228cd1c7e1",
+    "catalog_metadata": {
+      "name": "Cyber Hacker v2",
+      "description": "Cool matrix theme, JS Interpreter menu is called 'Games'",
+      "category": "Themes",
+      "version": "1.0.2",
+      "commit": "be37af82c91b7ebe37deeb1c548928228cd1c7e1",
+      "owner": "CreeperRick",
+      "repo": "BruceStore",
+      "supported-screen-size": "240x135",
+      "path": "/Cyber_Hacker_240x135/",
+      "files": [
+        {
+          "source": "Cyber_Hacker_Game.json",
+          "destination": "Cyber Hacker v2.json"
+        },
+        "BLE.gif",
+        "Clock.gif",
+        "Config.gif",
+        "Connect.gif",
+        "Ethernet.gif",
+        "FM.gif",
+        "Files.gif",
+        "GPS.gif",
+        "IR.gif",
+        "JSInterpreter1.gif",
+        "LoRa.gif",
+        "NRF24.gif",
+        "Others.gif",
+        "RF.gif",
+        "RFID.gif",
+        "WiFi.gif"
+      ],
+      "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+      "lastUpdated": 1772536015,
+      "metadataPath": "repositories/CreeperRick/BruceStore/Cyber Hacker v2 240x135/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Cyber_Hacker_Game.json",
+        "destination": "Cyber Hacker v2.json",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Cyber_Hacker_Game.json",
+        "install_path": "/Themes/Cyber Hacker v2/Cyber Hacker v2.json"
+      },
+      {
+        "source": "BLE.gif",
+        "destination": "BLE.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/BLE.gif",
+        "install_path": "/Themes/Cyber Hacker v2/BLE.gif"
+      },
+      {
+        "source": "Clock.gif",
+        "destination": "Clock.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Clock.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Clock.gif"
+      },
+      {
+        "source": "Config.gif",
+        "destination": "Config.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Config.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Config.gif"
+      },
+      {
+        "source": "Connect.gif",
+        "destination": "Connect.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Connect.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Connect.gif"
+      },
+      {
+        "source": "Ethernet.gif",
+        "destination": "Ethernet.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Ethernet.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Ethernet.gif"
+      },
+      {
+        "source": "FM.gif",
+        "destination": "FM.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/FM.gif",
+        "install_path": "/Themes/Cyber Hacker v2/FM.gif"
+      },
+      {
+        "source": "Files.gif",
+        "destination": "Files.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Files.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Files.gif"
+      },
+      {
+        "source": "GPS.gif",
+        "destination": "GPS.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/GPS.gif",
+        "install_path": "/Themes/Cyber Hacker v2/GPS.gif"
+      },
+      {
+        "source": "IR.gif",
+        "destination": "IR.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/IR.gif",
+        "install_path": "/Themes/Cyber Hacker v2/IR.gif"
+      },
+      {
+        "source": "JSInterpreter1.gif",
+        "destination": "JSInterpreter1.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/JSInterpreter1.gif",
+        "install_path": "/Themes/Cyber Hacker v2/JSInterpreter1.gif"
+      },
+      {
+        "source": "LoRa.gif",
+        "destination": "LoRa.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/LoRa.gif",
+        "install_path": "/Themes/Cyber Hacker v2/LoRa.gif"
+      },
+      {
+        "source": "NRF24.gif",
+        "destination": "NRF24.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/NRF24.gif",
+        "install_path": "/Themes/Cyber Hacker v2/NRF24.gif"
+      },
+      {
+        "source": "Others.gif",
+        "destination": "Others.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Others.gif",
+        "install_path": "/Themes/Cyber Hacker v2/Others.gif"
+      },
+      {
+        "source": "RF.gif",
+        "destination": "RF.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/RF.gif",
+        "install_path": "/Themes/Cyber Hacker v2/RF.gif"
+      },
+      {
+        "source": "RFID.gif",
+        "destination": "RFID.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/RFID.gif",
+        "install_path": "/Themes/Cyber Hacker v2/RFID.gif"
+      },
+      {
+        "source": "WiFi.gif",
+        "destination": "WiFi.gif",
+        "source_url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/WiFi.gif",
+        "install_path": "/Themes/Cyber Hacker v2/WiFi.gif"
+      }
+    ],
+    "tool_name": "bruce_app_creeperrick_brucestore_cyber_hacker_v2_240x_a289cd29",
+    "skill_name": "bruce-app-creeperrick-brucestore-cyber-hacker-v2-240x-a289cd29",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/CreeperRick/BruceStore/be37af82c91b7ebe37deeb1c548928228cd1c7e1/Cyber_Hacker_240x135/Cyber_Hacker_Game.json",
+          "sha256": "bd843f6a84fdfdf51ec5809ca9be97bccb1c78c0bc1a2eb5e745aa79f902f38e",
+          "data": {
+            "wifi": "WiFi.gif",
+            "ble": "BLE.gif",
+            "rf": "RF.gif",
+            "rfid": "RFID.gif",
+            "fm": "FM.gif",
+            "files": "Files.gif",
+            "ir": "IR.gif",
+            "gps": "GPS.gif",
+            "nrf": "NRF24.gif",
+            "interpreter": "JSInterpreter1.gif",
+            "others": "Others.gif",
+            "connect": "Connect.gif",
+            "clock": "Clock.gif",
+            "config": "Config.gif",
+            "ethernet": "Ethernet.gif",
+            "lora": "LoRa.gif",
+            "border": 0,
+            "label": 0,
+            "name": "Cyber Hacker",
+            "author": "CreeperRick",
+            "priColor": "858b",
+            "secColor": "3b86",
+            "bgColor": "0000",
+            "ledBright": "30",
+            "ledColor": "208f1e",
+            "ledEffect": "0",
+            "ledEffectSpeed": "5",
+            "ledEffectDirection": 1,
+            "gifDuration": -1
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "WiFi.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/WiFi.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "BLE.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/BLE.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "RF.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/RF.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "RFID.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/RFID.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "FM.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/FM.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "Files.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Files.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "IR.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/IR.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "GPS.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/GPS.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "NRF24.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/NRF24.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "JSInterpreter1.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/JSInterpreter1.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "Others.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Others.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "Connect.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Connect.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "Clock.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Clock.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "Config.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Config.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ethernet",
+        "value": "Ethernet.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/Ethernet.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "lora",
+        "value": "LoRa.gif",
+        "resolved_path": "/Themes/Cyber Hacker v2/LoRa.gif",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

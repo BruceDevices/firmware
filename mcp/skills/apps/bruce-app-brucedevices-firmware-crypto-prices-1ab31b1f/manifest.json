@@ -1,0 +1,205 @@
+{
+  "app_id": "brucedevices_firmware_crypto_prices_1ab31b1f",
+  "slug": "BruceDevices/firmware/Crypto Prices",
+  "name": "Crypto Prices",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_crypto_prices_1ab31b1f",
+    "description": "Crypto Prices — Utilities. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [
+    {
+      "action": "fetch_prices",
+      "reason": "Network endpoint authorization and bounded native HTTP timeout/response policy not integrated."
+    }
+  ],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Crypto Prices",
+        "source": "crypto-prices.js",
+        "destination": "Crypto Prices.js",
+        "install_path": "/BruceJS/Utilities/Crypto Prices.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/crypto-prices.js",
+        "sha256": "3ff6163bffe6e039c6bd99626ed2acd79a7d233a77b431bb4b00addc18833df1",
+        "bytes": 6409
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/crypto-prices.js",
+      "sha256": "3ff6163bffe6e039c6bd99626ed2acd79a7d233a77b431bb4b00addc18833df1",
+      "line_count": 143
+    }
+  },
+  "source_review": {
+    "slug": "BruceDevices/firmware/Crypto Prices",
+    "app_id": "brucedevices_firmware_crypto_prices_1ab31b1f",
+    "name": "Crypto Prices",
+    "category": "Utilities",
+    "tool_name": "bruce_app_brucedevices_firmware_crypto_prices_1ab31b1f",
+    "package_name": "bruce-app-brucedevices-firmware-crypto-prices-1ab31b1f",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Crypto Prices",
+      "description": "Track real-time crypto prices",
+      "category": "Utilities",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "crypto-prices.js",
+          "destination": "Crypto Prices.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Crypto Prices",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Crypto Prices/metadata.json"
+    },
+    "dependencies": [
+      "display",
+      "keyboard",
+      "wifi"
+    ],
+    "hardware": [
+      "Supported WiFi radio/network; do not provision credentials through skill text",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "fetch_prices",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "One existing CoinGecko request, fixed bitcoin/ethereum/litecoin USD only; do not invent coin/currency parameter.",
+        "output": "BTC/ETH/LTC USD values or upstream failed markers.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 70,
+            "url": "https://github.com/BruceDevices/firmware/blob/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/crypto-prices.js#L70",
+            "text": "function showCoinsPrice() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/crypto-prices.js",
+      "sha256": "3ff6163bffe6e039c6bd99626ed2acd79a7d233a77b431bb4b00addc18833df1",
+      "line_count": 143
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "BruceDevices/firmware at c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

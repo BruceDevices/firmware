@@ -1,0 +1,322 @@
+{
+  "app_id": "brucedevices_firmware_snake_m5_stick_e27bcdd6",
+  "slug": "BruceDevices/firmware/Snake M5 Stick",
+  "name": "Snake",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_snake_m5_stick_e27bcdd6",
+    "description": "Snake — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "next"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Snake M5 Stick",
+        "source": "Snake_Stick_CoreS3.js",
+        "destination": "Snake.js",
+        "install_path": "/BruceJS/Games/Snake.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Stick_CoreS3.js",
+        "sha256": "5335f0f4800db132efa7cec3bbd3c0f21a6ea554e8ab65c5a74b7b4697763e74",
+        "bytes": 4214
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "(M5Stick.*|M5Stack Core.*)",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "select rotates clockwise; next rotates anticlockwise; no explicit escape handler found. Do not promise graceful stop from a nonexistent key.",
+    "ui_keys": [
+      "select",
+      "next"
+    ],
+    "board_constraints": [
+      "m5stick*",
+      "m5stackcore*"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Snake M5 Stick",
+      "name": "Snake",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Stick_CoreS3.js",
+      "bytes": 4214,
+      "sha256": "5335f0f4800db132efa7cec3bbd3c0f21a6ea554e8ab65c5a74b7b4697763e74"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_snake_m5_stick_e27bcdd6",
+    "slug": "BruceDevices/firmware/Snake M5 Stick",
+    "name": "Snake",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Snake",
+      "description": "Snake game",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "supported-devices": "(M5Stick.*|M5Stack Core.*)",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "Snake_Stick_CoreS3.js",
+          "destination": "Snake.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Snake M5 Stick",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Snake M5 Stick/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Snake_Stick_CoreS3.js",
+        "destination": "Snake.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Stick_CoreS3.js",
+        "install_path": "/BruceJS/Games/Snake.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_snake_m5_stick_e27bcdd6",
+    "skill_name": "bruce-app-brucedevices-firmware-snake-m5-stick-e27bcdd6",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": "(M5Stick.*|M5Stack Core.*)",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Snake M5 Stick",
+      "name": "Snake",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Stick_CoreS3.js",
+      "bytes": 4214,
+      "sha256": "5335f0f4800db132efa7cec3bbd3c0f21a6ea554e8ab65c5a74b7b4697763e74"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "select rotates clockwise; next rotates anticlockwise; no explicit escape handler found. Do not promise graceful stop from a nonexistent key.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 83,
+        "text": "        if(keyboard.getSelPress()) { // clockwise"
+      },
+      {
+        "line": 90,
+        "text": "        if(keyboard.getNextPress()) { // Anti-Clockwise"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "select",
+            "next"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

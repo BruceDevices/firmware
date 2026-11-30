@@ -1,0 +1,1588 @@
+{
+  "app_id": "magickanickel_bruce_soundboard_soundboard_75dbcdac",
+  "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+  "name": "Soundboard",
+  "commit": "eafaf8851b49eb862f9c75695d665238023ab282",
+  "tool": {
+    "name": "bruce_app_magickanickel_bruce_soundboard_soundboard_75dbcdac",
+    "description": "Soundboard — Audio. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "list_sounds"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "play_sound"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "filename"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "set_favorite"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "filename": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "favorite": {
+                  "type": "boolean"
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "soundboard-favorites"
+                  ]
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                }
+              },
+              "required": [
+                "filename",
+                "favorite",
+                "scope",
+                "confirm"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "Soundboard.js",
+        "destination": "Soundboard.js",
+        "install_path": "/BruceJS/Audio/Soundboard.js",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js",
+        "sha256": "9c18b21eb7db8491a0f3b32a6417cd0b9c048098971d726c75b78e2dac9fa28c",
+        "bytes": 17369
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "air_horn.wav",
+        "destination": "air_horn.wav",
+        "install_path": "/BruceJS/Audio/air_horn.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/air_horn.wav",
+        "sha256": "554497014ba914442c5767a31f59d515bf0de5f5266e338c05c1526701af746c",
+        "bytes": 384078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "alarm.wav",
+        "destination": "alarm.wav",
+        "install_path": "/BruceJS/Audio/alarm.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/alarm.wav",
+        "sha256": "e0a7940c7ff9efaba0c6bb40ee8cdd0e15fba184402bb83c96f14859b53cf756",
+        "bytes": 960078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "alarm_beeps.wav",
+        "destination": "alarm_beeps.wav",
+        "install_path": "/BruceJS/Audio/alarm_beeps.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/alarm_beeps.wav",
+        "sha256": "21a98bb3eed3972217505c14de1bd159903405373cc87cca9beff71cca9e2b5d",
+        "bytes": 39728
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "annoying_laughing.wav",
+        "destination": "annoying_laughing.wav",
+        "install_path": "/BruceJS/Audio/annoying_laughing.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/annoying_laughing.wav",
+        "sha256": "861d52ae8953ee36ff5f70f0143f2db2e24bbe2bc48262d5cf9a0a9dcaf34ac3",
+        "bytes": 316878
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "beep.wav",
+        "destination": "beep.wav",
+        "install_path": "/BruceJS/Audio/beep.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/beep.wav",
+        "sha256": "ad15af4fcae22a7c4f51dd94e5ccff8139edb088ecf83b089d16aa854e3d2320",
+        "bytes": 7982
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "blip.wav",
+        "destination": "blip.wav",
+        "install_path": "/BruceJS/Audio/blip.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/blip.wav",
+        "sha256": "c40462e42c261ad64fcc01852a98481518eaa1769d250d3a9e713e751a7b1364",
+        "bytes": 11418
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "burp.wav",
+        "destination": "burp.wav",
+        "install_path": "/BruceJS/Audio/burp.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/burp.wav",
+        "sha256": "308f218a9e29360b77174ee0bdc2bacf709bc44d1833c675426108aaab823ba2",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "buzzer.wav",
+        "destination": "buzzer.wav",
+        "install_path": "/BruceJS/Audio/buzzer.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/buzzer.wav",
+        "sha256": "ace1eb019574105b4c6c01bea6e13a7215269262aaf37b82432268e8e9e23f8a",
+        "bytes": 17684
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "cat_meow.wav",
+        "destination": "cat_meow.wav",
+        "install_path": "/BruceJS/Audio/cat_meow.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/cat_meow.wav",
+        "sha256": "54b32f2b8edb38ade41fdf78a1d041e9ac477c878b5c08e9b1a40ae9e14b24e1",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "chime.wav",
+        "destination": "chime.wav",
+        "install_path": "/BruceJS/Audio/chime.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/chime.wav",
+        "sha256": "09c4f8ee0db08c3a4aabba55055a930f2dc327bfc911b596d89de27bdf1c2026",
+        "bytes": 23858
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "coin.wav",
+        "destination": "coin.wav",
+        "install_path": "/BruceJS/Audio/coin.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/coin.wav",
+        "sha256": "86dfc9e7cc4618429835b3dac6932315b21324007074c63f86d66cbafdee42e2",
+        "bytes": 11068
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "cricket.wav",
+        "destination": "cricket.wav",
+        "install_path": "/BruceJS/Audio/cricket.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/cricket.wav",
+        "sha256": "23c5e1c87b6f44c37113d71da0dbeb96f1a493c636835c707dcfa520c01740af",
+        "bytes": 316878
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "ding.wav",
+        "destination": "ding.wav",
+        "install_path": "/BruceJS/Audio/ding.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/ding.wav",
+        "sha256": "f16c4556f5ae3d1994baac2eebab6a3414acb6bb1ffa7e9f38653bcdc9f07c5c",
+        "bytes": 17684
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "double_beep.wav",
+        "destination": "double_beep.wav",
+        "install_path": "/BruceJS/Audio/double_beep.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/double_beep.wav",
+        "sha256": "2ff36af74ccf0390433c1584b96d4d640fe603a3e2968d69dcc9aa6a6e35b78e",
+        "bytes": 10626
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "engine_idling.wav",
+        "destination": "engine_idling.wav",
+        "install_path": "/BruceJS/Audio/engine_idling.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/engine_idling.wav",
+        "sha256": "d2323d799b13a3293c8cdc9f78e68d3e7a1418f9324e3c82286852d1745e7c31",
+        "bytes": 937038
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "engine_start_fail.wav",
+        "destination": "engine_start_fail.wav",
+        "install_path": "/BruceJS/Audio/engine_start_fail.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/engine_start_fail.wav",
+        "sha256": "f4e2309cc187c902dff9651b4d0e2305c0d21654619e256dcf35d7325d131d21",
+        "bytes": 422478
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "error.wav",
+        "destination": "error.wav",
+        "install_path": "/BruceJS/Audio/error.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/error.wav",
+        "sha256": "e954e87ee95c028602939104537fbeb84fa254cb539f1d0f735f01515293e3a5",
+        "bytes": 18566
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "fart_1.wav",
+        "destination": "fart_1.wav",
+        "install_path": "/BruceJS/Audio/fart_1.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/fart_1.wav",
+        "sha256": "8e637a5c0bb30f73ec6e07d166245b80b8c55c039e523fec6b121a99e21e2baa",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "fart_2.wav",
+        "destination": "fart_2.wav",
+        "install_path": "/BruceJS/Audio/fart_2.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/fart_2.wav",
+        "sha256": "b12715cd393a02cfd20c1ef59906c333ccd2f5bb8c48dcccc9266dd8ab5a6203",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "fart_3.wav",
+        "destination": "fart_3.wav",
+        "install_path": "/BruceJS/Audio/fart_3.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/fart_3.wav",
+        "sha256": "582f21b1741f38d658f06b435f7ce82dbdb6567817350177fb829c7bf38ff491",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "growling_bear.wav",
+        "destination": "growling_bear.wav",
+        "install_path": "/BruceJS/Audio/growling_bear.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/growling_bear.wav",
+        "sha256": "670a71c659265994574911efe02f221bbd7ebbc0cff9baaa96aa3748a46f9b35",
+        "bytes": 225280
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "high_pitched_laughing.wav",
+        "destination": "high_pitched_laughing.wav",
+        "install_path": "/BruceJS/Audio/high_pitched_laughing.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/high_pitched_laughing.wav",
+        "sha256": "d97a96e08620c99f8b875904fc3bb6a5690f80c053a9b0dde2922255d1a9a130",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "jump.wav",
+        "destination": "jump.wav",
+        "install_path": "/BruceJS/Audio/jump.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/jump.wav",
+        "sha256": "bb3d2e4fa72cb9be93d0b8d8cd30e401eee2b4443ee7a63bd936816778a860fd",
+        "bytes": 9746
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "knocking.wav",
+        "destination": "knocking.wav",
+        "install_path": "/BruceJS/Audio/knocking.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/knocking.wav",
+        "sha256": "32a7d15dfde7cedd1078fe6a9b1c6cc6d05f614a23178b53764e1f9a91d85418",
+        "bytes": 261198
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "laser.wav",
+        "destination": "laser.wav",
+        "install_path": "/BruceJS/Audio/laser.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/laser.wav",
+        "sha256": "a7f9fcbe784457eb3fb96d5e1890cc15b3910ab9020899e2460be6aab59fff8e",
+        "bytes": 15478
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "machine_gun.wav",
+        "destination": "machine_gun.wav",
+        "install_path": "/BruceJS/Audio/machine_gun.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/machine_gun.wav",
+        "sha256": "01eaf3ba117469f0ee7f47148cead69a27012c27f84155ea8f8c7e17c153a532",
+        "bytes": 261198
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "movie_theme.wav",
+        "destination": "movie_theme.wav",
+        "install_path": "/BruceJS/Audio/movie_theme.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/movie_theme.wav",
+        "sha256": "9516d61c09ae795084d283560e8332c14a3134e6cdd902e8274d6d48092bfde9",
+        "bytes": 1920078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "notify.wav",
+        "destination": "notify.wav",
+        "install_path": "/BruceJS/Audio/notify.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/notify.wav",
+        "sha256": "dacaa7d2f735e169eeef968e22e8ed31ca80bf80fbba6b57ba94f12650896a60",
+        "bytes": 11950
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "phone_ring.wav",
+        "destination": "phone_ring.wav",
+        "install_path": "/BruceJS/Audio/phone_ring.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/phone_ring.wav",
+        "sha256": "2f191af715e9e41ec035db5888c7acbe25ec03f5f03f8f107af04637efa4d973",
+        "bytes": 28268
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "power_down.wav",
+        "destination": "power_down.wav",
+        "install_path": "/BruceJS/Audio/power_down.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/power_down.wav",
+        "sha256": "088bef0033e68d701c820114b025841db086d7b5be9263cf33225ce434ce534c",
+        "bytes": 17684
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "power_up.wav",
+        "destination": "power_up.wav",
+        "install_path": "/BruceJS/Audio/power_up.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/power_up.wav",
+        "sha256": "832b9226b0a62fa6f725f11bbbfb4010e95a6d61c7d882b8cd7de372448a4bd5",
+        "bytes": 17684
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "predators_talking.wav",
+        "destination": "predators_talking.wav",
+        "install_path": "/BruceJS/Audio/predators_talking.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/predators_talking.wav",
+        "sha256": "4a2bc7418ba58a89dd4280cd81bda3f13da1c693b986c94f0844ca6ccc2a736d",
+        "bytes": 960078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "ringtone_1.wav",
+        "destination": "ringtone_1.wav",
+        "install_path": "/BruceJS/Audio/ringtone_1.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/ringtone_1.wav",
+        "sha256": "823ce94e9212f4da99299c6b2bb54919e0ca171a8e89b148e133752f22ac57ca",
+        "bytes": 960078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "ringtone_2.wav",
+        "destination": "ringtone_2.wav",
+        "install_path": "/BruceJS/Audio/ringtone_2.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/ringtone_2.wav",
+        "sha256": "5f92905f0ac520b08ec0c27721e70c59a1a24eb40e167c963e57f839422198e6",
+        "bytes": 316878
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "scream_1.wav",
+        "destination": "scream_1.wav",
+        "install_path": "/BruceJS/Audio/scream_1.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/scream_1.wav",
+        "sha256": "97d1314e4bb81a6df0614e6d3826a815eb11297f03659717f992ee923d74448f",
+        "bytes": 437838
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "scream_2.wav",
+        "destination": "scream_2.wav",
+        "install_path": "/BruceJS/Audio/scream_2.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/scream_2.wav",
+        "sha256": "45d6b7bac01acdf4e745e79f5f7a88ffd42394b8aa4f06fccac41c77ab92e354",
+        "bytes": 437838
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "shotgun.wav",
+        "destination": "shotgun.wav",
+        "install_path": "/BruceJS/Audio/shotgun.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/shotgun.wav",
+        "sha256": "836a49033c4b5e48b3e66d56cfebb27499fc6bbcf47d85d0960b8dbfc19677a3",
+        "bytes": 576078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "siren.wav",
+        "destination": "siren.wav",
+        "install_path": "/BruceJS/Audio/siren.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/siren.wav",
+        "sha256": "2d34ca3d63966d17973d11a1f0b5ef55536205f4687e5b069cb72dde27ad52e2",
+        "bytes": 35324
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "sounds_from_space.wav",
+        "destination": "sounds_from_space.wav",
+        "install_path": "/BruceJS/Audio/sounds_from_space.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/sounds_from_space.wav",
+        "sha256": "b15d73f4f76faed84eacb3d4912fb88a590d747342aa6f84a7ba848f83d4a8e1",
+        "bytes": 960078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "success.wav",
+        "destination": "success.wav",
+        "install_path": "/BruceJS/Audio/success.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/success.wav",
+        "sha256": "69ec966b8ff3fc26be876a4b9bb89bb224cb53ed8443b18403ea718f40d727e9",
+        "bytes": 21210
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "ufo.wav",
+        "destination": "ufo.wav",
+        "install_path": "/BruceJS/Audio/ufo.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/ufo.wav",
+        "sha256": "f36d23bd5d9167e4798cc2394a1fe25525a1340941c026f92322b4725d7a2642",
+        "bytes": 26504
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "wolf.wav",
+        "destination": "wolf.wav",
+        "install_path": "/BruceJS/Audio/wolf.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/wolf.wav",
+        "sha256": "0cdb5c626ff1cd9217dc9e5a0c91dfa929be993aea7d0922ce945b9f37805594",
+        "bytes": 192078
+      },
+      {
+        "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+        "source": "zap.wav",
+        "destination": "zap.wav",
+        "install_path": "/BruceJS/Audio/zap.wav",
+        "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/zap.wav",
+        "sha256": "437fae26976f8abd454d2264367e10bc7064b55d1400901bd3099b1c35154bae",
+        "bytes": 7982
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "Lilygo T-Embed CC1101",
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/MagicKanickel/bruce-soundboard",
+      "commit": "eafaf8851b49eb862f9c75695d665238023ab282",
+      "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js",
+      "sha256": "9c18b21eb7db8491a0f3b32a6417cd0b9c048098971d726c75b78e2dac9fa28c",
+      "line_count": 448
+    }
+  },
+  "source_review": {
+    "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+    "app_id": "magickanickel_bruce_soundboard_soundboard_75dbcdac",
+    "name": "Soundboard",
+    "category": "Audio",
+    "tool_name": "bruce_app_magickanickel_bruce_soundboard_soundboard_75dbcdac",
+    "package_name": "bruce-app-magickanickel-bruce-soundboard-soundboard-75dbcdac",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Soundboard",
+      "description": "A soundboard with 43 built-in sounds. Favorites, loop, color themes and auto-detection of your own WAV files.",
+      "category": "Audio",
+      "version": "1.0.1",
+      "commit": "eafaf8851b49eb862f9c75695d665238023ab282",
+      "owner": "MagicKanickel",
+      "repo": "bruce-soundboard",
+      "path": "/bruce-soundboard_repo/",
+      "files": [
+        "Soundboard.js",
+        "air_horn.wav",
+        "alarm.wav",
+        "alarm_beeps.wav",
+        "annoying_laughing.wav",
+        "beep.wav",
+        "blip.wav",
+        "burp.wav",
+        "buzzer.wav",
+        "cat_meow.wav",
+        "chime.wav",
+        "coin.wav",
+        "cricket.wav",
+        "ding.wav",
+        "double_beep.wav",
+        "engine_idling.wav",
+        "engine_start_fail.wav",
+        "error.wav",
+        "fart_1.wav",
+        "fart_2.wav",
+        "fart_3.wav",
+        "growling_bear.wav",
+        "high_pitched_laughing.wav",
+        "jump.wav",
+        "knocking.wav",
+        "laser.wav",
+        "machine_gun.wav",
+        "movie_theme.wav",
+        "notify.wav",
+        "phone_ring.wav",
+        "power_down.wav",
+        "power_up.wav",
+        "predators_talking.wav",
+        "ringtone_1.wav",
+        "ringtone_2.wav",
+        "scream_1.wav",
+        "scream_2.wav",
+        "shotgun.wav",
+        "siren.wav",
+        "sounds_from_space.wav",
+        "success.wav",
+        "ufo.wav",
+        "wolf.wav",
+        "zap.wav"
+      ],
+      "supported-devices": "Lilygo T-Embed CC1101",
+      "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+      "lastUpdated": 1792242168,
+      "metadataPath": "repositories/MagicKanickel/bruce-soundboard/Soundboard/metadata.json"
+    },
+    "dependencies": [
+      "audio",
+      "display",
+      "keyboard",
+      "storage"
+    ],
+    "hardware": [
+      "Speaker or configured buzzer; soundEnabled true; audio firmware build",
+      "Writable SD/LittleFS as selected by exact upstream paths",
+      {
+        "catalog_supported_devices": "Lilygo T-Embed CC1101",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [
+      "Loop playback is while(true) without exit check at lines 246; withhold loop feature until cancellation implemented."
+    ],
+    "actions": [
+      {
+        "action": "list_sounds",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Scan upstream SOUND_DIR for WAV files, merge built-ins.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 138,
+            "url": "https://github.com/MagicKanickel/bruce-soundboard/blob/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js#L138",
+            "text": "function scanSounds(){"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "play_sound",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filename"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Resolve only existing scanned WAV; one-shot playback. Do not expose unsafe unbounded loop.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 242,
+            "url": "https://github.com/MagicKanickel/bruce-soundboard/blob/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js#L242",
+            "text": "function playSelected(idx){"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "set_favorite",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "favorite": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "filename",
+            "favorite"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Update exact upstream favorites state then saveState; confine to scanned sound.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 254,
+            "url": "https://github.com/MagicKanickel/bruce-soundboard/blob/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js#L254",
+            "text": "function optionsPopup(idx){"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "audio.playFile",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 346,
+            "arity": 1,
+            "native": "native_playAudioFile",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/audio_js.cpp",
+                "line": 6,
+                "declaration": "JSValue native_playAudioFile(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          246,
+          248
+        ]
+      },
+      {
+        "js_api": "display.color",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 637,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 725,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          48
+        ]
+      },
+      {
+        "js_api": "display.drawCircle",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 659,
+            "arity": 4,
+            "native": "native_drawCircle",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 251,
+                "declaration": "JSValue native_drawCircle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 714,
+            "arity": 4,
+            "native": "native_drawCircle",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 251,
+                "declaration": "JSValue native_drawCircle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          187,
+          189
+        ]
+      },
+      {
+        "js_api": "display.drawFillCircle",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 660,
+            "arity": 4,
+            "native": "native_drawFillCircle",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 265,
+                "declaration": "JSValue native_drawFillCircle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 715,
+            "arity": 4,
+            "native": "native_drawFillCircle",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 265,
+                "declaration": "JSValue native_drawFillCircle(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          186
+        ]
+      },
+      {
+        "js_api": "display.drawFillRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 653,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 710,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          194,
+          196,
+          219,
+          258,
+          266,
+          291,
+          310,
+          316
+        ]
+      },
+      {
+        "js_api": "display.drawLine",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 648,
+            "arity": 5,
+            "native": "native_drawLine",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 313,
+                "declaration": "JSValue native_drawLine(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 708,
+            "arity": 5,
+            "native": "native_drawLine",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 313,
+                "declaration": "JSValue native_drawLine(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          190
+        ]
+      },
+      {
+        "js_api": "display.drawRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 652,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 709,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          259,
+          292,
+          342
+        ]
+      },
+      {
+        "js_api": "display.drawText",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 645,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 705,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          198,
+          202,
+          206,
+          213,
+          221,
+          223,
+          262,
+          268
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          218,
+          309,
+          383,
+          445
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          409
+        ]
+      },
+      {
+        "js_api": "display.setTextAlign",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 644,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 704,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          197,
+          201,
+          205,
+          210,
+          220,
+          222,
+          224,
+          260
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          197,
+          201,
+          205,
+          210,
+          220,
+          222,
+          260,
+          267
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          197,
+          201,
+          205,
+          210,
+          220,
+          260,
+          293,
+          311
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          409
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          284,
+          300,
+          331,
+          400,
+          437
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          272,
+          324,
+          398,
+          419
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          273,
+          325,
+          399,
+          423
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          274,
+          299,
+          326,
+          401,
+          427
+        ]
+      },
+      {
+        "js_api": "storage.read",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 394,
+            "arity": 1,
+            "native": "native_irRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/ir_js.cpp",
+                "line": 34,
+                "declaration": "JSValue native_irRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 425,
+            "arity": 1,
+            "native": "native_subghzRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/subghz_js.cpp",
+                "line": 70,
+                "declaration": "JSValue native_subghzRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 453,
+            "arity": 2,
+            "native": "native_storageRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 64,
+                "declaration": "JSValue native_storageRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 511,
+            "arity": 1,
+            "native": "native_uart_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_uart_read(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 525,
+            "arity": 2,
+            "native": "native_i2c_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_i2c_read(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 558,
+            "arity": 1,
+            "native": "native_rfidRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_rfidRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          105
+        ]
+      },
+      {
+        "js_api": "storage.readdir",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 452,
+            "arity": 2,
+            "native": "native_storageReaddir",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_storageReaddir(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          141
+        ]
+      },
+      {
+        "js_api": "storage.write",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 445,
+            "arity": 1,
+            "native": "native_serialPrint",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/serial_js.cpp",
+                "line": 46,
+                "declaration": "JSValue native_serialPrint(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 454,
+            "arity": 4,
+            "native": "native_storageWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_storageWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 510,
+            "arity": 1,
+            "native": "native_uart_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 39,
+                "declaration": "JSValue native_uart_write(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 524,
+            "arity": 3,
+            "native": "native_i2c_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 62,
+                "declaration": "JSValue native_i2c_write(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 560,
+            "arity": 1,
+            "native": "native_rfidWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 96,
+                "declaration": "JSValue native_rfidWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          133
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/MagicKanickel/bruce-soundboard",
+      "commit": "eafaf8851b49eb862f9c75695d665238023ab282",
+      "source_url": "https://raw.githubusercontent.com/MagicKanickel/bruce-soundboard/eafaf8851b49eb862f9c75695d665238023ab282/bruce-soundboard_repo/Soundboard.js",
+      "sha256": "9c18b21eb7db8491a0f3b32a6417cd0b9c048098971d726c75b78e2dac9fa28c",
+      "line_count": 448
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "MagicKanickel/bruce-soundboard at eafaf8851b49eb862f9c75695d665238023ab282",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

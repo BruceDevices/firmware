@@ -1,0 +1,363 @@
+{
+  "app_id": "sloth632_nokia_app_nokia_f3aad88e",
+  "slug": "sloth632/Nokia-app/Nokia",
+  "name": "Nokia",
+  "commit": "a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+  "tool": {
+    "name": "bruce_app_sloth632_nokia_app_nokia_f3aad88e",
+    "description": "Nokia — Audio. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [
+    {
+      "action": "play_ringtone",
+      "reason": "Fixed melody redistribution rights not established; no audio asset or derived melody shipped."
+    }
+  ],
+  "requirements": {
+    "files": [
+      {
+        "slug": "sloth632/Nokia-app/Nokia",
+        "source": "Nokia.js",
+        "destination": "Nokia.js",
+        "install_path": "/BruceJS/Audio/Nokia.js",
+        "source_url": "https://raw.githubusercontent.com/sloth632/Nokia-app/a4dcf73e754523cd54c0b2fd00c9fdc972126c3b/Nokia.js",
+        "sha256": "fb2a8d0eed52f235e59f2031158ca5c1a4bdfa5da03a2b1054e17a96ae00b85b",
+        "bytes": 930
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/sloth632/Nokia-app",
+      "commit": "a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+      "source_url": "https://raw.githubusercontent.com/sloth632/Nokia-app/a4dcf73e754523cd54c0b2fd00c9fdc972126c3b/Nokia.js",
+      "sha256": "103d9943f8c4105cf61341bfa45c6cbea84340360ed0fb9959096ef92995606a",
+      "line_count": 41
+    }
+  },
+  "source_review": {
+    "slug": "sloth632/Nokia-app/Nokia",
+    "app_id": "sloth632_nokia_app_nokia_f3aad88e",
+    "name": "Nokia",
+    "category": "Audio",
+    "tool_name": "bruce_app_sloth632_nokia_app_nokia_f3aad88e",
+    "package_name": "bruce-app-sloth632-nokia-app-nokia-f3aad88e",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Nokia",
+      "description": "plays Nokia ringtone",
+      "category": "Audio",
+      "version": "1.0.0",
+      "commit": "a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+      "owner": "sloth632",
+      "repo": "Nokia-app",
+      "path": "/",
+      "files": [
+        "Nokia.js"
+      ],
+      "slug": "sloth632/Nokia-app/Nokia",
+      "lastUpdated": 1771032333,
+      "metadataPath": "repositories/sloth632/Nokia-app/Nokia/metadata.json"
+    },
+    "dependencies": [
+      "audio",
+      "display",
+      "keyboard"
+    ],
+    "hardware": [
+      "Speaker or configured buzzer; soundEnabled true; audio firmware build",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "play_ringtone",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Play the fixed upstream Nokia tones sequence.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 38,
+            "url": "https://github.com/sloth632/Nokia-app/blob/a4dcf73e754523cd54c0b2fd00c9fdc972126c3b/Nokia.js#L38",
+            "text": "            audio.tone(tones[i][0], tones[i][1]);"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "audio.tone",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 347,
+            "arity": 3,
+            "native": "native_tone",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/audio_js.cpp",
+                "line": 18,
+                "declaration": "JSValue native_tone(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          38
+        ]
+      },
+      {
+        "js_api": "display.createSprite",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 671,
+            "arity": 2,
+            "native": "native_createSprite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 760,
+                "declaration": "JSValue native_createSprite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          5
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          25
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          36
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/sloth632/Nokia-app",
+      "commit": "a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+      "source_url": "https://raw.githubusercontent.com/sloth632/Nokia-app/a4dcf73e754523cd54c0b2fd00c9fdc972126c3b/Nokia.js",
+      "sha256": "103d9943f8c4105cf61341bfa45c6cbea84340360ed0fb9959096ef92995606a",
+      "line_count": 41
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "sloth632/Nokia-app at a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

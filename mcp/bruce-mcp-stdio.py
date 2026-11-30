@@ -22,6 +22,7 @@ import base64
 import json
 import os
 import sys
+import time
 
 import requests
 
@@ -101,18 +102,37 @@ class HttpTransport:
 class SerialTransport:
     def __init__(self):
         import serial  # pyserial
-        self.ser = serial.Serial(SERIAL, BAUD, timeout=TIMEOUT)
+        self.ser = serial.Serial(SERIAL, BAUD, timeout=TIMEOUT, write_timeout=TIMEOUT)
 
     def call(self, req):
         self.ser.reset_input_buffer()
-        self.ser.write((json.dumps(req, separators=(",", ":")) + "\n").encode())
-        line = self.ser.readline()
-        if not line:
-            return err_response(req.get("id"), "no response from device (timeout)")
+        payload = (json.dumps(req, separators=(",", ":")) + "\n").encode()
+        if self.ser.write(payload) != len(payload):
+            return err_response(req.get("id"), "incomplete serial write")
+        if "id" not in req or req.get("method", "").startswith("notifications/"):
+            return None
+        deadline = time.monotonic() + TIMEOUT
+        original_timeout = self.ser.timeout
         try:
-            return json.loads(line)
-        except Exception:
-            return err_response(req.get("id"), "garbled serial response: %r" % line[:120])
+            while time.monotonic() < deadline:
+                self.ser.timeout = max(0.001, deadline - time.monotonic())
+                line = self.ser.readline()
+                if not line:
+                    break
+                try:
+                    response = json.loads(line)
+                except (ValueError, UnicodeError):
+                    continue  # Boot/native logs are not JSON-RPC responses.
+                if not isinstance(response, dict) or response.get("jsonrpc") != "2.0":
+                    continue
+                if "id" not in response and response.get("method", "").startswith("notifications/"):
+                    print(json.dumps(response, separators=(",", ":")), flush=True)
+                    continue
+                if response.get("id") == req["id"]:
+                    return response
+            return err_response(req.get("id"), "no correlated response from device (timeout)")
+        finally:
+            self.ser.timeout = original_timeout
 
     def screenshot(self):
         return None  # serial returns the firmware's hint text

@@ -1,4 +1,5 @@
 #include "core/main_menu.h"
+#include "mcp_apps.h"
 #include <globals.h>
 
 #include "core/bus_HAL.h"
@@ -456,6 +457,7 @@ void startup_sound() {
  **  Where the devices are started and variables set
  *********************************************************************/
 void setup() {
+    mcpAppsBindUiTask();
     Serial.setRxBufferSize(
         SAFE_STACK_BUFFER_SIZE / 4
     ); // Must be invoked before Serial.begin(). Default is 256 chars
@@ -580,18 +582,21 @@ void setup() {
  **********************************************************************/
 #if !defined(USE_DUMMY_TFT)
 void loop() {
+    mcpAppsPoll();
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
     if (interpreter_state > 0) {
         vTaskDelay(pdMS_TO_TICKS(10));
         interpreter_state = 2;
         Serial.println("Entering interpreter...");
-        while (interpreter_state > 0) { vTaskDelay(pdMS_TO_TICKS(500)); }
+        while (interpreter_state > 0) { mcpAppsPoll(); vTaskDelay(pdMS_TO_TICKS(10)); }
         if (interpreter_state == 0) {
             Serial.println("Interpreter put to background.");
         } else {
             Serial.println("Exiting interpreter...");
         }
-        if (interpreter_state == -1) { interpreterTaskHandler = NULL; }
+        if (interpreter_state == -1) {
+            while(interpreterTaskHandler!=nullptr) { mcpAppsPoll(); vTaskDelay(pdMS_TO_TICKS(10)); }
+        }
         previousMillis = millis(); // ensure that will not dim screen when get back to menu
     }
 #endif
@@ -611,6 +616,7 @@ void loop() {
 #else
 
 void loop() {
+    mcpAppsPoll();
     tft.setLogging();
     Serial.println(
         "\n"

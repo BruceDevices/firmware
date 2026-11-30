@@ -1,0 +1,352 @@
+{
+  "app_id": "fami_pl_slot_machine_lucky_slots_6b2f692d",
+  "slug": "Fami-PL/slot-machine/Lucky Slots",
+  "name": "Lucky Slots",
+  "commit": "b96654db73df14a66522b0262e23f9a088f31d08",
+  "tool": {
+    "name": "bruce_app_fami_pl_slot_machine_lucky_slots_6b2f692d",
+    "description": "Lucky Slots — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "Fami-PL/slot-machine/Lucky Slots",
+        "source": "slot_machine.js",
+        "destination": "Slot Machine.js",
+        "install_path": "/BruceJS/Games/Slot Machine.js",
+        "source_url": "https://raw.githubusercontent.com/Fami-PL/slot-machine/b96654db73df14a66522b0262e23f9a088f31d08/slot_machine.js",
+        "sha256": "0432ead2d11ff6bc30c0074c935119b6173e3b35a9d79dc1859419af6f758afa",
+        "bytes": 19540
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "M5StickS3",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "M5 GPIO11 held about 0.5 seconds starts spin; clicks stop successive reels. Side long-press/escape quits. Direct GPIO polling means generic injected select is not equivalent to physical M5 hold.",
+    "ui_keys": [
+      "esc"
+    ],
+    "board_constraints": [
+      "m5sticks3"
+    ],
+    "provenance": {
+      "slug": "Fami-PL/slot-machine/Lucky Slots",
+      "name": "Lucky Slots",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/Fami-PL/slot-machine/b96654db73df14a66522b0262e23f9a088f31d08/slot_machine.js",
+      "bytes": 19540,
+      "sha256": "0432ead2d11ff6bc30c0074c935119b6173e3b35a9d79dc1859419af6f758afa"
+    }
+  },
+  "source_review": {
+    "app_id": "fami_pl_slot_machine_lucky_slots_6b2f692d",
+    "slug": "Fami-PL/slot-machine/Lucky Slots",
+    "name": "Lucky Slots",
+    "category": "Games",
+    "version": "1.0.0",
+    "commit": "b96654db73df14a66522b0262e23f9a088f31d08",
+    "catalog_metadata": {
+      "name": "Lucky Slots",
+      "description": "A simple three-reel slot machine for the M5StickS3 running Bruce firmware.",
+      "category": "Games",
+      "version": "1.0.0",
+      "commit": "b96654db73df14a66522b0262e23f9a088f31d08",
+      "owner": "Fami-PL",
+      "repo": "slot-machine",
+      "path": "/",
+      "files": [
+        {
+          "source": "slot_machine.js",
+          "destination": "Slot Machine.js"
+        }
+      ],
+      "supported-devices": "M5StickS3",
+      "slug": "Fami-PL/slot-machine/Lucky Slots",
+      "lastUpdated": 1793493842,
+      "metadataPath": "repositories/Fami-PL/slot-machine/Lucky Slots/metadata.json"
+    },
+    "files": [
+      {
+        "source": "slot_machine.js",
+        "destination": "Slot Machine.js",
+        "source_url": "https://raw.githubusercontent.com/Fami-PL/slot-machine/b96654db73df14a66522b0262e23f9a088f31d08//slot_machine.js",
+        "install_path": "/BruceJS/Games/Slot Machine.js"
+      }
+    ],
+    "tool_name": "bruce_app_fami_pl_slot_machine_lucky_slots_6b2f692d",
+    "skill_name": "bruce-app-fami-pl-slot-machine-lucky-slots-6b2f692d",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": "M5StickS3",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "Fami-PL/slot-machine/Lucky Slots",
+      "name": "Lucky Slots",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/Fami-PL/slot-machine/b96654db73df14a66522b0262e23f9a088f31d08/slot_machine.js",
+      "bytes": 19540,
+      "sha256": "0432ead2d11ff6bc30c0074c935119b6173e3b35a9d79dc1859419af6f758afa"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "M5 GPIO11 held about 0.5 seconds starts spin; clicks stop successive reels. Side long-press/escape quits. Direct GPIO polling means generic injected select is not equivalent to physical M5 hold.",
+    "dependencies": [
+      "display",
+      "gpio",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 4,
+        "text": " * HOLD M5 (GPIO 11) ~0.5 s -> start spin"
+      },
+      {
+        "line": 6,
+        "text": " * LONG-PRESS side button -> quit"
+      },
+      {
+        "line": 429,
+        "text": "        keyboard.getAnyPress();"
+      },
+      {
+        "line": 430,
+        "text": "        keyboard.getSelPress();"
+      },
+      {
+        "line": 431,
+        "text": "        keyboard.getNextPress();"
+      },
+      {
+        "line": 432,
+        "text": "        keyboard.getPrevPress();"
+      },
+      {
+        "line": 495,
+        "text": "        if (keyboard.getAnyPress()) {"
+      },
+      {
+        "line": 514,
+        "text": "        if (now() >= keyLockUntil && keyboard.getSelPress()) {"
+      },
+      {
+        "line": 584,
+        "text": "    setFooter(gpioOk ? \"HOLD M5 TO SPIN\" : \"PRESS M5 TO SPIN\", C_CREAM);"
+      },
+      {
+        "line": 640,
+        "text": "        if (keyboard.getEscPress()) {"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "select",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

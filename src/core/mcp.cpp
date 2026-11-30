@@ -1,4 +1,6 @@
 #include "mcp.h"
+#include "mcp_json.h"
+#include "mcp_apps.h"
 #include "globals.h"
 #include "serialcmds.h"
 
@@ -50,16 +52,13 @@ void Mcp::event(const String &kind, const String &detail) {
     // (not while output is being captured for an HTTP /mcp call)
     auto *cap = captureDevice();
     if (serialDevice && serialDevice != (SerialDevice *)cap) {
-        String t = text;
-        t.replace("\"", "\\\"");
-        String n = "{\"jsonrpc\":\"2.0\",\"method\":\"notifications/logging/message\","
-                   "\"params\":{\"level\":\"info\",\"logger\":\"bruce\",\"text\":\"" + t + "\"}}\n";
-        serialDevice->print(n);
+        serialDevice->println(mcpLogNotification(text));
     }
 }
 
 String Mcp::drainEvents() {
-    JsonArray arr;
+    JsonDocument doc;
+    JsonArray arr = doc["events"].to<JsonArray>();
     mcpEventLockInit();
     xSemaphoreTake(mcpEventMutex, portMAX_DELAY);
     for (int i = 0; i < mcpEventCount; i++) {
@@ -73,8 +72,6 @@ String Mcp::drainEvents() {
     mcpEventHead = 0;
     xSemaphoreGive(mcpEventMutex);
     String out;
-    JsonDocument doc;
-    doc["events"] = arr;
     serializeJson(doc, out);
     return out;
 }
@@ -82,20 +79,24 @@ String Mcp::drainEvents() {
 // --- JSON-RPC helpers -------------------------------------------------------
 
 static String rpcResult(const JsonDocument &doc, int id, bool idNull, const String &resultJson) {
-    (void) doc;
+    (void) id;
+    (void) idNull;
     String r = "{\"jsonrpc\":\"2.0\",\"id\":";
-    r += idNull ? "null" : String(id);
+    String preservedId;serializeJson(doc["id"],preservedId);
+    r += preservedId;
     r += ",\"result\":" + resultJson + "}";
     return r;
 }
 
-static String rpcError(int id, bool idNull, int code, const String &msg) {
-    String m = msg;
-    m.replace("\"", "\\\"");
-    String r = "{\"jsonrpc\":\"2.0\",\"id\":";
-    r += idNull ? "null" : String(id);
-    r += ",\"error\":{\"code\":" + String(code) + ",\"message\":\"" + m + "\"}}";
-    return r;
+static String rpcError(int id, bool idNull, int code, const String &msg, const JsonDocument *request = nullptr) {
+    JsonDocument response;
+    response["jsonrpc"]="2.0";
+    if(request) response["id"]=(*request)["id"];
+    else if(idNull) response["id"]=nullptr;
+    else response["id"]=id;
+    response["error"]["code"]=code;
+    response["error"]["message"]=msg;
+    String out;serializeJson(response,out);return out;
 }
 
 // Run a CLI command with output captured. Returns captured text.
@@ -283,17 +284,21 @@ static const ToolDef kTools[] = {
      "{\"type\":\"object\",\"properties\":{}}"},
 };
 
-static String toolsListJson() {
+static String toolsListJson(size_t start) {
     JsonDocument doc;
     JsonArray tools = doc["tools"].to<JsonArray>();
-    for (auto &t : kTools) {
-        JsonObject o = tools.add<JsonObject>();
-        o["name"] = t.name;
-        o["description"] = t.desc;
-        JsonDocument schema;
-        deserializeJson(schema, t.schema);
-        o["inputSchema"] = schema;
+    const size_t baseCount=sizeof(kTools)/sizeof(kTools[0]);
+    const size_t total=baseCount+mcpAppsCount();
+    size_t end=start+4;
+    if(end>total) end=total;
+    for(size_t index=start;index<end;++index) {
+        if(index>=baseCount) { mcpAppsAppendTool(tools,index-baseCount);continue; }
+        const auto &t=kTools[index];
+        JsonObject o=tools.add<JsonObject>();
+        o["name"]=t.name;o["description"]=t.desc;
+        JsonDocument schema;deserializeJson(schema,t.schema);o["inputSchema"]=schema;
     }
+    if(end<total) doc["nextCursor"]=String(end);
     String out;
     serializeJson(doc, out);
     return out;
@@ -380,18 +385,14 @@ static String buildCmd(const String &name, JsonDocument &a, bool &ok) {
 }
 
 static String callTool(const String &name, JsonDocument &a, bool direct) {
+    if (mcpAppsIsTool(name)) return mcpAppsCall(name, a);
     if (name == "bruce_events") {
-        String evs = Mcp::drainEvents();
-        String r = "{\"content\":[{\"type\":\"text\",\"text\":";
-        String text = evs;
-        text.replace("\"", "\\\"");
-        r += "\"" + text + "\"}],\"isError\":false}";
-        return r;
+        return mcpTextResult(Mcp::drainEvents(), false);
     }
     bool ok = false;
     String cmd = buildCmd(name, a, ok);
     if (!ok) {
-        return "{\"content\":[{\"type\":\"text\",\"text\":\"unknown tool: " + name + "\"}],\"isError\":true}";
+        return mcpTextResult("unknown tool: " + name, true);
     }
     String out;
     if (direct) {
@@ -408,13 +409,8 @@ static String callTool(const String &name, JsonDocument &a, bool direct) {
     } else {
         out = runCli(cmd, ok);
     }
-    Mcp::event(ok ? "cmd-ok" : "cmd-fail", cmd);
-    String text = out;
-    text.replace("\"", "\\\"");
-    String r = "{\"content\":[{\"type\":\"text\",\"text\":\"cli: " + cmd + "\\n\"";
-    r += (text.length() ? text : "(no output)") + "\"}],\"isError\":";
-    r += ok ? "false}" : "true}";
-    return r;
+    Mcp::event(ok ? "cmd-ok" : "cmd-fail", name);
+    return mcpTextResult(out.length() ? out : "(no output)", !ok);
 }
 
 String Mcp::handle(const String &request, bool direct) {
@@ -433,13 +429,24 @@ String Mcp::handle(const String &request, bool direct) {
     }
     if (method == "notifications/initialized") return "";
     if (method == "ping") return rpcResult(doc, id, idNull, "{}");
-    if (method == "tools/list") return rpcResult(doc, id, idNull, toolsListJson());
+    if (method == "tools/list") {
+        size_t start=0;
+        if(!doc["params"]["cursor"].isNull()) {
+            if(!doc["params"]["cursor"].is<const char *>()) return rpcError(id,idNull,-32602,"Invalid tool-list cursor",&doc);
+            String cursor=doc["params"]["cursor"].as<String>();
+            if(cursor.isEmpty() || cursor.length()>6) return rpcError(id,idNull,-32602,"Invalid tool-list cursor",&doc);
+            for(unsigned j=0;j<cursor.length();++j) if(cursor[j]<'0' || cursor[j]>'9') return rpcError(id,idNull,-32602,"Invalid tool-list cursor",&doc);
+            start=cursor.toInt();
+            if(start>=sizeof(kTools)/sizeof(kTools[0])+mcpAppsCount()) return rpcError(id,idNull,-32602,"Invalid tool-list cursor",&doc);
+        }
+        return rpcResult(doc,id,idNull,toolsListJson(start));
+    }
     if (method == "tools/call") {
         String name = doc["params"]["name"] | String("");
         JsonDocument args = doc["params"]["arguments"];
         return rpcResult(doc, id, idNull, callTool(name, args, direct));
     }
-    return rpcError(id, idNull, -32601, "Method not found: " + method);
+    return rpcError(id, idNull, -32601, "Method not found: " + method, &doc);
 }
 
 String Mcp::capture(const String &command, uint32_t timeoutMs) {

@@ -1,0 +1,694 @@
+{
+  "app_id": "brucedevices_app_store_apps_ghoststrats_320_5f1205c1",
+  "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+  "name": "GhostStrats",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_ghoststrats_320_5f1205c1",
+    "description": "GhostStrats — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "Theme_175.json",
+        "destination": "GhostStrats.json",
+        "install_path": "/Themes/GhostStrats/GhostStrats.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/Theme_175.json",
+        "sha256": "801d105a8f23dd033888e45cac06114e4918c0ccee990ee1a3ca3ae90511c735",
+        "bytes": 813,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "--....----...-...-.-.-.-.png",
+        "destination": "--....----...-...-.-.-.-.png",
+        "install_path": "/Themes/GhostStrats/--....----...-...-.-.-.-.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/--....----...-...-.-.-.-.png",
+        "sha256": "06d43c4dc56780617b32b76caf36bbc4a5d1cdb272450454848c252dbf54ded5",
+        "bytes": 65820,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "destination": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "install_path": "/Themes/GhostStrats/011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "sha256": "0f7b654c6c2e6d5baf61588b8bc77a82a9a55ca94c397e93808813ba58536ea8",
+        "bytes": 72510,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "destination": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "install_path": "/Themes/GhostStrats/390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "sha256": "613fe374db3bdddb879a3a311c3bd83f08b3345622d573f1b88b88390d022cfc",
+        "bytes": 74592,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "47686f7374537472617473.png",
+        "destination": "47686f7374537472617473.png",
+        "install_path": "/Themes/GhostStrats/47686f7374537472617473.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/47686f7374537472617473.png",
+        "sha256": "3372195d950693916912143cf19de4e410c11c16b22f9a595971e2546fbedd7d",
+        "bytes": 67832,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "5@f3^y_!$_@n_!11u$10n.png",
+        "destination": "5@f3^y_!$_@n_!11u$10n.png",
+        "install_path": "/Themes/GhostStrats/5@f3^y_!$_@n_!11u$10n.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/5%40f3%5Ey_%21%24_%40n_%2111u%2410n.png",
+        "sha256": "1f4e490752faf683dc65580aacd5a7364c6a11d89040a1a6e25719a096f8c403",
+        "bytes": 76168,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "736166657479697320616e20696c6c7573696f6e.png",
+        "destination": "736166657479697320616e20696c6c7573696f6e.png",
+        "install_path": "/Themes/GhostStrats/736166657479697320616e20696c6c7573696f6e.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/736166657479697320616e20696c6c7573696f6e.png",
+        "sha256": "afb4740a8aedf1e424d95564f462465be4a05c89f39447703f9c229f63de0cfd",
+        "bytes": 66852,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "install_path": "/Themes/GhostStrats/boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/boot.gif",
+        "sha256": "44a3b912d12076b97f33b6579ab36f2eea090c2b257e31eaa5dad70d959616e9",
+        "bytes": 1168041,
+        "width": 320,
+        "height": 170,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "boot.wav",
+        "destination": "boot.wav",
+        "install_path": "/Themes/GhostStrats/boot.wav",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/boot.wav",
+        "sha256": "70a864ab464461595c71381d8c132f1302ca0b142d68df68cee1802c5ee8c44a",
+        "bytes": 1004622
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "BTYZV_EQ_SEFAYQTD.png",
+        "destination": "BTYZV_EQ_SEFAYQTD.png",
+        "install_path": "/Themes/GhostStrats/BTYZV_EQ_SEFAYQTD.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/BTYZV_EQ_SEFAYQTD.png",
+        "sha256": "3b2ce3c64f51b90a03a87093eb7ebe2272eb843e28952bfae881d3bc266c2b52",
+        "bytes": 68668,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "destination": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "install_path": "/Themes/GhostStrats/c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "sha256": "260e994c3761c52e1fddb70dbd0849434c735233eaf8f0230f863f7ae2b9f259",
+        "bytes": 69165,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "GhostStrats.png",
+        "destination": "GhostStrats.png",
+        "install_path": "/Themes/GhostStrats/GhostStrats.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/GhostStrats.png",
+        "sha256": "cc33435f9551d57588ab43bc3f568f8c3f6318e310f56ee9a42c818ab20b51e6",
+        "bytes": 66687,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "key_phase2_VnhtlHnpvkc.png",
+        "destination": "key_phase2_VnhtlHnpvkc.png",
+        "install_path": "/Themes/GhostStrats/key_phase2_VnhtlHnpvkc.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/key_phase2_VnhtlHnpvkc.png",
+        "sha256": "0a9b0046991991ad6c58123dd4574858c00e7224b91019491e817c8b0de7068b",
+        "bytes": 72382,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "L_Oryh_Euxfh.png",
+        "destination": "L_Oryh_Euxfh.png",
+        "install_path": "/Themes/GhostStrats/L_Oryh_Euxfh.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/L_Oryh_Euxfh.png",
+        "sha256": "e6b7c608ff046dc41c10e1bfc63c3790c8abe41768bf67125041951da00db52f",
+        "bytes": 68464,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "R2hvc3RTdHJhdHM.png",
+        "destination": "R2hvc3RTdHJhdHM.png",
+        "install_path": "/Themes/GhostStrats/R2hvc3RTdHJhdHM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/R2hvc3RTdHJhdHM.png",
+        "sha256": "f175e140f1d1ccec2e6368de1d1f0a3e19bdcefaf1877f1f0afed8d2cfe52446",
+        "bytes": 73605,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "saf3ty_iz_un1llus10n.png",
+        "destination": "saf3ty_iz_un1llus10n.png",
+        "install_path": "/Themes/GhostStrats/saf3ty_iz_un1llus10n.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/saf3ty_iz_un1llus10n.png",
+        "sha256": "9d545ba5d2058bf817b15f6649ef12156336bbfc7ab296efdd404b6c0ae460b3",
+        "bytes": 80992,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+        "source": "ycpshnq_cm_fu_zpzreirq.png",
+        "destination": "ycpshnq_cm_fu_zpzreirq.png",
+        "install_path": "/Themes/GhostStrats/ycpshnq_cm_fu_zpzreirq.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/ycpshnq_cm_fu_zpzreirq.png",
+        "sha256": "79838ff822944c89ddf3662558c25416ba2178e4a899a2cd360e7d5050037853",
+        "bytes": 61028,
+        "width": 257,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_ghoststrats_320_5f1205c1",
+    "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+    "name": "GhostStrats",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "GhostStrats",
+      "description": "Awesome Cyberpunk theme. Also used Steganography and Cryptography to hide some messages within the png file names for added fun! Second place on first Bruce Theme contest! By GhostStrats",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/GhostStrats 320x170/",
+      "files": [
+        {
+          "source": "Theme_175.json",
+          "destination": "GhostStrats.json"
+        },
+        "--....----...-...-.-.-.-.png",
+        "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "47686f7374537472617473.png",
+        "5@f3^y_!$_@n_!11u$10n.png",
+        "736166657479697320616e20696c6c7573696f6e.png",
+        "boot.gif",
+        "boot.wav",
+        "BTYZV_EQ_SEFAYQTD.png",
+        "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "GhostStrats.png",
+        "key_phase2_VnhtlHnpvkc.png",
+        "L_Oryh_Euxfh.png",
+        "R2hvc3RTdHJhdHM.png",
+        "saf3ty_iz_un1llus10n.png",
+        "ycpshnq_cm_fu_zpzreirq.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/GhostStrats 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme_175.json",
+        "destination": "GhostStrats.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/Theme_175.json",
+        "install_path": "/Themes/GhostStrats/GhostStrats.json"
+      },
+      {
+        "source": "--....----...-...-.-.-.-.png",
+        "destination": "--....----...-...-.-.-.-.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/--....----...-...-.-.-.-.png",
+        "install_path": "/Themes/GhostStrats/--....----...-...-.-.-.-.png"
+      },
+      {
+        "source": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "destination": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "install_path": "/Themes/GhostStrats/011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png"
+      },
+      {
+        "source": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "destination": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "install_path": "/Themes/GhostStrats/390b3e2c0d1f0c09212c0d20293b2c25291c.png"
+      },
+      {
+        "source": "47686f7374537472617473.png",
+        "destination": "47686f7374537472617473.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/47686f7374537472617473.png",
+        "install_path": "/Themes/GhostStrats/47686f7374537472617473.png"
+      },
+      {
+        "source": "5@f3^y_!$_@n_!11u$10n.png",
+        "destination": "5@f3^y_!$_@n_!11u$10n.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/5%40f3%5Ey_%21%24_%40n_%2111u%2410n.png",
+        "install_path": "/Themes/GhostStrats/5@f3^y_!$_@n_!11u$10n.png"
+      },
+      {
+        "source": "736166657479697320616e20696c6c7573696f6e.png",
+        "destination": "736166657479697320616e20696c6c7573696f6e.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/736166657479697320616e20696c6c7573696f6e.png",
+        "install_path": "/Themes/GhostStrats/736166657479697320616e20696c6c7573696f6e.png"
+      },
+      {
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/boot.gif",
+        "install_path": "/Themes/GhostStrats/boot.gif"
+      },
+      {
+        "source": "boot.wav",
+        "destination": "boot.wav",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/boot.wav",
+        "install_path": "/Themes/GhostStrats/boot.wav"
+      },
+      {
+        "source": "BTYZV_EQ_SEFAYQTD.png",
+        "destination": "BTYZV_EQ_SEFAYQTD.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/BTYZV_EQ_SEFAYQTD.png",
+        "install_path": "/Themes/GhostStrats/BTYZV_EQ_SEFAYQTD.png"
+      },
+      {
+        "source": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "destination": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "install_path": "/Themes/GhostStrats/c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png"
+      },
+      {
+        "source": "GhostStrats.png",
+        "destination": "GhostStrats.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/GhostStrats.png",
+        "install_path": "/Themes/GhostStrats/GhostStrats.png"
+      },
+      {
+        "source": "key_phase2_VnhtlHnpvkc.png",
+        "destination": "key_phase2_VnhtlHnpvkc.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/key_phase2_VnhtlHnpvkc.png",
+        "install_path": "/Themes/GhostStrats/key_phase2_VnhtlHnpvkc.png"
+      },
+      {
+        "source": "L_Oryh_Euxfh.png",
+        "destination": "L_Oryh_Euxfh.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/L_Oryh_Euxfh.png",
+        "install_path": "/Themes/GhostStrats/L_Oryh_Euxfh.png"
+      },
+      {
+        "source": "R2hvc3RTdHJhdHM.png",
+        "destination": "R2hvc3RTdHJhdHM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/R2hvc3RTdHJhdHM.png",
+        "install_path": "/Themes/GhostStrats/R2hvc3RTdHJhdHM.png"
+      },
+      {
+        "source": "saf3ty_iz_un1llus10n.png",
+        "destination": "saf3ty_iz_un1llus10n.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/saf3ty_iz_un1llus10n.png",
+        "install_path": "/Themes/GhostStrats/saf3ty_iz_un1llus10n.png"
+      },
+      {
+        "source": "ycpshnq_cm_fu_zpzreirq.png",
+        "destination": "ycpshnq_cm_fu_zpzreirq.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/ycpshnq_cm_fu_zpzreirq.png",
+        "install_path": "/Themes/GhostStrats/ycpshnq_cm_fu_zpzreirq.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_ghoststrats_320_5f1205c1",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-ghoststrats-320-5f1205c1",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/GhostStrats%20320x170/Theme_175.json",
+          "sha256": "801d105a8f23dd033888e45cac06114e4918c0ccee990ee1a3ca3ae90511c735",
+          "data": {
+            "rfid": "ycpshnq_cm_fu_zpzreirq.png",
+            "wifi": "736166657479697320616e20696c6c7573696f6e.png",
+            "ir": "BTYZV_EQ_SEFAYQTD.png",
+            "rf": "saf3ty_iz_un1llus10n.png",
+            "files": "5@f3^y_!$_@n_!11u$10n.png",
+            "fm": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+            "gps": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+            "nrf": "47686f7374537472617473.png",
+            "ble": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+            "others": "GhostStrats.png",
+            "interpreter": "key_phase2_VnhtlHnpvkc.png",
+            "clock": "--....----...-...-.-.-.-.png",
+            "connect": "R2hvc3RTdHJhdHM.png",
+            "config": "L_Oryh_Euxfh.png",
+            "priColor": "3659",
+            "secColor": "7119",
+            "bgColor": "0000",
+            "border": 0,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "rfid",
+        "value": "ycpshnq_cm_fu_zpzreirq.png",
+        "resolved_path": "/Themes/GhostStrats/ycpshnq_cm_fu_zpzreirq.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "wifi",
+        "value": "736166657479697320616e20696c6c7573696f6e.png",
+        "resolved_path": "/Themes/GhostStrats/736166657479697320616e20696c6c7573696f6e.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "BTYZV_EQ_SEFAYQTD.png",
+        "resolved_path": "/Themes/GhostStrats/BTYZV_EQ_SEFAYQTD.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "saf3ty_iz_un1llus10n.png",
+        "resolved_path": "/Themes/GhostStrats/saf3ty_iz_un1llus10n.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "5@f3^y_!$_@n_!11u$10n.png",
+        "resolved_path": "/Themes/GhostStrats/5@f3^y_!$_@n_!11u$10n.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "resolved_path": "/Themes/GhostStrats/390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "resolved_path": "/Themes/GhostStrats/011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "47686f7374537472617473.png",
+        "resolved_path": "/Themes/GhostStrats/47686f7374537472617473.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "resolved_path": "/Themes/GhostStrats/c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "GhostStrats.png",
+        "resolved_path": "/Themes/GhostStrats/GhostStrats.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "key_phase2_VnhtlHnpvkc.png",
+        "resolved_path": "/Themes/GhostStrats/key_phase2_VnhtlHnpvkc.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "--....----...-...-.-.-.-.png",
+        "resolved_path": "/Themes/GhostStrats/--....----...-...-.-.-.-.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "R2hvc3RTdHJhdHM.png",
+        "resolved_path": "/Themes/GhostStrats/R2hvc3RTdHJhdHM.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "L_Oryh_Euxfh.png",
+        "resolved_path": "/Themes/GhostStrats/L_Oryh_Euxfh.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}
