@@ -1,0 +1,1109 @@
+{
+  "app_id": "emericklaw_bruce_device_info_app_device_inf_a95679af",
+  "slug": "emericklaw/Bruce-Device-Info-App/Device Info",
+  "name": "Device Info",
+  "commit": "e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+  "tool": {
+    "name": "bruce_app_emericklaw_bruce_device_info_app_device_inf_a95679af",
+    "description": "Device Info — Tools. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "read_device_info"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "read_battery"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "read_storage"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "read_memory"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "read_screen"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "emericklaw/Bruce-Device-Info-App/Device Info",
+        "source": "Device Info.js",
+        "destination": "Device Info.js",
+        "install_path": "/BruceJS/Tools/Device Info.js",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Device-Info-App/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js",
+        "sha256": "80a36782d76de5c94499d07e437117afd933cd177453e9306351a60c95e9e3e7",
+        "bytes": 15298
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/emericklaw/Bruce-Device-Info-App",
+      "commit": "e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+      "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Device-Info-App/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js",
+      "sha256": "80a36782d76de5c94499d07e437117afd933cd177453e9306351a60c95e9e3e7",
+      "line_count": 436
+    }
+  },
+  "source_review": {
+    "slug": "emericklaw/Bruce-Device-Info-App/Device Info",
+    "app_id": "emericklaw_bruce_device_info_app_device_inf_a95679af",
+    "name": "Device Info",
+    "category": "Tools",
+    "tool_name": "bruce_app_emericklaw_bruce_device_info_app_device_inf_a95679af",
+    "package_name": "bruce-app-emericklaw-bruce-device-info-app-device-inf-a95679af",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Device Info",
+      "description": "Device information display showing hardware details and memory statistics",
+      "category": "Tools",
+      "version": "1.0.1",
+      "commit": "e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+      "owner": "emericklaw",
+      "repo": "Bruce-Device-Info-App",
+      "path": "/",
+      "files": [
+        "Device Info.js"
+      ],
+      "slug": "emericklaw/Bruce-Device-Info-App/Device Info",
+      "lastUpdated": 1769482052,
+      "metadataPath": "repositories/emericklaw/Bruce-Device-Info-App/Device Info/metadata.json"
+    },
+    "dependencies": [
+      "device",
+      "display",
+      "keyboard",
+      "storage",
+      "wifi"
+    ],
+    "hardware": [
+      "Writable SD/LittleFS as selected by exact upstream paths",
+      "Supported WiFi radio/network; do not provision credentials through skill text",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "read_device_info",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return device version/name/board/model and WiFi IP/MAC using same getters, no GUI scraping.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 37,
+            "url": "https://github.com/emericklaw/Bruce-Device-Info-App/blob/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js#L37",
+            "text": "function displayDeviceInfo() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "read_battery",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return native device.getBatteryDetailed fields; board dependent.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 88,
+            "url": "https://github.com/emericklaw/Bruce-Device-Info-App/blob/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js#L88",
+            "text": "function displayBatteryInfo() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "read_storage",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return spaceLittleFS/spaceSDCard and heap getters.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 144,
+            "url": "https://github.com/emericklaw/Bruce-Device-Info-App/blob/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js#L144",
+            "text": "function displayStorageInfo() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "read_memory",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return existing heap and EEPROM information.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 230,
+            "url": "https://github.com/emericklaw/Bruce-Device-Info-App/blob/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js#L230",
+            "text": "function displayMemoryInfo() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "read_screen",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return width, height, native brightness and existing screen getters.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 300,
+            "url": "https://github.com/emericklaw/Bruce-Device-Info-App/blob/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js#L300",
+            "text": "function displayScreenInfo() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "device.getBatteryDetailed",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 473,
+            "arity": 0,
+            "native": "native_getBatteryDetailed",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 30,
+                "declaration": "JSValue native_getBatteryDetailed(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          99
+        ]
+      },
+      {
+        "js_api": "device.getBoard",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 469,
+            "arity": 0,
+            "native": "native_getBoard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 12,
+                "declaration": "JSValue native_getBoard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          65
+        ]
+      },
+      {
+        "js_api": "device.getBruceVersion",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 471,
+            "arity": 0,
+            "native": "native_getBruceVersion",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 21,
+                "declaration": "JSValue native_getBruceVersion(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          53
+        ]
+      },
+      {
+        "js_api": "device.getEEPROMSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 475,
+            "arity": 0,
+            "native": "native_getEEPROMSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 68,
+                "declaration": "JSValue native_getEEPROMSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          292
+        ]
+      },
+      {
+        "js_api": "device.getFreeHeapSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 474,
+            "arity": 0,
+            "native": "native_getFreeHeapSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 52,
+                "declaration": "JSValue native_getFreeHeapSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          158,
+          242
+        ]
+      },
+      {
+        "js_api": "device.getModel",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 470,
+            "arity": 0,
+            "native": "native_getBoard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 12,
+                "declaration": "JSValue native_getBoard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          71
+        ]
+      },
+      {
+        "js_api": "device.getName",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 468,
+            "arity": 0,
+            "native": "native_getDeviceName",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/device_js.cpp",
+                "line": 7,
+                "declaration": "JSValue native_getDeviceName(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          59
+        ]
+      },
+      {
+        "js_api": "display.color",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 637,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 725,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      },
+      {
+        "js_api": "display.drawText",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 645,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 705,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          46,
+          51,
+          53,
+          57,
+          59,
+          63,
+          65,
+          69
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          39,
+          90,
+          146,
+          232,
+          302,
+          399
+        ]
+      },
+      {
+        "js_api": "display.getBrightness",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 673,
+            "arity": 0,
+            "native": "native_getBrightness",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 798,
+                "declaration": "JSValue native_getBrightness(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 727,
+            "arity": 0,
+            "native": "native_getBrightness",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 798,
+                "declaration": "JSValue native_getBrightness(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          343
+        ]
+      },
+      {
+        "js_api": "display.getRotation",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 672,
+            "arity": 0,
+            "native": "native_getRotation",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 794,
+                "declaration": "JSValue native_getRotation(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 726,
+            "arity": 0,
+            "native": "native_getRotation",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 794,
+                "declaration": "JSValue native_getRotation(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          335
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          28,
+          319
+        ]
+      },
+      {
+        "js_api": "display.setTextAlign",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 644,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 704,
+            "arity": 2,
+            "native": "native_setTextAlign",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_setTextAlign(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          41,
+          92,
+          148,
+          163,
+          169,
+          172,
+          177,
+          180
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          45,
+          50,
+          52,
+          56,
+          58,
+          62,
+          64,
+          68
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          44,
+          49,
+          95,
+          102,
+          151,
+          162,
+          168,
+          194
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          27,
+          29,
+          327
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          398
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          405
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          414
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          423
+        ]
+      },
+      {
+        "js_api": "storage.spaceLittleFS",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 459,
+            "arity": 0,
+            "native": "native_storageSpaceLittleFS",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 229,
+                "declaration": "JSValue native_storageSpaceLittleFS(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          156
+        ]
+      },
+      {
+        "js_api": "storage.spaceSDCard",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 460,
+            "arity": 0,
+            "native": "native_storageSpaceSDCard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 244,
+                "declaration": "JSValue native_storageSpaceSDCard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          157
+        ]
+      },
+      {
+        "js_api": "wifi.getIPAddress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 541,
+            "arity": 0,
+            "native": "native_ipAddress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 396,
+                "declaration": "JSValue native_ipAddress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          77
+        ]
+      },
+      {
+        "js_api": "wifi.getMACAddress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 540,
+            "arity": 0,
+            "native": "native_wifiMACAddress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 391,
+                "declaration": "JSValue native_wifiMACAddress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          83
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/emericklaw/Bruce-Device-Info-App",
+      "commit": "e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+      "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Device-Info-App/e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7/Device%20Info.js",
+      "sha256": "80a36782d76de5c94499d07e437117afd933cd177453e9306351a60c95e9e3e7",
+      "line_count": 436
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "emericklaw/Bruce-Device-Info-App at e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

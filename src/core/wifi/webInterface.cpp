@@ -10,6 +10,7 @@
 #include "core/wifi/wifi_common.h" // using common wifisetup
 #include "esp_task_wdt.h"
 #include "webFiles.h"
+#include "mcp.h"
 #include <MD5Builder.h>
 #include <cstddef>
 #include <esp32-hal-psram.h>
@@ -574,6 +575,26 @@ void configureWebServer() {
         } else {
             request->send(400, "text/plain", "http request missing required arg: cmnd");
         }
+    });
+
+    // MCP (Model Context Protocol) JSON-RPC 2.0 endpoint
+    // POST {"jsonrpc":"2.0","id":1,"method":"tools/list"}
+    // -> {"jsonrpc":"2.0","id":1,"result":{...}}
+    // See include/mcp.h and mcp/README.md
+    server->on("/mcp", HTTP_POST, [](AsyncWebServerRequest *request) {
+        if (!checkUserWebAuth(request)) { return; }
+        // JSON-RPC payload in the form field "body" (AsyncWebServer has no raw body() API)
+        String body = request->hasParam("body", true) ? request->getParam("body", true)->value() : String("");
+        if (body.length() == 0) {
+            request->send(400, "text/plain", "missing body param");
+            return;
+        }
+        String resp = Mcp::handle(body);
+        if (resp.length() == 0) { // notification
+            request->send(202, "application/json", "{}");
+            return;
+        }
+        request->send(200, "application/json", resp);
     });
 
     // Reboot device

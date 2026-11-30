@@ -1,0 +1,1998 @@
+{
+  "generated": 1795347597,
+  "generatedISO": "2026-11-22T11:39:57.662Z",
+  "totalCategories": 8,
+  "totalApps": 71,
+  "categories": [
+    {
+      "name": "Audio",
+      "slug": "audio",
+      "count": 7,
+      "apps": [
+        {
+          "name": "Cricket",
+          "description": "Cricket.js is an audio app that plays cricket sounds.",
+          "category": "Audio",
+          "version": "1.0.0",
+          "commit": "5210a794005d897f8ccaf502f0aa37dea7228b85",
+          "owner": "sloth632",
+          "repo": "Cricket-app",
+          "path": "/",
+          "files": [
+            "Cricket.js"
+          ],
+          "slug": "sloth632/Cricket-app/Cricket",
+          "lastUpdated": 1771032333,
+          "metadataPath": "repositories/sloth632/Cricket-app/Cricket/metadata.json"
+        },
+        {
+          "name": "DTMF Tones",
+          "description": "Generate DTMF tones",
+          "category": "Audio",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "dtmf.js",
+              "destination": "DTMF Tones.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/DTMF Tones",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/DTMF Tones/metadata.json"
+        },
+        {
+          "name": "Morse Code",
+          "description": "Convert text to morse code.",
+          "category": "Audio",
+          "version": "1.0.0",
+          "commit": "df54096328c96f9e373c909f8f9dfa2e9f871cfc",
+          "owner": "MiskaJuro",
+          "repo": "bruce-applications",
+          "path": "/Morse-Code/",
+          "files": [
+            {
+              "source": "morse-code.js",
+              "destination": "Morse Code.js"
+            }
+          ],
+          "slug": "MiskaJuro/bruce-applications/Morse-Code",
+          "lastUpdated": 1773584432,
+          "metadataPath": "repositories/MiskaJuro/bruce-applications/Morse-Code/metadata.json"
+        },
+        {
+          "name": "Musicstreaming",
+          "description": "Audio-only SoundCloud + YouTube player: search with filters, EQ, queue, seeking with the encoder, offline downloads. Needs a server (self-hostable one included).",
+          "category": "Audio",
+          "version": "1.0.0",
+          "commit": "2bbefc05f86104792a00d7c9cb79640f7138544f",
+          "owner": "HDMI1online",
+          "repo": "bruce-musicstreaming",
+          "path": "/",
+          "files": [
+            "music.js"
+          ],
+          "supported-devices": [
+            "Lilygo T-Embed",
+            "Lilygo T-Embed CC1101"
+          ],
+          "slug": "HDMI1online/bruce-musicstreaming/Musicstreaming",
+          "lastUpdated": 1792429991,
+          "metadataPath": "repositories/HDMI1online/bruce-musicstreaming/Musicstreaming/metadata.json"
+        },
+        {
+          "name": "Nokia",
+          "description": "plays Nokia ringtone",
+          "category": "Audio",
+          "version": "1.0.0",
+          "commit": "a4dcf73e754523cd54c0b2fd00c9fdc972126c3b",
+          "owner": "sloth632",
+          "repo": "Nokia-app",
+          "path": "/",
+          "files": [
+            "Nokia.js"
+          ],
+          "slug": "sloth632/Nokia-app/Nokia",
+          "lastUpdated": 1771032333,
+          "metadataPath": "repositories/sloth632/Nokia-app/Nokia/metadata.json"
+        },
+        {
+          "name": "Soundboard",
+          "description": "A soundboard with 43 built-in sounds. Favorites, loop, color themes and auto-detection of your own WAV files.",
+          "category": "Audio",
+          "version": "1.0.1",
+          "commit": "eafaf8851b49eb862f9c75695d665238023ab282",
+          "owner": "MagicKanickel",
+          "repo": "bruce-soundboard",
+          "path": "/bruce-soundboard_repo/",
+          "files": [
+            "Soundboard.js",
+            "air_horn.wav",
+            "alarm.wav",
+            "alarm_beeps.wav",
+            "annoying_laughing.wav",
+            "beep.wav",
+            "blip.wav",
+            "burp.wav",
+            "buzzer.wav",
+            "cat_meow.wav",
+            "chime.wav",
+            "coin.wav",
+            "cricket.wav",
+            "ding.wav",
+            "double_beep.wav",
+            "engine_idling.wav",
+            "engine_start_fail.wav",
+            "error.wav",
+            "fart_1.wav",
+            "fart_2.wav",
+            "fart_3.wav",
+            "growling_bear.wav",
+            "high_pitched_laughing.wav",
+            "jump.wav",
+            "knocking.wav",
+            "laser.wav",
+            "machine_gun.wav",
+            "movie_theme.wav",
+            "notify.wav",
+            "phone_ring.wav",
+            "power_down.wav",
+            "power_up.wav",
+            "predators_talking.wav",
+            "ringtone_1.wav",
+            "ringtone_2.wav",
+            "scream_1.wav",
+            "scream_2.wav",
+            "shotgun.wav",
+            "siren.wav",
+            "sounds_from_space.wav",
+            "success.wav",
+            "ufo.wav",
+            "wolf.wav",
+            "zap.wav"
+          ],
+          "supported-devices": "Lilygo T-Embed CC1101",
+          "slug": "MagicKanickel/bruce-soundboard/Soundboard",
+          "lastUpdated": 1792242168,
+          "metadataPath": "repositories/MagicKanickel/bruce-soundboard/Soundboard/metadata.json"
+        },
+        {
+          "name": "Tone Generator",
+          "description": "Tone generator that can play different frequencies/musical notes with customisable duration",
+          "category": "Audio",
+          "version": "1.0.0",
+          "commit": "3d3f98cd55a9671a1a0879b980b3a06356a81172",
+          "owner": "emericklaw",
+          "repo": "Bruce-Tone-Generator-App",
+          "path": "/",
+          "files": [
+            "Tone Generator.js"
+          ],
+          "slug": "emericklaw/Bruce-Tone-Generator-App/Tone Generator",
+          "lastUpdated": 1769395239,
+          "metadataPath": "repositories/emericklaw/Bruce-Tone-Generator-App/Tone Generator/metadata.json"
+        }
+      ],
+      "lastUpdated": 1792429991
+    },
+    {
+      "name": "Games",
+      "slug": "games",
+      "count": 13,
+      "apps": [
+        {
+          "name": "Arcade Games",
+          "description": "Collection of arcade games",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "M5Stick.*",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "M5stickcplus2_arcade-games.js",
+              "destination": "Arcade Games.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Arcade Games",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Arcade Games/metadata.json"
+        },
+        {
+          "name": "Dino",
+          "description": "Dino game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "T-Embed.*",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "dino_game.js",
+              "destination": "Dino.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Dino",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Dino/metadata.json"
+        },
+        {
+          "name": "Flappy Bird",
+          "description": "Classic Flappy Bird arcade game for Bruce devices with score tracking and sound effects",
+          "category": "Games",
+          "version": "1.0.7",
+          "commit": "97a826ea98be2d108c71fbb1d296458a386033ad",
+          "owner": "Valkrycxx",
+          "repo": "bruce-flappybird",
+          "path": "/",
+          "files": [
+            {
+              "source": "flappybird.js",
+              "destination": "Flappy Bird.js"
+            }
+          ],
+          "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+          "lastUpdated": 1788216738,
+          "metadataPath": "repositories/Valkrycxx/bruce-flappybird/Flappy Bird/metadata.json"
+        },
+        {
+          "name": "Flappy Bird Lite",
+          "description": "Lightweight Flappy Bird-style arcade game for CYD devices running Bruce Firmware.",
+          "category": "Games",
+          "version": "1.0.0",
+          "commit": "42c625a3771ffd1bb4b597d24dc444a05eadbf77",
+          "owner": "arthur2012-dot",
+          "repo": "FlappyBird-CYD-Bruce",
+          "path": "/",
+          "files": [
+            {
+              "source": "FlappyBird-Lite.js",
+              "destination": "Flappy Bird Lite.js"
+            }
+          ],
+          "supported-devices": [
+            "CYD-2432S028",
+            "CYD-2USB"
+          ],
+          "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+          "lastUpdated": 1794856971,
+          "metadataPath": "repositories/arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite/metadata.json"
+        },
+        {
+          "name": "Highway Racer",
+          "description": "Car racing game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "highway_racer.js",
+              "destination": "Highway Racer.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Highway Racer",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Highway Racer/metadata.json"
+        },
+        {
+          "name": "Lucky Slots",
+          "description": "A simple three-reel slot machine for the M5StickS3 running Bruce firmware.",
+          "category": "Games",
+          "version": "1.0.0",
+          "commit": "b96654db73df14a66522b0262e23f9a088f31d08",
+          "owner": "Fami-PL",
+          "repo": "slot-machine",
+          "path": "/",
+          "files": [
+            {
+              "source": "slot_machine.js",
+              "destination": "Slot Machine.js"
+            }
+          ],
+          "supported-devices": "M5StickS3",
+          "slug": "Fami-PL/slot-machine/Lucky Slots",
+          "lastUpdated": 1793493842,
+          "metadataPath": "repositories/Fami-PL/slot-machine/Lucky Slots/metadata.json"
+        },
+        {
+          "name": "Magic 8 Ball",
+          "description": "Ask a question, watch it Thinking..., receive a classic Magic 8 Ball answer",
+          "category": "Games",
+          "version": "1.14.0",
+          "commit": "c7d239d9323710a8d86ec9047dd56b95cde4018a",
+          "owner": "SasPes",
+          "repo": "magic-8-ball",
+          "path": "/",
+          "files": [
+            {
+              "source": "Magic8ball.js",
+              "destination": "Magic 8 Ball.js"
+            }
+          ],
+          "supported-devices": [
+            "Lilygo T-Embed",
+            "Lilygo T-Embed CC1101",
+            "Smoochiee Board"
+          ],
+          "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+          "lastUpdated": 1770152020,
+          "metadataPath": "repositories/SasPes/magic-8-ball/Magic 8 Ball/metadata.json"
+        },
+        {
+          "name": "Ping Pong",
+          "description": "Ping Pong game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "pingpong.js",
+              "destination": "Ping Pong.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Ping Pong",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Ping Pong/metadata.json"
+        },
+        {
+          "name": "Snake",
+          "description": "Snake game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "Cardputer.*",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "Snake_Cardputer.js",
+              "destination": "Snake.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Snake Cardputer",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Snake Cardputer/metadata.json"
+        },
+        {
+          "name": "Snake",
+          "description": "Snake game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "(M5Stick.*|M5Stack Core.*)",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "Snake_Stick_CoreS3.js",
+              "destination": "Snake.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Snake M5 Stick",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Snake M5 Stick/metadata.json"
+        },
+        {
+          "name": "Snake",
+          "description": "Jogo da cobrinha classico para Cardputer, com placar e velocidade progressiva",
+          "category": "Games",
+          "version": "1.0.0",
+          "commit": "30b6753c76fdf27c7303b252a2e9037cc13f5344",
+          "owner": "mateuspereirabr71-bit",
+          "repo": "bruce-snake",
+          "path": "/",
+          "supported-devices": "M5Stack Cardputer",
+          "files": [
+            {
+              "source": "snake.js",
+              "destination": "Snake.js"
+            }
+          ],
+          "slug": "mateuspereirabr71-bit/bruce-snake/Snake",
+          "lastUpdated": 1785719059,
+          "metadataPath": "repositories/mateuspereirabr71-bit/bruce-snake/Snake/metadata.json"
+        },
+        {
+          "name": "Space Shooter",
+          "description": "Space Shooter game",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "space_shooter.js",
+              "destination": "Space Shooter.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Space Shooter",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Space Shooter/metadata.json"
+        },
+        {
+          "name": "Tamagochi",
+          "description": "Tamagochi virtual pet",
+          "category": "Games",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "tamagochi.js",
+              "destination": "Tamagochi.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Tamagochi",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Tamagochi/metadata.json"
+        }
+      ],
+      "lastUpdated": 1794856971
+    },
+    {
+      "name": "Infrared",
+      "slug": "infrared",
+      "count": 2,
+      "apps": [
+        {
+          "name": "IR Brute Force",
+          "description": "Brute force IR remote control codes",
+          "category": "Infrared",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "ir_brute.js",
+              "destination": "IR Brute Force.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/IR Brute Force",
+          "lastUpdated": 1769976423,
+          "metadataPath": "repositories/BruceDevices/firmware/IR Brute Force/metadata.json"
+        },
+        {
+          "name": "IR2Keyboard",
+          "description": "Use any IR remote to send commands to your pc requires: IR receiver + USBHID-capable device",
+          "category": "Infrared",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "ir2keys.js",
+              "destination": "IR2Keyboard.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/IR2Keyboard",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/IR2Keyboard/metadata.json"
+        }
+      ],
+      "lastUpdated": 1769976423
+    },
+    {
+      "name": "RF",
+      "slug": "rf",
+      "count": 2,
+      "apps": [
+        {
+          "name": "ProtoPirate",
+          "description": "Car key fob decoder with 11 protocols (Kia, Chrysler/Jeep, StarLine, Scher-Khan, Subaru, Fiat, Ford, Suzuki), frequency selection (315/433/868 MHz), load/save .sub files, rolling code TX.",
+          "category": "RF",
+          "version": "2.2.0",
+          "commit": "77b4df3a49235472eacc0079f1daba8eb584a2ba",
+          "owner": "jsauce454",
+          "repo": "ProtoPirate-Bruce",
+          "path": "/",
+          "supported-devices": "Lilygo T-Embed CC1101",
+          "files": [
+            "ProtoPirate.js"
+          ],
+          "slug": "jsauce454/ProtoPirate-Bruce/ProtoPirate Bruce",
+          "lastUpdated": 1772244087,
+          "metadataPath": "repositories/jsauce454/ProtoPirate-Bruce/ProtoPirate Bruce/metadata.json"
+        },
+        {
+          "name": "RF Brute Force",
+          "description": "Brute force RF signals",
+          "category": "RF",
+          "version": "1.0.3",
+          "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "rf_brute.js",
+              "destination": "RF Brute Force.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/RF Brute Force",
+          "lastUpdated": 1770902042,
+          "metadataPath": "repositories/BruceDevices/firmware/RF Brute Force/metadata.json"
+        }
+      ],
+      "lastUpdated": 1772244087
+    },
+    {
+      "name": "Themes",
+      "slug": "themes",
+      "count": 33,
+      "apps": [
+        {
+          "name": "Bebra First Creation",
+          "description": "Anime theme. First place on first Bruce Theme contest! By BBebbra3312",
+          "category": "Themes",
+          "version": "1.0.1",
+          "commit": "84298735e27b7591bcd4cd6d8b20721d9e71eb12",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Bebra First Creation 320x170/",
+          "files": [
+            {
+              "source": "Theme.json",
+              "destination": "Bebra First Creation.json"
+            },
+            "BLE.png",
+            "boot.gif",
+            "CFG.png",
+            "CLOCK.png",
+            "CONNECT.png",
+            "FILES.png",
+            "FM.png",
+            "GPS.png",
+            "INT.png",
+            "IR.png",
+            "NRF.png",
+            "OTHERS.png",
+            "RF.png",
+            "RFID.png",
+            "WIFI.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+          "lastUpdated": 1772243047,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Bebra First Creation 320x170/metadata.json"
+        },
+        {
+          "name": "BLWS",
+          "description": "Cute blue shark named BLWS (pronounced \"Blues\")",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "143cd8f8135b16300c789d991ace3b586e5b68d9",
+          "owner": "Fantailed",
+          "repo": "BLWS",
+          "supported-screen-size": "320x170",
+          "path": "/theme/",
+          "files": [
+            {
+              "source": "blws_theme.json",
+              "destination": "BLWS.json"
+            },
+            "blws_t-embed_wifi.gif",
+            "blws_t-embed_ble.gif",
+            "blws_t-embed_config.gif",
+            "blws_t-embed_rf.gif",
+            "blws_t-embed_rfid.gif",
+            "blws_t-embed_ir.gif",
+            "blws_t-embed_files.gif",
+            "blws_t-embed_fm.gif",
+            "blws_t-embed_gps.gif",
+            "blws_t-embed_scripts.gif",
+            "blws_t-embed_nrf.gif",
+            "blws_t-embed_other.gif",
+            "blws_t-embed_clock.gif",
+            "blws_t-embed_connect.gif"
+          ],
+          "slug": "Fantailed/BLWS/BLWS",
+          "lastUpdated": 1771630606,
+          "metadataPath": "repositories/Fantailed/BLWS/BLWS/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (GIF)",
+          "slug-name": "GIF-240x135px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "240x135",
+          "path": "/GIF-240x135px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.gif",
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif",
+            "WireTools.gif"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-240x135px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-240x135px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (GIF)",
+          "slug-name": "GIF-320x170px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "320x170",
+          "path": "/GIF-320x170px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.gif",
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif",
+            "WireTools.gif"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-320x170px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-320x170px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (GIF)",
+          "slug-name": "GIF-320x240px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "320x240",
+          "path": "/GIF-320x240px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.gif",
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif",
+            "WireTools.gif"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-320x240px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-320x240px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (GIF)",
+          "slug-name": "GIF-480x222px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "480x222",
+          "path": "/GIF-480x222px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.gif",
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif",
+            "WireTools.gif"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme GIF-480x222px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme GIF-480x222px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (PNG)",
+          "slug-name": "PNG-240x135px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "240x135",
+          "path": "/PNG-240x135px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.png",
+            "BLE.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Ethernet.png",
+            "FM.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JSInterpreter.png",
+            "LoRa.png",
+            "NRF24.png",
+            "Others.png",
+            "RF.png",
+            "RFID.png",
+            "WiFi.png",
+            "WireTools.png"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (PNG)",
+          "slug-name": "PNG-320x170px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "320x170",
+          "path": "/PNG-320x170px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.png",
+            "BLE.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Ethernet.png",
+            "FM.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JSInterpreter.png",
+            "LoRa.png",
+            "NRF24.png",
+            "Others.png",
+            "RF.png",
+            "RFID.png",
+            "WiFi.png",
+            "WireTools.png"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-320x170px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-320x170px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (PNG)",
+          "slug-name": "PNG-320x240px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "320x240",
+          "path": "/PNG-320x240px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.png",
+            "BLE.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Ethernet.png",
+            "FM.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JSInterpreter.png",
+            "LoRa.png",
+            "NRF24.png",
+            "Others.png",
+            "RF.png",
+            "RFID.png",
+            "WiFi.png",
+            "WireTools.png"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-320x240px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-320x240px/metadata.json"
+        },
+        {
+          "name": "Bruce Theme (PNG)",
+          "slug-name": "PNG-480x222px",
+          "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+          "category": "Themes",
+          "version": "1.4.0",
+          "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+          "owner": "emericklaw",
+          "repo": "Bruce-Theme",
+          "supported-screen-size": "480x222",
+          "path": "/PNG-480x222px/",
+          "files": [
+            "Bruce_Theme.json",
+            "Bruce.png",
+            "BLE.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Ethernet.png",
+            "FM.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JSInterpreter.png",
+            "LoRa.png",
+            "NRF24.png",
+            "Others.png",
+            "RF.png",
+            "RFID.png",
+            "WiFi.png",
+            "WireTools.png"
+          ],
+          "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-480x222px",
+          "lastUpdated": 1793577927,
+          "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-480x222px/metadata.json"
+        },
+        {
+          "name": "Cyber Hacker",
+          "description": "Cool matrix theme",
+          "category": "Themes",
+          "version": "1.0.2",
+          "commit": "be37af82c91b7ebe37deeb1c548928228cd1c7e1",
+          "owner": "CreeperRick",
+          "repo": "BruceStore",
+          "supported-screen-size": "240x135",
+          "path": "/Cyber_Hacker_240x135/",
+          "files": [
+            {
+              "source": "Cyber_Hacker.json",
+              "destination": "Cyber Hacker.json"
+            },
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif"
+          ],
+          "slug": "CreeperRick/BruceStore/Cyber Hacker 240x135",
+          "lastUpdated": 1772536015,
+          "metadataPath": "repositories/CreeperRick/BruceStore/Cyber Hacker 240x135/metadata.json"
+        },
+        {
+          "name": "Cyber Hacker",
+          "description": "Cool matrix theme",
+          "category": "Themes",
+          "version": "1.0.2",
+          "commit": "2ba449dd939f39d5f720d1dd69253326c703b691",
+          "owner": "CreeperRick",
+          "repo": "BruceStore",
+          "supported-screen-size": "320x170",
+          "path": "/Cyber_Hacker_320x170/",
+          "files": [
+            {
+              "source": "Cyber_Hacker.json",
+              "destination": "Cyber Hacker.json"
+            },
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif"
+          ],
+          "slug": "CreeperRick/BruceStore/Cyber Hacker 320x170",
+          "lastUpdated": 1772536015,
+          "metadataPath": "repositories/CreeperRick/BruceStore/Cyber Hacker 320x170/metadata.json"
+        },
+        {
+          "name": "Cyber Hacker v2",
+          "description": "Cool matrix theme, JS Interpreter menu is called 'Games'",
+          "category": "Themes",
+          "version": "1.0.2",
+          "commit": "be37af82c91b7ebe37deeb1c548928228cd1c7e1",
+          "owner": "CreeperRick",
+          "repo": "BruceStore",
+          "supported-screen-size": "240x135",
+          "path": "/Cyber_Hacker_240x135/",
+          "files": [
+            {
+              "source": "Cyber_Hacker_Game.json",
+              "destination": "Cyber Hacker v2.json"
+            },
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter1.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif"
+          ],
+          "slug": "CreeperRick/BruceStore/Cyber Hacker v2 240x135",
+          "lastUpdated": 1772536015,
+          "metadataPath": "repositories/CreeperRick/BruceStore/Cyber Hacker v2 240x135/metadata.json"
+        },
+        {
+          "name": "Cyber Hacker v2",
+          "description": "Cool matrix theme, JS Interpreter menu is called 'Games'",
+          "category": "Themes",
+          "version": "1.0.2",
+          "commit": "2ba449dd939f39d5f720d1dd69253326c703b691",
+          "owner": "CreeperRick",
+          "repo": "BruceStore",
+          "supported-screen-size": "320x170",
+          "path": "/Cyber_Hacker_320x170/",
+          "files": [
+            {
+              "source": "Cyber_Hacker_Game.json",
+              "destination": "Cyber Hacker v2.json"
+            },
+            "BLE.gif",
+            "Clock.gif",
+            "Config.gif",
+            "Connect.gif",
+            "Ethernet.gif",
+            "FM.gif",
+            "Files.gif",
+            "GPS.gif",
+            "IR.gif",
+            "JSInterpreter1.gif",
+            "LoRa.gif",
+            "NRF24.gif",
+            "Others.gif",
+            "RF.gif",
+            "RFID.gif",
+            "WiFi.gif"
+          ],
+          "slug": "CreeperRick/BruceStore/Cyber Hacker v2 320x170",
+          "lastUpdated": 1772536015,
+          "metadataPath": "repositories/CreeperRick/BruceStore/Cyber Hacker v2 320x170/metadata.json"
+        },
+        {
+          "name": "Cyberpunk 2077",
+          "description": "A vibrant neon cyberpunk theme for Bruce inspired by Cyberpunk 2077, featuring bright colors and futuristic UI elements that bring the dystopian aesthetic to your device. By eni9ma",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Cyberpunk 2077 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Cyberpunk 2077.json"
+            },
+            "1.png",
+            "10.png",
+            "11.png",
+            "12.png",
+            "13.png",
+            "14.png",
+            "2.png",
+            "3.png",
+            "4.png",
+            "5.png",
+            "6.png",
+            "7.png",
+            "8.png",
+            "9.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170/metadata.json"
+        },
+        {
+          "name": "Dark Mode",
+          "description": "A sleek and modern dark theme. By wendellsilva",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "240x135",
+          "path": "/Themes/Dark Mode 240x135/",
+          "files": [
+            {
+              "source": "Theme.json",
+              "destination": "Dark Mode.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Dark Mode 240x135",
+          "lastUpdated": 1770861456,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Dark Mode 240x135/metadata.json"
+        },
+        {
+          "name": "Dark Mode",
+          "description": "A sleek and modern dark theme. By wendellsilva",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Dark Mode 320x170/",
+          "files": [
+            {
+              "source": "Theme.json",
+              "destination": "Dark Mode.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Dark Mode 320x170/metadata.json"
+        },
+        {
+          "name": "Fallout Pip-Boy",
+          "description": "Fallout Pip-Boy terminal theme — rusty green CRT bezel with a scrolling menu.",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "8218ecd2e0020b15ba1d14a2a8f0c1bb37543615",
+          "owner": "koua29",
+          "repo": "bruce-fallout-theme",
+          "supported-screen-size": "320x170",
+          "path": "/Fallout_PipBoy/140px/",
+          "files": [
+            {
+              "source": "Theme_Fallout_PipBoy.json",
+              "destination": "Fallout Pip-Boy.json"
+            },
+            "Wifi.png",
+            "Ble.png",
+            "Rf.png",
+            "Nrf24.png",
+            "Lora.png",
+            "Fm.png",
+            "Ir.png",
+            "Eth.png",
+            "Gps.png",
+            "Rfid.png",
+            "Files.png",
+            "Js.png",
+            "Clock.png",
+            "Others.png",
+            "Config.png",
+            "Connect.png"
+          ],
+          "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+          "lastUpdated": 1787777603,
+          "metadataPath": "repositories/koua29/bruce-fallout-theme/Fallout Pip-Boy/metadata.json"
+        },
+        {
+          "name": "Flipper",
+          "description": "Flipper Zero based theme. By mostixgrand",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "240x135",
+          "path": "/Themes/Flipper 240x135/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Flipper.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Flipper 240x135",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Flipper 240x135/metadata.json"
+        },
+        {
+          "name": "Flipper",
+          "description": "Flipper Zero based theme. By mostixgrand",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Flipper 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Flipper.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Flipper 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Flipper 320x170/metadata.json"
+        },
+        {
+          "name": "Flipper Color",
+          "description": "Colorful Flipper theme. Third place on first Bruce Theme contest! By MrHacker",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Flipper Color 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Flipper Color.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Flipper Color 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Flipper Color 320x170/metadata.json"
+        },
+        {
+          "name": "GhostStrats",
+          "description": "Awesome Cyberpunk theme. Also used Steganography and Cryptography to hide some messages within the png file names for added fun! Second place on first Bruce Theme contest! By GhostStrats",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/GhostStrats 320x170/",
+          "files": [
+            {
+              "source": "Theme_175.json",
+              "destination": "GhostStrats.json"
+            },
+            "--....----...-...-.-.-.-.png",
+            "011100110110000101100110011001010111010001111001001000000110100101110011001000000110000101101110001000000110100101101100011011000111010101110011011010010110111101101110.png",
+            "390b3e2c0d1f0c09212c0d20293b2c25291c.png",
+            "47686f7374537472617473.png",
+            "5@f3^y_!$_@n_!11u$10n.png",
+            "736166657479697320616e20696c6c7573696f6e.png",
+            "boot.gif",
+            "boot.wav",
+            "BTYZV_EQ_SEFAYQTD.png",
+            "c2FmZXR5IGlzIGFuIGlsbHVzaW9u.png",
+            "GhostStrats.png",
+            "key_phase2_VnhtlHnpvkc.png",
+            "L_Oryh_Euxfh.png",
+            "R2hvc3RTdHJhdHM.png",
+            "saf3ty_iz_un1llus10n.png",
+            "ycpshnq_cm_fu_zpzreirq.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/GhostStrats 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/GhostStrats 320x170/metadata.json"
+        },
+        {
+          "name": "Grille",
+          "description": "Minimal 4x4 grid of Material icons; the current menu is inverted in a filled circle.",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "0285e50ae45f3a09fff51ef1b95123cc43c9ffc5",
+          "owner": "koua29",
+          "repo": "bruce-grille-theme",
+          "supported-screen-size": "320x170",
+          "path": "/Grille/140px/",
+          "files": [
+            {
+              "source": "Theme_Grille.json",
+              "destination": "Grille.json"
+            },
+            "Wifi.png",
+            "Ble.png",
+            "Rf.png",
+            "Nrf24.png",
+            "Lora.png",
+            "Fm.png",
+            "Ir.png",
+            "Eth.png",
+            "Gps.png",
+            "Rfid.png",
+            "Files.png",
+            "Js.png",
+            "Clock.png",
+            "Others.png",
+            "Config.png",
+            "Connect.png"
+          ],
+          "slug": "koua29/bruce-grille-theme/Grille",
+          "lastUpdated": 1787777603,
+          "metadataPath": "repositories/koua29/bruce-grille-theme/Grille/metadata.json"
+        },
+        {
+          "name": "Mad Shark",
+          "description": "Different looking sharks for your Bruce! By CrowKVRA",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Mad Shark 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Mad Shark.json"
+            },
+            "ble.png",
+            "boot.gif",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Mad Shark 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Mad Shark 320x170/metadata.json"
+        },
+        {
+          "name": "Modern UI",
+          "description": "Awesome Modern UI for Bruce! This theme took part in the first Bruce Themes contest! By HakD",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "240x135",
+          "path": "/Themes/Modern UI 240x135/",
+          "files": [
+            {
+              "source": "Theme.json",
+              "destination": "Modern UI.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "other.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Modern UI 240x135",
+          "lastUpdated": 1770861456,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Modern UI 240x135/metadata.json"
+        },
+        {
+          "name": "Modern UI 2",
+          "description": "Another cool modern UI for your Bruce! By JustEnotik",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "240x135",
+          "path": "/Themes/Modern UI 2 240x135/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Modern UI 2.json"
+            },
+            "Apps.png",
+            "Bluetooth.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JavaScript.png",
+            "NRF24.png",
+            "Radio.png",
+            "RFID.png",
+            "SubGHz.png",
+            "Wi-Fi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Modern UI 2 240x135",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Modern UI 2 240x135/metadata.json"
+        },
+        {
+          "name": "Modern UI 2",
+          "description": "Another cool modern UI for your Bruce! By JustEnotik",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x240",
+          "path": "/Themes/Modern UI 2 320x240/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Modern UI 2.json"
+            },
+            "Apps.png",
+            "Bluetooth.png",
+            "Clock.png",
+            "Config.png",
+            "Connect.png",
+            "Files.png",
+            "GPS.png",
+            "IR.png",
+            "JavaScript.png",
+            "NRF24.png",
+            "Radio.png",
+            "RFID.png",
+            "SubGHz.png",
+            "Wi-Fi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Modern UI 2 320x240",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Modern UI 2 320x240/metadata.json"
+        },
+        {
+          "name": "Modern UI 2.1",
+          "description": "Another cool modern UI for your Bruce! By JustEnotik",
+          "category": "Themes",
+          "version": "2.1.0",
+          "commit": "f3a2bf5b5b8a167f52250a7fe84ecdc6cdcd265c",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "240x135",
+          "path": "/Themes/Modern UI 2.1 240x135/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Modern UI 2.1.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "ethernet.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "lora.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Modern UI 2.1 240x135",
+          "lastUpdated": 1771781293,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Modern UI 2.1 240x135/metadata.json"
+        },
+        {
+          "name": "Peve",
+          "description": "Awesome theme from Peve!",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Peve 320x170/",
+          "files": [
+            {
+              "source": "PeveBruceTheme.json",
+              "destination": "Peve.json"
+            },
+            "002ble-min.png",
+            "003rf-min.png",
+            "01wifi-min.png",
+            "04rfid-min.png",
+            "05ir-min.png",
+            "06fm-min.png",
+            "07files-min.png",
+            "08gps-min.png",
+            "09nrf-min.png",
+            "10JS-min.png",
+            "11other-min.png",
+            "12clock-min.png",
+            "13connect-min.png",
+            "14config-min.png",
+            "15ethernet-min.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Peve 320x170/metadata.json"
+        },
+        {
+          "name": "SciFi 2",
+          "description": "A futuristic science fiction theme for Bruce featuring clean lines and space-age design elements that transform your interface into a high-tech command center. By peppemas_65088",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/SciFi 2 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "SciFi 2.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/SciFi 2 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/SciFi 2 320x170/metadata.json"
+        },
+        {
+          "name": "Shark Blue",
+          "description": "Blue Shark theme for Bruce. By peppemas_65088",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Shark Blue 320x170/",
+          "files": [
+            {
+              "source": "theme.json",
+              "destination": "Shark Blue.json"
+            },
+            "ble.png",
+            "clock.png",
+            "config.png",
+            "connect.png",
+            "files.png",
+            "fm.png",
+            "gps.png",
+            "interpreter.png",
+            "ir.png",
+            "nrf.png",
+            "others.png",
+            "rf.png",
+            "rfid.png",
+            "wifi.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+          "lastUpdated": 1770861240,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Shark Blue 320x170/metadata.json"
+        },
+        {
+          "name": "Spider-Man",
+          "description": "Spider-Man theme — big current picto beside its name in the classic comic font.",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "d25325f6ffed21d5be4a25d78655ca697e60f0f6",
+          "owner": "koua29",
+          "repo": "bruce-spiderman-theme",
+          "supported-screen-size": "320x170",
+          "path": "/Spiderman/140px/",
+          "files": [
+            {
+              "source": "Theme_Spiderman.json",
+              "destination": "Spider-Man.json"
+            },
+            "Wifi.png",
+            "Ble.png",
+            "Rf.png",
+            "Nrf24.png",
+            "Lora.png",
+            "Fm.png",
+            "Ir.png",
+            "Eth.png",
+            "Gps.png",
+            "Rfid.png",
+            "Files.png",
+            "Js.png",
+            "Clock.png",
+            "Others.png",
+            "Config.png",
+            "Connect.png"
+          ],
+          "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+          "lastUpdated": 1787777603,
+          "metadataPath": "repositories/koua29/bruce-spiderman-theme/Spider-Man/metadata.json"
+        },
+        {
+          "name": "Watch Dogs",
+          "description": "A theme for Bruce based on the Watch Dogs video game series, featuring futuristic design elements and hacker aesthetics. By NEKKO",
+          "category": "Themes",
+          "version": "1.0.0",
+          "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+          "owner": "BruceDevices",
+          "repo": "App-Store-Apps",
+          "supported-screen-size": "320x170",
+          "path": "/Themes/Watch Dogs 320x170/",
+          "files": [
+            {
+              "source": "WD.json",
+              "destination": "Watch Dogs.json"
+            },
+            "BLE.png",
+            "boot.gif",
+            "CFG.png",
+            "CLOCK.png",
+            "CONNECT.png",
+            "FILES.png",
+            "FM.png",
+            "GPS.png",
+            "INT.png",
+            "IR.png",
+            "NRF.png",
+            "OTHERS.png",
+            "RF.png",
+            "RFID.png",
+            "WIFI.png"
+          ],
+          "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+          "lastUpdated": 1770861456,
+          "metadataPath": "repositories/BruceDevices/App-Store-Apps/Watch Dogs 320x170/metadata.json"
+        }
+      ],
+      "lastUpdated": 1793577927
+    },
+    {
+      "name": "Tools",
+      "slug": "tools",
+      "count": 5,
+      "apps": [
+        {
+          "name": "App Store",
+          "description": "App store for Bruce devices with over-the-air install and updates for scripts and themes",
+          "category": "Tools",
+          "version": "1.1.0",
+          "requiredBruceVersion": "1.17.0",
+          "commit": "d9de93a5dab9fadc7e64cd4220a6e56a24f6af6e",
+          "owner": "BruceDevices",
+          "repo": "App-Store",
+          "path": "/",
+          "files": [
+            {
+              "source": "bin/App Store.bin",
+              "destination": "App Store.bin"
+            }
+          ],
+          "slug": "BruceDevices/App-Store/App Store",
+          "lastUpdated": 1794134198,
+          "metadataPath": "repositories/BruceDevices/App-Store/App Store/metadata.json"
+        },
+        {
+          "name": "Device Info",
+          "description": "Device information display showing hardware details and memory statistics",
+          "category": "Tools",
+          "version": "1.0.1",
+          "commit": "e6607d9c4e049d3f2590d7b9e7acb7dd14259ec7",
+          "owner": "emericklaw",
+          "repo": "Bruce-Device-Info-App",
+          "path": "/",
+          "files": [
+            "Device Info.js"
+          ],
+          "slug": "emericklaw/Bruce-Device-Info-App/Device Info",
+          "lastUpdated": 1769482052,
+          "metadataPath": "repositories/emericklaw/Bruce-Device-Info-App/Device Info/metadata.json"
+        },
+        {
+          "name": "EAN13",
+          "description": "An app to create and display EAN-13 barcodes.",
+          "category": "Tools",
+          "version": "1.0.0",
+          "commit": "d619d6d8b31db23002911aca7c6d5ef6cd6d1bb4",
+          "owner": "jackmcbrezel",
+          "repo": "bruce-ean-generator",
+          "path": "/",
+          "files": [
+            "EAN13.js"
+          ],
+          "slug": "jackmcbrezel/bruce-ean-generator",
+          "lastUpdated": 1785720678,
+          "metadataPath": "repositories/jackmcbrezel/bruce-ean-generator/metadata.json"
+        },
+        {
+          "name": "Key Decoding",
+          "description": "Decode and randomly generate key bitting patterns for a bunch of lock brands",
+          "category": "Tools",
+          "version": "1.17.0",
+          "commit": "573293fca3fc12f437516605b7bda7760d0c4489",
+          "owner": "SasPes",
+          "repo": "key-decoding",
+          "path": "/",
+          "files": [
+            {
+              "source": "KeyDecoding.js",
+              "destination": "Key Decoding.js"
+            }
+          ],
+          "supported-devices": [
+            "Lilygo T-Embed",
+            "Lilygo T-Embed CC1101",
+            "Smoochiee Board"
+          ],
+          "slug": "SasPes/key-decoding/Key Decoding",
+          "lastUpdated": 1794603847,
+          "metadataPath": "repositories/SasPes/key-decoding/Key Decoding/metadata.json"
+        },
+        {
+          "name": "Lock Device",
+          "description": "Password protection app that locks your Bruce device on startup or on-demand",
+          "category": "Tools",
+          "version": "1.1.1",
+          "commit": "fb875da3b0ec47a4d2e726a83a07b818e33a6a8e",
+          "owner": "emericklaw",
+          "repo": "Bruce-Lock-Device-App",
+          "path": "/",
+          "files": [
+            "Lock Device.js"
+          ],
+          "slug": "emericklaw/Bruce-Lock-Device-App/Lock Device",
+          "lastUpdated": 1769482177,
+          "metadataPath": "repositories/emericklaw/Bruce-Lock-Device-App/Lock Device/metadata.json"
+        }
+      ],
+      "lastUpdated": 1794603847
+    },
+    {
+      "name": "Utilities",
+      "slug": "utilities",
+      "count": 8,
+      "apps": [
+        {
+          "name": "Calculator",
+          "description": "Calculator",
+          "category": "Utilities",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "M5Stick.*",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "M5stickcplus2_calculator.js",
+              "destination": "Calculator.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Calculator M5 Stick",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Calculator M5 Stick/metadata.json"
+        },
+        {
+          "name": "Calculator",
+          "description": "Calculator",
+          "category": "Utilities",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "supported-devices": "T-Embed.*",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "calculator_t-embed.js",
+              "destination": "Calculator.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Calculator T-Embed",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Calculator T-Embed/metadata.json"
+        },
+        {
+          "name": "Crypto Prices",
+          "description": "Track real-time crypto prices",
+          "category": "Utilities",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "crypto-prices.js",
+              "destination": "Crypto Prices.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Crypto Prices",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Crypto Prices/metadata.json"
+        },
+        {
+          "name": "Flashlight",
+          "description": "Simple multi-colour flashlight",
+          "category": "Utilities",
+          "version": "1.0.1",
+          "commit": "15fc05a13a56086979bf2a938578ca3db68365b8",
+          "owner": "emericklaw",
+          "repo": "Bruce-Flashlight-App",
+          "path": "/",
+          "files": [
+            "Flashlight.js"
+          ],
+          "slug": "emericklaw/Bruce-Flashlight-App/Flashlight",
+          "lastUpdated": 1769482052,
+          "metadataPath": "repositories/emericklaw/Bruce-Flashlight-App/Flashlight/metadata.json"
+        },
+        {
+          "name": "Hello World",
+          "description": "A simple test app for the Bruce JavaScript interpreter that displays 'Hello World!' on the screen.",
+          "category": "Utilities",
+          "version": "1.0.0",
+          "commit": "b3ff054aab8e624ca29b346dfa687c5c0dcd9a3c",
+          "owner": "emericklaw",
+          "repo": "Bruce-Hello-World-Example-App",
+          "path": "/",
+          "files": [
+            {
+              "source": "Hello World.js",
+              "destination": "Hello World Example.js"
+            }
+          ],
+          "slug": "emericklaw/Bruce-Hello-World-Example-App/Hello World",
+          "lastUpdated": 1769424846,
+          "metadataPath": "repositories/emericklaw/Bruce-Hello-World-Example-App/Hello World/metadata.json"
+        },
+        {
+          "name": "Morse Code",
+          "description": "Learning and exploring Morse code through an interactive visual grid",
+          "category": "Utilities",
+          "version": "1.0.0",
+          "commit": "9fbfe93c3dce42da724e4e33dca4c7e736bea3b8",
+          "owner": "SasPes",
+          "repo": "morse-code",
+          "path": "/",
+          "files": [
+            {
+              "source": "MorseCode.js",
+              "destination": "Morse Code.js"
+            }
+          ],
+          "supported-devices": [
+            "Lilygo T-Embed",
+            "Lilygo T-Embed CC1101",
+            "Smoochiee Board"
+          ],
+          "slug": "SasPes/morse-code/Morse Code",
+          "lastUpdated": 1791150813,
+          "metadataPath": "repositories/SasPes/morse-code/Morse Code/metadata.json"
+        },
+        {
+          "name": "RGB Controller",
+          "description": "A simple app that allows you to control the RGB LED on the back of your CYD",
+          "category": "Utilities",
+          "version": "1.0.0",
+          "commit": "9b33bd9d4a20c6bb9c06dd2b96d5635f39a6e419",
+          "owner": "MarioSupr23",
+          "repo": "RGB-Controller",
+          "path": "/",
+          "supported-devices": "CYD-2432S028",
+          "files": [
+            "RGB Controller.js"
+          ],
+          "slug": "MarioSupr23/RGB-Controller/RGB Controller",
+          "lastUpdated": 1782735535,
+          "metadataPath": "repositories/MarioSupr23/RGB-Controller/RGB Controller/metadata.json"
+        },
+        {
+          "name": "Web Browser",
+          "description": "Very basic web browser",
+          "category": "Utilities",
+          "version": "1.0.1",
+          "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "browser_bruce.js",
+              "destination": "Web Browser.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/Web Browser",
+          "lastUpdated": 1769975681,
+          "metadataPath": "repositories/BruceDevices/firmware/Web Browser/metadata.json"
+        }
+      ],
+      "lastUpdated": 1791150813
+    },
+    {
+      "name": "WiFi",
+      "slug": "wifi",
+      "count": 1,
+      "apps": [
+        {
+          "name": "WiFi Brute Force",
+          "description": "Brute force WiFi network password with dictionary attack",
+          "category": "WiFi",
+          "version": "1.0.3",
+          "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+          "owner": "BruceDevices",
+          "repo": "firmware",
+          "path": "/sd_files/interpreter/",
+          "files": [
+            {
+              "source": "wifi_brute.js",
+              "destination": "WiFi Brute Force.js"
+            }
+          ],
+          "slug": "BruceDevices/firmware/WiFi Brute Force",
+          "lastUpdated": 1772244078,
+          "metadataPath": "repositories/BruceDevices/firmware/WiFi Brute Force/metadata.json"
+        }
+      ],
+      "lastUpdated": 1772244078
+    }
+  ]
+}

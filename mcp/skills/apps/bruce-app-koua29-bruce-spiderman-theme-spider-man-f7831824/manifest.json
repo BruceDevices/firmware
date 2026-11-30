@@ -1,0 +1,713 @@
+{
+  "app_id": "koua29_bruce_spiderman_theme_spider_man_f7831824",
+  "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+  "name": "Spider-Man",
+  "commit": "d25325f6ffed21d5be4a25d78655ca697e60f0f6",
+  "tool": {
+    "name": "bruce_app_koua29_bruce_spiderman_theme_spider_man_f7831824",
+    "description": "Spider-Man — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Theme_Spiderman.json",
+        "destination": "Spider-Man.json",
+        "install_path": "/Themes/Spider-Man/Spider-Man.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Theme_Spiderman.json",
+        "sha256": "cbd97feac9bb5a86318cbee70fa82f08403d1e19a900935d38563285614da1dc",
+        "bytes": 503,
+        "json_valid": true
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "install_path": "/Themes/Spider-Man/Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Wifi.png",
+        "sha256": "0a0712ab5577598bfa6b91cddf35b4fc6ac5a8c051841aa62f2e9ee2d43b3f58",
+        "bytes": 65874,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "install_path": "/Themes/Spider-Man/Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Ble.png",
+        "sha256": "58795393bd4003d8a543f16da06d12cf982f3e207c50f60cd4272f68e3414b79",
+        "bytes": 64863,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "install_path": "/Themes/Spider-Man/Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Rf.png",
+        "sha256": "e145866c297f1272c3d6270d7c5d52c3b8277d9c3f63124ec8e159338818da4e",
+        "bytes": 65755,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "install_path": "/Themes/Spider-Man/Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Nrf24.png",
+        "sha256": "d5edece9723fa5e4223a2b192100d092cfd34984dbee0ae5a4f3d7d7c9a3b286",
+        "bytes": 65278,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "install_path": "/Themes/Spider-Man/Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Lora.png",
+        "sha256": "0de74bc0b65c45961e088bae9b519097178f88fcab5323b40d70f28f61451f9e",
+        "bytes": 66157,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "install_path": "/Themes/Spider-Man/Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Fm.png",
+        "sha256": "4892b1f84a17a4912e2fd54c2c94aa8300b7796260312aa14a0b5a28ae300101",
+        "bytes": 66432,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "install_path": "/Themes/Spider-Man/Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Ir.png",
+        "sha256": "90e95ffbe0349047cd9c53e74232eed4f2f0b2a1669abd456482c587df4a5137",
+        "bytes": 65913,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "install_path": "/Themes/Spider-Man/Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Eth.png",
+        "sha256": "a0a088dffccd0d666a2448d2375a326339e58e45b6ed28074c439361a33fdaf2",
+        "bytes": 63314,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "install_path": "/Themes/Spider-Man/Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Gps.png",
+        "sha256": "de35d5adbb88cb205d992da37dabb95f5ddcc210c730da07e889d336321b3e43",
+        "bytes": 66872,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "install_path": "/Themes/Spider-Man/Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Rfid.png",
+        "sha256": "1e826e61f2b103c384bf7a65fa36c86c8c1919de53788d632728502cd0e91489",
+        "bytes": 65537,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Files.png",
+        "destination": "Files.png",
+        "install_path": "/Themes/Spider-Man/Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Files.png",
+        "sha256": "c01d4eacb5b24e868036e0cfd09cb2da9d513f1320d8f857fc97b0d353cd3d4a",
+        "bytes": 64905,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Js.png",
+        "destination": "Js.png",
+        "install_path": "/Themes/Spider-Man/Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Js.png",
+        "sha256": "e8c2e05fdc2f2bdd375ddc65ccea383fa7adb858622213b48f90fcf42ee24165",
+        "bytes": 67829,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "install_path": "/Themes/Spider-Man/Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Clock.png",
+        "sha256": "7510785154cd9f52acffdacb232e899f0e167701c0e1ec6607480f68e6643b9a",
+        "bytes": 68668,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Others.png",
+        "destination": "Others.png",
+        "install_path": "/Themes/Spider-Man/Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Others.png",
+        "sha256": "8d363880aff29a3f81ae4bc11ae668f585fafc444da7a742b203597cb11f5709",
+        "bytes": 65814,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Config.png",
+        "destination": "Config.png",
+        "install_path": "/Themes/Spider-Man/Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Config.png",
+        "sha256": "336bf8a7331b96ab94269a323f865432e880bdbf14dcc6319fdfd2bf4ab3ea91",
+        "bytes": 66843,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "install_path": "/Themes/Spider-Man/Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Connect.png",
+        "sha256": "eff15ee444c74865f95285974336e67228454136f2ac11e17fbddb6b9002d60b",
+        "bytes": 63083,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "koua29_bruce_spiderman_theme_spider_man_f7831824",
+    "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+    "name": "Spider-Man",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "d25325f6ffed21d5be4a25d78655ca697e60f0f6",
+    "catalog_metadata": {
+      "name": "Spider-Man",
+      "description": "Spider-Man theme — big current picto beside its name in the classic comic font.",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "d25325f6ffed21d5be4a25d78655ca697e60f0f6",
+      "owner": "koua29",
+      "repo": "bruce-spiderman-theme",
+      "supported-screen-size": "320x170",
+      "path": "/Spiderman/140px/",
+      "files": [
+        {
+          "source": "Theme_Spiderman.json",
+          "destination": "Spider-Man.json"
+        },
+        "Wifi.png",
+        "Ble.png",
+        "Rf.png",
+        "Nrf24.png",
+        "Lora.png",
+        "Fm.png",
+        "Ir.png",
+        "Eth.png",
+        "Gps.png",
+        "Rfid.png",
+        "Files.png",
+        "Js.png",
+        "Clock.png",
+        "Others.png",
+        "Config.png",
+        "Connect.png"
+      ],
+      "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+      "lastUpdated": 1787777603,
+      "metadataPath": "repositories/koua29/bruce-spiderman-theme/Spider-Man/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme_Spiderman.json",
+        "destination": "Spider-Man.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Theme_Spiderman.json",
+        "install_path": "/Themes/Spider-Man/Spider-Man.json"
+      },
+      {
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Wifi.png",
+        "install_path": "/Themes/Spider-Man/Wifi.png"
+      },
+      {
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Ble.png",
+        "install_path": "/Themes/Spider-Man/Ble.png"
+      },
+      {
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Rf.png",
+        "install_path": "/Themes/Spider-Man/Rf.png"
+      },
+      {
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Nrf24.png",
+        "install_path": "/Themes/Spider-Man/Nrf24.png"
+      },
+      {
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Lora.png",
+        "install_path": "/Themes/Spider-Man/Lora.png"
+      },
+      {
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Fm.png",
+        "install_path": "/Themes/Spider-Man/Fm.png"
+      },
+      {
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Ir.png",
+        "install_path": "/Themes/Spider-Man/Ir.png"
+      },
+      {
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Eth.png",
+        "install_path": "/Themes/Spider-Man/Eth.png"
+      },
+      {
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Gps.png",
+        "install_path": "/Themes/Spider-Man/Gps.png"
+      },
+      {
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Rfid.png",
+        "install_path": "/Themes/Spider-Man/Rfid.png"
+      },
+      {
+        "source": "Files.png",
+        "destination": "Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Files.png",
+        "install_path": "/Themes/Spider-Man/Files.png"
+      },
+      {
+        "source": "Js.png",
+        "destination": "Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Js.png",
+        "install_path": "/Themes/Spider-Man/Js.png"
+      },
+      {
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Clock.png",
+        "install_path": "/Themes/Spider-Man/Clock.png"
+      },
+      {
+        "source": "Others.png",
+        "destination": "Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Others.png",
+        "install_path": "/Themes/Spider-Man/Others.png"
+      },
+      {
+        "source": "Config.png",
+        "destination": "Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Config.png",
+        "install_path": "/Themes/Spider-Man/Config.png"
+      },
+      {
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Connect.png",
+        "install_path": "/Themes/Spider-Man/Connect.png"
+      }
+    ],
+    "tool_name": "bruce_app_koua29_bruce_spiderman_theme_spider_man_f7831824",
+    "skill_name": "bruce-app-koua29-bruce-spiderman-theme-spider-man-f7831824",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "koua29/bruce-spiderman-theme/Spider-Man",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/koua29/bruce-spiderman-theme/d25325f6ffed21d5be4a25d78655ca697e60f0f6/Spiderman/140px/Theme_Spiderman.json",
+          "sha256": "cbd97feac9bb5a86318cbee70fa82f08403d1e19a900935d38563285614da1dc",
+          "data": {
+            "wifi": "Wifi.png",
+            "ble": "Ble.png",
+            "rf": "Rf.png",
+            "nrf": "Nrf24.png",
+            "lora": "Lora.png",
+            "fm": "Fm.png",
+            "ir": "Ir.png",
+            "ethernet": "Eth.png",
+            "gps": "Gps.png",
+            "rfid": "Rfid.png",
+            "files": "Files.png",
+            "interpreter": "Js.png",
+            "clock": "Clock.png",
+            "others": "Others.png",
+            "config": "Config.png",
+            "connect": "Connect.png",
+            "priColor": "ffff",
+            "secColor": "ce59",
+            "bgColor": "18c4",
+            "border": 0,
+            "label": 0,
+            "name": "Spiderman",
+            "author": "koua29"
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "Wifi.png",
+        "resolved_path": "/Themes/Spider-Man/Wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "Ble.png",
+        "resolved_path": "/Themes/Spider-Man/Ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "Rf.png",
+        "resolved_path": "/Themes/Spider-Man/Rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "Nrf24.png",
+        "resolved_path": "/Themes/Spider-Man/Nrf24.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "lora",
+        "value": "Lora.png",
+        "resolved_path": "/Themes/Spider-Man/Lora.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "Fm.png",
+        "resolved_path": "/Themes/Spider-Man/Fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "Ir.png",
+        "resolved_path": "/Themes/Spider-Man/Ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ethernet",
+        "value": "Eth.png",
+        "resolved_path": "/Themes/Spider-Man/Eth.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "Gps.png",
+        "resolved_path": "/Themes/Spider-Man/Gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "Rfid.png",
+        "resolved_path": "/Themes/Spider-Man/Rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "Files.png",
+        "resolved_path": "/Themes/Spider-Man/Files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "Js.png",
+        "resolved_path": "/Themes/Spider-Man/Js.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "Clock.png",
+        "resolved_path": "/Themes/Spider-Man/Clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "Others.png",
+        "resolved_path": "/Themes/Spider-Man/Others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "Config.png",
+        "resolved_path": "/Themes/Spider-Man/Config.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "Connect.png",
+        "resolved_path": "/Themes/Spider-Man/Connect.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

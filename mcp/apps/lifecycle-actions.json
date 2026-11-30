@@ -1,0 +1,3917 @@
+{
+  "sloth632_cricket_app_cricket_7afb1836": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_dtmf_tones_76701d4b": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "miskajuro_bruce_applications_morse_code_050aeee5": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "hdmi1online_bruce_musicstreaming_musicstrea_37249c49": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "sloth632_nokia_app_nokia_f3aad88e": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "magickanickel_bruce_soundboard_soundboard_75dbcdac": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_tone_generator_app_tone_ge_9729bbfe": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_ir_brute_force_d1b4cdc5": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_ir2keyboard_683bffb4": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "jsauce454_protopirate_bruce_protopirate_bru_f355a399": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_rf_brute_force_7179ce35": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_app_store_e16ce5d5": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_device_info_app_device_inf_a95679af": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "jackmcbrezel_bruce_ean_generator_61f1c37d": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "saspes_key_decoding_key_decoding_137f1da7": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_lock_device_app_lock_devic_3703c2c0": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_calculator_m5_stick_c1974761": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_calculator_t_embed_c38c7472": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_crypto_prices_1ab31b1f": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_flashlight_app_flashlight_82fab0fd": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_hello_world_example_app_he_d20cf1af": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "saspes_morse_code_morse_code_6d75991a": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "mariosupr23_rgb_controller_rgb_controller_13ca4edc": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_web_browser_19dbcea9": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_wifi_brute_force_0c048b49": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_firmware_arcade_games_e91cb5cc": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "prev",
+                "next",
+                "select"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "m5stick*"
+    ],
+    "ui_keys": [
+      "prev",
+      "next",
+      "select"
+    ]
+  },
+  "brucedevices_firmware_dino_4daff32e": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "next",
+                "esc",
+                "prev"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "tembed*"
+    ],
+    "ui_keys": [
+      "select",
+      "next",
+      "esc",
+      "prev"
+    ]
+  },
+  "valkrycxx_bruce_flappybird_flappy_bird_6442621c": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "prev",
+                "next",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": [
+      "select",
+      "prev",
+      "next",
+      "esc"
+    ]
+  },
+  "arthur2012_dot_flappybird_cyd_bruce_flappy__2a071e5a": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "next",
+                "prev",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "cyd2432s028",
+      "cyd2usb"
+    ],
+    "ui_keys": [
+      "select",
+      "next",
+      "prev",
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_highway_racer_e5959467": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "prev",
+                "next",
+                "select",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": [
+      "prev",
+      "next",
+      "select",
+      "esc"
+    ]
+  },
+  "fami_pl_slot_machine_lucky_slots_6b2f692d": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "m5sticks3"
+    ],
+    "ui_keys": [
+      "esc"
+    ]
+  },
+  "saspes_magic_8_ball_magic_8_ball_5bfdae84": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "tembed",
+      "tembedcc1101",
+      "smoochieeboard"
+    ],
+    "ui_keys": [
+      "select",
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_ping_pong_a0a6cabb": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "prev",
+                "next",
+                "select",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": [
+      "prev",
+      "next",
+      "select",
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_snake_cardputer_a31a56b2": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "cardputer*",
+      "m5stackcardputer*"
+    ],
+    "ui_keys": [
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_snake_m5_stick_e27bcdd6": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "next"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "m5stick*",
+      "m5stackcore*"
+    ],
+    "ui_keys": [
+      "select",
+      "next"
+    ]
+  },
+  "mateuspereirabr71_bit_bruce_snake_snake_4b64d59a": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "select",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "board_constraints": [
+      "m5stackcardputer",
+      "cardputer"
+    ],
+    "ui_keys": [
+      "select",
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_space_shooter_a00dbb29": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "prev",
+                "next",
+                "select",
+                "esc"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": [
+      "prev",
+      "next",
+      "select",
+      "esc"
+    ]
+  },
+  "brucedevices_firmware_tamagochi_3642e33e": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "launch_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "app-ui"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "ui_key",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string",
+              "enum": [
+                "next"
+              ]
+            }
+          },
+          "required": [
+            "key"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "stop_ui",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": [
+      "next"
+    ]
+  },
+  "brucedevices_app_store_apps_bebra_first_cre_ca02c1ed": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "fantailed_blws_blws_3a6d033e": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_gif_240x_cbf94cd4": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_gif_320x_ae75bd03": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_gif_320x_bfe434ef": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_gif_480x_5153df96": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_png_240x_f38a7d81": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_png_320x_15f85b7c": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_png_320x_390a1849": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "emericklaw_bruce_theme_bruce_theme_png_480x_c2ee38dd": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "creeperrick_brucestore_cyber_hacker_240x135_0b98f28a": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "creeperrick_brucestore_cyber_hacker_320x170_14a859c7": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "creeperrick_brucestore_cyber_hacker_v2_240x_a289cd29": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "creeperrick_brucestore_cyber_hacker_v2_320x_2a1467b3": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_cyberpunk_2077__89f07ea1": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_dark_mode_240x1_7785c6d8": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_dark_mode_320x1_3c846c23": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "koua29_bruce_fallout_theme_fallout_pip_boy_89e9c020": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_flipper_240x135_a865949b": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_flipper_320x170_20b46cbe": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_flipper_color_3_0a0d1c97": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_ghoststrats_320_5f1205c1": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "koua29_bruce_grille_theme_grille_88c4ac8e": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_mad_shark_320x1_66d39f2d": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_modern_ui_240x1_501411fd": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_modern_ui_2_240_60b40f15": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_modern_ui_2_320_0b69b67f": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_modern_ui_2_1_2_baaa2859": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_peve_320x170_873e2c2b": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_scifi_2_320x170_892bd001": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_shark_blue_320x_b26413c4": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "koua29_bruce_spiderman_theme_spider_man_f7831824": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  },
+  "brucedevices_app_store_apps_watch_dogs_320x_9702ff11": {
+    "actions": [
+      {
+        "action": "inspect_installation",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "validate_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "apply_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {
+            "allow_unverified_compatibility": {
+              "type": "boolean"
+            },
+            "confirm": {
+              "type": "boolean",
+              "enum": [
+                true
+              ]
+            },
+            "scope": {
+              "type": "string",
+              "enum": [
+                "theme-session"
+              ]
+            }
+          },
+          "required": [
+            "confirm",
+            "scope"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "action": "revert_theme",
+        "kind": "lifecycle",
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        }
+      }
+    ],
+    "ui_keys": []
+  }
+}

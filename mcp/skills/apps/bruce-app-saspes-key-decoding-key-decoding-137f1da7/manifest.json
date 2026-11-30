@@ -1,0 +1,1038 @@
+{
+  "app_id": "saspes_key_decoding_key_decoding_137f1da7",
+  "slug": "SasPes/key-decoding/Key Decoding",
+  "name": "Key Decoding",
+  "commit": "573293fca3fc12f437516605b7bda7760d0c4489",
+  "tool": {
+    "name": "bruce_app_saspes_key_decoding_key_decoding_137f1da7",
+    "description": "Key Decoding — Tools. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [
+    {
+      "action": "list_key_profiles",
+      "reason": "Private physical-key profile data and current editor state lack ownership scope and an independently verified format adapter."
+    },
+    {
+      "action": "load_key",
+      "reason": "Private physical-key profile data and current editor state lack ownership scope and an independently verified format adapter."
+    },
+    {
+      "action": "save_current_key",
+      "reason": "Private physical-key profile data and current editor state lack ownership scope and an independently verified format adapter."
+    }
+  ],
+  "requirements": {
+    "files": [
+      {
+        "slug": "SasPes/key-decoding/Key Decoding",
+        "source": "KeyDecoding.js",
+        "destination": "Key Decoding.js",
+        "install_path": "/BruceJS/Tools/Key Decoding.js",
+        "source_url": "https://raw.githubusercontent.com/SasPes/key-decoding/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js",
+        "sha256": "d83593ab5e81561f2ec33ac06fa797e0b421d994900397b7ae45cedb7e8db227",
+        "bytes": 58092
+      }
+    ],
+    "compatibility": {
+      "supported_devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101",
+        "Smoochiee Board"
+      ],
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/SasPes/key-decoding",
+      "commit": "573293fca3fc12f437516605b7bda7760d0c4489",
+      "source_url": "https://raw.githubusercontent.com/SasPes/key-decoding/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js",
+      "sha256": "d83593ab5e81561f2ec33ac06fa797e0b421d994900397b7ae45cedb7e8db227",
+      "line_count": 1326
+    }
+  },
+  "source_review": {
+    "slug": "SasPes/key-decoding/Key Decoding",
+    "app_id": "saspes_key_decoding_key_decoding_137f1da7",
+    "name": "Key Decoding",
+    "category": "Tools",
+    "tool_name": "bruce_app_saspes_key_decoding_key_decoding_137f1da7",
+    "package_name": "bruce-app-saspes-key-decoding-key-decoding-137f1da7",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Key Decoding",
+      "description": "Decode and randomly generate key bitting patterns for a bunch of lock brands",
+      "category": "Tools",
+      "version": "1.17.0",
+      "commit": "573293fca3fc12f437516605b7bda7760d0c4489",
+      "owner": "SasPes",
+      "repo": "key-decoding",
+      "path": "/",
+      "files": [
+        {
+          "source": "KeyDecoding.js",
+          "destination": "Key Decoding.js"
+        }
+      ],
+      "supported-devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101",
+        "Smoochiee Board"
+      ],
+      "slug": "SasPes/key-decoding/Key Decoding",
+      "lastUpdated": 1794603847,
+      "metadataPath": "repositories/SasPes/key-decoding/Key Decoding/metadata.json"
+    },
+    "dependencies": [
+      "dialog",
+      "display",
+      "keyboard",
+      "storage"
+    ],
+    "hardware": [
+      "Writable SD/LittleFS as selected by exact upstream paths",
+      {
+        "catalog_supported_devices": [
+          "Lilygo T-Embed",
+          "Lilygo T-Embed CC1101",
+          "Smoochiee Board"
+        ],
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "Sensitive security data; keep local, redact logs, never expose raw credential/key config.",
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "list_key_profiles",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return keys[] brands/types and verified-outline flags. This is visual/manual bitting assistance, not sensor-based physical key decoding.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 1177,
+            "url": "https://github.com/SasPes/key-decoding/blob/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js#L1177",
+            "text": "function chooseAndCreateKey() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "load_key",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "filepath": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "filepath"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Load existing /keys JSON through upstream Key.load.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 599,
+            "url": "https://github.com/SasPes/key-decoding/blob/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js#L599",
+            "text": "    this.load = function (keyData) {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "save_current_key",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Persist current manually edited key using exact source JSON format; ownership confirmation and private handling required.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 580,
+            "url": "https://github.com/SasPes/key-decoding/blob/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js#L580",
+            "text": "    this.save = function () {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "dialog.error",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 409,
+            "arity": 2,
+            "native": "native_dialogError",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 80,
+                "declaration": "JSValue native_dialogError(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1038
+        ]
+      },
+      {
+        "js_api": "dialog.info",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 406,
+            "arity": 2,
+            "native": "native_dialogInfo",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 50,
+                "declaration": "JSValue native_dialogInfo(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1055
+        ]
+      },
+      {
+        "js_api": "dialog.success",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 407,
+            "arity": 2,
+            "native": "native_dialogSuccess",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 60,
+                "declaration": "JSValue native_dialogSuccess(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          589
+        ]
+      },
+      {
+        "js_api": "display.drawLine",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 648,
+            "arity": 5,
+            "native": "native_drawLine",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 313,
+                "declaration": "JSValue native_drawLine(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 708,
+            "arity": 5,
+            "native": "native_drawLine",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 313,
+                "declaration": "JSValue native_drawLine(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          66,
+          72,
+          703,
+          718,
+          725,
+          731,
+          732,
+          808
+        ]
+      },
+      {
+        "js_api": "display.drawPixel",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 647,
+            "arity": 3,
+            "native": "native_drawPixel",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 352,
+                "declaration": "JSValue native_drawPixel(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 707,
+            "arity": 3,
+            "native": "native_drawPixel",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 352,
+                "declaration": "JSValue native_drawPixel(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          64,
+          70,
+          705,
+          720
+        ]
+      },
+      {
+        "js_api": "display.drawRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 652,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 709,
+            "arity": 5,
+            "native": "native_drawRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 130,
+                "declaration": "JSValue native_drawRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          563,
+          768,
+          864
+        ]
+      },
+      {
+        "js_api": "display.drawRoundRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 655,
+            "arity": 6,
+            "native": "native_drawRoundRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 187,
+                "declaration": "JSValue native_drawRoundRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 712,
+            "arity": 6,
+            "native": "native_drawRoundRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 187,
+                "declaration": "JSValue native_drawRoundRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          543,
+          557,
+          952,
+          972,
+          1080,
+          1130
+        ]
+      },
+      {
+        "js_api": "display.drawString",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 646,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 706,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          82,
+          83,
+          85,
+          550,
+          551,
+          553,
+          558,
+          559
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          79,
+          542,
+          607,
+          951,
+          1079,
+          1129
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          7
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          80,
+          544,
+          591,
+          953,
+          1081,
+          1131
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          81,
+          84,
+          545,
+          565,
+          571,
+          956,
+          959,
+          977
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          6
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1029,
+          1111,
+          1164,
+          1322
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1021,
+          1101,
+          1154,
+          1295
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1024,
+          1106,
+          1159,
+          1315
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1027,
+          1111,
+          1164,
+          1286
+        ]
+      },
+      {
+        "js_api": "storage.mkdir",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 457,
+            "arity": 1,
+            "native": "native_storageMkdir",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 199,
+                "declaration": "JSValue native_storageMkdir(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1037
+        ]
+      },
+      {
+        "js_api": "storage.read",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 394,
+            "arity": 1,
+            "native": "native_irRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/ir_js.cpp",
+                "line": 34,
+                "declaration": "JSValue native_irRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 425,
+            "arity": 1,
+            "native": "native_subghzRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/subghz_js.cpp",
+                "line": 70,
+                "declaration": "JSValue native_subghzRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 453,
+            "arity": 2,
+            "native": "native_storageRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 64,
+                "declaration": "JSValue native_storageRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 511,
+            "arity": 1,
+            "native": "native_uart_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_uart_read(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 525,
+            "arity": 2,
+            "native": "native_i2c_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_i2c_read(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 558,
+            "arity": 1,
+            "native": "native_rfidRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_rfidRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1231,
+          1306
+        ]
+      },
+      {
+        "js_api": "storage.readdir",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 452,
+            "arity": 2,
+            "native": "native_storageReaddir",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_storageReaddir(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          1042
+        ]
+      },
+      {
+        "js_api": "storage.write",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 445,
+            "arity": 1,
+            "native": "native_serialPrint",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/serial_js.cpp",
+                "line": 46,
+                "declaration": "JSValue native_serialPrint(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 454,
+            "arity": 4,
+            "native": "native_storageWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_storageWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 510,
+            "arity": 1,
+            "native": "native_uart_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 39,
+                "declaration": "JSValue native_uart_write(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 524,
+            "arity": 3,
+            "native": "native_i2c_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 62,
+                "declaration": "JSValue native_i2c_write(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 560,
+            "arity": 1,
+            "native": "native_rfidWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 96,
+                "declaration": "JSValue native_rfidWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          587
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/SasPes/key-decoding",
+      "commit": "573293fca3fc12f437516605b7bda7760d0c4489",
+      "source_url": "https://raw.githubusercontent.com/SasPes/key-decoding/573293fca3fc12f437516605b7bda7760d0c4489/KeyDecoding.js",
+      "sha256": "d83593ab5e81561f2ec33ac06fa797e0b421d994900397b7ae45cedb7e8db227",
+      "line_count": 1326
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "SasPes/key-decoding at 573293fca3fc12f437516605b7bda7760d0c4489",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

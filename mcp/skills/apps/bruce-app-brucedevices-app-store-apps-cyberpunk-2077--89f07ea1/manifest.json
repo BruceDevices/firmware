@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_cyberpunk_2077__89f07ea1",
+  "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+  "name": "Cyberpunk 2077",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_cyberpunk_2077__89f07ea1",
+    "description": "Cyberpunk 2077 — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "theme.json",
+        "destination": "Cyberpunk 2077.json",
+        "install_path": "/Themes/Cyberpunk 2077/Cyberpunk 2077.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/theme.json",
+        "sha256": "599b914c8ce3f2fb95daa6665151008f5d75dffd0d338c921f00749667cd0c5c",
+        "bytes": 374,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "1.png",
+        "destination": "1.png",
+        "install_path": "/Themes/Cyberpunk 2077/1.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/1.png",
+        "sha256": "f96de1e39ac6a8b319d52c67ed57bf590bce6f4d46d53600967549762dd6b530",
+        "bytes": 15394,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "10.png",
+        "destination": "10.png",
+        "install_path": "/Themes/Cyberpunk 2077/10.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/10.png",
+        "sha256": "23e67844aa673761d846932223581bb84981c4f6b6647c2b1a8caa01716ff430",
+        "bytes": 14715,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "11.png",
+        "destination": "11.png",
+        "install_path": "/Themes/Cyberpunk 2077/11.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/11.png",
+        "sha256": "97fce541ff133ccb4a0f2d5e0903e42cd219178521387e4bdcd0beb01c846bad",
+        "bytes": 15098,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "12.png",
+        "destination": "12.png",
+        "install_path": "/Themes/Cyberpunk 2077/12.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/12.png",
+        "sha256": "141be78c7adb67898fa31711a720a63494ff4a0688d61ef28e95f9ee7a027176",
+        "bytes": 15542,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "13.png",
+        "destination": "13.png",
+        "install_path": "/Themes/Cyberpunk 2077/13.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/13.png",
+        "sha256": "1c262b6d09a8744a9a254d1a49efb256eb8757098bf6d20a798d777545583d2a",
+        "bytes": 15632,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "14.png",
+        "destination": "14.png",
+        "install_path": "/Themes/Cyberpunk 2077/14.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/14.png",
+        "sha256": "bad345f566c19994898f6b4835ec2adc1db09eb9c831570e5a8924ea92e6e7c2",
+        "bytes": 16132,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "2.png",
+        "destination": "2.png",
+        "install_path": "/Themes/Cyberpunk 2077/2.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/2.png",
+        "sha256": "6b1aa7ac8f8d7cf53038ec8a23307e779ec997758680bd4fd413d37290dfe8d9",
+        "bytes": 14681,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "3.png",
+        "destination": "3.png",
+        "install_path": "/Themes/Cyberpunk 2077/3.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/3.png",
+        "sha256": "8a084f6fc208bbcdef7a71e60af07ebf513cfc57bda594fe3fcecba8c894f71f",
+        "bytes": 14730,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "4.png",
+        "destination": "4.png",
+        "install_path": "/Themes/Cyberpunk 2077/4.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/4.png",
+        "sha256": "68cc7754828105643e2ff61b93c67e126094a35045405ece4989dadaada27e68",
+        "bytes": 14663,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "5.png",
+        "destination": "5.png",
+        "install_path": "/Themes/Cyberpunk 2077/5.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/5.png",
+        "sha256": "3e049d5c2dd917743e8074eb42b966e08170a227fcc5bf14a0515ecd1d34e0c6",
+        "bytes": 14090,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "6.png",
+        "destination": "6.png",
+        "install_path": "/Themes/Cyberpunk 2077/6.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/6.png",
+        "sha256": "2873888658c2148a1c8c1cc80d3db545936f94d2450c96b957960836360ec4dc",
+        "bytes": 14285,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "7.png",
+        "destination": "7.png",
+        "install_path": "/Themes/Cyberpunk 2077/7.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/7.png",
+        "sha256": "949ee7ffb8774af4f0ff28769f218f55b0f65d3defe88681d6b382bd8e1d5615",
+        "bytes": 14516,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "8.png",
+        "destination": "8.png",
+        "install_path": "/Themes/Cyberpunk 2077/8.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/8.png",
+        "sha256": "11cd7e2724e751fb4339a5a991c9cbb39c96bea2741df0634a1c780d6ffaa245",
+        "bytes": 14838,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+        "source": "9.png",
+        "destination": "9.png",
+        "install_path": "/Themes/Cyberpunk 2077/9.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/9.png",
+        "sha256": "35ccd3eaa3465ba6efccda8b44db10f5b00b305f12070acdff032979bcdd4543",
+        "bytes": 15048,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_cyberpunk_2077__89f07ea1",
+    "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+    "name": "Cyberpunk 2077",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Cyberpunk 2077",
+      "description": "A vibrant neon cyberpunk theme for Bruce inspired by Cyberpunk 2077, featuring bright colors and futuristic UI elements that bring the dystopian aesthetic to your device. By eni9ma",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Cyberpunk 2077 320x170/",
+      "files": [
+        {
+          "source": "theme.json",
+          "destination": "Cyberpunk 2077.json"
+        },
+        "1.png",
+        "10.png",
+        "11.png",
+        "12.png",
+        "13.png",
+        "14.png",
+        "2.png",
+        "3.png",
+        "4.png",
+        "5.png",
+        "6.png",
+        "7.png",
+        "8.png",
+        "9.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "theme.json",
+        "destination": "Cyberpunk 2077.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/theme.json",
+        "install_path": "/Themes/Cyberpunk 2077/Cyberpunk 2077.json"
+      },
+      {
+        "source": "1.png",
+        "destination": "1.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/1.png",
+        "install_path": "/Themes/Cyberpunk 2077/1.png"
+      },
+      {
+        "source": "10.png",
+        "destination": "10.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/10.png",
+        "install_path": "/Themes/Cyberpunk 2077/10.png"
+      },
+      {
+        "source": "11.png",
+        "destination": "11.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/11.png",
+        "install_path": "/Themes/Cyberpunk 2077/11.png"
+      },
+      {
+        "source": "12.png",
+        "destination": "12.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/12.png",
+        "install_path": "/Themes/Cyberpunk 2077/12.png"
+      },
+      {
+        "source": "13.png",
+        "destination": "13.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/13.png",
+        "install_path": "/Themes/Cyberpunk 2077/13.png"
+      },
+      {
+        "source": "14.png",
+        "destination": "14.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/14.png",
+        "install_path": "/Themes/Cyberpunk 2077/14.png"
+      },
+      {
+        "source": "2.png",
+        "destination": "2.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/2.png",
+        "install_path": "/Themes/Cyberpunk 2077/2.png"
+      },
+      {
+        "source": "3.png",
+        "destination": "3.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/3.png",
+        "install_path": "/Themes/Cyberpunk 2077/3.png"
+      },
+      {
+        "source": "4.png",
+        "destination": "4.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/4.png",
+        "install_path": "/Themes/Cyberpunk 2077/4.png"
+      },
+      {
+        "source": "5.png",
+        "destination": "5.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/5.png",
+        "install_path": "/Themes/Cyberpunk 2077/5.png"
+      },
+      {
+        "source": "6.png",
+        "destination": "6.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/6.png",
+        "install_path": "/Themes/Cyberpunk 2077/6.png"
+      },
+      {
+        "source": "7.png",
+        "destination": "7.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/7.png",
+        "install_path": "/Themes/Cyberpunk 2077/7.png"
+      },
+      {
+        "source": "8.png",
+        "destination": "8.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/8.png",
+        "install_path": "/Themes/Cyberpunk 2077/8.png"
+      },
+      {
+        "source": "9.png",
+        "destination": "9.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/9.png",
+        "install_path": "/Themes/Cyberpunk 2077/9.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_cyberpunk_2077__89f07ea1",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-cyberpunk-2077--89f07ea1",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Cyberpunk 2077 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Cyberpunk%202077%20320x170/theme.json",
+          "sha256": "599b914c8ce3f2fb95daa6665151008f5d75dffd0d338c921f00749667cd0c5c",
+          "data": {
+            "priColor": "96fe",
+            "secColor": "f9ff",
+            "bgColor": "0000",
+            "border": 0,
+            "label": 0,
+            "wifi": "1.png",
+            "ble": "2.png",
+            "rf": "3.png",
+            "rfid": "4.png",
+            "ir": "5.png",
+            "fm": "6.png",
+            "files": "7.png",
+            "gps": "8.png",
+            "nrf": "9.png",
+            "interpreter": "10.png",
+            "others": "11.png",
+            "clock": "12.png",
+            "connect": "13.png",
+            "config": "14.png"
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "1.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/1.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "2.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/2.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "3.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/3.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "4.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/4.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "5.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/5.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "6.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/6.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "7.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/7.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "8.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/8.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "9.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/9.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "10.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/10.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "11.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/11.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "12.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/12.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "13.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/13.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "14.png",
+        "resolved_path": "/Themes/Cyberpunk 2077/14.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

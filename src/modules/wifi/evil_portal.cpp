@@ -8,6 +8,7 @@
 #include "core/wifi/wifi_common.h"
 #include "esp_wifi.h"
 #include "wifi_atks.h"
+#include "mcp.h" // MCP event channel (credential capture notifications)
 
 static DNSServer &sharedEvilPortalDnsServer() {
     static DNSServer server;
@@ -839,6 +840,7 @@ void EvilPortal::saveToCSV(const String &csvLine, bool isAPname) {
     file.println(csvLine);
     file.close();
     log_i("data saved");
+    Mcp::event(isAPname ? "ap-name-captured" : "credential-captured", csvLine);
 }
 
 void EvilPortal::apName_from_keyboard() {

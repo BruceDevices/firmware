@@ -1,0 +1,339 @@
+{
+  "app_id": "valkrycxx_bruce_flappybird_flappy_bird_6442621c",
+  "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+  "name": "Flappy Bird",
+  "commit": "97a826ea98be2d108c71fbb1d296458a386033ad",
+  "tool": {
+    "name": "bruce_app_valkrycxx_bruce_flappybird_flappy_bird_6442621c",
+    "description": "Flappy Bird — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "prev",
+                    "next",
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+        "source": "flappybird.js",
+        "destination": "Flappy Bird.js",
+        "install_path": "/BruceJS/Games/Flappy Bird.js",
+        "source_url": "https://raw.githubusercontent.com/Valkrycxx/bruce-flappybird/97a826ea98be2d108c71fbb1d296458a386033ad/flappybird.js",
+        "sha256": "ed99e3b65654311fc58674682aefaa3ccb99d7449e3e8b8a6bcb4d793c4b629c",
+        "bytes": 12448
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "select/prev/next and supported keyboard inputs flap/start/retry; escape sets exitGame. Several optional keyboard/button API fallbacks are probed, not guaranteed available.",
+    "ui_keys": [
+      "select",
+      "prev",
+      "next",
+      "esc"
+    ],
+    "provenance": {
+      "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+      "name": "Flappy Bird",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/Valkrycxx/bruce-flappybird/97a826ea98be2d108c71fbb1d296458a386033ad/flappybird.js",
+      "bytes": 12448,
+      "sha256": "ed99e3b65654311fc58674682aefaa3ccb99d7449e3e8b8a6bcb4d793c4b629c"
+    }
+  },
+  "source_review": {
+    "app_id": "valkrycxx_bruce_flappybird_flappy_bird_6442621c",
+    "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+    "name": "Flappy Bird",
+    "category": "Games",
+    "version": "1.0.7",
+    "commit": "97a826ea98be2d108c71fbb1d296458a386033ad",
+    "catalog_metadata": {
+      "name": "Flappy Bird",
+      "description": "Classic Flappy Bird arcade game for Bruce devices with score tracking and sound effects",
+      "category": "Games",
+      "version": "1.0.7",
+      "commit": "97a826ea98be2d108c71fbb1d296458a386033ad",
+      "owner": "Valkrycxx",
+      "repo": "bruce-flappybird",
+      "path": "/",
+      "files": [
+        {
+          "source": "flappybird.js",
+          "destination": "Flappy Bird.js"
+        }
+      ],
+      "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+      "lastUpdated": 1788216738,
+      "metadataPath": "repositories/Valkrycxx/bruce-flappybird/Flappy Bird/metadata.json"
+    },
+    "files": [
+      {
+        "source": "flappybird.js",
+        "destination": "Flappy Bird.js",
+        "source_url": "https://raw.githubusercontent.com/Valkrycxx/bruce-flappybird/97a826ea98be2d108c71fbb1d296458a386033ad//flappybird.js",
+        "install_path": "/BruceJS/Games/Flappy Bird.js"
+      }
+    ],
+    "tool_name": "bruce_app_valkrycxx_bruce_flappybird_flappy_bird_6442621c",
+    "skill_name": "bruce-app-valkrycxx-bruce-flappybird-flappy-bird-6442621c",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "Valkrycxx/bruce-flappybird/Flappy Bird",
+      "name": "Flappy Bird",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/Valkrycxx/bruce-flappybird/97a826ea98be2d108c71fbb1d296458a386033ad/flappybird.js",
+      "bytes": 12448,
+      "sha256": "ed99e3b65654311fc58674682aefaa3ccb99d7449e3e8b8a6bcb4d793c4b629c"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "select/prev/next and supported keyboard inputs flap/start/retry; escape sets exitGame. Several optional keyboard/button API fallbacks are probed, not guaranteed available.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 193,
+        "text": "    if (keyboard.getEscPress && keyboard.getEscPress()) {"
+      },
+      {
+        "line": 197,
+        "text": "    if (keyboard.getSelPress && keyboard.getSelPress()) {"
+      },
+      {
+        "line": 200,
+        "text": "    if (keyboard.getPrevPress && keyboard.getPrevPress()) {"
+      },
+      {
+        "line": 203,
+        "text": "    if (keyboard.getNextPress && keyboard.getNextPress()) {"
+      },
+      {
+        "line": 206,
+        "text": "    if (keyboard.getKeysPressed) {"
+      },
+      {
+        "line": 207,
+        "text": "      keys = keyboard.getKeysPressed();"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "select",
+            "prev",
+            "next",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

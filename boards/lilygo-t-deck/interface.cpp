@@ -70,7 +70,9 @@ static DeviceTouch touchCfg() {
 #endif
     // rotation:          0         1        2         3
     bool swapXY[4] = {false, true, false, true};
-    bool mirrorX[4] = {false, !isPlus, true, isPlus};
+    // Landscape X follows the display; do not mirror it on the standard T-Deck.
+    // Keep the existing Y mapping (including the Plus-specific portrait mapping).
+    bool mirrorX[4] = {false, false, true, true};
     bool mirrorY[4] = {!isPlus, true, isPlus, false};
     for (int i = 0; i < 4; i++) {
         cfg.SwapXY[i] = swapXY[i];

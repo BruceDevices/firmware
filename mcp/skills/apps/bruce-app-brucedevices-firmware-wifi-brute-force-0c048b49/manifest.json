@@ -1,0 +1,664 @@
+{
+  "app_id": "brucedevices_firmware_wifi_brute_force_0c048b49",
+  "slug": "BruceDevices/firmware/WiFi Brute Force",
+  "name": "WiFi Brute Force",
+  "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_wifi_brute_force_0c048b49",
+    "description": "WiFi Brute Force — WiFi. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [
+    {
+      "action": "scan_access_points",
+      "reason": "Owned-lab authorization, dictionary lifecycle, bounded attempts and secret-redacted native connection path unavailable; no radio activity."
+    },
+    {
+      "action": "load_dictionary",
+      "reason": "Owned-lab authorization, dictionary lifecycle, bounded attempts and secret-redacted native connection path unavailable; no radio activity."
+    },
+    {
+      "action": "run_dictionary_test",
+      "reason": "Owned-lab authorization, dictionary lifecycle, bounded attempts and secret-redacted native connection path unavailable; no radio activity."
+    }
+  ],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/WiFi Brute Force",
+        "source": "wifi_brute.js",
+        "destination": "WiFi Brute Force.js",
+        "install_path": "/BruceJS/WiFi/WiFi Brute Force.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js",
+        "sha256": "15f0259ad2f8b65d4569ea06a81eec783b8d56777857c60505117afcfd990536",
+        "bytes": 3529
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js",
+      "sha256": "15f0259ad2f8b65d4569ea06a81eec783b8d56777857c60505117afcfd990536",
+      "line_count": 115
+    }
+  },
+  "source_review": {
+    "slug": "BruceDevices/firmware/WiFi Brute Force",
+    "app_id": "brucedevices_firmware_wifi_brute_force_0c048b49",
+    "name": "WiFi Brute Force",
+    "category": "WiFi",
+    "tool_name": "bruce_app_brucedevices_firmware_wifi_brute_force_0c048b49",
+    "package_name": "bruce-app-brucedevices-firmware-wifi-brute-force-0c048b49",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "WiFi Brute Force",
+      "description": "Brute force WiFi network password with dictionary attack",
+      "category": "WiFi",
+      "version": "1.0.3",
+      "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "wifi_brute.js",
+          "destination": "WiFi Brute Force.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/WiFi Brute Force",
+      "lastUpdated": 1772244078,
+      "metadataPath": "repositories/BruceDevices/firmware/WiFi Brute Force/metadata.json"
+    },
+    "dependencies": [
+      "dialog",
+      "display",
+      "keyboard",
+      "serial",
+      "storage",
+      "wifi"
+    ],
+    "hardware": [
+      "Writable SD/LittleFS as selected by exact upstream paths",
+      "Supported WiFi radio/network; do not provision credentials through skill text",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "Explicit owner authorization and applicable radio rules required; no live transmission/credential test in this audit.",
+      "Integration must enforce bounded attempts/runtime, cancellation, frequency validation and redact secrets; upstream loops are not safe unattended RPCs.",
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [],
+    "actions": [
+      {
+        "action": "scan_access_points",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Return source-supported scan fields/filter WPA2_PSK or WEP.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 59,
+            "url": "https://github.com/BruceDevices/firmware/blob/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js#L59",
+            "text": "    var networks = wifiScan();"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "load_dictionary",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Read bounded local file; split newline, trim CR/whitespace; never return password contents.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 79,
+            "url": "https://github.com/BruceDevices/firmware/blob/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js#L79",
+            "text": "    var passwords_to_try = storage.read(passwords_file);  // MEMO: 4kb file limit -> use native open+read?"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "run_dictionary_test",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "ssid": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ssid"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Authorized owned lab AP only; use previously loaded dictionary and existing 3s connect timeout; source logs plaintext passwords so redact serial/UI first. Disconnect after test.",
+        "output": "Redacted status and attempt count; never secret values.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 23,
+            "url": "https://github.com/BruceDevices/firmware/blob/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js#L23",
+            "text": "function wifiDictAttack(ssid, pwds) {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "dialog.choice",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 410,
+            "arity": 1,
+            "native": "native_dialogChoice",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 114,
+                "declaration": "JSValue native_dialogChoice(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "dialog.error",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 409,
+            "arity": 2,
+            "native": "native_dialogError",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 80,
+                "declaration": "JSValue native_dialogError(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "dialog.info",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 406,
+            "arity": 2,
+            "native": "native_dialogInfo",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 50,
+                "declaration": "JSValue native_dialogInfo(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "dialog.pickFile",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 412,
+            "arity": 2,
+            "native": "native_dialogPickFile",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 90,
+                "declaration": "JSValue native_dialogPickFile(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          77
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          37
+        ]
+      },
+      {
+        "js_api": "keyboard.setLongPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 363,
+            "arity": 1,
+            "native": "native_setLongPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 113,
+                "declaration": "JSValue native_setLongPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          103,
+          105
+        ]
+      },
+      {
+        "js_api": "serial.println",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 380,
+            "arity": 1,
+            "native": "native_badusbPrintln",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/badusb_js.cpp",
+                "line": 60,
+                "declaration": "JSValue native_badusbPrintln(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 442,
+            "arity": 1,
+            "native": "native_serialPrintln",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/serial_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_serialPrintln(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 641,
+            "arity": 1,
+            "native": "native_println",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 533,
+                "declaration": "JSValue native_println(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 723,
+            "arity": 1,
+            "native": "native_println",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 533,
+                "declaration": "JSValue native_println(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "storage.read",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 394,
+            "arity": 1,
+            "native": "native_irRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/ir_js.cpp",
+                "line": 34,
+                "declaration": "JSValue native_irRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 425,
+            "arity": 1,
+            "native": "native_subghzRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/subghz_js.cpp",
+                "line": 70,
+                "declaration": "JSValue native_subghzRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 453,
+            "arity": 2,
+            "native": "native_storageRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 64,
+                "declaration": "JSValue native_storageRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 511,
+            "arity": 1,
+            "native": "native_uart_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_uart_read(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 525,
+            "arity": 2,
+            "native": "native_i2c_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_i2c_read(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 558,
+            "arity": 1,
+            "native": "native_rfidRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_rfidRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          79
+        ]
+      },
+      {
+        "js_api": "wifi.connect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 536,
+            "arity": 3,
+            "native": "native_wifiConnect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 36,
+                "declaration": "JSValue native_wifiConnect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "wifi.disconnect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 538,
+            "arity": 0,
+            "native": "native_wifiDisconnect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 95,
+                "declaration": "JSValue native_wifiDisconnect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      },
+      {
+        "js_api": "wifi.scan",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 523,
+            "arity": 0,
+            "native": "native_i2c_scan",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_i2c_scan(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 537,
+            "arity": 0,
+            "native": "native_wifiScan",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 76,
+                "declaration": "JSValue native_wifiScan(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 591,
+            "arity": 1,
+            "native": "native_bleScan",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/ble_js.cpp",
+                "line": 5,
+                "declaration": "JSValue native_bleScan(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/18fe3c2c994c6a276447b2aee84e310c837ccbc4/sd_files/interpreter/wifi_brute.js",
+      "sha256": "15f0259ad2f8b65d4569ea06a81eec783b8d56777857c60505117afcfd990536",
+      "line_count": 115
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "BruceDevices/firmware at 18fe3c2c994c6a276447b2aee84e310c837ccbc4",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

@@ -1,0 +1,339 @@
+{
+  "app_id": "brucedevices_firmware_snake_cardputer_a31a56b2",
+  "slug": "BruceDevices/firmware/Snake Cardputer",
+  "name": "Snake",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_snake_cardputer_a31a56b2",
+    "description": "Snake — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Snake Cardputer",
+        "source": "Snake_Cardputer.js",
+        "destination": "Snake.js",
+        "install_path": "/BruceJS/Games/Snake.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Cardputer.js",
+        "sha256": "440d8b425e77679f83819e5866ecb543664adaa42ba488d68c7ff2546f52db5c",
+        "bytes": 4770
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "Cardputer.*",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "; up, . down, , left, / right via first getKeysPressed entry; reversal rejected; escape exits.",
+    "ui_keys": [
+      "esc"
+    ],
+    "board_constraints": [
+      "cardputer*",
+      "m5stackcardputer*"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Snake Cardputer",
+      "name": "Snake",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Cardputer.js",
+      "bytes": 4770,
+      "sha256": "440d8b425e77679f83819e5866ecb543664adaa42ba488d68c7ff2546f52db5c"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_snake_cardputer_a31a56b2",
+    "slug": "BruceDevices/firmware/Snake Cardputer",
+    "name": "Snake",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Snake",
+      "description": "Snake game",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "supported-devices": "Cardputer.*",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "Snake_Cardputer.js",
+          "destination": "Snake.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Snake Cardputer",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Snake Cardputer/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Snake_Cardputer.js",
+        "destination": "Snake.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Cardputer.js",
+        "install_path": "/BruceJS/Games/Snake.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_snake_cardputer_a31a56b2",
+    "skill_name": "bruce-app-brucedevices-firmware-snake-cardputer-a31a56b2",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": "Cardputer.*",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Snake Cardputer",
+      "name": "Snake",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/Snake_Cardputer.js",
+      "bytes": 4770,
+      "sha256": "440d8b425e77679f83819e5866ecb543664adaa42ba488d68c7ff2546f52db5c"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "; up, . down, , left, / right via first getKeysPressed entry; reversal rejected; escape exits.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 98,
+        "text": "        switch (keyboard.getKeysPressed()[0]) {"
+      },
+      {
+        "line": 99,
+        "text": "            case \";\":"
+      },
+      {
+        "line": 105,
+        "text": "            case \".\":"
+      },
+      {
+        "line": 111,
+        "text": "            case \",\":"
+      },
+      {
+        "line": 117,
+        "text": "            case \"/\":"
+      },
+      {
+        "line": 180,
+        "text": "    if (keyboard.getEscPress()) {"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            ";",
+            ".",
+            ",",
+            "/",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

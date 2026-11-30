@@ -1,0 +1,713 @@
+{
+  "app_id": "koua29_bruce_fallout_theme_fallout_pip_boy_89e9c020",
+  "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+  "name": "Fallout Pip-Boy",
+  "commit": "8218ecd2e0020b15ba1d14a2a8f0c1bb37543615",
+  "tool": {
+    "name": "bruce_app_koua29_bruce_fallout_theme_fallout_pip_boy_89e9c020",
+    "description": "Fallout Pip-Boy — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Theme_Fallout_PipBoy.json",
+        "destination": "Fallout Pip-Boy.json",
+        "install_path": "/Themes/Fallout Pip-Boy/Fallout Pip-Boy.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Theme_Fallout_PipBoy.json",
+        "sha256": "a21ca832789d3b124782aae087e7fd128f38e014652966e91541ebdb53b274f6",
+        "bytes": 508,
+        "json_valid": true
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Wifi.png",
+        "sha256": "f3cecc017f17ad85fc80879164d5fa366364649dde0979769c1dc1addaef8725",
+        "bytes": 69398,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Ble.png",
+        "sha256": "e2ecdfba380716c91fa1cafb78c4262444b669f4190218af1dee115f6a1e9d3d",
+        "bytes": 68785,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Rf.png",
+        "sha256": "cf7d987daaf38758853535cc35e0e83343ce94e09db571b3e5a51f9cc34dd1bb",
+        "bytes": 69284,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Nrf24.png",
+        "sha256": "647a2821ce788c04aa0629d361b2b39f9a1466a7b8b7bbfa0780311c0687e86c",
+        "bytes": 69839,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Lora.png",
+        "sha256": "03f4efb030127cef77f693fd6b27154a51ba53383dcd63b9f4fc8f5fc5930295",
+        "bytes": 69780,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Fm.png",
+        "sha256": "8f5479a9c6fe2ced90e60fb70d8265deedf47229b5699420727e310588172ec6",
+        "bytes": 69743,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Ir.png",
+        "sha256": "8b48227bc40c8ca9c04730568bc2b606b41020a4bc3915200397b4fd457390fe",
+        "bytes": 69978,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Eth.png",
+        "sha256": "269e0e82329063703e1ab6c6215cee6547811a578a6d5f691a9019cea6220748",
+        "bytes": 68871,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Gps.png",
+        "sha256": "a9f93c545cc6d24833ef44e6539b300aacf885f1a98e336a7bdcf050fd98c35c",
+        "bytes": 69699,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Rfid.png",
+        "sha256": "a2b67bee77f6f3b2e09489c5a46b59977e767c85820d4ef1de37f82ccb0d16cb",
+        "bytes": 69573,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Files.png",
+        "destination": "Files.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Files.png",
+        "sha256": "81c85b92e7b970990aff5ef596e9aa805657139780f3a937c254d355a71c8cc1",
+        "bytes": 68456,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Js.png",
+        "destination": "Js.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Js.png",
+        "sha256": "dd469307289bdd6cfe4415d8c9a22bba1e298f40ff9fee38602dd76d72a42c2f",
+        "bytes": 70622,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Clock.png",
+        "sha256": "2879421f7dba6483ed05c516fe5bd4c048e13c12cf3a234c96bd74dd163de3ec",
+        "bytes": 71315,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Others.png",
+        "destination": "Others.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Others.png",
+        "sha256": "37140d237bd221efec5f2fa109089fb688c615b47e7f76db521f4583eab41288",
+        "bytes": 69390,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Config.png",
+        "destination": "Config.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Config.png",
+        "sha256": "5d9ba68ef5b80f3dc8a3222558fb039f9505a03f6b5de4d61163080bf26268e9",
+        "bytes": 70712,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Connect.png",
+        "sha256": "9159f6c4b63cad4f064207410c1bd85eb2ad4bb598aed341ed1d84cfff8a5495",
+        "bytes": 68927,
+        "width": 320,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "koua29_bruce_fallout_theme_fallout_pip_boy_89e9c020",
+    "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+    "name": "Fallout Pip-Boy",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "8218ecd2e0020b15ba1d14a2a8f0c1bb37543615",
+    "catalog_metadata": {
+      "name": "Fallout Pip-Boy",
+      "description": "Fallout Pip-Boy terminal theme — rusty green CRT bezel with a scrolling menu.",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "8218ecd2e0020b15ba1d14a2a8f0c1bb37543615",
+      "owner": "koua29",
+      "repo": "bruce-fallout-theme",
+      "supported-screen-size": "320x170",
+      "path": "/Fallout_PipBoy/140px/",
+      "files": [
+        {
+          "source": "Theme_Fallout_PipBoy.json",
+          "destination": "Fallout Pip-Boy.json"
+        },
+        "Wifi.png",
+        "Ble.png",
+        "Rf.png",
+        "Nrf24.png",
+        "Lora.png",
+        "Fm.png",
+        "Ir.png",
+        "Eth.png",
+        "Gps.png",
+        "Rfid.png",
+        "Files.png",
+        "Js.png",
+        "Clock.png",
+        "Others.png",
+        "Config.png",
+        "Connect.png"
+      ],
+      "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+      "lastUpdated": 1787777603,
+      "metadataPath": "repositories/koua29/bruce-fallout-theme/Fallout Pip-Boy/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme_Fallout_PipBoy.json",
+        "destination": "Fallout Pip-Boy.json",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Theme_Fallout_PipBoy.json",
+        "install_path": "/Themes/Fallout Pip-Boy/Fallout Pip-Boy.json"
+      },
+      {
+        "source": "Wifi.png",
+        "destination": "Wifi.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Wifi.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Wifi.png"
+      },
+      {
+        "source": "Ble.png",
+        "destination": "Ble.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Ble.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Ble.png"
+      },
+      {
+        "source": "Rf.png",
+        "destination": "Rf.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Rf.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Rf.png"
+      },
+      {
+        "source": "Nrf24.png",
+        "destination": "Nrf24.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Nrf24.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Nrf24.png"
+      },
+      {
+        "source": "Lora.png",
+        "destination": "Lora.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Lora.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Lora.png"
+      },
+      {
+        "source": "Fm.png",
+        "destination": "Fm.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Fm.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Fm.png"
+      },
+      {
+        "source": "Ir.png",
+        "destination": "Ir.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Ir.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Ir.png"
+      },
+      {
+        "source": "Eth.png",
+        "destination": "Eth.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Eth.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Eth.png"
+      },
+      {
+        "source": "Gps.png",
+        "destination": "Gps.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Gps.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Gps.png"
+      },
+      {
+        "source": "Rfid.png",
+        "destination": "Rfid.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Rfid.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Rfid.png"
+      },
+      {
+        "source": "Files.png",
+        "destination": "Files.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Files.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Files.png"
+      },
+      {
+        "source": "Js.png",
+        "destination": "Js.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Js.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Js.png"
+      },
+      {
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Clock.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Clock.png"
+      },
+      {
+        "source": "Others.png",
+        "destination": "Others.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Others.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Others.png"
+      },
+      {
+        "source": "Config.png",
+        "destination": "Config.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Config.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Config.png"
+      },
+      {
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "source_url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Connect.png",
+        "install_path": "/Themes/Fallout Pip-Boy/Connect.png"
+      }
+    ],
+    "tool_name": "bruce_app_koua29_bruce_fallout_theme_fallout_pip_boy_89e9c020",
+    "skill_name": "bruce-app-koua29-bruce-fallout-theme-fallout-pip-boy-89e9c020",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "koua29/bruce-fallout-theme/Fallout Pip-Boy",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/koua29/bruce-fallout-theme/8218ecd2e0020b15ba1d14a2a8f0c1bb37543615/Fallout_PipBoy/140px/Theme_Fallout_PipBoy.json",
+          "sha256": "a21ca832789d3b124782aae087e7fd128f38e014652966e91541ebdb53b274f6",
+          "data": {
+            "wifi": "Wifi.png",
+            "ble": "Ble.png",
+            "rf": "Rf.png",
+            "nrf": "Nrf24.png",
+            "lora": "Lora.png",
+            "fm": "Fm.png",
+            "ir": "Ir.png",
+            "ethernet": "Eth.png",
+            "gps": "Gps.png",
+            "rfid": "Rfid.png",
+            "files": "Files.png",
+            "interpreter": "Js.png",
+            "clock": "Clock.png",
+            "others": "Others.png",
+            "config": "Config.png",
+            "connect": "Connect.png",
+            "priColor": "97f0",
+            "secColor": "5deb",
+            "bgColor": "0881",
+            "border": 0,
+            "label": 0,
+            "name": "Fallout_PipBoy",
+            "author": "koua29"
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "Wifi.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "Ble.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "Rf.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "Nrf24.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Nrf24.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "lora",
+        "value": "Lora.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Lora.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "Fm.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "Ir.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ethernet",
+        "value": "Eth.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Eth.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "Gps.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "Rfid.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "Files.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "Js.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Js.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "Clock.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "Others.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "Config.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Config.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "Connect.png",
+        "resolved_path": "/Themes/Fallout Pip-Boy/Connect.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

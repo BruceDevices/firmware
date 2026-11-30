@@ -1,0 +1,349 @@
+{
+  "app_id": "brucedevices_firmware_dtmf_tones_76701d4b",
+  "slug": "BruceDevices/firmware/DTMF Tones",
+  "name": "DTMF Tones",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_dtmf_tones_76701d4b",
+    "description": "DTMF Tones — Audio. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "play_digits"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "digits": {
+                  "type": "string",
+                  "maxLength": 8,
+                  "pattern": "^[0-9A-D*#]*$"
+                }
+              },
+              "required": [
+                "digits"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/DTMF Tones",
+        "source": "dtmf.js",
+        "destination": "DTMF Tones.js",
+        "install_path": "/BruceJS/Audio/DTMF Tones.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/dtmf.js",
+        "sha256": "a26b7c9bec15d779f5e1f2a4fb6e54e321f22a437f0bb9bb9ff8bfdbc9b924e4",
+        "bytes": 1308
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/dtmf.js",
+      "sha256": "a26b7c9bec15d779f5e1f2a4fb6e54e321f22a437f0bb9bb9ff8bfdbc9b924e4",
+      "line_count": 42
+    }
+  },
+  "source_review": {
+    "slug": "BruceDevices/firmware/DTMF Tones",
+    "app_id": "brucedevices_firmware_dtmf_tones_76701d4b",
+    "name": "DTMF Tones",
+    "category": "Audio",
+    "tool_name": "bruce_app_brucedevices_firmware_dtmf_tones_76701d4b",
+    "package_name": "bruce-app-brucedevices-firmware-dtmf-tones-76701d4b",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "DTMF Tones",
+      "description": "Generate DTMF tones",
+      "category": "Audio",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "dtmf.js",
+          "destination": "DTMF Tones.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/DTMF Tones",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/DTMF Tones/metadata.json"
+    },
+    "dependencies": [
+      "audio",
+      "display",
+      "keyboard"
+    ],
+    "hardware": [
+      "Speaker or configured buzzer; soundEnabled true; audio firmware build",
+      {
+        "catalog_supported_devices": "unspecified, not universal compatibility",
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [
+      "Two sequential frequencies are not true dual-tone simultaneous DTMF."
+    ],
+    "actions": [
+      {
+        "action": "play_digits",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "digits": {
+              "type": "string",
+              "maxLength": 99,
+              "pattern": "^[0-9A-D*#]*$"
+            }
+          },
+          "required": [
+            "digits"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "For each digit play LOW then HIGH, 500ms each. This source is sequential tones, not simultaneous standards-compliant DTMF.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 5,
+            "url": "https://github.com/BruceDevices/firmware/blob/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/dtmf.js#L5",
+            "text": "var keyboardPrompt = keyboardApi.keyboard;"
+          },
+          {
+            "line": 31,
+            "url": "https://github.com/BruceDevices/firmware/blob/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/dtmf.js#L31",
+            "text": "var s = keyboardPrompt(\"0\", 99, \"Enter number\");"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "audio.tone",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 347,
+            "arity": 3,
+            "native": "native_tone",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/audio_js.cpp",
+                "line": 18,
+                "declaration": "JSValue native_tone(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          40,
+          41
+        ]
+      },
+      {
+        "js_api": "display.print",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 379,
+            "arity": 1,
+            "native": "native_badusbPrint",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/badusb_js.cpp",
+                "line": 49,
+                "declaration": "JSValue native_badusbPrint(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 441,
+            "arity": 1,
+            "native": "native_serialPrint",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/serial_js.cpp",
+                "line": 46,
+                "declaration": "JSValue native_serialPrint(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 640,
+            "arity": 1,
+            "native": "native_print",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 528,
+                "declaration": "JSValue native_print(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 722,
+            "arity": 1,
+            "native": "native_print",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 528,
+                "declaration": "JSValue native_print(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          35
+        ]
+      },
+      {
+        "js_api": "keyboard.keyboard",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 354,
+            "arity": 4,
+            "native": "native_keyboard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_keyboard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": []
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/BruceDevices/firmware",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/dtmf.js",
+      "sha256": "a26b7c9bec15d779f5e1f2a4fb6e54e321f22a437f0bb9bb9ff8bfdbc9b924e4",
+      "line_count": 42
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "BruceDevices/firmware at c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "app_id": "brucedevices_firmware_arcade_games_e91cb5cc",
+  "slug": "BruceDevices/firmware/Arcade Games",
+  "name": "Arcade Games",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_arcade_games_e91cb5cc",
+    "description": "Arcade Games — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "prev",
+                    "next",
+                    "select"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Arcade Games",
+        "source": "M5stickcplus2_arcade-games.js",
+        "destination": "Arcade Games.js",
+        "install_path": "/BruceJS/Games/Arcade Games.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_arcade-games.js",
+        "sha256": "d4f365e1dd23cd916dee1515e9cf5e1a0463ece1425c32bda6e2365ae2decd18",
+        "bytes": 92310
+      }
+    ],
+    "compatibility": {
+      "supported_devices": "M5Stick.*",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "prev/next navigate main menu; select enters Breakout, Snake, Space Shooter, Slots, Flappy Bird or Blackjack. Per-state select press counters and pause menus are implemented; inspect state before sending keys. Exit main-menu item opens confirmation.",
+    "ui_keys": [
+      "prev",
+      "next",
+      "select"
+    ],
+    "board_constraints": [
+      "m5stick*"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Arcade Games",
+      "name": "Arcade Games",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_arcade-games.js",
+      "bytes": 92310,
+      "sha256": "d4f365e1dd23cd916dee1515e9cf5e1a0463ece1425c32bda6e2365ae2decd18"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_arcade_games_e91cb5cc",
+    "slug": "BruceDevices/firmware/Arcade Games",
+    "name": "Arcade Games",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Arcade Games",
+      "description": "Collection of arcade games",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "supported-devices": "M5Stick.*",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "M5stickcplus2_arcade-games.js",
+          "destination": "Arcade Games.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Arcade Games",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Arcade Games/metadata.json"
+    },
+    "files": [
+      {
+        "source": "M5stickcplus2_arcade-games.js",
+        "destination": "Arcade Games.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_arcade-games.js",
+        "install_path": "/BruceJS/Games/Arcade Games.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_arcade_games_e91cb5cc",
+    "skill_name": "bruce-app-brucedevices-firmware-arcade-games-e91cb5cc",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": "M5Stick.*",
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Arcade Games",
+      "name": "Arcade Games",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/M5stickcplus2_arcade-games.js",
+      "bytes": 92310,
+      "sha256": "d4f365e1dd23cd916dee1515e9cf5e1a0463ece1425c32bda6e2365ae2decd18"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "prev/next navigate main menu; select enters Breakout, Snake, Space Shooter, Slots, Flappy Bird or Blackjack. Per-state select press counters and pause menus are implemented; inspect state before sending keys. Exit main-menu item opens confirmation.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 11,
+        "text": "var getPrevPress = keyboardApi.getPrevPress;"
+      },
+      {
+        "line": 12,
+        "text": "var getSelPress = keyboardApi.getSelPress;"
+      },
+      {
+        "line": 13,
+        "text": "var getNextPress = keyboardApi.getNextPress;"
+      },
+      {
+        "line": 415,
+        "text": "    if (getPrevPress()) paddle.x -= paddle.speed;"
+      },
+      {
+        "line": 416,
+        "text": "    else if (getNextPress()) paddle.x += paddle.speed;"
+      },
+      {
+        "line": 1913,
+        "text": "    var currentSelState = getSelPress();"
+      },
+      {
+        "line": 1914,
+        "text": "    var prevPressed = getPrevPress();"
+      },
+      {
+        "line": 1915,
+        "text": "    var nextPressed = getNextPress();"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "prev",
+            "next",
+            "select"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

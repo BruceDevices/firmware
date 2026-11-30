@@ -1,0 +1,337 @@
+{
+  "app_id": "arthur2012_dot_flappybird_cyd_bruce_flappy__2a071e5a",
+  "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+  "name": "Flappy Bird Lite",
+  "commit": "42c625a3771ffd1bb4b597d24dc444a05eadbf77",
+  "tool": {
+    "name": "bruce_app_arthur2012_dot_flappybird_cyd_bruce_flappy__2a071e5a",
+    "description": "Flappy Bird Lite — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "next",
+                    "prev",
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+        "source": "FlappyBird-Lite.js",
+        "destination": "Flappy Bird Lite.js",
+        "install_path": "/BruceJS/Games/Flappy Bird Lite.js",
+        "source_url": "https://raw.githubusercontent.com/arthur2012-dot/FlappyBird-CYD-Bruce/42c625a3771ffd1bb4b597d24dc444a05eadbf77/FlappyBird-Lite.js",
+        "sha256": "094d19eccc50ab0c37d3a6ed914c6d713659ada2f63bff495e1a06533da59145",
+        "bytes": 1981
+      }
+    ],
+    "compatibility": {
+      "supported_devices": [
+        "CYD-2432S028",
+        "CYD-2USB"
+      ],
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "getAnyPress/select/next/prev is tapped(): starts and flaps. After death, select OR escape breaks the loop; not a retry API.",
+    "ui_keys": [
+      "select",
+      "next",
+      "prev",
+      "esc"
+    ],
+    "board_constraints": [
+      "cyd2432s028",
+      "cyd2usb"
+    ],
+    "provenance": {
+      "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+      "name": "Flappy Bird Lite",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/arthur2012-dot/FlappyBird-CYD-Bruce/42c625a3771ffd1bb4b597d24dc444a05eadbf77/FlappyBird-Lite.js",
+      "bytes": 1981,
+      "sha256": "094d19eccc50ab0c37d3a6ed914c6d713659ada2f63bff495e1a06533da59145"
+    }
+  },
+  "source_review": {
+    "app_id": "arthur2012_dot_flappybird_cyd_bruce_flappy__2a071e5a",
+    "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+    "name": "Flappy Bird Lite",
+    "category": "Games",
+    "version": "1.0.0",
+    "commit": "42c625a3771ffd1bb4b597d24dc444a05eadbf77",
+    "catalog_metadata": {
+      "name": "Flappy Bird Lite",
+      "description": "Lightweight Flappy Bird-style arcade game for CYD devices running Bruce Firmware.",
+      "category": "Games",
+      "version": "1.0.0",
+      "commit": "42c625a3771ffd1bb4b597d24dc444a05eadbf77",
+      "owner": "arthur2012-dot",
+      "repo": "FlappyBird-CYD-Bruce",
+      "path": "/",
+      "files": [
+        {
+          "source": "FlappyBird-Lite.js",
+          "destination": "Flappy Bird Lite.js"
+        }
+      ],
+      "supported-devices": [
+        "CYD-2432S028",
+        "CYD-2USB"
+      ],
+      "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+      "lastUpdated": 1794856971,
+      "metadataPath": "repositories/arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite/metadata.json"
+    },
+    "files": [
+      {
+        "source": "FlappyBird-Lite.js",
+        "destination": "Flappy Bird Lite.js",
+        "source_url": "https://raw.githubusercontent.com/arthur2012-dot/FlappyBird-CYD-Bruce/42c625a3771ffd1bb4b597d24dc444a05eadbf77//FlappyBird-Lite.js",
+        "install_path": "/BruceJS/Games/Flappy Bird Lite.js"
+      }
+    ],
+    "tool_name": "bruce_app_arthur2012_dot_flappybird_cyd_bruce_flappy__2a071e5a",
+    "skill_name": "bruce-app-arthur2012-dot-flappybird-cyd-bruce-flappy--2a071e5a",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": [
+        "CYD-2432S028",
+        "CYD-2USB"
+      ],
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "arthur2012-dot/FlappyBird-CYD-Bruce/Flappy Bird Lite",
+      "name": "Flappy Bird Lite",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/arthur2012-dot/FlappyBird-CYD-Bruce/42c625a3771ffd1bb4b597d24dc444a05eadbf77/FlappyBird-Lite.js",
+      "bytes": 1981,
+      "sha256": "094d19eccc50ab0c37d3a6ed914c6d713659ada2f63bff495e1a06533da59145"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "getAnyPress/select/next/prev is tapped(): starts and flaps. After death, select OR escape breaks the loop; not a retry API.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 11,
+        "text": "function tapped(){try{return kb.getAnyPress()||kb.getSelPress()||kb.getNextPress()||kb.getPrevPress()}catch(e){return false}}"
+      },
+      {
+        "line": 27,
+        "text": "  if(!alive&&(kb.getSelPress()||kb.getEscPress()))break;"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "select",
+            "next",
+            "prev",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

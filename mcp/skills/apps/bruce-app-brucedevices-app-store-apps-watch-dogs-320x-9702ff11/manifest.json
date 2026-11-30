@@ -1,0 +1,678 @@
+{
+  "app_id": "brucedevices_app_store_apps_watch_dogs_320x_9702ff11",
+  "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+  "name": "Watch Dogs",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_watch_dogs_320x_9702ff11",
+    "description": "Watch Dogs — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "WD.json",
+        "destination": "Watch Dogs.json",
+        "install_path": "/Themes/Watch Dogs/Watch Dogs.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/WD.json",
+        "sha256": "e41937ce6e9b88040af7b72e9cf989160e3327a55f1a96d6419694356277345e",
+        "bytes": 407,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "install_path": "/Themes/Watch Dogs/BLE.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/BLE.png",
+        "sha256": "3c725d960effd09d8b417db5ec9ca63538a0257dac26871a0bec2787e264e7c4",
+        "bytes": 24863,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "install_path": "/Themes/Watch Dogs/boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/boot.gif",
+        "sha256": "8a2c2ec73d433d46703a07d006ed138bb8b22285cbc2d697f08eda1ce47f713e",
+        "bytes": 988052,
+        "width": 320,
+        "height": 170,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "CFG.png",
+        "destination": "CFG.png",
+        "install_path": "/Themes/Watch Dogs/CFG.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CFG.png",
+        "sha256": "820170cc9b5200bc211b13a4d45d7afe09d30206c4f5c47ee4944a68f20ef2d0",
+        "bytes": 26863,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "CLOCK.png",
+        "destination": "CLOCK.png",
+        "install_path": "/Themes/Watch Dogs/CLOCK.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CLOCK.png",
+        "sha256": "ac1ef5711fea13850fd2350ef3375f84f94146fe00e876fb58c6d2fca2b98b37",
+        "bytes": 21501,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "CONNECT.png",
+        "destination": "CONNECT.png",
+        "install_path": "/Themes/Watch Dogs/CONNECT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CONNECT.png",
+        "sha256": "8b1da5e60cc6dd36706632971f8121745111baa4c333bc2eaabf30674ce1237f",
+        "bytes": 23671,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "FILES.png",
+        "destination": "FILES.png",
+        "install_path": "/Themes/Watch Dogs/FILES.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/FILES.png",
+        "sha256": "391c914c941a61bd0491083baf7ef198623eb9305ea2f91d9123cea8f27e6efb",
+        "bytes": 23427,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "FM.png",
+        "destination": "FM.png",
+        "install_path": "/Themes/Watch Dogs/FM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/FM.png",
+        "sha256": "5d090208abdfb572c9fd03ba3b7e4dc159e8496cd23ee1ae8e4c91765e7680b3",
+        "bytes": 21715,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "install_path": "/Themes/Watch Dogs/GPS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/GPS.png",
+        "sha256": "4b3f428d34d5304ca04d6e99047712f922992a7161e8016c55f9def16a2ccdf5",
+        "bytes": 22191,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "INT.png",
+        "destination": "INT.png",
+        "install_path": "/Themes/Watch Dogs/INT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/INT.png",
+        "sha256": "30d8368b685a8f19d26fe87922902b6308ecd4bafd45aede6c87887fdcb96ff7",
+        "bytes": 24136,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "IR.png",
+        "destination": "IR.png",
+        "install_path": "/Themes/Watch Dogs/IR.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/IR.png",
+        "sha256": "2e2b222f1f64d16ac315df01efe7e8805f106579c5c7e649aecc758762ef0639",
+        "bytes": 21079,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "NRF.png",
+        "destination": "NRF.png",
+        "install_path": "/Themes/Watch Dogs/NRF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/NRF.png",
+        "sha256": "dd880033fd5f9ecf8bb6ce32c85b1cee66926aa612919794f4e0c380e4ea2e58",
+        "bytes": 21711,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "OTHERS.png",
+        "destination": "OTHERS.png",
+        "install_path": "/Themes/Watch Dogs/OTHERS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/OTHERS.png",
+        "sha256": "80745f8542db38da0d6ba2435503a3f4225fe98bd9ea0469a26a0e4416c61d12",
+        "bytes": 22945,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "RF.png",
+        "destination": "RF.png",
+        "install_path": "/Themes/Watch Dogs/RF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/RF.png",
+        "sha256": "1e8ec392317597aaca78c8d67d4ce2c1b650412f1b1c4279927dfd761283781e",
+        "bytes": 22082,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "install_path": "/Themes/Watch Dogs/RFID.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/RFID.png",
+        "sha256": "6da7c84e39d60676a8bd90fb85e05852415eb1a1c947000d79a9e38496721ad9",
+        "bytes": 20838,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+        "source": "WIFI.png",
+        "destination": "WIFI.png",
+        "install_path": "/Themes/Watch Dogs/WIFI.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/WIFI.png",
+        "sha256": "767a914bb5589cb7f2160fb60d5438419d6f699033cc589acdba5f8b14927315",
+        "bytes": 25195,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_watch_dogs_320x_9702ff11",
+    "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+    "name": "Watch Dogs",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Watch Dogs",
+      "description": "A theme for Bruce based on the Watch Dogs video game series, featuring futuristic design elements and hacker aesthetics. By NEKKO",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Watch Dogs 320x170/",
+      "files": [
+        {
+          "source": "WD.json",
+          "destination": "Watch Dogs.json"
+        },
+        "BLE.png",
+        "boot.gif",
+        "CFG.png",
+        "CLOCK.png",
+        "CONNECT.png",
+        "FILES.png",
+        "FM.png",
+        "GPS.png",
+        "INT.png",
+        "IR.png",
+        "NRF.png",
+        "OTHERS.png",
+        "RF.png",
+        "RFID.png",
+        "WIFI.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+      "lastUpdated": 1770861456,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Watch Dogs 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "WD.json",
+        "destination": "Watch Dogs.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/WD.json",
+        "install_path": "/Themes/Watch Dogs/Watch Dogs.json"
+      },
+      {
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/BLE.png",
+        "install_path": "/Themes/Watch Dogs/BLE.png"
+      },
+      {
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/boot.gif",
+        "install_path": "/Themes/Watch Dogs/boot.gif"
+      },
+      {
+        "source": "CFG.png",
+        "destination": "CFG.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CFG.png",
+        "install_path": "/Themes/Watch Dogs/CFG.png"
+      },
+      {
+        "source": "CLOCK.png",
+        "destination": "CLOCK.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CLOCK.png",
+        "install_path": "/Themes/Watch Dogs/CLOCK.png"
+      },
+      {
+        "source": "CONNECT.png",
+        "destination": "CONNECT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/CONNECT.png",
+        "install_path": "/Themes/Watch Dogs/CONNECT.png"
+      },
+      {
+        "source": "FILES.png",
+        "destination": "FILES.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/FILES.png",
+        "install_path": "/Themes/Watch Dogs/FILES.png"
+      },
+      {
+        "source": "FM.png",
+        "destination": "FM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/FM.png",
+        "install_path": "/Themes/Watch Dogs/FM.png"
+      },
+      {
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/GPS.png",
+        "install_path": "/Themes/Watch Dogs/GPS.png"
+      },
+      {
+        "source": "INT.png",
+        "destination": "INT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/INT.png",
+        "install_path": "/Themes/Watch Dogs/INT.png"
+      },
+      {
+        "source": "IR.png",
+        "destination": "IR.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/IR.png",
+        "install_path": "/Themes/Watch Dogs/IR.png"
+      },
+      {
+        "source": "NRF.png",
+        "destination": "NRF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/NRF.png",
+        "install_path": "/Themes/Watch Dogs/NRF.png"
+      },
+      {
+        "source": "OTHERS.png",
+        "destination": "OTHERS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/OTHERS.png",
+        "install_path": "/Themes/Watch Dogs/OTHERS.png"
+      },
+      {
+        "source": "RF.png",
+        "destination": "RF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/RF.png",
+        "install_path": "/Themes/Watch Dogs/RF.png"
+      },
+      {
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/RFID.png",
+        "install_path": "/Themes/Watch Dogs/RFID.png"
+      },
+      {
+        "source": "WIFI.png",
+        "destination": "WIFI.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/WIFI.png",
+        "install_path": "/Themes/Watch Dogs/WIFI.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_watch_dogs_320x_9702ff11",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-watch-dogs-320x-9702ff11",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Watch Dogs 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Watch%20Dogs%20320x170/WD.json",
+          "sha256": "e41937ce6e9b88040af7b72e9cf989160e3327a55f1a96d6419694356277345e",
+          "data": {
+            "wifi": "WIFI.png",
+            "ble": "BLE.png",
+            "rf": "RF.png",
+            "rfid": "RFID.png",
+            "ir": "IR.png",
+            "fm": "FM.png",
+            "files": "FILES.png",
+            "gps": "GPS.png",
+            "nrf": "NRF.png",
+            "interpreter": "INT.png",
+            "others": "OTHERS.png",
+            "clock": "CLOCK.png",
+            "connect": "CONNECT.png",
+            "config": "CFG.png",
+            "priColor": "ffff",
+            "secColor": "8c71",
+            "bgColor": "0000",
+            "border": 1,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "WIFI.png",
+        "resolved_path": "/Themes/Watch Dogs/WIFI.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "BLE.png",
+        "resolved_path": "/Themes/Watch Dogs/BLE.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "RF.png",
+        "resolved_path": "/Themes/Watch Dogs/RF.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "RFID.png",
+        "resolved_path": "/Themes/Watch Dogs/RFID.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "IR.png",
+        "resolved_path": "/Themes/Watch Dogs/IR.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "FM.png",
+        "resolved_path": "/Themes/Watch Dogs/FM.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "FILES.png",
+        "resolved_path": "/Themes/Watch Dogs/FILES.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "GPS.png",
+        "resolved_path": "/Themes/Watch Dogs/GPS.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "NRF.png",
+        "resolved_path": "/Themes/Watch Dogs/NRF.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "INT.png",
+        "resolved_path": "/Themes/Watch Dogs/INT.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "OTHERS.png",
+        "resolved_path": "/Themes/Watch Dogs/OTHERS.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "CLOCK.png",
+        "resolved_path": "/Themes/Watch Dogs/CLOCK.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "CONNECT.png",
+        "resolved_path": "/Themes/Watch Dogs/CONNECT.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "CFG.png",
+        "resolved_path": "/Themes/Watch Dogs/CFG.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

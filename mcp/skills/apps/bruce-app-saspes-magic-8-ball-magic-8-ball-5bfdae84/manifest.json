@@ -1,0 +1,347 @@
+{
+  "app_id": "saspes_magic_8_ball_magic_8_ball_5bfdae84",
+  "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+  "name": "Magic 8 Ball",
+  "commit": "c7d239d9323710a8d86ec9047dd56b95cde4018a",
+  "tool": {
+    "name": "bruce_app_saspes_magic_8_ball_magic_8_ball_5bfdae84",
+    "description": "Magic 8 Ball — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "select",
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+        "source": "Magic8ball.js",
+        "destination": "Magic 8 Ball.js",
+        "install_path": "/BruceJS/Games/Magic 8 Ball.js",
+        "source_url": "https://raw.githubusercontent.com/SasPes/magic-8-ball/c7d239d9323710a8d86ec9047dd56b95cde4018a/Magic8ball.js",
+        "sha256": "443d518ff809650a5e6b82496803388a5e6b06e865c92ac2db0b0b626cddb359",
+        "bytes": 11399
+      }
+    ],
+    "compatibility": {
+      "supported_devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101",
+        "Smoochiee Board"
+      ],
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "select asks/displays random answer; inner wait for select continues interaction; escape exits. No text-question input or machine-readable answer contract.",
+    "ui_keys": [
+      "select",
+      "esc"
+    ],
+    "board_constraints": [
+      "tembed",
+      "tembedcc1101",
+      "smoochieeboard"
+    ],
+    "provenance": {
+      "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+      "name": "Magic 8 Ball",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/SasPes/magic-8-ball/c7d239d9323710a8d86ec9047dd56b95cde4018a/Magic8ball.js",
+      "bytes": 11399,
+      "sha256": "443d518ff809650a5e6b82496803388a5e6b06e865c92ac2db0b0b626cddb359"
+    }
+  },
+  "source_review": {
+    "app_id": "saspes_magic_8_ball_magic_8_ball_5bfdae84",
+    "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+    "name": "Magic 8 Ball",
+    "category": "Games",
+    "version": "1.14.0",
+    "commit": "c7d239d9323710a8d86ec9047dd56b95cde4018a",
+    "catalog_metadata": {
+      "name": "Magic 8 Ball",
+      "description": "Ask a question, watch it Thinking..., receive a classic Magic 8 Ball answer",
+      "category": "Games",
+      "version": "1.14.0",
+      "commit": "c7d239d9323710a8d86ec9047dd56b95cde4018a",
+      "owner": "SasPes",
+      "repo": "magic-8-ball",
+      "path": "/",
+      "files": [
+        {
+          "source": "Magic8ball.js",
+          "destination": "Magic 8 Ball.js"
+        }
+      ],
+      "supported-devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101",
+        "Smoochiee Board"
+      ],
+      "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+      "lastUpdated": 1770152020,
+      "metadataPath": "repositories/SasPes/magic-8-ball/Magic 8 Ball/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Magic8ball.js",
+        "destination": "Magic 8 Ball.js",
+        "source_url": "https://raw.githubusercontent.com/SasPes/magic-8-ball/c7d239d9323710a8d86ec9047dd56b95cde4018a//Magic8ball.js",
+        "install_path": "/BruceJS/Games/Magic 8 Ball.js"
+      }
+    ],
+    "tool_name": "bruce_app_saspes_magic_8_ball_magic_8_ball_5bfdae84",
+    "skill_name": "bruce-app-saspes-magic-8-ball-magic-8-ball-5bfdae84",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101",
+        "Smoochiee Board"
+      ],
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "SasPes/magic-8-ball/Magic 8 Ball",
+      "name": "Magic 8 Ball",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/SasPes/magic-8-ball/c7d239d9323710a8d86ec9047dd56b95cde4018a/Magic8ball.js",
+      "bytes": 11399,
+      "sha256": "443d518ff809650a5e6b82496803388a5e6b06e865c92ac2db0b0b626cddb359"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "select asks/displays random answer; inner wait for select continues interaction; escape exits. No text-question input or machine-readable answer contract.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 145,
+        "text": "    if (keyboard.getSelPress()) {"
+      },
+      {
+        "line": 150,
+        "text": "        while (!keyboard.getSelPress()) {"
+      },
+      {
+        "line": 151,
+        "text": "            if (keyboard.getEscPress()) break;"
+      },
+      {
+        "line": 154,
+        "text": "        if (keyboard.getEscPress()) break;"
+      },
+      {
+        "line": 157,
+        "text": "    if (keyboard.getEscPress()) break;"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "select",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

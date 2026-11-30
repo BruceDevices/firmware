@@ -1,0 +1,367 @@
+{
+  "app_id": "brucedevices_firmware_highway_racer_e5959467",
+  "slug": "BruceDevices/firmware/Highway Racer",
+  "name": "Highway Racer",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_highway_racer_e5959467",
+    "description": "Highway Racer — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "prev",
+                    "next",
+                    "select",
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Highway Racer",
+        "source": "highway_racer.js",
+        "destination": "Highway Racer.js",
+        "install_path": "/BruceJS/Games/Highway Racer.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/highway_racer.js",
+        "sha256": "2a8808876ed818189aeddf74f24e591ac0dc805a0cc414983db3669b9a4c1228",
+        "bytes": 8172
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "prev/next choose difficulty or move left/right one lane; select starts and is state-dependent during play/game-over; escape exits main loop.",
+    "ui_keys": [
+      "prev",
+      "next",
+      "select",
+      "esc"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Highway Racer",
+      "name": "Highway Racer",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/highway_racer.js",
+      "bytes": 8172,
+      "sha256": "b0b95d9f1583c50eaf002f04dc8a036e0b9527a554d6a09b2bc6dba66e82b41b"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_highway_racer_e5959467",
+    "slug": "BruceDevices/firmware/Highway Racer",
+    "name": "Highway Racer",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Highway Racer",
+      "description": "Car racing game",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "highway_racer.js",
+          "destination": "Highway Racer.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Highway Racer",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Highway Racer/metadata.json"
+    },
+    "files": [
+      {
+        "source": "highway_racer.js",
+        "destination": "Highway Racer.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/highway_racer.js",
+        "install_path": "/BruceJS/Games/Highway Racer.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_highway_racer_e5959467",
+    "skill_name": "bruce-app-brucedevices-firmware-highway-racer-e5959467",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Highway Racer",
+      "name": "Highway Racer",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/highway_racer.js",
+      "bytes": 8172,
+      "sha256": "b0b95d9f1583c50eaf002f04dc8a036e0b9527a554d6a09b2bc6dba66e82b41b"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "prev/next choose difficulty or move left/right one lane; select starts and is state-dependent during play/game-over; escape exits main loop.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 14,
+        "text": "var getPrevPress = keyboard.getPrevPress;"
+      },
+      {
+        "line": 15,
+        "text": "var getNextPress = keyboard.getNextPress;"
+      },
+      {
+        "line": 16,
+        "text": "var getSelPress = keyboard.getSelPress;"
+      },
+      {
+        "line": 17,
+        "text": "var getEscPress = keyboard.getEscPress;"
+      },
+      {
+        "line": 18,
+        "text": "var getAnyPress = keyboard.getAnyPress;"
+      },
+      {
+        "line": 82,
+        "text": "        if (getNextPress()) {"
+      },
+      {
+        "line": 86,
+        "text": "        if (getPrevPress()) {"
+      },
+      {
+        "line": 90,
+        "text": "        if (getSelPress()) {"
+      },
+      {
+        "line": 103,
+        "text": "    if (getNextPress() && playerLane < 3) {"
+      },
+      {
+        "line": 107,
+        "text": "    if (getPrevPress() && playerLane > 0) {"
+      },
+      {
+        "line": 121,
+        "text": "    if (getSelPress()) {"
+      },
+      {
+        "line": 293,
+        "text": "    if (getSelPress()) {"
+      },
+      {
+        "line": 311,
+        "text": "    if (getEscPress()) {"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "prev",
+            "next",
+            "select",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

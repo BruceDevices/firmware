@@ -1,0 +1,1383 @@
+{
+  "app_id": "hdmi1online_bruce_musicstreaming_musicstrea_37249c49",
+  "slug": "HDMI1online/bruce-musicstreaming/Musicstreaming",
+  "name": "Musicstreaming",
+  "commit": "2bbefc05f86104792a00d7c9cb79640f7138544f",
+  "tool": {
+    "name": "bruce_app_hdmi1online_bruce_musicstreaming_musicstrea_37249c49",
+    "description": "Musicstreaming — Audio. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "list_downloads"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "play_saved"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "maxLength": 256
+                }
+              },
+              "required": [
+                "file"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "clear_cache"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "/Musicstreaming/cache"
+                  ]
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                }
+              },
+              "required": [
+                "scope",
+                "confirm"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [
+    {
+      "action": "search",
+      "reason": "Separate server/cache dependency and persisted settings need an authorized bounded integration; no guessed server calls or cache deletion."
+    },
+    {
+      "action": "download_track",
+      "reason": "Separate server/cache dependency and persisted settings need an authorized bounded integration; no guessed server calls or cache deletion."
+    }
+  ],
+  "requirements": {
+    "files": [
+      {
+        "slug": "HDMI1online/bruce-musicstreaming/Musicstreaming",
+        "source": "music.js",
+        "destination": "music.js",
+        "install_path": "/BruceJS/Audio/music.js",
+        "source_url": "https://raw.githubusercontent.com/HDMI1online/bruce-musicstreaming/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js",
+        "sha256": "0435051d09e01f4b65b796f27e9b3b1c4ebcced8c406a9c4fd4b26e678b3f08b",
+        "bytes": 38104
+      }
+    ],
+    "compatibility": {
+      "supported_devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101"
+      ],
+      "screen_size": null
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {
+      "repository": "https://github.com/HDMI1online/bruce-musicstreaming",
+      "commit": "2bbefc05f86104792a00d7c9cb79640f7138544f",
+      "source_url": "https://raw.githubusercontent.com/HDMI1online/bruce-musicstreaming/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js",
+      "sha256": "0435051d09e01f4b65b796f27e9b3b1c4ebcced8c406a9c4fd4b26e678b3f08b",
+      "line_count": 807
+    }
+  },
+  "source_review": {
+    "slug": "HDMI1online/bruce-musicstreaming/Musicstreaming",
+    "app_id": "hdmi1online_bruce_musicstreaming_musicstrea_37249c49",
+    "name": "Musicstreaming",
+    "category": "Audio",
+    "tool_name": "bruce_app_hdmi1online_bruce_musicstreaming_musicstrea_37249c49",
+    "package_name": "bruce-app-hdmi1online-bruce-musicstreaming-musicstrea-37249c49",
+    "status": "proposed-development-unimplemented",
+    "catalog_metadata": {
+      "name": "Musicstreaming",
+      "description": "Audio-only SoundCloud + YouTube player: search with filters, EQ, queue, seeking with the encoder, offline downloads. Needs a server (self-hostable one included).",
+      "category": "Audio",
+      "version": "1.0.0",
+      "commit": "2bbefc05f86104792a00d7c9cb79640f7138544f",
+      "owner": "HDMI1online",
+      "repo": "bruce-musicstreaming",
+      "path": "/",
+      "files": [
+        "music.js"
+      ],
+      "supported-devices": [
+        "Lilygo T-Embed",
+        "Lilygo T-Embed CC1101"
+      ],
+      "slug": "HDMI1online/bruce-musicstreaming/Musicstreaming",
+      "lastUpdated": 1792429991,
+      "metadataPath": "repositories/HDMI1online/bruce-musicstreaming/Musicstreaming/metadata.json"
+    },
+    "dependencies": [
+      "audio",
+      "dialog",
+      "display",
+      "keyboard",
+      "storage",
+      "wifi"
+    ],
+    "hardware": [
+      "Speaker or configured buzzer; soundEnabled true; audio firmware build",
+      "Writable SD/LittleFS as selected by exact upstream paths",
+      "Supported WiFi radio/network; do not provision credentials through skill text",
+      {
+        "catalog_supported_devices": [
+          "Lilygo T-Embed",
+          "Lilygo T-Embed CC1101"
+        ],
+        "required_bruce_version": "unspecified",
+        "supported_screen_size": "unspecified"
+      }
+    ],
+    "risk": [
+      "All writes/deletes require explicit scope and read-back verification; never claim hardware verification from source inspection."
+    ],
+    "ui_only_controls": [
+      "Navigation, splash/about, display layout, physical-key cancellation are local UI, not generic remote feature actions."
+    ],
+    "gaps": [
+      "Requires separate streaming/transcoding server and SD cache. Public server is plain HTTP; availability and privacy not verified.",
+      "No true streaming/pause primitive: downloads pieces then blocking playFile; chooser PICK seam is test-only."
+    ],
+    "actions": [
+      {
+        "action": "search",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "page": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "query",
+            "page"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Use existing cfg source and filters, get(searchPath(query,page)); server dependency mandatory.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 612,
+            "url": "https://github.com/HDMI1online/bruce-musicstreaming/blob/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js#L612",
+            "text": "function searchPath(q, page) {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "download_track",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "track": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "uploader": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "url"
+              ],
+              "additionalProperties": true
+            }
+          },
+          "required": [
+            "track"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Use existing server track/download pipeline; verify space and resulting file.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 503,
+            "url": "https://github.com/HDMI1online/bruce-musicstreaming/blob/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js#L503",
+            "text": "function downloadTrack(t) {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "list_downloads",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Read existing saved track metadata.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 533,
+            "url": "https://github.com/HDMI1online/bruce-musicstreaming/blob/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js#L533",
+            "text": "function savedTracks() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "play_saved",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "file"
+          ],
+          "additionalProperties": false
+        },
+        "semantics": "Only a listed downloaded file; audio.playFile is blocking. No fabricated remote pause API.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 545,
+            "url": "https://github.com/HDMI1online/bruce-musicstreaming/blob/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js#L545",
+            "text": "function playSaved(it) {                // a downloaded file plays as one piece (a key press stops it for good)"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      },
+      {
+        "action": "clear_cache",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "semantics": "Delete only existing upstream cache entries, explicit confirmation.",
+        "output": "Feature result; distinguish hardware completion from request acceptance.",
+        "status": "proposed-development-unimplemented",
+        "source_anchors": [
+          {
+            "line": 528,
+            "url": "https://github.com/HDMI1online/bruce-musicstreaming/blob/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js#L528",
+            "text": "function clearCache() {"
+          }
+        ],
+        "integration": "Extract/reuse upstream feature routine and serialize result; it is not an exported RPC and cannot be called remotely until adapter exists. Never substitute app launch."
+      }
+    ],
+    "firmware_api_mappings": [
+      {
+        "js_api": "audio.playFile",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 346,
+            "arity": 1,
+            "native": "native_playAudioFile",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/audio_js.cpp",
+                "line": 6,
+                "declaration": "JSValue native_playAudioFile(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          9,
+          456,
+          547,
+          771
+        ]
+      },
+      {
+        "js_api": "dialog.choice",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 410,
+            "arity": 1,
+            "native": "native_dialogChoice",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 114,
+                "declaration": "JSValue native_dialogChoice(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          105
+        ]
+      },
+      {
+        "js_api": "dialog.error",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 409,
+            "arity": 2,
+            "native": "native_dialogError",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 80,
+                "declaration": "JSValue native_dialogError(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          99,
+          782
+        ]
+      },
+      {
+        "js_api": "dialog.info",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 406,
+            "arity": 2,
+            "native": "native_dialogInfo",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 50,
+                "declaration": "JSValue native_dialogInfo(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          100,
+          510,
+          553,
+          563,
+          587,
+          622,
+          635,
+          642
+        ]
+      },
+      {
+        "js_api": "dialog.success",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 407,
+            "arity": 2,
+            "native": "native_dialogSuccess",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 60,
+                "declaration": "JSValue native_dialogSuccess(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          524,
+          711
+        ]
+      },
+      {
+        "js_api": "dialog.viewText",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 414,
+            "arity": 2,
+            "native": "native_dialogViewText",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/dialog_js.cpp",
+                "line": 192,
+                "declaration": "JSValue native_dialogViewText(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          722,
+          757,
+          773
+        ]
+      },
+      {
+        "js_api": "display.color",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 637,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 725,
+            "arity": 4,
+            "native": "native_color",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_color(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          43,
+          44
+        ]
+      },
+      {
+        "js_api": "display.drawFillRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 653,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 710,
+            "arity": 5,
+            "native": "native_drawFillRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 145,
+                "declaration": "JSValue native_drawFillRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          121,
+          133,
+          181,
+          183,
+          188
+        ]
+      },
+      {
+        "js_api": "display.drawFillRoundRect",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 656,
+            "arity": 6,
+            "native": "native_drawFillRoundRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 203,
+                "declaration": "JSValue native_drawFillRoundRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 713,
+            "arity": 6,
+            "native": "native_drawFillRoundRect",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 203,
+                "declaration": "JSValue native_drawFillRoundRect(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          126
+        ]
+      },
+      {
+        "js_api": "display.drawString",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 646,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 706,
+            "arity": 3,
+            "native": "native_drawString",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 500,
+                "declaration": "JSValue native_drawString(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          123,
+          129,
+          136,
+          190,
+          197,
+          199,
+          200,
+          208
+        ]
+      },
+      {
+        "js_api": "display.fill",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 638,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 724,
+            "arity": 1,
+            "native": "native_fillScreen",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 538,
+                "declaration": "JSValue native_fillScreen(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          120,
+          187
+        ]
+      },
+      {
+        "js_api": "display.height",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 670,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 720,
+            "arity": 0,
+            "native": "native_height",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 555,
+                "declaration": "JSValue native_height(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          110
+        ]
+      },
+      {
+        "js_api": "display.setTextColor",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 642,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 702,
+            "arity": 1,
+            "native": "native_setTextColor",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 63,
+                "declaration": "JSValue native_setTextColor(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          122,
+          128,
+          135,
+          189,
+          196,
+          198,
+          207,
+          209
+        ]
+      },
+      {
+        "js_api": "display.setTextSize",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 643,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 703,
+            "arity": 1,
+            "native": "native_setTextSize",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_setTextSize(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          122,
+          127,
+          135,
+          189,
+          196,
+          198,
+          207,
+          209
+        ]
+      },
+      {
+        "js_api": "display.width",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 669,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 719,
+            "arity": 0,
+            "native": "native_width",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/display_js.cpp",
+                "line": 548,
+                "declaration": "JSValue native_width(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          110,
+          188,
+          201,
+          205
+        ]
+      },
+      {
+        "js_api": "keyboard.getEscPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 360,
+            "arity": 1,
+            "native": "native_getEscPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 101,
+                "declaration": "JSValue native_getEscPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          103,
+          115,
+          142,
+          414,
+          421
+        ]
+      },
+      {
+        "js_api": "keyboard.getNextPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 361,
+            "arity": 1,
+            "native": "native_getNextPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 105,
+                "declaration": "JSValue native_getNextPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          115,
+          139,
+          414,
+          418
+        ]
+      },
+      {
+        "js_api": "keyboard.getPrevPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 358,
+            "arity": 1,
+            "native": "native_getPrevPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_getPrevPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          115,
+          140,
+          414,
+          419
+        ]
+      },
+      {
+        "js_api": "keyboard.getSelPress",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 359,
+            "arity": 1,
+            "native": "native_getSelPress",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 97,
+                "declaration": "JSValue native_getSelPress(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          115,
+          141,
+          414,
+          420
+        ]
+      },
+      {
+        "js_api": "keyboard.keyboard",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 354,
+            "arity": 4,
+            "native": "native_keyboard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/keyboard_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_keyboard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          662,
+          663,
+          710,
+          779
+        ]
+      },
+      {
+        "js_api": "storage.mkdir",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 457,
+            "arity": 1,
+            "native": "native_storageMkdir",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 199,
+                "declaration": "JSValue native_storageMkdir(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          160,
+          172,
+          251,
+          265,
+          441,
+          442,
+          508,
+          747
+        ]
+      },
+      {
+        "js_api": "storage.read",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 394,
+            "arity": 1,
+            "native": "native_irRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/ir_js.cpp",
+                "line": 34,
+                "declaration": "JSValue native_irRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 425,
+            "arity": 1,
+            "native": "native_subghzRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/subghz_js.cpp",
+                "line": 70,
+                "declaration": "JSValue native_subghzRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 453,
+            "arity": 2,
+            "native": "native_storageRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 64,
+                "declaration": "JSValue native_storageRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 511,
+            "arity": 1,
+            "native": "native_uart_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 81,
+                "declaration": "JSValue native_uart_read(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 525,
+            "arity": 2,
+            "native": "native_i2c_read",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 93,
+                "declaration": "JSValue native_i2c_read(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 558,
+            "arity": 1,
+            "native": "native_rfidRead",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 51,
+                "declaration": "JSValue native_rfidRead(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          85
+        ]
+      },
+      {
+        "js_api": "storage.readdir",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 452,
+            "arity": 2,
+            "native": "native_storageReaddir",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 9,
+                "declaration": "JSValue native_storageReaddir(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          84
+        ]
+      },
+      {
+        "js_api": "storage.remove",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 456,
+            "arity": 1,
+            "native": "native_storageRemove",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 183,
+                "declaration": "JSValue native_storageRemove(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          83
+        ]
+      },
+      {
+        "js_api": "storage.spaceSDCard",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 460,
+            "arity": 0,
+            "native": "native_storageSpaceSDCard",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 244,
+                "declaration": "JSValue native_storageSpaceSDCard(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          505,
+          744
+        ]
+      },
+      {
+        "js_api": "storage.write",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 445,
+            "arity": 1,
+            "native": "native_serialPrint",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/serial_js.cpp",
+                "line": 46,
+                "declaration": "JSValue native_serialPrint(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 454,
+            "arity": 4,
+            "native": "native_storageWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/storage_js.cpp",
+                "line": 92,
+                "declaration": "JSValue native_storageWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 510,
+            "arity": 1,
+            "native": "native_uart_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/uart_js.cpp",
+                "line": 39,
+                "declaration": "JSValue native_uart_write(JSContext *ctx, JSValue *, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 524,
+            "arity": 3,
+            "native": "native_i2c_write",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/i2c_js.cpp",
+                "line": 62,
+                "declaration": "JSValue native_i2c_write(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          },
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 560,
+            "arity": 1,
+            "native": "native_rfidWrite",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/rfid_js.cpp",
+                "line": 96,
+                "declaration": "JSValue native_rfidWrite(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          86,
+          96
+        ]
+      },
+      {
+        "js_api": "wifi.connectDialog",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 535,
+            "arity": 0,
+            "native": "native_wifiConnectDialog",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 31,
+                "declaration": "JSValue native_wifiConnectDialog(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          295
+        ]
+      },
+      {
+        "js_api": "wifi.connected",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 534,
+            "arity": 0,
+            "native": "native_wifiConnected",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 27,
+                "declaration": "JSValue native_wifiConnected(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          294,
+          295,
+          305,
+          737
+        ]
+      },
+      {
+        "js_api": "wifi.httpFetch",
+        "current_export_matches": [
+          {
+            "export_file": "/root/bruce-firmware/src/modules/bjs_interpreter/mqjs_stdlib.c",
+            "export_line": 539,
+            "arity": 2,
+            "native": "native_httpFetch",
+            "definitions": [
+              {
+                "file": "/root/bruce-firmware/src/modules/bjs_interpreter/wifi_js.cpp",
+                "line": 100,
+                "declaration": "JSValue native_httpFetch(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {"
+              }
+            ]
+          }
+        ],
+        "status": "export found; module binding and board behavior must be verified",
+        "source_lines": [
+          264,
+          301,
+          731
+        ]
+      }
+    ],
+    "provenance": {
+      "repository": "https://github.com/HDMI1online/bruce-musicstreaming",
+      "commit": "2bbefc05f86104792a00d7c9cb79640f7138544f",
+      "source_url": "https://raw.githubusercontent.com/HDMI1online/bruce-musicstreaming/2bbefc05f86104792a00d7c9cb79640f7138544f/music.js",
+      "sha256": "0435051d09e01f4b65b796f27e9b3b1c4ebcced8c406a9c4fd4b26e678b3f08b",
+      "line_count": 807
+    },
+    "license": {
+      "status": "not-established; upstream rights retained",
+      "attribution": "HDMI1online/bruce-musicstreaming at 2bbefc05f86104792a00d7c9cb79640f7138544f",
+      "distribution_rule": "Adapter spec/skill only; no upstream executable source copied into package. Retain all upstream notices; verify repository license before distributing derived code/assets."
+    }
+  }
+}

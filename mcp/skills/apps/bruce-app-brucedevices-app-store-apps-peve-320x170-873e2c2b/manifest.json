@@ -1,0 +1,678 @@
+{
+  "app_id": "brucedevices_app_store_apps_peve_320x170_873e2c2b",
+  "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+  "name": "Peve",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_peve_320x170_873e2c2b",
+    "description": "Peve — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "PeveBruceTheme.json",
+        "destination": "Peve.json",
+        "install_path": "/Themes/Peve/Peve.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/PeveBruceTheme.json",
+        "sha256": "291c31209c3e4490a315cb1333cce54d198c3bdd73663794acd8d0523d188438",
+        "bytes": 494,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "002ble-min.png",
+        "destination": "002ble-min.png",
+        "install_path": "/Themes/Peve/002ble-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/002ble-min.png",
+        "sha256": "92464981447a36c77eff0096b9b1fee74979e813f80591d05d0c09f923519375",
+        "bytes": 19406,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "003rf-min.png",
+        "destination": "003rf-min.png",
+        "install_path": "/Themes/Peve/003rf-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/003rf-min.png",
+        "sha256": "1098eb8bead4bde5d8a82bd8d55a2c59b282ea1ff4e8a36a5ec3aceefb9e44b4",
+        "bytes": 17063,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "01wifi-min.png",
+        "destination": "01wifi-min.png",
+        "install_path": "/Themes/Peve/01wifi-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/01wifi-min.png",
+        "sha256": "adf8adc18ae29b0d1f857c533cb70a6c102274e99224d243c9192bd3adb049fa",
+        "bytes": 19610,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "04rfid-min.png",
+        "destination": "04rfid-min.png",
+        "install_path": "/Themes/Peve/04rfid-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/04rfid-min.png",
+        "sha256": "c076477889cc02f0b153239aeb7485769128e60807b3617941ced8e8819976f8",
+        "bytes": 17906,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "05ir-min.png",
+        "destination": "05ir-min.png",
+        "install_path": "/Themes/Peve/05ir-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/05ir-min.png",
+        "sha256": "3e50230a4aa39c4f7b15a6651a88b6ca0b8eff7d9f57f557d7ed3ee2aa57d827",
+        "bytes": 17909,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "06fm-min.png",
+        "destination": "06fm-min.png",
+        "install_path": "/Themes/Peve/06fm-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/06fm-min.png",
+        "sha256": "55ab580b5dbf9a2a3db05d3a1f9d1980e858f81f6e539a3c530d693f6fc21777",
+        "bytes": 17256,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "07files-min.png",
+        "destination": "07files-min.png",
+        "install_path": "/Themes/Peve/07files-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/07files-min.png",
+        "sha256": "c85ac33592089bd7dd33286f25b2e6ad276a6793297015fbd88cecb45f6e6ec2",
+        "bytes": 17327,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "08gps-min.png",
+        "destination": "08gps-min.png",
+        "install_path": "/Themes/Peve/08gps-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/08gps-min.png",
+        "sha256": "0045953566a9e81ac5bb52003e131b7eda81c82c18c83cb4e2b8784eed34c395",
+        "bytes": 18981,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "09nrf-min.png",
+        "destination": "09nrf-min.png",
+        "install_path": "/Themes/Peve/09nrf-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/09nrf-min.png",
+        "sha256": "729ab844b77f110e2b17061f7b8e258f8639a213e1261cf3eaabf14574b7d8a6",
+        "bytes": 18227,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "10JS-min.png",
+        "destination": "10JS-min.png",
+        "install_path": "/Themes/Peve/10JS-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/10JS-min.png",
+        "sha256": "a320dc0ea1931a3af5e1ecfa23d5d393db7b3d935d47b37db1ee856567375f68",
+        "bytes": 17451,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "11other-min.png",
+        "destination": "11other-min.png",
+        "install_path": "/Themes/Peve/11other-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/11other-min.png",
+        "sha256": "a8a35047edcbf7ca8b3da52151f135abd112021f643ea46a9c199c0d5f0028bc",
+        "bytes": 17317,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "12clock-min.png",
+        "destination": "12clock-min.png",
+        "install_path": "/Themes/Peve/12clock-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/12clock-min.png",
+        "sha256": "f514001a605bb80130456476fc31f291ca7387ec26f01b94c5184dc815d03e46",
+        "bytes": 17801,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "13connect-min.png",
+        "destination": "13connect-min.png",
+        "install_path": "/Themes/Peve/13connect-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/13connect-min.png",
+        "sha256": "cd7a0f7dcb46adec8b2f8e2a0812f738e20e0f9a1f19b45033b8273f903da7da",
+        "bytes": 15621,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "14config-min.png",
+        "destination": "14config-min.png",
+        "install_path": "/Themes/Peve/14config-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/14config-min.png",
+        "sha256": "274f2827656923458a7bafaf139e539ce74cb887cf0be1a8e1d7a99ac45dd860",
+        "bytes": 17550,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+        "source": "15ethernet-min.png",
+        "destination": "15ethernet-min.png",
+        "install_path": "/Themes/Peve/15ethernet-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/15ethernet-min.png",
+        "sha256": "da2cc0202ddbc3839d238b8430fe33b83cd9d0c008816acc42ea07bc2432f199",
+        "bytes": 15051,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_peve_320x170_873e2c2b",
+    "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+    "name": "Peve",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Peve",
+      "description": "Awesome theme from Peve!",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Peve 320x170/",
+      "files": [
+        {
+          "source": "PeveBruceTheme.json",
+          "destination": "Peve.json"
+        },
+        "002ble-min.png",
+        "003rf-min.png",
+        "01wifi-min.png",
+        "04rfid-min.png",
+        "05ir-min.png",
+        "06fm-min.png",
+        "07files-min.png",
+        "08gps-min.png",
+        "09nrf-min.png",
+        "10JS-min.png",
+        "11other-min.png",
+        "12clock-min.png",
+        "13connect-min.png",
+        "14config-min.png",
+        "15ethernet-min.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Peve 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "PeveBruceTheme.json",
+        "destination": "Peve.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/PeveBruceTheme.json",
+        "install_path": "/Themes/Peve/Peve.json"
+      },
+      {
+        "source": "002ble-min.png",
+        "destination": "002ble-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/002ble-min.png",
+        "install_path": "/Themes/Peve/002ble-min.png"
+      },
+      {
+        "source": "003rf-min.png",
+        "destination": "003rf-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/003rf-min.png",
+        "install_path": "/Themes/Peve/003rf-min.png"
+      },
+      {
+        "source": "01wifi-min.png",
+        "destination": "01wifi-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/01wifi-min.png",
+        "install_path": "/Themes/Peve/01wifi-min.png"
+      },
+      {
+        "source": "04rfid-min.png",
+        "destination": "04rfid-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/04rfid-min.png",
+        "install_path": "/Themes/Peve/04rfid-min.png"
+      },
+      {
+        "source": "05ir-min.png",
+        "destination": "05ir-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/05ir-min.png",
+        "install_path": "/Themes/Peve/05ir-min.png"
+      },
+      {
+        "source": "06fm-min.png",
+        "destination": "06fm-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/06fm-min.png",
+        "install_path": "/Themes/Peve/06fm-min.png"
+      },
+      {
+        "source": "07files-min.png",
+        "destination": "07files-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/07files-min.png",
+        "install_path": "/Themes/Peve/07files-min.png"
+      },
+      {
+        "source": "08gps-min.png",
+        "destination": "08gps-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/08gps-min.png",
+        "install_path": "/Themes/Peve/08gps-min.png"
+      },
+      {
+        "source": "09nrf-min.png",
+        "destination": "09nrf-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/09nrf-min.png",
+        "install_path": "/Themes/Peve/09nrf-min.png"
+      },
+      {
+        "source": "10JS-min.png",
+        "destination": "10JS-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/10JS-min.png",
+        "install_path": "/Themes/Peve/10JS-min.png"
+      },
+      {
+        "source": "11other-min.png",
+        "destination": "11other-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/11other-min.png",
+        "install_path": "/Themes/Peve/11other-min.png"
+      },
+      {
+        "source": "12clock-min.png",
+        "destination": "12clock-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/12clock-min.png",
+        "install_path": "/Themes/Peve/12clock-min.png"
+      },
+      {
+        "source": "13connect-min.png",
+        "destination": "13connect-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/13connect-min.png",
+        "install_path": "/Themes/Peve/13connect-min.png"
+      },
+      {
+        "source": "14config-min.png",
+        "destination": "14config-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/14config-min.png",
+        "install_path": "/Themes/Peve/14config-min.png"
+      },
+      {
+        "source": "15ethernet-min.png",
+        "destination": "15ethernet-min.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/15ethernet-min.png",
+        "install_path": "/Themes/Peve/15ethernet-min.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_peve_320x170_873e2c2b",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-peve-320x170-873e2c2b",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Peve 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Peve%20320x170/PeveBruceTheme.json",
+          "sha256": "291c31209c3e4490a315cb1333cce54d198c3bdd73663794acd8d0523d188438",
+          "data": {
+            "wifi": "01wifi-min.png",
+            "ble": "002ble-min.png",
+            "rf": "003rf-min.png",
+            "rfid": "04rfid-min.png",
+            "ir": "05ir-min.png",
+            "fm": "06fm-min.png",
+            "files": "07files-min.png",
+            "gps": "08gps-min.png",
+            "nrf": "09nrf-min.png",
+            "interpreter": "10JS-min.png",
+            "others": "11other-min.png",
+            "clock": "12clock-min.png",
+            "connect": "13connect-min.png",
+            "config": "14config-min.png",
+            "priColor": "05fa",
+            "secColor": "6d00",
+            "bgColor": "0000",
+            "border": 1,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "01wifi-min.png",
+        "resolved_path": "/Themes/Peve/01wifi-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "002ble-min.png",
+        "resolved_path": "/Themes/Peve/002ble-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "003rf-min.png",
+        "resolved_path": "/Themes/Peve/003rf-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "04rfid-min.png",
+        "resolved_path": "/Themes/Peve/04rfid-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "05ir-min.png",
+        "resolved_path": "/Themes/Peve/05ir-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "06fm-min.png",
+        "resolved_path": "/Themes/Peve/06fm-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "07files-min.png",
+        "resolved_path": "/Themes/Peve/07files-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "08gps-min.png",
+        "resolved_path": "/Themes/Peve/08gps-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "09nrf-min.png",
+        "resolved_path": "/Themes/Peve/09nrf-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "10JS-min.png",
+        "resolved_path": "/Themes/Peve/10JS-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "11other-min.png",
+        "resolved_path": "/Themes/Peve/11other-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "12clock-min.png",
+        "resolved_path": "/Themes/Peve/12clock-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "13connect-min.png",
+        "resolved_path": "/Themes/Peve/13connect-min.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "14config-min.png",
+        "resolved_path": "/Themes/Peve/14config-min.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

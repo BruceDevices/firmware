@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_dark_mode_320x1_3c846c23",
+  "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+  "name": "Dark Mode",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_dark_mode_320x1_3c846c23",
+    "description": "Dark Mode — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "Theme.json",
+        "destination": "Dark Mode.json",
+        "install_path": "/Themes/Dark Mode/Dark Mode.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/Theme.json",
+        "sha256": "7ab0d985cad2257ac98b5df68e70954660fe14d8e4d7ee8c5da7b0c27729f576",
+        "bytes": 397,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/Dark Mode/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/ble.png",
+        "sha256": "3e5032c441f15384d9d2e2eb616c41c3538dc8d1404bdf6314a573a00b2def22",
+        "bytes": 2687,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/Dark Mode/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/clock.png",
+        "sha256": "846bca45b069689c02abed8869e6dbf1406291682deb03d1d54e888196c48b5b",
+        "bytes": 2546,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/Dark Mode/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/config.png",
+        "sha256": "ae4f87cd48290d87ca6a5eddaf7c5389c442b0fa7cc19ca0c55aed03f362f2c5",
+        "bytes": 2641,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/Dark Mode/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/connect.png",
+        "sha256": "ef6352fa4dd2e929cb3833cb79f951c4ea78cf4701cafdc8690ac4f244cebf6d",
+        "bytes": 2547,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/Dark Mode/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/files.png",
+        "sha256": "91e95d632aba38a2e6eba9430c1fbddd066e4ca213a9a0ab0fa4b8c01ea206a6",
+        "bytes": 3064,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/Dark Mode/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/fm.png",
+        "sha256": "18128349897631d14508a51c94625df06b3cda6274aa096cdf099372652247d9",
+        "bytes": 3085,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/Dark Mode/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/gps.png",
+        "sha256": "cccbe2ea1ff46c716e183ecaeea00b5a99c106c87891560cc24cb391651bafd6",
+        "bytes": 3125,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/Dark Mode/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/interpreter.png",
+        "sha256": "27fd119d10aed9e8437ddc57b1e46eb8facb945d94887ba755fe0d5bace475ac",
+        "bytes": 3108,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/Dark Mode/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/ir.png",
+        "sha256": "81313a5b96a1e847dc811dc778951dbe0070b97def019025ffded0221b61c44c",
+        "bytes": 2939,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/Dark Mode/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/nrf.png",
+        "sha256": "bda21ba1ab582241452390d88aab5da19f5fecae92c68fef19092c9d3f0a3196",
+        "bytes": 3267,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "others.png",
+        "destination": "others.png",
+        "install_path": "/Themes/Dark Mode/others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/others.png",
+        "sha256": "f3393dbb6f6d3d9427b13e1e52ef79a74fd0337b322d907ce7492374d419214f",
+        "bytes": 2635,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/Dark Mode/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/rf.png",
+        "sha256": "bddc795563f7edc461d75b370642781fabf8a4e0d13a5ebd581b0b727d427f30",
+        "bytes": 2650,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/Dark Mode/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/rfid.png",
+        "sha256": "e60615db237e0b852cc41ab0f010c4207c89afae93b07a097da1dd59c05b7ba2",
+        "bytes": 2557,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "install_path": "/Themes/Dark Mode/wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/wifi.png",
+        "sha256": "b37a581778d9c75b93619b2799ef78d2707bbaf977cea17a43fd5d3708c5e5db",
+        "bytes": 2675,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_dark_mode_320x1_3c846c23",
+    "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+    "name": "Dark Mode",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Dark Mode",
+      "description": "A sleek and modern dark theme. By wendellsilva",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Dark Mode 320x170/",
+      "files": [
+        {
+          "source": "Theme.json",
+          "destination": "Dark Mode.json"
+        },
+        "ble.png",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "others.png",
+        "rf.png",
+        "rfid.png",
+        "wifi.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Dark Mode 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme.json",
+        "destination": "Dark Mode.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/Theme.json",
+        "install_path": "/Themes/Dark Mode/Dark Mode.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/ble.png",
+        "install_path": "/Themes/Dark Mode/ble.png"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/clock.png",
+        "install_path": "/Themes/Dark Mode/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/config.png",
+        "install_path": "/Themes/Dark Mode/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/connect.png",
+        "install_path": "/Themes/Dark Mode/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/files.png",
+        "install_path": "/Themes/Dark Mode/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/fm.png",
+        "install_path": "/Themes/Dark Mode/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/gps.png",
+        "install_path": "/Themes/Dark Mode/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/interpreter.png",
+        "install_path": "/Themes/Dark Mode/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/ir.png",
+        "install_path": "/Themes/Dark Mode/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/nrf.png",
+        "install_path": "/Themes/Dark Mode/nrf.png"
+      },
+      {
+        "source": "others.png",
+        "destination": "others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/others.png",
+        "install_path": "/Themes/Dark Mode/others.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/rf.png",
+        "install_path": "/Themes/Dark Mode/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/rfid.png",
+        "install_path": "/Themes/Dark Mode/rfid.png"
+      },
+      {
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/wifi.png",
+        "install_path": "/Themes/Dark Mode/wifi.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_dark_mode_320x1_3c846c23",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-dark-mode-320x1-3c846c23",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Dark Mode 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Dark%20Mode%20320x170/Theme.json",
+          "sha256": "7ab0d985cad2257ac98b5df68e70954660fe14d8e4d7ee8c5da7b0c27729f576",
+          "data": {
+            "wifi": "wifi.png",
+            "ble": "ble.png",
+            "rf": "rf.png",
+            "rfid": "rfid.png",
+            "fm": "fm.png",
+            "ir": "ir.png",
+            "files": "files.png",
+            "gps": "gps.png",
+            "nrf": "nrf.png",
+            "interpreter": "interpreter.png",
+            "clock": "clock.png",
+            "others": "others.png",
+            "connect": "connect.png",
+            "config": "config.png",
+            "priColor": "ffff",
+            "secColor": "ffff",
+            "bgColor": "0000",
+            "border": 0,
+            "label": 1
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "wifi.png",
+        "resolved_path": "/Themes/Dark Mode/wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "ble.png",
+        "resolved_path": "/Themes/Dark Mode/ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "rf.png",
+        "resolved_path": "/Themes/Dark Mode/rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "rfid.png",
+        "resolved_path": "/Themes/Dark Mode/rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "fm.png",
+        "resolved_path": "/Themes/Dark Mode/fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "ir.png",
+        "resolved_path": "/Themes/Dark Mode/ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "files.png",
+        "resolved_path": "/Themes/Dark Mode/files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "gps.png",
+        "resolved_path": "/Themes/Dark Mode/gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "nrf.png",
+        "resolved_path": "/Themes/Dark Mode/nrf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "interpreter.png",
+        "resolved_path": "/Themes/Dark Mode/interpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "clock.png",
+        "resolved_path": "/Themes/Dark Mode/clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "others.png",
+        "resolved_path": "/Themes/Dark Mode/others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "connect.png",
+        "resolved_path": "/Themes/Dark Mode/connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "config.png",
+        "resolved_path": "/Themes/Dark Mode/config.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

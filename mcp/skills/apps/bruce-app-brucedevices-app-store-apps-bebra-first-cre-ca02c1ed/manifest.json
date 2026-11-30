@@ -1,0 +1,678 @@
+{
+  "app_id": "brucedevices_app_store_apps_bebra_first_cre_ca02c1ed",
+  "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+  "name": "Bebra First Creation",
+  "commit": "84298735e27b7591bcd4cd6d8b20721d9e71eb12",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_bebra_first_cre_ca02c1ed",
+    "description": "Bebra First Creation — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "Theme.json",
+        "destination": "Bebra First Creation.json",
+        "install_path": "/Themes/Bebra First Creation/Bebra First Creation.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/Theme.json",
+        "sha256": "e41937ce6e9b88040af7b72e9cf989160e3327a55f1a96d6419694356277345e",
+        "bytes": 407,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "install_path": "/Themes/Bebra First Creation/BLE.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/BLE.png",
+        "sha256": "aaaf68f060c15a5470df8978f5567c07964f5c11dd5acf20b8a46f3630968726",
+        "bytes": 23797,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "install_path": "/Themes/Bebra First Creation/boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/boot.gif",
+        "sha256": "a55006f39328992cdeef3e564e9494e8baadad12d954f3cba02f78113e7610f6",
+        "bytes": 381721,
+        "width": 320,
+        "height": 179,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "CFG.png",
+        "destination": "CFG.png",
+        "install_path": "/Themes/Bebra First Creation/CFG.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CFG.png",
+        "sha256": "e03e6ff30fd2a1a9516e0dd21e583c307c2469977656009f22079a2e51f73948",
+        "bytes": 30467,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "CLOCK.png",
+        "destination": "CLOCK.png",
+        "install_path": "/Themes/Bebra First Creation/CLOCK.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CLOCK.png",
+        "sha256": "4136dd0ec4a94aa0a17320df02ceae52a5fa1cb3aeb77aa4c7f0fef82a8e26ac",
+        "bytes": 26567,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "CONNECT.png",
+        "destination": "CONNECT.png",
+        "install_path": "/Themes/Bebra First Creation/CONNECT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CONNECT.png",
+        "sha256": "d6bd469ad4f302a8242f724d38e43237d80fb60d4988014fc64359e8bf6a31b5",
+        "bytes": 21927,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "FILES.png",
+        "destination": "FILES.png",
+        "install_path": "/Themes/Bebra First Creation/FILES.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/FILES.png",
+        "sha256": "737a163bafe9db9bc11e42aa079060aee7abc7e71abd71685bdc118b695a7dd4",
+        "bytes": 16734,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "FM.png",
+        "destination": "FM.png",
+        "install_path": "/Themes/Bebra First Creation/FM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/FM.png",
+        "sha256": "1eccb728514d1d8fcdf2ccb17d160a3ef0a32335d438e2e2bcbf62533a3a80c9",
+        "bytes": 12893,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "install_path": "/Themes/Bebra First Creation/GPS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/GPS.png",
+        "sha256": "6d32fb6b0a08345b3868342bd587cbc7311c939440ad7437caa5f2d642cb2774",
+        "bytes": 16899,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "INT.png",
+        "destination": "INT.png",
+        "install_path": "/Themes/Bebra First Creation/INT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/INT.png",
+        "sha256": "cdefdc9fef0bbfc3f0c99b527848f05fbce07ec1f473db6b043eb8a30da13240",
+        "bytes": 20509,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "IR.png",
+        "destination": "IR.png",
+        "install_path": "/Themes/Bebra First Creation/IR.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/IR.png",
+        "sha256": "7c73ea3aca4c5572a168d3d393d0993d7cfb7bf0e43e6287f49df9d38687b647",
+        "bytes": 16349,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "NRF.png",
+        "destination": "NRF.png",
+        "install_path": "/Themes/Bebra First Creation/NRF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/NRF.png",
+        "sha256": "32080c0855cf767d79d46afef17ca4f4aee63b75b7533874a695ff2c1cccce5e",
+        "bytes": 24704,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "OTHERS.png",
+        "destination": "OTHERS.png",
+        "install_path": "/Themes/Bebra First Creation/OTHERS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/OTHERS.png",
+        "sha256": "3fdf48662ffc3605923d37af718fd5d34e334235089749ba703d261322848da3",
+        "bytes": 26632,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "RF.png",
+        "destination": "RF.png",
+        "install_path": "/Themes/Bebra First Creation/RF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/RF.png",
+        "sha256": "e799b6d28073c9109bb4599083f21b938b29b14d26e6e675cd8f9b3e34974d4e",
+        "bytes": 41661,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "install_path": "/Themes/Bebra First Creation/RFID.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/RFID.png",
+        "sha256": "4ac9c78b6d720a85a2d058e175755b622da63eec47326f07e5695bac1dc8f796",
+        "bytes": 45402,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+        "source": "WIFI.png",
+        "destination": "WIFI.png",
+        "install_path": "/Themes/Bebra First Creation/WIFI.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/WIFI.png",
+        "sha256": "55eda7503ed14cc1ff9e61c8c4265a2b8f7fa36419ca717f743ca493dfa23ed5",
+        "bytes": 27986,
+        "width": 264,
+        "height": 140,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_bebra_first_cre_ca02c1ed",
+    "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+    "name": "Bebra First Creation",
+    "category": "Themes",
+    "version": "1.0.1",
+    "commit": "84298735e27b7591bcd4cd6d8b20721d9e71eb12",
+    "catalog_metadata": {
+      "name": "Bebra First Creation",
+      "description": "Anime theme. First place on first Bruce Theme contest! By BBebbra3312",
+      "category": "Themes",
+      "version": "1.0.1",
+      "commit": "84298735e27b7591bcd4cd6d8b20721d9e71eb12",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Bebra First Creation 320x170/",
+      "files": [
+        {
+          "source": "Theme.json",
+          "destination": "Bebra First Creation.json"
+        },
+        "BLE.png",
+        "boot.gif",
+        "CFG.png",
+        "CLOCK.png",
+        "CONNECT.png",
+        "FILES.png",
+        "FM.png",
+        "GPS.png",
+        "INT.png",
+        "IR.png",
+        "NRF.png",
+        "OTHERS.png",
+        "RF.png",
+        "RFID.png",
+        "WIFI.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+      "lastUpdated": 1772243047,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Bebra First Creation 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Theme.json",
+        "destination": "Bebra First Creation.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/Theme.json",
+        "install_path": "/Themes/Bebra First Creation/Bebra First Creation.json"
+      },
+      {
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/BLE.png",
+        "install_path": "/Themes/Bebra First Creation/BLE.png"
+      },
+      {
+        "source": "boot.gif",
+        "destination": "boot.gif",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/boot.gif",
+        "install_path": "/Themes/Bebra First Creation/boot.gif"
+      },
+      {
+        "source": "CFG.png",
+        "destination": "CFG.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CFG.png",
+        "install_path": "/Themes/Bebra First Creation/CFG.png"
+      },
+      {
+        "source": "CLOCK.png",
+        "destination": "CLOCK.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CLOCK.png",
+        "install_path": "/Themes/Bebra First Creation/CLOCK.png"
+      },
+      {
+        "source": "CONNECT.png",
+        "destination": "CONNECT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/CONNECT.png",
+        "install_path": "/Themes/Bebra First Creation/CONNECT.png"
+      },
+      {
+        "source": "FILES.png",
+        "destination": "FILES.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/FILES.png",
+        "install_path": "/Themes/Bebra First Creation/FILES.png"
+      },
+      {
+        "source": "FM.png",
+        "destination": "FM.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/FM.png",
+        "install_path": "/Themes/Bebra First Creation/FM.png"
+      },
+      {
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/GPS.png",
+        "install_path": "/Themes/Bebra First Creation/GPS.png"
+      },
+      {
+        "source": "INT.png",
+        "destination": "INT.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/INT.png",
+        "install_path": "/Themes/Bebra First Creation/INT.png"
+      },
+      {
+        "source": "IR.png",
+        "destination": "IR.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/IR.png",
+        "install_path": "/Themes/Bebra First Creation/IR.png"
+      },
+      {
+        "source": "NRF.png",
+        "destination": "NRF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/NRF.png",
+        "install_path": "/Themes/Bebra First Creation/NRF.png"
+      },
+      {
+        "source": "OTHERS.png",
+        "destination": "OTHERS.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/OTHERS.png",
+        "install_path": "/Themes/Bebra First Creation/OTHERS.png"
+      },
+      {
+        "source": "RF.png",
+        "destination": "RF.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/RF.png",
+        "install_path": "/Themes/Bebra First Creation/RF.png"
+      },
+      {
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/RFID.png",
+        "install_path": "/Themes/Bebra First Creation/RFID.png"
+      },
+      {
+        "source": "WIFI.png",
+        "destination": "WIFI.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/WIFI.png",
+        "install_path": "/Themes/Bebra First Creation/WIFI.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_bebra_first_cre_ca02c1ed",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-bebra-first-cre-ca02c1ed",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Bebra First Creation 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/84298735e27b7591bcd4cd6d8b20721d9e71eb12/Themes/Bebra%20First%20Creation%20320x170/Theme.json",
+          "sha256": "e41937ce6e9b88040af7b72e9cf989160e3327a55f1a96d6419694356277345e",
+          "data": {
+            "wifi": "WIFI.png",
+            "ble": "BLE.png",
+            "rf": "RF.png",
+            "rfid": "RFID.png",
+            "ir": "IR.png",
+            "fm": "FM.png",
+            "files": "FILES.png",
+            "gps": "GPS.png",
+            "nrf": "NRF.png",
+            "interpreter": "INT.png",
+            "others": "OTHERS.png",
+            "clock": "CLOCK.png",
+            "connect": "CONNECT.png",
+            "config": "CFG.png",
+            "priColor": "ffff",
+            "secColor": "8c71",
+            "bgColor": "0000",
+            "border": 1,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "WIFI.png",
+        "resolved_path": "/Themes/Bebra First Creation/WIFI.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "BLE.png",
+        "resolved_path": "/Themes/Bebra First Creation/BLE.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "RF.png",
+        "resolved_path": "/Themes/Bebra First Creation/RF.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "RFID.png",
+        "resolved_path": "/Themes/Bebra First Creation/RFID.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "IR.png",
+        "resolved_path": "/Themes/Bebra First Creation/IR.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "FM.png",
+        "resolved_path": "/Themes/Bebra First Creation/FM.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "FILES.png",
+        "resolved_path": "/Themes/Bebra First Creation/FILES.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "GPS.png",
+        "resolved_path": "/Themes/Bebra First Creation/GPS.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "NRF.png",
+        "resolved_path": "/Themes/Bebra First Creation/NRF.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "INT.png",
+        "resolved_path": "/Themes/Bebra First Creation/INT.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "OTHERS.png",
+        "resolved_path": "/Themes/Bebra First Creation/OTHERS.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "CLOCK.png",
+        "resolved_path": "/Themes/Bebra First Creation/CLOCK.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "CONNECT.png",
+        "resolved_path": "/Themes/Bebra First Creation/CONNECT.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "CFG.png",
+        "resolved_path": "/Themes/Bebra First Creation/CFG.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

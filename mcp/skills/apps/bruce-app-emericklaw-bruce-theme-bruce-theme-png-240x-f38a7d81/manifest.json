@@ -1,0 +1,762 @@
+{
+  "app_id": "emericklaw_bruce_theme_bruce_theme_png_240x_f38a7d81",
+  "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+  "name": "Bruce Theme (PNG)",
+  "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+  "tool": {
+    "name": "bruce_app_emericklaw_bruce_theme_bruce_theme_png_240x_f38a7d81",
+    "description": "Bruce Theme (PNG) — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Bruce_Theme.json",
+        "destination": "Bruce_Theme.json",
+        "install_path": "/Themes/Bruce Theme (PNG)/Bruce_Theme.json",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Bruce_Theme.json",
+        "sha256": "6917dd96df3683a59f5c59f2ea81a13559ade0052ed0e191b6ce01dc2b4955c4",
+        "bytes": 734,
+        "json_valid": true
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Bruce.png",
+        "destination": "Bruce.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Bruce.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Bruce.png",
+        "sha256": "aa2ed440243d92a0300eff172dc3ec82d2bbe6dcb836f8b4bbd7f8412092f96b",
+        "bytes": 12792,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/BLE.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/BLE.png",
+        "sha256": "5fdb39c7c92c64890baeed2d321ce32460daa440b6102e406fece6c5b48748bc",
+        "bytes": 11690,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Clock.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Clock.png",
+        "sha256": "4a003e075ade8b133872f6750951d2752720085601e2ed6559a10f5d647b26fe",
+        "bytes": 12020,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Config.png",
+        "destination": "Config.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Config.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Config.png",
+        "sha256": "cd406d3547c83eda012cdcac5498c783d0d28edad5ba02bf4e2e6e969c165e24",
+        "bytes": 12134,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Connect.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Connect.png",
+        "sha256": "24115eba3e2ddf3b60a50ca792f3c8efd8a940263f4538c53c46de0b4dad0840",
+        "bytes": 12187,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Ethernet.png",
+        "destination": "Ethernet.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Ethernet.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Ethernet.png",
+        "sha256": "016f1a74fafe2471a83f9610793891191a7ad54f1d1e2054de11a552e18b7c31",
+        "bytes": 11908,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "FM.png",
+        "destination": "FM.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/FM.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/FM.png",
+        "sha256": "acf18148eeb4aef24cd736d9301519cbfbbe2eb54f2de11076cd0947fdc20dd8",
+        "bytes": 11505,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Files.png",
+        "destination": "Files.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Files.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Files.png",
+        "sha256": "e82206b611c8057df2c124825ea3e8a5b9534245e4ed487648d35a8f15e7d9b4",
+        "bytes": 11851,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/GPS.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/GPS.png",
+        "sha256": "f076e7947c3ad7038022d13ad22ab590a27dde06b1030cc88181f2447da3eefc",
+        "bytes": 11728,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "IR.png",
+        "destination": "IR.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/IR.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/IR.png",
+        "sha256": "08f6dbf8f9ba77a0a0900bbc1f4f7767bbb84ee6fe3798192f1fbe71583d3680",
+        "bytes": 11344,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "JSInterpreter.png",
+        "destination": "JSInterpreter.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/JSInterpreter.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/JSInterpreter.png",
+        "sha256": "42fceb435dae7db33a343e20856a975e9a1b00d2128cb526ea2e68c2e9560d01",
+        "bytes": 12697,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "LoRa.png",
+        "destination": "LoRa.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/LoRa.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/LoRa.png",
+        "sha256": "96be8d37e4255a7e694beaba141bded6511de5c6d84c9f19b132d99852f9fca6",
+        "bytes": 11913,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "NRF24.png",
+        "destination": "NRF24.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/NRF24.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/NRF24.png",
+        "sha256": "89b2bd9dc1e348f223e6f964f0c29efbf779e099f8df5bafff542ec7c65a02f5",
+        "bytes": 11977,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "Others.png",
+        "destination": "Others.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Others.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Others.png",
+        "sha256": "731f6eb3f36d19b0bc3be22711262191677d19e4b526ffd1665b14712430ac03",
+        "bytes": 11923,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "RF.png",
+        "destination": "RF.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/RF.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/RF.png",
+        "sha256": "fe92a7e321bffe3356eb2c8076fc3b6ced60bd0dc567ba60486f72f565a161ba",
+        "bytes": 11389,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/RFID.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/RFID.png",
+        "sha256": "5ae8dbc14fe1170af521ba1df9ea85c8a1fb634ac1f3fc5b6f1ef064490fda47",
+        "bytes": 11704,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "WiFi.png",
+        "destination": "WiFi.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/WiFi.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/WiFi.png",
+        "sha256": "70e94eaa365e365373bb1f79da931d7c6006bb510c35f22108cc5c4a6a9d2911",
+        "bytes": 11686,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+        "source": "WireTools.png",
+        "destination": "WireTools.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/WireTools.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/WireTools.png",
+        "sha256": "e4e256ffe4a77dc3689919d2649af6edbdf21b15510bf72d0284a241a6619f04",
+        "bytes": 12507,
+        "width": 240,
+        "height": 105,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "emericklaw_bruce_theme_bruce_theme_png_240x_f38a7d81",
+    "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+    "name": "Bruce Theme (PNG)",
+    "category": "Themes",
+    "version": "1.4.0",
+    "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+    "catalog_metadata": {
+      "name": "Bruce Theme (PNG)",
+      "slug-name": "PNG-240x135px",
+      "description": "A bold, glowing upgrade for your Bruce device with neon energy and shark power.",
+      "category": "Themes",
+      "version": "1.4.0",
+      "commit": "fb39638d08e45266c58d5cb6e55506c37338479a",
+      "owner": "emericklaw",
+      "repo": "Bruce-Theme",
+      "supported-screen-size": "240x135",
+      "path": "/PNG-240x135px/",
+      "files": [
+        "Bruce_Theme.json",
+        "Bruce.png",
+        "BLE.png",
+        "Clock.png",
+        "Config.png",
+        "Connect.png",
+        "Ethernet.png",
+        "FM.png",
+        "Files.png",
+        "GPS.png",
+        "IR.png",
+        "JSInterpreter.png",
+        "LoRa.png",
+        "NRF24.png",
+        "Others.png",
+        "RF.png",
+        "RFID.png",
+        "WiFi.png",
+        "WireTools.png"
+      ],
+      "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+      "lastUpdated": 1793577927,
+      "metadataPath": "repositories/emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px/metadata.json"
+    },
+    "files": [
+      {
+        "source": "Bruce_Theme.json",
+        "destination": "Bruce_Theme.json",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Bruce_Theme.json",
+        "install_path": "/Themes/Bruce Theme (PNG)/Bruce_Theme.json"
+      },
+      {
+        "source": "Bruce.png",
+        "destination": "Bruce.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Bruce.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Bruce.png"
+      },
+      {
+        "source": "BLE.png",
+        "destination": "BLE.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/BLE.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/BLE.png"
+      },
+      {
+        "source": "Clock.png",
+        "destination": "Clock.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Clock.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Clock.png"
+      },
+      {
+        "source": "Config.png",
+        "destination": "Config.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Config.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Config.png"
+      },
+      {
+        "source": "Connect.png",
+        "destination": "Connect.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Connect.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Connect.png"
+      },
+      {
+        "source": "Ethernet.png",
+        "destination": "Ethernet.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Ethernet.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Ethernet.png"
+      },
+      {
+        "source": "FM.png",
+        "destination": "FM.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/FM.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/FM.png"
+      },
+      {
+        "source": "Files.png",
+        "destination": "Files.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Files.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Files.png"
+      },
+      {
+        "source": "GPS.png",
+        "destination": "GPS.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/GPS.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/GPS.png"
+      },
+      {
+        "source": "IR.png",
+        "destination": "IR.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/IR.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/IR.png"
+      },
+      {
+        "source": "JSInterpreter.png",
+        "destination": "JSInterpreter.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/JSInterpreter.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/JSInterpreter.png"
+      },
+      {
+        "source": "LoRa.png",
+        "destination": "LoRa.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/LoRa.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/LoRa.png"
+      },
+      {
+        "source": "NRF24.png",
+        "destination": "NRF24.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/NRF24.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/NRF24.png"
+      },
+      {
+        "source": "Others.png",
+        "destination": "Others.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Others.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/Others.png"
+      },
+      {
+        "source": "RF.png",
+        "destination": "RF.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/RF.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/RF.png"
+      },
+      {
+        "source": "RFID.png",
+        "destination": "RFID.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/RFID.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/RFID.png"
+      },
+      {
+        "source": "WiFi.png",
+        "destination": "WiFi.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/WiFi.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/WiFi.png"
+      },
+      {
+        "source": "WireTools.png",
+        "destination": "WireTools.png",
+        "source_url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/WireTools.png",
+        "install_path": "/Themes/Bruce Theme (PNG)/WireTools.png"
+      }
+    ],
+    "tool_name": "bruce_app_emericklaw_bruce_theme_bruce_theme_png_240x_f38a7d81",
+    "skill_name": "bruce-app-emericklaw-bruce-theme-bruce-theme-png-240x-f38a7d81",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "240x135",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "emericklaw/Bruce-Theme/Bruce Theme PNG-240x135px",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/emericklaw/Bruce-Theme/fb39638d08e45266c58d5cb6e55506c37338479a/PNG-240x135px/Bruce_Theme.json",
+          "sha256": "6917dd96df3683a59f5c59f2ea81a13559ade0052ed0e191b6ce01dc2b4955c4",
+          "data": {
+            "name": "Bruce Theme",
+            "author": "Matt - Discord: icy.1",
+            "url": "https://github.com/emericklaw/Bruce-Theme",
+            "wifi": "WiFi.png",
+            "ble": "BLE.png",
+            "ethernet": "Ethernet.png",
+            "rf": "RF.png",
+            "rfid": "RFID.png",
+            "ir": "IR.png",
+            "fm": "FM.png",
+            "files": "Files.png",
+            "gps": "GPS.png",
+            "nrf": "NRF24.png",
+            "interpreter": "JSInterpreter.png",
+            "lora": "LoRa.png",
+            "others": "Others.png",
+            "clock": "Clock.png",
+            "connect": "Connect.png",
+            "wire": "WireTools.png",
+            "config": "Config.png",
+            "border": 0,
+            "label": 0,
+            "priColor": "99da",
+            "secColor": "7915",
+            "bgColor": "0000",
+            "ledBright": "50",
+            "ledColor": "6400ff",
+            "ledEffect": "1",
+            "ledEffectSpeed": "5",
+            "ledEffectDirection": 1
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "WiFi.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/WiFi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "BLE.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/BLE.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ethernet",
+        "value": "Ethernet.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Ethernet.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "RF.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/RF.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "RFID.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/RFID.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "IR.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/IR.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "FM.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/FM.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "Files.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "GPS.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/GPS.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "NRF24.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/NRF24.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "JSInterpreter.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/JSInterpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "lora",
+        "value": "LoRa.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/LoRa.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "Others.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "Clock.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "Connect.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "wire",
+        "value": "WireTools.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/WireTools.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "Config.png",
+        "resolved_path": "/Themes/Bruce Theme (PNG)/Config.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

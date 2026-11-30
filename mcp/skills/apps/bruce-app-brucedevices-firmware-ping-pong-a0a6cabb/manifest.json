@@ -1,0 +1,371 @@
+{
+  "app_id": "brucedevices_firmware_ping_pong_a0a6cabb",
+  "slug": "BruceDevices/firmware/Ping Pong",
+  "name": "Ping Pong",
+  "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+  "tool": {
+    "name": "bruce_app_brucedevices_firmware_ping_pong_a0a6cabb",
+    "description": "Ping Pong — Games. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "launch_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "app-ui"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "ui_key"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "prev",
+                    "next",
+                    "select",
+                    "esc"
+                  ]
+                }
+              },
+              "required": [
+                "key"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "stop_ui"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/firmware/Ping Pong",
+        "source": "pingpong.js",
+        "destination": "Ping Pong.js",
+        "install_path": "/BruceJS/Games/Ping Pong.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/pingpong.js",
+        "sha256": "57c6854e64b5cc236e5550851ed5aadaa824e93de5bd4dacb41670b5e42fe475",
+        "bytes": 8912
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": "prev/next choose difficulty or move paddle; select is state-dependent start/pause/menu control; escape exits.",
+    "ui_keys": [
+      "prev",
+      "next",
+      "select",
+      "esc"
+    ],
+    "provenance": {
+      "slug": "BruceDevices/firmware/Ping Pong",
+      "name": "Ping Pong",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/pingpong.js",
+      "bytes": 8912,
+      "sha256": "8b80bffe419a52b6de00fd27f4edf80bf26673c12781f3e0c969810fab37fdd3"
+    }
+  },
+  "source_review": {
+    "app_id": "brucedevices_firmware_ping_pong_a0a6cabb",
+    "slug": "BruceDevices/firmware/Ping Pong",
+    "name": "Ping Pong",
+    "category": "Games",
+    "version": "1.0.1",
+    "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+    "catalog_metadata": {
+      "name": "Ping Pong",
+      "description": "Ping Pong game",
+      "category": "Games",
+      "version": "1.0.1",
+      "commit": "c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd",
+      "owner": "BruceDevices",
+      "repo": "firmware",
+      "path": "/sd_files/interpreter/",
+      "files": [
+        {
+          "source": "pingpong.js",
+          "destination": "Ping Pong.js"
+        }
+      ],
+      "slug": "BruceDevices/firmware/Ping Pong",
+      "lastUpdated": 1769975681,
+      "metadataPath": "repositories/BruceDevices/firmware/Ping Pong/metadata.json"
+    },
+    "files": [
+      {
+        "source": "pingpong.js",
+        "destination": "Ping Pong.js",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/pingpong.js",
+        "install_path": "/BruceJS/Games/Ping Pong.js"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_firmware_ping_pong_a0a6cabb",
+    "skill_name": "bruce-app-brucedevices-firmware-ping-pong-a0a6cabb",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": null,
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "source": {
+      "slug": "BruceDevices/firmware/Ping Pong",
+      "name": "Ping Pong",
+      "category": "Games",
+      "source_url": "https://raw.githubusercontent.com/BruceDevices/firmware/c9d3731b38e67598e5b66a6488d8b12aeb8bf4dd/sd_files/interpreter/pingpong.js",
+      "bytes": 8912,
+      "sha256": "8b80bffe419a52b6de00fd27f4edf80bf26673c12781f3e0c969810fab37fdd3"
+    },
+    "interaction_mode": "UI-driven",
+    "controls": "prev/next choose difficulty or move paddle; select is state-dependent start/pause/menu control; escape exits.",
+    "dependencies": [
+      "display",
+      "keyboard"
+    ],
+    "evidence": [
+      {
+        "line": 14,
+        "text": "var getPrevPress = keyboard.getPrevPress;"
+      },
+      {
+        "line": 15,
+        "text": "var getNextPress = keyboard.getNextPress;"
+      },
+      {
+        "line": 16,
+        "text": "var getSelPress = keyboard.getSelPress;"
+      },
+      {
+        "line": 17,
+        "text": "var getEscPress = keyboard.getEscPress;"
+      },
+      {
+        "line": 18,
+        "text": "var getAnyPress = keyboard.getAnyPress;"
+      },
+      {
+        "line": 236,
+        "text": "    if (getSelPress()) {"
+      },
+      {
+        "line": 246,
+        "text": "        if (getNextPress()) {"
+      },
+      {
+        "line": 250,
+        "text": "        if (getPrevPress()) {"
+      },
+      {
+        "line": 254,
+        "text": "        if (getSelPress()) {"
+      },
+      {
+        "line": 271,
+        "text": "        if (getNextPress() || getPrevPress() || getSelPress()) {"
+      },
+      {
+        "line": 282,
+        "text": "        if (getNextPress() && paddleX + paddleWidth < screenWidth) {"
+      },
+      {
+        "line": 286,
+        "text": "        if (getPrevPress() && paddleX > 0) {"
+      },
+      {
+        "line": 290,
+        "text": "        if (getSelPress()) {"
+      },
+      {
+        "line": 303,
+        "text": "    if (getEscPress()) {"
+      }
+    ],
+    "outputs": "On-device rendered pixels; optional audio. No supported headless scores, game status or result API. Report key dispatch only as queued/delivered, not successful gameplay.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "launch_ui",
+            "ui_key",
+            "stop_ui"
+          ]
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "prev",
+            "next",
+            "select",
+            "escape"
+          ]
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "stop_requirements": "Use source-backed exit flow only and verify interpreter completion. If unavailable, report unsupported; transport-level cancellation requires separate adapter validation.",
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

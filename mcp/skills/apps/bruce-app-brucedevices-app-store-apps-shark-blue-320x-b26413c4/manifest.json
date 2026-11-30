@@ -1,0 +1,659 @@
+{
+  "app_id": "brucedevices_app_store_apps_shark_blue_320x_b26413c4",
+  "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+  "name": "Shark Blue",
+  "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+  "tool": {
+    "name": "bruce_app_brucedevices_app_store_apps_shark_blue_320x_b26413c4",
+    "description": "Shark Blue — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "theme.json",
+        "destination": "Shark Blue.json",
+        "install_path": "/Themes/Shark Blue/Shark Blue.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/theme.json",
+        "sha256": "8123ab065fd727fbc8efacde9c61935addfbc9507f31bbcfe609e96fc1947ddb",
+        "bytes": 399,
+        "json_valid": true
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "ble.png",
+        "destination": "ble.png",
+        "install_path": "/Themes/Shark Blue/ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/ble.png",
+        "sha256": "68f0f13f17b4dbff774a8286dd3423082f09650e878c7d22a5384d4724a0b91c",
+        "bytes": 8420,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "clock.png",
+        "destination": "clock.png",
+        "install_path": "/Themes/Shark Blue/clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/clock.png",
+        "sha256": "053f1846a9cf8e3503bb6cd621aae5275b3504d5c31c71065fe5d97af918bf8f",
+        "bytes": 8527,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "config.png",
+        "destination": "config.png",
+        "install_path": "/Themes/Shark Blue/config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/config.png",
+        "sha256": "13d8d367f049c1dc7a20c6ed1dd397e7ae99002bc828532234aeee83cfd80354",
+        "bytes": 8688,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "connect.png",
+        "destination": "connect.png",
+        "install_path": "/Themes/Shark Blue/connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/connect.png",
+        "sha256": "bcb7dd28d98d8b15923873ad1f60e4a6063023672d340363c3dc3f8e90f2ec12",
+        "bytes": 8423,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "files.png",
+        "destination": "files.png",
+        "install_path": "/Themes/Shark Blue/files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/files.png",
+        "sha256": "b21204596325faff429a126a1713caeaea0ca39382dd59308de84979f94016b1",
+        "bytes": 7856,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "fm.png",
+        "destination": "fm.png",
+        "install_path": "/Themes/Shark Blue/fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/fm.png",
+        "sha256": "5d264ee4ed2f96766aacb5e34ec08d7c2c39ac45fe902d2ee69206f1b9643b51",
+        "bytes": 7811,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "gps.png",
+        "destination": "gps.png",
+        "install_path": "/Themes/Shark Blue/gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/gps.png",
+        "sha256": "80f61dda53db34562ee808047015e5a088fbcf60161a815d7594186d3bc8eef2",
+        "bytes": 11041,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "install_path": "/Themes/Shark Blue/interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/interpreter.png",
+        "sha256": "1fcb4fda93287cdd4690b2bdca024dbc954f09c2e2bb7af83708fa99ee450eb1",
+        "bytes": 9516,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "ir.png",
+        "destination": "ir.png",
+        "install_path": "/Themes/Shark Blue/ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/ir.png",
+        "sha256": "5936c6668bd6d24fb77f88d3d53e9fef1df9e317dd392128633a93cc7411db3f",
+        "bytes": 8893,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "install_path": "/Themes/Shark Blue/nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/nrf.png",
+        "sha256": "d61259721e88ec36307f1716c2dac834ca426c4b6cf5b28422796240ddcdd028",
+        "bytes": 8414,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "others.png",
+        "destination": "others.png",
+        "install_path": "/Themes/Shark Blue/others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/others.png",
+        "sha256": "f829ef8d1f2df1deb1d3bc9553695192e8361f7b6292b77b24a3021875869fc9",
+        "bytes": 9840,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "rf.png",
+        "destination": "rf.png",
+        "install_path": "/Themes/Shark Blue/rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/rf.png",
+        "sha256": "14a98e95c0365279718087fa7d40682f288a732f52143430ad3cfb1b54959cfb",
+        "bytes": 9738,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "install_path": "/Themes/Shark Blue/rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/rfid.png",
+        "sha256": "c6dcc0ae2c82edf80cbb6a33becb02664044de9d94eb3eba75db8178e70659bf",
+        "bytes": 9014,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      },
+      {
+        "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "install_path": "/Themes/Shark Blue/wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/wifi.png",
+        "sha256": "f87cb1969c0174d488c31e26da6368ee90200d0306093e449dbbb472ee35a744",
+        "bytes": 8836,
+        "width": 320,
+        "height": 144,
+        "image_format": "PNG"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "brucedevices_app_store_apps_shark_blue_320x_b26413c4",
+    "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+    "name": "Shark Blue",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+    "catalog_metadata": {
+      "name": "Shark Blue",
+      "description": "Blue Shark theme for Bruce. By peppemas_65088",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "c3a78d4a4e431351833d8124109bc81f7c267b57",
+      "owner": "BruceDevices",
+      "repo": "App-Store-Apps",
+      "supported-screen-size": "320x170",
+      "path": "/Themes/Shark Blue 320x170/",
+      "files": [
+        {
+          "source": "theme.json",
+          "destination": "Shark Blue.json"
+        },
+        "ble.png",
+        "clock.png",
+        "config.png",
+        "connect.png",
+        "files.png",
+        "fm.png",
+        "gps.png",
+        "interpreter.png",
+        "ir.png",
+        "nrf.png",
+        "others.png",
+        "rf.png",
+        "rfid.png",
+        "wifi.png"
+      ],
+      "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+      "lastUpdated": 1770861240,
+      "metadataPath": "repositories/BruceDevices/App-Store-Apps/Shark Blue 320x170/metadata.json"
+    },
+    "files": [
+      {
+        "source": "theme.json",
+        "destination": "Shark Blue.json",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/theme.json",
+        "install_path": "/Themes/Shark Blue/Shark Blue.json"
+      },
+      {
+        "source": "ble.png",
+        "destination": "ble.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/ble.png",
+        "install_path": "/Themes/Shark Blue/ble.png"
+      },
+      {
+        "source": "clock.png",
+        "destination": "clock.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/clock.png",
+        "install_path": "/Themes/Shark Blue/clock.png"
+      },
+      {
+        "source": "config.png",
+        "destination": "config.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/config.png",
+        "install_path": "/Themes/Shark Blue/config.png"
+      },
+      {
+        "source": "connect.png",
+        "destination": "connect.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/connect.png",
+        "install_path": "/Themes/Shark Blue/connect.png"
+      },
+      {
+        "source": "files.png",
+        "destination": "files.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/files.png",
+        "install_path": "/Themes/Shark Blue/files.png"
+      },
+      {
+        "source": "fm.png",
+        "destination": "fm.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/fm.png",
+        "install_path": "/Themes/Shark Blue/fm.png"
+      },
+      {
+        "source": "gps.png",
+        "destination": "gps.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/gps.png",
+        "install_path": "/Themes/Shark Blue/gps.png"
+      },
+      {
+        "source": "interpreter.png",
+        "destination": "interpreter.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/interpreter.png",
+        "install_path": "/Themes/Shark Blue/interpreter.png"
+      },
+      {
+        "source": "ir.png",
+        "destination": "ir.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/ir.png",
+        "install_path": "/Themes/Shark Blue/ir.png"
+      },
+      {
+        "source": "nrf.png",
+        "destination": "nrf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/nrf.png",
+        "install_path": "/Themes/Shark Blue/nrf.png"
+      },
+      {
+        "source": "others.png",
+        "destination": "others.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/others.png",
+        "install_path": "/Themes/Shark Blue/others.png"
+      },
+      {
+        "source": "rf.png",
+        "destination": "rf.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/rf.png",
+        "install_path": "/Themes/Shark Blue/rf.png"
+      },
+      {
+        "source": "rfid.png",
+        "destination": "rfid.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/rfid.png",
+        "install_path": "/Themes/Shark Blue/rfid.png"
+      },
+      {
+        "source": "wifi.png",
+        "destination": "wifi.png",
+        "source_url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/wifi.png",
+        "install_path": "/Themes/Shark Blue/wifi.png"
+      }
+    ],
+    "tool_name": "bruce_app_brucedevices_app_store_apps_shark_blue_320x_b26413c4",
+    "skill_name": "bruce-app-brucedevices-app-store-apps-shark-blue-320x-b26413c4",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "BruceDevices/App-Store-Apps/Shark Blue 320x170",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/BruceDevices/App-Store-Apps/c3a78d4a4e431351833d8124109bc81f7c267b57/Themes/Shark%20Blue%20320x170/theme.json",
+          "sha256": "8123ab065fd727fbc8efacde9c61935addfbc9507f31bbcfe609e96fc1947ddb",
+          "data": {
+            "wifi": "wifi.png",
+            "ble": "ble.png",
+            "rf": "rf.png",
+            "rfid": "rfid.png",
+            "fm": "fm.png",
+            "ir": "ir.png",
+            "files": "files.png",
+            "gps": "gps.png",
+            "nrf": "nrf.png",
+            "interpreter": "interpreter.png",
+            "clock": "clock.png",
+            "others": "others.png",
+            "connect": "connect.png",
+            "config": "config.png",
+            "priColor": "ffff",
+            "secColor": "ffff",
+            "bgColor": "0000",
+            "border": 0,
+            "label": 0
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "wifi.png",
+        "resolved_path": "/Themes/Shark Blue/wifi.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "ble.png",
+        "resolved_path": "/Themes/Shark Blue/ble.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "rf.png",
+        "resolved_path": "/Themes/Shark Blue/rf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "rfid.png",
+        "resolved_path": "/Themes/Shark Blue/rfid.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "fm.png",
+        "resolved_path": "/Themes/Shark Blue/fm.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "ir.png",
+        "resolved_path": "/Themes/Shark Blue/ir.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "files.png",
+        "resolved_path": "/Themes/Shark Blue/files.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "gps.png",
+        "resolved_path": "/Themes/Shark Blue/gps.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "nrf.png",
+        "resolved_path": "/Themes/Shark Blue/nrf.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "interpreter.png",
+        "resolved_path": "/Themes/Shark Blue/interpreter.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "clock.png",
+        "resolved_path": "/Themes/Shark Blue/clock.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "others.png",
+        "resolved_path": "/Themes/Shark Blue/others.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "connect.png",
+        "resolved_path": "/Themes/Shark Blue/connect.png",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "config.png",
+        "resolved_path": "/Themes/Shark Blue/config.png",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}

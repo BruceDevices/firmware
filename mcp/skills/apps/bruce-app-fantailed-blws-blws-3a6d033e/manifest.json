@@ -1,0 +1,667 @@
+{
+  "app_id": "fantailed_blws_blws_3a6d033e",
+  "slug": "Fantailed/BLWS/BLWS",
+  "name": "BLWS",
+  "commit": "143cd8f8135b16300c789d991ace3b586e5b68d9",
+  "tool": {
+    "name": "bruce_app_fantailed_blws_blws_3a6d033e",
+    "description": "BLWS — Themes. Dedicated actions; inspect describe for prerequisites and blocked features.",
+    "inputSchema": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "describe"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "inspect_installation"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "validate_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "apply_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "allow_unverified_compatibility": {
+                  "type": "boolean"
+                },
+                "confirm": {
+                  "type": "boolean",
+                  "enum": [
+                    true
+                  ]
+                },
+                "scope": {
+                  "type": "string",
+                  "enum": [
+                    "theme-session"
+                  ]
+                }
+              },
+              "required": [
+                "confirm",
+                "scope"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "revert_theme"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {},
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string",
+              "enum": [
+                "job_status"
+              ]
+            },
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "job_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "job_id"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "action"
+          ],
+          "additionalProperties": false
+        }
+      ],
+      "type": "object"
+    }
+  },
+  "hardware_verified": false,
+  "firmware_compilation": "see release verification report",
+  "blocked_actions": [],
+  "requirements": {
+    "files": [
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_theme.json",
+        "destination": "BLWS.json",
+        "install_path": "/Themes/BLWS/BLWS.json",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_theme.json",
+        "sha256": "8e4d4a883f0fbbc47f8122363cabb0aa44987d8310de92c9ae02f0b17e9cbef6",
+        "bytes": 776,
+        "json_valid": true
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_wifi.gif",
+        "destination": "blws_t-embed_wifi.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_wifi.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_wifi.gif",
+        "sha256": "74d582d006a3a1dbb06cdb2b6d0ed490f7b1c3134a93f7a3ac11d0933741db11",
+        "bytes": 8746,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_ble.gif",
+        "destination": "blws_t-embed_ble.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_ble.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_ble.gif",
+        "sha256": "0e3235c240a8f0b85c3ea529d8175ded78cf4109b08568db120ff2f4e54c10f2",
+        "bytes": 8685,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_config.gif",
+        "destination": "blws_t-embed_config.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_config.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_config.gif",
+        "sha256": "b9b3ebb32c50c8e2e524e03c4e3b49bf1ab523a178ba932c8ca30d4cde3c5cac",
+        "bytes": 8839,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_rf.gif",
+        "destination": "blws_t-embed_rf.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_rf.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_rf.gif",
+        "sha256": "83aa35604ba484cfc004fe94f51191c0debcbc7c1fd3124dd6b2a10f545124c6",
+        "bytes": 8643,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_rfid.gif",
+        "destination": "blws_t-embed_rfid.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_rfid.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_rfid.gif",
+        "sha256": "147532c4a10f93571c16bea8f7013cfe3be113c54b1a8cebe3ff84752eb6789d",
+        "bytes": 8703,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_ir.gif",
+        "destination": "blws_t-embed_ir.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_ir.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_ir.gif",
+        "sha256": "bdf0931a2feaeba74fa1b0b877d922a543b3538e6ca5ea1405a89c2c48a59269",
+        "bytes": 8643,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_files.gif",
+        "destination": "blws_t-embed_files.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_files.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_files.gif",
+        "sha256": "97b89faecfdb6d1c25ea96f8ccc5045578eb95b03c06bf3b8d6fd6b9f7d61030",
+        "bytes": 8706,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_fm.gif",
+        "destination": "blws_t-embed_fm.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_fm.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_fm.gif",
+        "sha256": "29e2071db4bc620717746281c05e78b38205cbf4f032910e7777c841a7f03d3e",
+        "bytes": 8659,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_gps.gif",
+        "destination": "blws_t-embed_gps.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_gps.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_gps.gif",
+        "sha256": "e26acb79c982d0778f923ff9ae4d09bd758f628ca835268c5efc0cc7a6f52a79",
+        "bytes": 8713,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_scripts.gif",
+        "destination": "blws_t-embed_scripts.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_scripts.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_scripts.gif",
+        "sha256": "e3e6f03c3be9495ad4e91b81d39fcda4925a5224efd94248c911e497415fc49c",
+        "bytes": 8803,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_nrf.gif",
+        "destination": "blws_t-embed_nrf.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_nrf.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_nrf.gif",
+        "sha256": "275a1567b492ea894fe98851530ecbbce83a4a0a24212b55bf763863deb5e33b",
+        "bytes": 8751,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_other.gif",
+        "destination": "blws_t-embed_other.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_other.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_other.gif",
+        "sha256": "0d27c2c7f389695966660e7c5d47654c71aeace3ef88d9c77b855ea729e33f9e",
+        "bytes": 8797,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_clock.gif",
+        "destination": "blws_t-embed_clock.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_clock.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_clock.gif",
+        "sha256": "7cb372ca415d776987451f17d547d9eb59d791930781a5d64984a94b27c78367",
+        "bytes": 8834,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      },
+      {
+        "slug": "Fantailed/BLWS/BLWS",
+        "source": "blws_t-embed_connect.gif",
+        "destination": "blws_t-embed_connect.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_connect.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_connect.gif",
+        "sha256": "8ec1c1b60f886e01543a1d19b8d92c3974ab92fd9ed03cf6866e65f43c73fe00",
+        "bytes": 8849,
+        "width": 320,
+        "height": 144,
+        "image_format": "GIF"
+      }
+    ],
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "controls": null,
+    "ui_keys": [],
+    "provenance": {}
+  },
+  "source_review": {
+    "app_id": "fantailed_blws_blws_3a6d033e",
+    "slug": "Fantailed/BLWS/BLWS",
+    "name": "BLWS",
+    "category": "Themes",
+    "version": "1.0.0",
+    "commit": "143cd8f8135b16300c789d991ace3b586e5b68d9",
+    "catalog_metadata": {
+      "name": "BLWS",
+      "description": "Cute blue shark named BLWS (pronounced \"Blues\")",
+      "category": "Themes",
+      "version": "1.0.0",
+      "commit": "143cd8f8135b16300c789d991ace3b586e5b68d9",
+      "owner": "Fantailed",
+      "repo": "BLWS",
+      "supported-screen-size": "320x170",
+      "path": "/theme/",
+      "files": [
+        {
+          "source": "blws_theme.json",
+          "destination": "BLWS.json"
+        },
+        "blws_t-embed_wifi.gif",
+        "blws_t-embed_ble.gif",
+        "blws_t-embed_config.gif",
+        "blws_t-embed_rf.gif",
+        "blws_t-embed_rfid.gif",
+        "blws_t-embed_ir.gif",
+        "blws_t-embed_files.gif",
+        "blws_t-embed_fm.gif",
+        "blws_t-embed_gps.gif",
+        "blws_t-embed_scripts.gif",
+        "blws_t-embed_nrf.gif",
+        "blws_t-embed_other.gif",
+        "blws_t-embed_clock.gif",
+        "blws_t-embed_connect.gif"
+      ],
+      "slug": "Fantailed/BLWS/BLWS",
+      "lastUpdated": 1771630606,
+      "metadataPath": "repositories/Fantailed/BLWS/BLWS/metadata.json"
+    },
+    "files": [
+      {
+        "source": "blws_theme.json",
+        "destination": "BLWS.json",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_theme.json",
+        "install_path": "/Themes/BLWS/BLWS.json"
+      },
+      {
+        "source": "blws_t-embed_wifi.gif",
+        "destination": "blws_t-embed_wifi.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_wifi.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_wifi.gif"
+      },
+      {
+        "source": "blws_t-embed_ble.gif",
+        "destination": "blws_t-embed_ble.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_ble.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_ble.gif"
+      },
+      {
+        "source": "blws_t-embed_config.gif",
+        "destination": "blws_t-embed_config.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_config.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_config.gif"
+      },
+      {
+        "source": "blws_t-embed_rf.gif",
+        "destination": "blws_t-embed_rf.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_rf.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_rf.gif"
+      },
+      {
+        "source": "blws_t-embed_rfid.gif",
+        "destination": "blws_t-embed_rfid.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_rfid.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_rfid.gif"
+      },
+      {
+        "source": "blws_t-embed_ir.gif",
+        "destination": "blws_t-embed_ir.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_ir.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_ir.gif"
+      },
+      {
+        "source": "blws_t-embed_files.gif",
+        "destination": "blws_t-embed_files.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_files.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_files.gif"
+      },
+      {
+        "source": "blws_t-embed_fm.gif",
+        "destination": "blws_t-embed_fm.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_fm.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_fm.gif"
+      },
+      {
+        "source": "blws_t-embed_gps.gif",
+        "destination": "blws_t-embed_gps.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_gps.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_gps.gif"
+      },
+      {
+        "source": "blws_t-embed_scripts.gif",
+        "destination": "blws_t-embed_scripts.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_scripts.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_scripts.gif"
+      },
+      {
+        "source": "blws_t-embed_nrf.gif",
+        "destination": "blws_t-embed_nrf.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_nrf.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_nrf.gif"
+      },
+      {
+        "source": "blws_t-embed_other.gif",
+        "destination": "blws_t-embed_other.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_other.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_other.gif"
+      },
+      {
+        "source": "blws_t-embed_clock.gif",
+        "destination": "blws_t-embed_clock.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_clock.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_clock.gif"
+      },
+      {
+        "source": "blws_t-embed_connect.gif",
+        "destination": "blws_t-embed_connect.gif",
+        "source_url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_t-embed_connect.gif",
+        "install_path": "/Themes/BLWS/blws_t-embed_connect.gif"
+      }
+    ],
+    "tool_name": "bruce_app_fantailed_blws_blws_3a6d033e",
+    "skill_name": "bruce-app-fantailed-blws-blws-3a6d033e",
+    "implementation_status": "unimplemented_proposal",
+    "hardware_verified": false,
+    "transport": "host adapter proposal; no native firmware API claimed",
+    "filesystem": "sd if /bruce.conf readable and nonempty on sd, otherwise littlefs (installer e())",
+    "compatibility": {
+      "supported_devices": null,
+      "screen_size": "320x170",
+      "missing_metadata_means": "unknown, not universal compatibility"
+    },
+    "validation": {
+      "source_review": true,
+      "host_contract_tests": false,
+      "hardware_tests": false
+    },
+    "interaction_mode": "cosmetic theme",
+    "theme_source": {
+      "slug": "Fantailed/BLWS/BLWS",
+      "files": [
+        {
+          "url": "https://raw.githubusercontent.com/Fantailed/BLWS/143cd8f8135b16300c789d991ace3b586e5b68d9/theme/blws_theme.json",
+          "sha256": "8e4d4a883f0fbbc47f8122363cabb0aa44987d8310de92c9ae02f0b17e9cbef6",
+          "data": {
+            "wifi": "blws_t-embed_wifi.gif",
+            "ble": "blws_t-embed_ble.gif",
+            "config": "blws_t-embed_config.gif",
+            "rf": "blws_t-embed_rf.gif",
+            "rfid": "blws_t-embed_rfid.gif",
+            "ir": "blws_t-embed_ir.gif",
+            "files": "blws_t-embed_files.gif",
+            "fm": "blws_t-embed_fm.gif",
+            "gps": "blws_t-embed_gps.gif",
+            "interpreter": "blws_t-embed_scripts.gif",
+            "nrf": "blws_t-embed_nrf.gif",
+            "others": "blws_t-embed_other.gif",
+            "clock": "blws_t-embed_clock.gif",
+            "connect": "blws_t-embed_connect.gif",
+            "border": 0,
+            "label": 0,
+            "name": "BLWS v1.0",
+            "author": "Fantailed",
+            "url": "blws-v1_0",
+            "priColor": "fffb",
+            "secColor": "18ac",
+            "bgColor": "daf0",
+            "ledBright": 0,
+            "ledColor": "dc5e84",
+            "ledEffect": 0,
+            "ledEffectSpeed": 3,
+            "ledEffectDirection": 1
+          }
+        }
+      ]
+    },
+    "outputs": "Theme selection/configuration verification only; no functional game or radio operations.",
+    "tool_schema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "inspect_installation",
+            "validate_compatibility",
+            "apply",
+            "revert"
+          ]
+        },
+        "backup_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "safe_apply_revert": "Before apply, require exact display width x height match, installed JSON+all referenced files, parse validity, path containment and no traversal; backup old themePath, filesystem, colors and LED settings plus overwritten files. Use firmware theme UI semantics, not a fabricated CLI. Revert exact saved settings and previous assets and read back. Default is recovery fallback, not exact revert.",
+    "theme_asset_mapping": [
+      {
+        "key": "wifi",
+        "value": "blws_t-embed_wifi.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_wifi.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ble",
+        "value": "blws_t-embed_ble.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_ble.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "config",
+        "value": "blws_t-embed_config.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_config.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rf",
+        "value": "blws_t-embed_rf.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_rf.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "rfid",
+        "value": "blws_t-embed_rfid.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_rfid.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "ir",
+        "value": "blws_t-embed_ir.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_ir.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "files",
+        "value": "blws_t-embed_files.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_files.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "fm",
+        "value": "blws_t-embed_fm.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_fm.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "gps",
+        "value": "blws_t-embed_gps.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_gps.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "interpreter",
+        "value": "blws_t-embed_scripts.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_scripts.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "nrf",
+        "value": "blws_t-embed_nrf.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_nrf.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "others",
+        "value": "blws_t-embed_other.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_other.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "clock",
+        "value": "blws_t-embed_clock.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_clock.gif",
+        "listed_in_catalog": true
+      },
+      {
+        "key": "connect",
+        "value": "blws_t-embed_connect.gif",
+        "resolved_path": "/Themes/BLWS/blws_t-embed_connect.gif",
+        "listed_in_catalog": true
+      }
+    ],
+    "collision_policy": "Stable slug identity does not prevent upstream install-path collisions: refuse overwriting another installed slug without explicit approval and backup."
+  }
+}
