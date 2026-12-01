@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <esp32-hal-psram.h>
 #include <esp_heap_caps.h>
+#include <esp_random.h>
 #include <globals.h>
 
 File uploadFile;
@@ -33,7 +34,9 @@ static bool mdnsRunning = false;
 String generateToken(int length = 24) {
     String token = "";
     const char charset[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    for (int i = 0; i < length; i++) { token += charset[random(0, sizeof(charset) - 1)]; }
+    // Use the hardware RNG directly. Arduino random() falls back to a software PRNG
+    // once any module has called randomSeed(), which would make session tokens guessable.
+    for (int i = 0; i < length; i++) { token += charset[esp_random() % (sizeof(charset) - 1)]; }
     return token;
 }
 
@@ -232,25 +235,30 @@ void handleUpload(
             String fullPath = uploadFolder + "/" + relativePath;
             String dirPath = fullPath.substring(0, fullPath.lastIndexOf("/"));
             if (dirPath.length() > 0) { createDirRecursive(dirPath, _webFS); }
-        RETRY:
             request->_tempFile = _webFS.open(uploadFolder + "/" + filename, "w");
             if (!request->_tempFile) {
-                // Serial.println("Failed to open file for writing: " + uploadFolder + "/" + filename);
-                goto RETRY;
+                // Do not retry forever: a missing card, a full filesystem or an invalid
+                // file name would otherwise block the web server task until the watchdog resets.
+                Serial.println("Failed to open file for writing: " + uploadFolder + "/" + filename);
+                request->send(500, "text/plain", "Failed to open file for writing");
+                return;
             }
         }
 
         if (len) {
             if (request->hasArg("password")) {
                 // encryption requested
-                static int chunck_no = 0;
-                if (chunck_no != 0) {
+                // Only the first chunk of each upload can be encrypted. Use the chunk offset
+                // of this request instead of a static counter, which was never reset and made
+                // every encrypted upload after the first one fail until reboot.
+                if (index != 0) {
                     // TODO: handle multiple chunks
                     request->send(404, "text/html", "file is too big");
                     return;
-                } else chunck_no += 1;
+                }
                 String enc_password = request->arg("password");
-                String plaintext = String((char *)data).substring(0, len);
+                // data is not NUL-terminated: copy exactly len bytes
+                String plaintext((const char *)data, len);
                 String cyphertxt = encryptString(plaintext, enc_password);
                 if (cyphertxt == "") { return; }
                 if (request->_tempFile)
@@ -415,7 +423,9 @@ void configureWebServer() {
                 String token = generateToken();
                 AsyncWebServerResponse *response = request->beginResponse(302);
                 response->addHeader("Location", "/");
-                response->addHeader("Set-Cookie", "BRUCESESSION=" + token + "; Path=/; HttpOnly");
+                response->addHeader(
+                    "Set-Cookie", "BRUCESESSION=" + token + "; Path=/; HttpOnly; SameSite=Strict"
+                );
                 request->send(response);
                 bruceConfig.addWebUISession(token);
                 return;
