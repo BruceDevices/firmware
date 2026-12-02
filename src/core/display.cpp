@@ -564,6 +564,11 @@ int loopOptions(
 ) {
     if (options.empty()) return -1;
 
+    // The serial CLI and the WebUI read the global `options` list to show the
+    // remote menu. Menus built on a local vector then left it stale, so the
+    // remote displayed (and selected by index) the previous menu's entries.
+    if (&options != &::options) ::options = options;
+
     // Tap an item to select it, tap it again to enter it (see the tap handling below).
     bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
