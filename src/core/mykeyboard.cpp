@@ -588,9 +588,11 @@ String generalKeyboard(
 
     tft.fillScreen(bruceConfig.bgColor); // reset the screen
 
+#if !HAS_1_BUTTON && defined(HAS_3_BUTTONS)
     uint8_t longNextPress = 0;
     uint8_t longPrevPress = 0;
     unsigned long LongPressTmp = millis();
+#endif
 
     // main loop
     while (1) {
@@ -809,6 +811,11 @@ String generalKeyboard(
             // backup key coordinates
             old_x = x;
             old_y = y;
+
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            tft.display(true);
+#endif
+
             redraw = false;
         }
 
@@ -834,7 +841,9 @@ String generalKeyboard(
             /* Next-Prev Btns to move in X axis (right-left) */
             else if (check(NextPress)) {
                 NextPress = false;
+#if !HAS_1_BUTTON && defined(HAS_3_BUTTONS)
                 longNextPress = false;
+#endif
                 x++;
                 if ((y < 0 && x >= buttons_number) || x >= KeyboardWidth) x = 0;
                 redraw = true;
@@ -842,7 +851,9 @@ String generalKeyboard(
             /* Down-Up Btns to move in Y axis */
             else if (check(PrevPress)) {
                 PrevPress = false;
+#if !HAS_1_BUTTON && defined(HAS_3_BUTTONS)
                 longPrevPress = false;
+#endif
                 x--;
                 if (y < 0 && x >= buttons_number) x = buttons_number - 1;
                 else if (x < 0) x = KeyboardWidth - 1;

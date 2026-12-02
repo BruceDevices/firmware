@@ -662,6 +662,12 @@ int loopOptions(
                         compact
                     );
             }
+
+            // Flush Canvas to physical display
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            tft.display(true);
+#endif
+
             if (firstRender) menuOpenTs = millis();
             firstRender = false;
             redraw = false;
@@ -1647,7 +1653,12 @@ void jpegRender(int xpos, int ypos) {
     uint32_t max_y = JpegDec.height;
 
     bool swapBytes = tft.getSwapBytes();
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    // JPEGDecoder supplies native RGB565 for ESP32.
+    tft.setSwapBytes(false);
+#else
     tft.setSwapBytes(true);
+#endif
 
     // Jpeg images are draw as a set of image block (tiles) called Minimum Coding Units (MCUs)
     // Typically these MCUs are 16x16 pixel blocks
@@ -1990,16 +2001,26 @@ bool showGif(
 
     int result = 0;
     long timeStart = millis();
+
     do {
         result = gif.playFrame(x, y);
-        if (result == -1) log_e("GIF playFrame error: %d\n", gif.getLastError());
+
+        if (result >= 0) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            tft.display(true);
+#endif
+        }
+
+        if (result == -1) {
+            log_e("GIF playFrame error: %d\n", gif.getLastError());
+        }
 
         if (check(AnyKeyPress, resetButtonStatus)) break;
 
         if (playDurationMs > 0 && (millis() - timeStart) > playDurationMs) break;
         if (playDurationMs == 0 && result == 0) break;
-    } while (result >= 0);
 
+    } while (result >= 0);
     return true;
 }
 #endif
@@ -2228,10 +2249,25 @@ bool drawImg(
     uint8_t fls = 2;         // 2 for Little FS
     if (&fs == &SD) fls = 0; // 0 for SD
     tft.imageToBin(fls, filename, x, y, center, playDurationMs);
-    if (ext.endsWith("jpg")) return showJpeg(fs, filename, x, y, center);
-    else if (ext.endsWith("bmp")) return drawBmp(fs, filename, x, y, center);
-    else if (ext.endsWith("png")) return drawPNG(fs, filename, x, y, center);
-
+    if (ext.endsWith("jpg")) {
+        bool result = showJpeg(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    } else if (ext.endsWith("bmp")) {
+        bool result = drawBmp(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    } else if (ext.endsWith("png")) {
+        bool result = drawPNG(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    }
 #if !defined(LITE_VERSION)
 
     else if (ext.endsWith("gif"))
@@ -2245,7 +2281,14 @@ bool drawImg(
 #if !defined(LITE_VERSION)
 /// Draw PNG files
 
+// Isolate PNGdec macros from AnimatedGIF.
+#pragma push_macro("INTELSHORT")
+#pragma push_macro("INTELLONG")
+#undef INTELSHORT
+#undef INTELLONG
 #include <PNGdec.h>
+#pragma pop_macro("INTELLONG")
+#pragma pop_macro("INTELSHORT")
 #if TFT_WIDTH > TFT_HEIGHT
 #define MAX_IMAGE_WIDTH TFT_WIDTH
 #else
