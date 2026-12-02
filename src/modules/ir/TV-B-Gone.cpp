@@ -258,7 +258,7 @@ void StartTvBGone() {
     };
     addOptionToMainMenu();
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc cancels instead of starting a broadcast
 
     if (!returnToMenu) {
         bool endingEarly = false;

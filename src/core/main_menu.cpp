@@ -342,5 +342,6 @@ RESTART: // using gotos to avoid stackoverflow after many choices
     addOptionToMainMenu();
     index = loopOptions(options, index);
     bruceConfig.saveFile();
-    if (!returnToMenu) goto RESTART;
+    if (index < 0 || returnToMenu) return; // Esc also exits
+    goto RESTART;
 }
