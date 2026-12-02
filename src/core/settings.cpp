@@ -1881,6 +1881,8 @@ void setTheme() {
 BLE_API bleApi;
 static bool ble_api_enabled = false;
 
+bool isBLEAPIEnabled() { return ble_api_enabled; }
+
 void enableBLEAPI() {
     if (!ble_api_enabled) {
         // displayWarning("BLE API require huge amount of RAM.");

@@ -244,9 +244,22 @@ static inline bool radioHasMemForBle(bool allowSdUnmount = true) {
 }
 
 #if defined(RADIO_MEM_HAS_NIMBLE)
+#if !defined(LITE_VERSION)
+// Defined in core/settings.cpp. Declared here to avoid a header cycle.
+bool isBLEAPIEnabled();
+void enableBLEAPI();
+#endif
+
 // Safely initializes NimBLE, checking the boolean return value and cleaning up
 // any half-initialized BT controller on failure so callers never crash.
 static inline bool radioSafeBleInit(const std::string &deviceName, bool allowSdUnmount = true) {
+#if !defined(LITE_VERSION)
+    // A BLE feature reuses or tears down the whole NimBLE stack. If the BLE API
+    // still owns it, its battery updater task ends up writing into freed GATT
+    // memory and the device panics a minute later. Release it before touching
+    // the radio; the API can be toggled back on afterwards.
+    if (isBLEAPIEnabled()) enableBLEAPI();
+#endif
     if (NimBLEDevice::isInitialized()) return true;
 
     if (NimBLEDevice::init(deviceName)) return true;
