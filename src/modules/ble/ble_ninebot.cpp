@@ -190,9 +190,9 @@ void BLENinebot::loop() {
         bool returnToMenu = false;
         deviceSelection.push_back({"Scan again", [&]() { returnToMenu = false; }});
         deviceSelection.push_back({"Main Menu", [&]() { returnToMenu = true; }});
-        loopOptions(deviceSelection);
-
-        if (returnToMenu) return;
+        // Esc in the device list must leave Ninebot: without this it only broke
+        // the list and the outer while() scanned again, so the menu never closed.
+        if (loopOptions(deviceSelection) < 0 || returnToMenu) return;
 
         pBLEScan->clearResults();
     }
