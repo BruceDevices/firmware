@@ -45,13 +45,11 @@ static const uint8_t FUNC_MACS[4][6] = {
 // ============================================================================
 
 void setBleMac(const uint8_t *mac) {
-#ifdef ESP_MAC_BT
+    // ESP_MAC_BT is an enum member, not a preprocessor macro, so testing it
+    // with #ifdef always fell through to esp_base_mac_addr_set() -- which
+    // overwrites the base MAC that the per-device settings file is keyed on.
     esp_iface_mac_addr_set(mac, ESP_MAC_BT);
     Serial.println("[setBleMac] Set MAC using esp_iface_mac_addr_set");
-#else
-    esp_base_mac_addr_set(mac);
-    Serial.println("[setBleMac] Set MAC using esp_base_mac_addr_set");
-#endif
 }
 
 // ============================================================================
