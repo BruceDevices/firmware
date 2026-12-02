@@ -41,6 +41,7 @@ void _setup_gpio() {
     bruceConfigPins.irTx = 8;
     bruceConfigPins.irRx = 9;
     bruceConfigPins.rotation = 3;
+    bruceConfigPins.buzzer = 26; // NM-CYD-C5 speaker amp port on IO26
     bruceConfigPins.uart_bus = {(gpio_num_t)12, (gpio_num_t)11}; // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)4, (gpio_num_t)5};    // rx, tx
     bruceConfigPins.badusb_bus = {(gpio_num_t)4, (gpio_num_t)5}; // rx, tx
