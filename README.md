@@ -93,6 +93,7 @@ Also, [read our FAQ](https://wiki.bruce.computer/faq/)
 - [x] Samsung Spam
 - [x] Android Spam
 - [x] Spam All
+- [x] Karr Scan
 </details>
 
 <details>
