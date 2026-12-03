@@ -29,6 +29,7 @@ on:
           - "elecrow-35B"
           - "elecrow-35Bv2_2"
           - "elecrow-advance-35-s3"
+          - "elecrow-crowpanel-43-advance-v1_1"
           - "ES3C28P"
           - "esp32-c5"
           - "esp32-c5-tft"

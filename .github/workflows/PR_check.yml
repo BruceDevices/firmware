@@ -53,6 +53,11 @@ jobs:
               partitions: { bootloader_addr: "0x0" },
             }
           - {
+              name: "ESP32-S3 - Elecrow CrowPanel Advance 4.3 V1.1",
+              env: "elecrow-crowpanel-43-advance-v1_1",
+              partitions: { bootloader_addr: "0x0" },
+            }
+          - {
               name: "Launcher based environment: CYD",
               env: "LAUNCHER_CYD-2432S028",
               partitions: { bootloader_addr: "0x1000" },

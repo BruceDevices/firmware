@@ -25,6 +25,7 @@ jobs:
           - { env: "m5stack-core16mb",                family: "ESP32",}
           - { env: "m5stack-core4mb",                 family: "ESP32",}
           - { env: "m5stack-cores3",                  family: "ESP32-S3",}
+          - { env: "elecrow-crowpanel-43-advance-v1_1", family: "ESP32-S3",}
           - { env: "m5stack-stackchan",               family: "ESP32-S3",}
           - { env: "m5stack-tab5",                    family: "ESP32-P4",}
           - { env: "esp32-s3-devkitc-1",              family: "ESP32-S3",}
