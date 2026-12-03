@@ -83,13 +83,15 @@ void hal_buttons_poll_2() {
 
     if (millis() - tm > 200 || LongPress) {
         if (btnPressed) {
+            tm = millis();
             btnPressed = false;
-            if (!wakeUpScreen()) AnyKeyPress = true;
-            else return;
-            NextPress = hal2PendingNext;
-            PrevPress = hal2PendingPrev;
-            SelPress = hal2PendingSel;
-            EscPress = hal2PendingEsc;
+            if (!wakeUpScreen()) {
+                AnyKeyPress = true;
+                NextPress = hal2PendingNext;
+                PrevPress = hal2PendingPrev;
+                SelPress = hal2PendingSel;
+                EscPress = hal2PendingEsc;
+            }
             hal2PendingNext = false;
             hal2PendingPrev = false;
             hal2PendingSel = false;
