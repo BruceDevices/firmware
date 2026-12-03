@@ -795,6 +795,10 @@ public:
 
     ~KarrScanApp() {
         if (dirty) saveHistory();
+        // Free our memory before the Bluetooth stack releases its own, so the
+        // stack's memory can merge back into one block for the next user.
+        KarrDeviceList().swap(devices);
+        releaseBle();
     }
 
     void menu() {
@@ -1312,62 +1316,92 @@ private:
         drawList(l, order, sel, st.top, header, headerRight, emptyText);
     }
 
-    bool startBle(bool &bleWasActiveBefore) {
-        bleWasActiveBefore = BLEConnected || (NimBLEDevice::getServer() != nullptr) ||
-                             BLEStateManager::isBLEActive() || BLEStateManager::getActiveClientCount() > 0;
+    // Bluetooth is started once and then kept running (idle between scans) for as
+    // long as the KARR menu is open; it is shut down only when the menu closes.
+    // Restarting the stack needs one large contiguous block of internal RAM, and
+    // after a shutdown the ESP-IDF controller does not always hand its memory back
+    // in one piece, so stop/start of a scan must not cycle the stack.
+    bool bleOwned = false; // we brought the stack up and must shut it down
+
+    // Shuts the stack down and frees every NimBLE object.
+    static void releaseBleStack() {
+        stopBLEStack();
+        if (!NimBLEDevice::isInitialized()) NimBLEDevice::deinit(true);
+    }
+
+    // Frees the RAM copy of the history while the controller allocates its
+    // buffers. Only done when everything is safely on storage.
+    bool parkHistory() {
+        if (fs == nullptr) return false;
+        if (dirty && !saveHistory()) return false;
+        KarrDeviceList().swap(devices);
+        return true;
+    }
+
+    bool ensureBle() {
+        if (NimBLEDevice::isInitialized()) {
+            pBLEScan = NimBLEDevice::getScan();
+            return pBLEScan != nullptr;
+        }
 
         drawMainBorderWithTitle(KARR_TITLE);
         displayTextLine("Starting BLE...");
 
-        if (!ble_scan_setup() || pBLEScan == nullptr) {
-            if (!bleWasActiveBefore) releaseBleStack();
-            return false;
+        const bool parked = parkHistory();
+        logDmaBlock("before BLE start");
+        bool ok = ble_scan_setup() && pBLEScan != nullptr;
+        if (ok) {
+            bleOwned = true;
+            logDmaBlock("BLE started");
+        } else {
+            const unsigned blockKb =
+                static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024);
+            logDmaBlock("BLE start failed");
+            releaseBleStack();
+            displayError("BLE RAM block " + String(blockKb) + "KB, needs 48KB", true);
         }
+        if (parked) loadHistory();
+        return ok;
+    }
+
+    void stopScan() {
+        destroyAdvertQueue();
+        if (pBLEScan != nullptr && NimBLEDevice::isInitialized()) {
+            pBLEScan->stop();
+            pBLEScan->setScanCallbacks(nullptr, false);
+            pBLEScan->setMaxResults(0xFF);
+            pBLEScan->clearResults();
+        }
+    }
+
+    bool startScan() {
+        if (!ensureBle()) return false;
         if (!createAdvertQueue()) {
             displayError("Out of memory", true);
-            stopBle(bleWasActiveBefore);
             return false;
         }
-
+        pBLEScan->stop();
+        pBLEScan->clearResults();
         pBLEScan->setScanCallbacks(&g_scanCallbacks, true);
         pBLEScan->setMaxResults(0);
         pBLEScan->setActiveScan(true);
         pBLEScan->setInterval(SCAN_INT);
         pBLEScan->setWindow(SCAN_WINDOW);
         if (!pBLEScan->start(0, false, true)) {
+            stopScan();
             displayError("BLE scan failed to start", true);
-            stopBle(bleWasActiveBefore);
             return false;
         }
         return true;
     }
 
-    // Shuts the stack down and frees every NimBLE object, so the controller's
-    // memory comes back as one contiguous block for the next start.
-    static void releaseBleStack() {
-        stopBLEStack();
-        if (!NimBLEDevice::isInitialized()) NimBLEDevice::deinit(true);
-    }
-
-    void stopBle(bool bleWasActiveBefore) {
-        destroyAdvertQueue();
-        if (pBLEScan != nullptr) {
-            pBLEScan->stop();
-            pBLEScan->setScanCallbacks(nullptr, false);
-            pBLEScan->setMaxResults(0xFF);
-            pBLEScan->clearResults();
+    void releaseBle() {
+        stopScan();
+        if (bleOwned) {
+            releaseBleStack();
+            bleOwned = false;
+            logDmaBlock("after BLE stop");
         }
-        if (!bleWasActiveBefore) releaseBleStack();
-    }
-
-    // Frees the RAM copy of the history while the BLE controller allocates its
-    // buffers (it needs a large contiguous block on boards without PSRAM).
-    // Only done when everything is safely on storage.
-    bool parkHistory() {
-        if (fs == nullptr) return false;
-        if (dirty && !saveHistory()) return false;
-        KarrDeviceList().swap(devices);
-        return true;
     }
 
     void runScanner(bool useGps) {
@@ -1380,12 +1414,7 @@ private:
             if (!gps || !gps->begin()) gps.reset();
         }
 
-        const bool parked = parkHistory();
-        logDmaBlock("before BLE start");
-        bool bleWasActiveBefore = false;
-        const bool bleStarted = startBle(bleWasActiveBefore);
-        if (parked) loadHistory();
-        if (!bleStarted) return;
+        if (!startScan()) return;
 
         for (auto &d : devices) d.live = false;
 
@@ -1440,15 +1469,10 @@ private:
         }
 
         KarrOrder().swap(order);
-        for (auto &d : devices) d.live = false;
-        // Release the history while the radio is still up so nothing of ours is
-        // left inside the memory the Bluetooth controller is about to free.
-        const bool parkedForStop = parkHistory();
-        stopBle(bleWasActiveBefore);
+        stopScan();
         gps.reset();
-        logDmaBlock("after BLE stop");
-        if (parkedForStop) loadHistory();
-        else if (dirty) saveHistory();
+        for (auto &d : devices) d.live = false;
+        if (dirty) saveHistory();
         returnToMenu = false;
     }
 
