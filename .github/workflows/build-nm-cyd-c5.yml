@@ -1,0 +1,88 @@
+name: Build Bruce for NM-CYD-C5
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_label:
+        description: "Метка версии в прошивке (отображается в статус-баре)"
+        required: false
+        default: "dev-cyd-c5"
+        type: string
+  push:
+    paths:
+      - "src/**"
+      - "boards/nm-cyd-c5/**"
+      - "platformio.ini"
+      - ".github/workflows/build-nm-cyd-c5.yml"
+
+jobs:
+  build_nm_cyd_c5:
+    name: Build nm-cyd-c5
+    runs-on: ubuntu-latest
+    env:
+      PIO_ENV: nm-cyd-c5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install host build deps (32-bit multilib for mquickjs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-multilib libc6-dev-i386
+
+      - name: Cache PlatformIO framework
+        uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: ${{ runner.os }}-pio-framework-${{ hashFiles('platformio.ini', 'boards/nm-cyd-c5/nm-cyd-c5.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-pio-framework-
+
+      - name: Cache PlatformIO libdeps
+        uses: actions/cache@v4
+        with:
+          path: .pio/libdeps
+          key: ${{ runner.os }}-pio-libdeps-${{ env.PIO_ENV }}-${{ hashFiles('platformio.ini', 'boards/nm-cyd-c5/nm-cyd-c5.ini') }}
+          restore-keys: |
+            ${{ runner.os }}-pio-libdeps-${{ env.PIO_ENV }}-
+
+      - name: Install PlatformIO & tools
+        run: |
+          pip install --upgrade pip
+          pip install requests esptool intelhex platformio
+
+      - name: Set firmware version
+        run: |
+          VERSION="${{ github.event.inputs.version_label }}"
+          if [ -z "$VERSION" ]; then
+            VERSION="dev-${GITHUB_SHA::7}"
+          fi
+          echo "Building Bruce version: $VERSION"
+          sed -i "s/-DBRUCE_VERSION=/-DBRUCE_VERSION='\"$VERSION\"' ; /g" ./platformio.ini
+
+      - name: Compile firmware (nm-cyd-c5)
+        run: |
+          set -o pipefail
+          platformio run -e "${{ env.PIO_ENV }}" | tee "build-${{ env.PIO_ENV }}.log"
+
+      - name: Verify merged binary
+        run: |
+          ls -lh Bruce-nm-cyd-c5.bin .pio/build/nm-cyd-c5/firmware.bin
+
+      - name: Upload merged .bin for ESPConnect
+        uses: actions/upload-artifact@v4
+        with:
+          name: Bruce-nm-cyd-c5-firmware
+          path: |
+            Bruce-nm-cyd-c5.bin
+            .pio/build/nm-cyd-c5/firmware.bin
+          retention-days: 30
+          if-no-files-found: error
