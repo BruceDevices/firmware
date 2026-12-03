@@ -8,6 +8,7 @@
 #include "modules/ble/karr_parser.h"
 #include <TinyGPS++.h>
 #include <algorithm>
+#include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
 #include <freertos/semphr.h>
@@ -129,6 +130,47 @@ bool createAdvertQueue() {
 }
 
 //=============================================================================
+// Memory: long-lived lists go to PSRAM when the board has it, so they never sit
+// in the internal DMA RAM that the Bluetooth controller needs in one piece.
+//=============================================================================
+
+template <typename T> struct KarrAllocator {
+    using value_type = T;
+    KarrAllocator() noexcept = default;
+    template <typename U> KarrAllocator(const KarrAllocator<U> &) noexcept {}
+
+    T *allocate(size_t n) {
+        if (n > SIZE_MAX / sizeof(T)) throw std::bad_alloc();
+        const size_t bytes = n * sizeof(T);
+        void *p = nullptr;
+        if (psramFound()) p = heap_caps_malloc(bytes, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (p == nullptr) p = malloc(bytes);
+        if (p == nullptr) throw std::bad_alloc();
+        return static_cast<T *>(p);
+    }
+
+    void deallocate(T *p, size_t) noexcept { free(p); }
+};
+
+template <typename T, typename U> bool operator==(const KarrAllocator<T> &, const KarrAllocator<U> &) noexcept {
+    return true;
+}
+template <typename T, typename U> bool operator!=(const KarrAllocator<T> &, const KarrAllocator<U> &) noexcept {
+    return false;
+}
+
+using KarrOrder = std::vector<uint16_t, KarrAllocator<uint16_t>>;
+
+void logDmaBlock(const char *when) {
+    Serial.printf(
+        "[KARR] %s: largest DMA block %u bytes, free internal %u bytes\n",
+        when,
+        static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_DMA)),
+        static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL))
+    );
+}
+
+//=============================================================================
 // Data model
 //=============================================================================
 
@@ -155,6 +197,8 @@ struct KarrDevice {
     uint32_t lastSeen;
     uint32_t seq;
 };
+
+using KarrDeviceList = std::vector<KarrDevice, KarrAllocator<KarrDevice>>;
 
 uint32_t nowEpoch() {
     const time_t t = time(nullptr);
@@ -248,12 +292,48 @@ bool parseULongField(const char *s, unsigned long &out) {
     return true;
 }
 
-bool parseDoubleField(const char *s, double &out) {
-    if (s == nullptr || *s == '\0') return false;
-    char *end = nullptr;
-    const double v = strtod(s, &end);
-    if (end == s || *end != '\0' || !isfinite(v)) return false;
-    out = v;
+// Parses "[-]digits[.digits]" into an integer scaled by 10^scale (rounded half away from zero).
+// Avoids strtod, which keeps permanent heap buffers in newlib.
+bool parseFixedField(const char *s, int scale, int64_t maxAbs, int64_t &out) {
+    if (s == nullptr || *s == '\0' || scale < 0 || scale > 9) return false;
+    bool neg = false;
+    if (*s == '-' || *s == '+') {
+        neg = (*s == '-');
+        s++;
+    }
+    int64_t intPart = 0;
+    int intDigits = 0;
+    while (*s >= '0' && *s <= '9') {
+        intPart = intPart * 10 + (*s - '0');
+        if (intPart > 1000000000LL) return false;
+        intDigits++;
+        s++;
+    }
+    int64_t frac = 0;
+    int fracDigits = 0;
+    bool roundUp = false;
+    if (*s == '.') {
+        s++;
+        while (*s >= '0' && *s <= '9') {
+            if (fracDigits < scale) {
+                frac = frac * 10 + (*s - '0');
+                fracDigits++;
+            } else if (fracDigits == scale) {
+                roundUp = (*s >= '5');
+                fracDigits++;
+            }
+            s++;
+        }
+        if (fracDigits == 0 && intDigits == 0) return false;
+    }
+    if (intDigits == 0 && fracDigits == 0) return false;
+    if (*s != '\0') return false;
+    for (int i = std::min(fracDigits, scale); i < scale; i++) frac *= 10;
+    int64_t pow = 1;
+    for (int i = 0; i < scale; i++) pow *= 10;
+    int64_t v = intPart * pow + frac + (roundUp ? 1 : 0);
+    if (v > maxAbs) return false;
+    out = neg ? -v : v;
     return true;
 }
 
@@ -379,22 +459,20 @@ bool parseCsvDevice(char *line, KarrDevice &d) {
     }
     memcpy(d.vin, fld[9], 6);
 
-    double dv = 0;
-    if (parseDoubleField(fld[10], dv) && dv >= 0 && dv < 100.0) {
-        const long centi = lround(dv * 100.0);
-        const long raw = (centi + 3) / 6;
-        if (raw >= 0 && raw <= 255) {
+    int64_t centi = 0;
+    if (parseFixedField(fld[10], 2, 10000, centi) && centi >= 0) {
+        const int64_t raw = (centi + 3) / 6;
+        if (raw <= 255) {
             d.hasBattery = true;
             d.batteryRaw = static_cast<uint8_t>(raw);
         }
     }
 
-    double lat = 0, lon = 0;
-    if (parseDoubleField(fld[11], lat) && parseDoubleField(fld[12], lon) && fabs(lat) < 2147.0 &&
-        fabs(lon) < 2147.0) {
+    int64_t lat = 0, lon = 0;
+    if (parseFixedField(fld[11], 6, INT32_MAX, lat) && parseFixedField(fld[12], 6, INT32_MAX, lon)) {
         d.hasLocation = true;
-        d.latitudeE6 = static_cast<int32_t>(lround(lat * 1e6));
-        d.longitudeE6 = static_cast<int32_t>(lround(lon * 1e6));
+        d.latitudeE6 = static_cast<int32_t>(lat);
+        d.longitudeE6 = static_cast<int32_t>(lon);
         d.locationFromGps = strcmp(fld[13], "gps") == 0;
     }
 
@@ -708,7 +786,12 @@ enum class KarrView { List, Detail };
 
 class KarrScanApp {
 public:
-    KarrScanApp() { initStorage(); }
+    KarrScanApp() {
+        // Trigger the C library's one-time time-zone setup now, before any radio is up.
+        char warm[24];
+        formatTime(nowEpoch(), warm, sizeof(warm));
+        initStorage();
+    }
 
     ~KarrScanApp() {
         if (dirty) saveHistory();
@@ -718,16 +801,19 @@ public:
         int lastIndex = 0;
         while (!returnToMenu) {
             int action = -1;
-            std::vector<Option> opts;
-            opts.reserve(5);
-            opts.push_back({"Start Scan", [&action]() { action = 0; }});
-            opts.push_back({"Scan + GPS", [&action]() { action = 1; }});
-            opts.push_back({"History (" + String(devices.size()) + ")", [&action]() { action = 2; }});
-            opts.push_back({"Clear History", [&action]() { action = 3; }});
-            opts.push_back({"Main Menu", [&action]() { action = 4; }});
+            {
+                // Scoped so the menu's allocations are released before a scan starts.
+                std::vector<Option> opts;
+                opts.reserve(5);
+                opts.push_back({"Start Scan", [&action]() { action = 0; }});
+                opts.push_back({"Scan + GPS", [&action]() { action = 1; }});
+                opts.push_back({"History (" + String(devices.size()) + ")", [&action]() { action = 2; }});
+                opts.push_back({"Clear History", [&action]() { action = 3; }});
+                opts.push_back({"Main Menu", [&action]() { action = 4; }});
 
-            const int idx = loopOptions(opts, MENU_TYPE_SUBMENU, KARR_TITLE, lastIndex);
-            if (idx >= 0) lastIndex = idx;
+                const int idx = loopOptions(opts, MENU_TYPE_SUBMENU, KARR_TITLE, lastIndex);
+                if (idx >= 0) lastIndex = idx;
+            }
 
             if (action < 0 || action == 4) break;
             switch (action) {
@@ -741,7 +827,7 @@ public:
     }
 
 private:
-    std::vector<KarrDevice> devices;
+    KarrDeviceList devices;
     FS *fs = nullptr;
     String storageLabel = "none";
     bool dirty = false;
@@ -805,7 +891,7 @@ private:
         File f = fs->open(KARR_HISTORY_TMP, FILE_WRITE);
         if (!f) return reportSaveError();
 
-        std::vector<uint16_t> order = buildOrder(false);
+        const KarrOrder order = buildOrder(false);
         char line[KARR_CSV_LINE_MAX];
         bool ok = true;
 
@@ -875,8 +961,8 @@ private:
         return -1;
     }
 
-    std::vector<uint16_t> buildOrder(bool liveOnly) const {
-        std::vector<uint16_t> order;
+    KarrOrder buildOrder(bool liveOnly) const {
+        KarrOrder order;
         order.reserve(devices.size());
         for (size_t i = 0; i < devices.size(); i++) {
             if (!liveOnly || devices[i].live) order.push_back(static_cast<uint16_t>(i));
@@ -1007,7 +1093,7 @@ private:
     }
 
     void drawList(
-        const KarrLayout &l, const std::vector<uint16_t> &order, int selected, int &top, const char *header,
+        const KarrLayout &l, const KarrOrder &order, int selected, int &top, const char *header,
         const char *headerRight, const char *emptyText
     ) {
         {
@@ -1157,7 +1243,7 @@ private:
         bool fullRedraw = true;
     };
 
-    int resolveSelection(ListState &st, const std::vector<uint16_t> &order) {
+    int resolveSelection(ListState &st, const KarrOrder &order) {
         if (order.empty()) {
             st.hasSelection = false;
             return 0;
@@ -1173,7 +1259,7 @@ private:
     }
 
     // Applies input to the list/detail state. Returns false when the screen should close.
-    bool handleInput(ListState &st, const std::vector<uint16_t> &order) {
+    bool handleInput(ListState &st, const KarrOrder &order) {
         const KarrInput in = readInput();
         if (in.needsRedraw) st.fullRedraw = true;
 
@@ -1207,7 +1293,7 @@ private:
     }
 
     void render(
-        ListState &st, const std::vector<uint16_t> &order, const char *header, const char *headerRight,
+        ListState &st, const KarrOrder &order, const char *header, const char *headerRight,
         const char *emptyText, bool clearScreen
     ) {
         const KarrLayout l = computeLayout();
@@ -1234,7 +1320,7 @@ private:
         displayTextLine("Starting BLE...");
 
         if (!ble_scan_setup() || pBLEScan == nullptr) {
-            if (!bleWasActiveBefore) stopBLEStack();
+            if (!bleWasActiveBefore) releaseBleStack();
             return false;
         }
         if (!createAdvertQueue()) {
@@ -1256,6 +1342,13 @@ private:
         return true;
     }
 
+    // Shuts the stack down and frees every NimBLE object, so the controller's
+    // memory comes back as one contiguous block for the next start.
+    static void releaseBleStack() {
+        stopBLEStack();
+        if (!NimBLEDevice::isInitialized()) NimBLEDevice::deinit(true);
+    }
+
     void stopBle(bool bleWasActiveBefore) {
         destroyAdvertQueue();
         if (pBLEScan != nullptr) {
@@ -1264,7 +1357,7 @@ private:
             pBLEScan->setMaxResults(0xFF);
             pBLEScan->clearResults();
         }
-        if (!bleWasActiveBefore) stopBLEStack();
+        if (!bleWasActiveBefore) releaseBleStack();
     }
 
     // Frees the RAM copy of the history while the BLE controller allocates its
@@ -1273,7 +1366,7 @@ private:
     bool parkHistory() {
         if (fs == nullptr) return false;
         if (dirty && !saveHistory()) return false;
-        std::vector<KarrDevice>().swap(devices);
+        KarrDeviceList().swap(devices);
         return true;
     }
 
@@ -1288,6 +1381,7 @@ private:
         }
 
         const bool parked = parkHistory();
+        logDmaBlock("before BLE start");
         bool bleWasActiveBefore = false;
         const bool bleStarted = startBle(bleWasActiveBefore);
         if (parked) loadHistory();
@@ -1296,7 +1390,7 @@ private:
         for (auto &d : devices) d.live = false;
 
         ListState st;
-        std::vector<uint16_t> order;
+        KarrOrder order;
         bool orderDirty = true;
         uint32_t lastDraw = 0;
         uint32_t lastSave = millis();
@@ -1345,17 +1439,23 @@ private:
             vTaskDelay(pdMS_TO_TICKS(10));
         }
 
+        KarrOrder().swap(order);
+        for (auto &d : devices) d.live = false;
+        // Release the history while the radio is still up so nothing of ours is
+        // left inside the memory the Bluetooth controller is about to free.
+        const bool parkedForStop = parkHistory();
         stopBle(bleWasActiveBefore);
         gps.reset();
-        for (auto &d : devices) d.live = false;
-        if (dirty) saveHistory();
+        logDmaBlock("after BLE stop");
+        if (parkedForStop) loadHistory();
+        else if (dirty) saveHistory();
         returnToMenu = false;
     }
 
     void runHistory() {
         returnToMenu = false;
         ListState st;
-        const std::vector<uint16_t> order = buildOrder(false);
+        const KarrOrder order = buildOrder(false);
         char header[48];
         snprintf(header, sizeof(header), "%u SAVED", static_cast<unsigned>(order.size()));
         String right = "[" + storageLabel + "]";
