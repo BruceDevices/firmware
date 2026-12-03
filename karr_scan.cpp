@@ -1,6 +1,7 @@
 #if !defined(LITE_VERSION)
 #include "karr_scan.h"
 #include "core/display.h"
+#include "core/radio_mem.h"
 #include "core/mykeyboard.h"
 #include "core/sd_functions.h"
 #include "modules/ble/BLE_Suite.h"
@@ -8,6 +9,7 @@
 #include "modules/ble/karr_parser.h"
 #include <TinyGPS++.h>
 #include <algorithm>
+#include <esp_bt.h>
 #include <esp_heap_caps.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/queue.h>
@@ -778,6 +780,59 @@ void drawTextRow(const KarrLayout &l, int row, const char *text, uint16_t color,
     w.finish();
 }
 
+const char *btControllerState() {
+    switch (esp_bt_controller_get_status()) {
+        case ESP_BT_CONTROLLER_STATUS_IDLE: return "off";
+        case ESP_BT_CONTROLLER_STATUS_INITED: return "init";
+        case ESP_BT_CONTROLLER_STATUS_ENABLED: return "on";
+        default: return "?";
+    }
+}
+
+bool bleMemoryOk() { return heap_caps_get_largest_free_block(MALLOC_CAP_DMA) >= RADIO_BLE_MIN_DMA_BLOCK; }
+
+// Full-screen memory report for diagnosing Bluetooth start problems; waits for a key.
+void showBleMemoryReport(const char *title) {
+    const unsigned blockKb = static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024);
+    const unsigned freeKb = static_cast<unsigned>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024);
+    const unsigned needKb = static_cast<unsigned>(RADIO_BLE_MIN_DMA_BLOCK / 1024);
+    const bool hostOn = NimBLEDevice::isInitialized();
+    const char *ctrl = btControllerState();
+    Serial.printf(
+        "[KARR] %s: block %uKB (needs %uKB), free internal %uKB, NimBLE %s, controller %s\n",
+        title,
+        blockKb,
+        needKb,
+        freeKb,
+        hostOn ? "on" : "off",
+        ctrl
+    );
+
+    drawMainBorderWithTitle(KARR_TITLE);
+    const KarrLayout l = computeLayout();
+    char line[64];
+    drawTextRow(l, 0, title, TFT_RED);
+    snprintf(line, sizeof(line), "Largest block: %u KB (BLE needs %u)", blockKb, needKb);
+    drawTextRow(l, 1, line, bruceConfig.priColor);
+    snprintf(line, sizeof(line), "Free internal RAM: %u KB", freeKb);
+    drawTextRow(l, 2, line, bruceConfig.priColor);
+    snprintf(line, sizeof(line), "NimBLE: %s   Radio: %s", hostOn ? "on" : "off", ctrl);
+    drawTextRow(l, 3, line, bruceConfig.priColor);
+    if (l.rows > 5) drawTextRow(l, 5, "Press any button", bruceConfig.secColor);
+
+    vTaskDelay(pdMS_TO_TICKS(300));
+    check(AnyKeyPress);
+    check(SelPress);
+    check(EscPress);
+    while (true) {
+        if (check(SelPress) || check(EscPress) || check(AnyKeyPress) || check(NextPress) || check(PrevPress)) break;
+#ifdef HAS_ENCODER
+        if (drainRotarySteps() != 0) break;
+#endif
+        vTaskDelay(pdMS_TO_TICKS(20));
+    }
+}
+
 //=============================================================================
 // Application
 //=============================================================================
@@ -798,7 +853,7 @@ public:
         // Free our memory before the Bluetooth stack releases its own, so the
         // stack's memory can merge back into one block for the next user.
         KarrDeviceList().swap(devices);
-        releaseBle();
+        if (releaseBle() && !bleMemoryOk()) showBleMemoryReport("BLE memory not recovered");
     }
 
     void menu() {
@@ -1323,10 +1378,31 @@ private:
     // in one piece, so stop/start of a scan must not cycle the stack.
     bool bleOwned = false; // we brought the stack up and must shut it down
 
-    // Shuts the stack down and frees every NimBLE object.
+    // Shuts the stack down through Bruce's normal path, then verifies that the
+    // NimBLE host and the radio controller really are off. If either is still
+    // running it is shut down here, otherwise its memory would stay allocated and
+    // every later Bluetooth start would fail until a reboot.
     static void releaseBleStack() {
         stopBLEStack();
-        if (!NimBLEDevice::isInitialized()) NimBLEDevice::deinit(true);
+        if (NimBLEDevice::isInitialized()) {
+            Serial.println("[KARR] NimBLE still running after stop, retrying deinit");
+            NimBLEDevice::deinit(false);
+        }
+        if (NimBLEDevice::isInitialized()) {
+            Serial.println("[KARR] NimBLE deinit failed");
+            return;
+        }
+        NimBLEDevice::deinit(true);
+        if (esp_bt_controller_get_status() == ESP_BT_CONTROLLER_STATUS_ENABLED) {
+            Serial.println("[KARR] Radio controller still enabled, disabling");
+            esp_bt_controller_disable();
+        }
+        if (esp_bt_controller_get_status() == ESP_BT_CONTROLLER_STATUS_INITED) {
+            Serial.println("[KARR] Radio controller still initialized, deinitializing");
+            esp_bt_controller_deinit();
+        }
+        // Give the idle task time to free the stacks of the deleted Bluetooth tasks.
+        vTaskDelay(pdMS_TO_TICKS(100));
     }
 
     // Frees the RAM copy of the history while the controller allocates its
@@ -1354,11 +1430,9 @@ private:
             bleOwned = true;
             logDmaBlock("BLE started");
         } else {
-            const unsigned blockKb =
-                static_cast<unsigned>(heap_caps_get_largest_free_block(MALLOC_CAP_DMA) / 1024);
             logDmaBlock("BLE start failed");
             releaseBleStack();
-            displayError("BLE RAM block " + String(blockKb) + "KB, needs 48KB", true);
+            showBleMemoryReport("Bluetooth could not start");
         }
         if (parked) loadHistory();
         return ok;
@@ -1395,13 +1469,14 @@ private:
         return true;
     }
 
-    void releaseBle() {
+    // Returns true when this call shut the Bluetooth stack down.
+    bool releaseBle() {
         stopScan();
-        if (bleOwned) {
-            releaseBleStack();
-            bleOwned = false;
-            logDmaBlock("after BLE stop");
-        }
+        if (!bleOwned) return false;
+        releaseBleStack();
+        bleOwned = false;
+        logDmaBlock("after BLE stop");
+        return true;
     }
 
     void runScanner(bool useGps) {
