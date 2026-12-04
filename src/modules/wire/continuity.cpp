@@ -191,7 +191,7 @@ void continuity_tester_setup() {
             {"Continuity: Pin->GND",     []() { cont_live_screen(true); }                                       },
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "Multimeter");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "Multimeter") < 0) return;
     }
 }
 
