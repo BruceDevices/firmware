@@ -151,6 +151,13 @@ void setBrightnessMenu() {
     int trackW = contentWidth - 2 * paddingSide;
     int trackY = boxY + paddingTop + lineHeight + spacing;
 
+#if defined(HAS_TOUCH)
+    const int escW = 5 * LW * FM + 4;
+    const int escH = LH * FM + 4;
+    const int escX = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW;
+    const int escY = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
+#endif
+
     bool redraw = true;
     bool first_draw = true;
     while (1) {
@@ -158,6 +165,10 @@ void setBrightnessMenu() {
             if (first_draw) {
                 tft.fillRoundRect(boxX, boxY, contentWidth, contentHeight, 5, bruceConfig.bgColor);
                 tft.drawRoundRect(boxX, boxY, contentWidth, contentHeight, 5, bruceConfig.priColor);
+#if defined(HAS_TOUCH)
+                drawTouchEscButton(bruceConfig.bgColor);
+                TouchFooter();
+#endif
                 first_draw = false;
             }
             tft.setTextSize(FM);
@@ -197,6 +208,9 @@ void setBrightnessMenu() {
             const int touchY = touchPoint.y;
             touchPoint.Clear();
 
+            if (touchX >= escX - 8 && touchX <= tftWidth && touchY >= 0 && touchY <= escY + escH + 10) {
+                EscPress = true;
+            }
             const int touchPadding = 10;
             if (touchX >= boxX && touchX <= boxX + contentWidth && touchY >= trackY - touchPadding &&
                 touchY <= trackY + sliderH + touchPadding) {
@@ -2112,8 +2126,8 @@ void calibrateTouch() {
         const int16_t head = 8;
         const bool right = corner == 1 || corner == 2;
         const bool bottom = corner >= 2;
-        const int16_t x0 = right ? _w - edge : edge;
-        const int16_t y0 = bottom ? _h - edge : edge;
+        const int16_t x0 = right ? _w - 1 - edge : edge;
+        const int16_t y0 = bottom ? _h - 1 - edge : edge;
         const int16_t sx = right ? -1 : 1;
         const int16_t sy = bottom ? -1 : 1;
 

@@ -92,6 +92,23 @@ void displayScrollingText(const String &text, Opt_Coord &coord, bool highlight) 
 ** Function name: TouchFooter
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
+#if defined(HAS_TOUCH)
+void drawTouchEscButton(uint16_t bgcolor) {
+    uint8_t prevSize = tft.getTextSize();
+    uint8_t prevDatum = tft.getTextDatum();
+    int escW = 5 * LW * FM + 4;
+    int escX = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW;
+    int escY = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
+    tft.setTextDatum(TL_DATUM);
+    tft.setTextColor(getColorVariation(bruceConfig.priColor), bgcolor);
+    tft.setTextSize(FM);
+    tft.drawString("[ x ]", escX, escY, 1);
+    tft.setTextSize(prevSize);
+    tft.setTextDatum(prevDatum);
+    tft.setTextColor(bruceConfig.priColor, bgcolor);
+}
+#endif
+
 void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
     tft.drawRoundRect(
@@ -564,17 +581,19 @@ int loopOptions(
 ) {
     if (options.empty()) return -1;
 
+    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     // Tap an item to select it, tap it again to enter it (see the tap handling below).
     bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
+    if (useTapToSelect) {
+        touchZoneOutsideFooterEnabled = false;
+    }
 
     // E-paper: partial refreshes leave ghosts of the previous screen behind. Entering (or
     // coming back to) the main menu or a submenu repaints the whole glass once instead;
     // the screen itself is cleared by drawMainBorder() below. No-op on other displays.
     if (menuType == MENU_TYPE_MAIN || menuType == MENU_TYPE_SUBMENU) epaperRequestFullRefresh();
 
-    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
-    if (useTapToSelect) touchZoneOutsideFooterEnabled = false;
 
     auto findFirstEnabled = [&]() -> int {
         for (size_t i = 0; i < options.size(); i++) {
@@ -687,9 +706,9 @@ int loopOptions(
         }
 
 #if defined(HAS_TOUCH)
-        // Tap the "[ x ]" close button to fire EscPress, same as the top-left zone used to.
-        if (showEscButton && touchPoint.pressed && touchPoint.x >= escX && touchPoint.x < escX + escW &&
-            touchPoint.y >= escY && touchPoint.y < escY + escH) {
+        // Tap the "[ x ]" close button to fire EscPress (generous hit-box for resistive touch).
+        if (showEscButton && touchPoint.pressed && touchPoint.x >= escX - 8 && touchPoint.x <= tftWidth &&
+            touchPoint.y >= 0 && touchPoint.y <= escY + escH + 10) {
             EscPress = true;
             touchPoint.pressed = false;
         }
@@ -932,6 +951,11 @@ int loopOptions(
             }
             if (chosen >= options.size() || !options[chosen].enabled) continue;
             Serial.println("Selected: " + String(options[chosen].label));
+            // Re-enable full-screen touch zones (including top-right EscPress) BEFORE
+            // launching the selected screen/tool, otherwise screens launched from
+            // MENU_TYPE_REGULAR or MAIN_MENU_GRID cannot receive EscPress via touch.
+            touchZoneOutsideFooterEnabled = true;
+            touchPoint.Clear();
             options[chosen].operation();
             break;
         }
@@ -1177,11 +1201,7 @@ Opt_Coord drawOptions(
     // update history
     last_index = index;
 #if defined(HAS_TOUCH)
-    int escW = 5 * LW * FM + 4;
-    int escX = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW;
-    tft.setTextColor(getColorVariation(bruceConfig.priColor), bgcolor);
-    tft.setTextSize(FM);
-    tft.drawString("[ x ]", escX, BORDER_OFFSET_FROM_SCREEN_EDGE + 2, 1);
+    drawTouchEscButton(bgcolor);
     TouchFooter();
 #endif
     return coord;
@@ -1400,10 +1420,7 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title) {
     }
 
 #if defined(HAS_TOUCH)
-    tft.setTextColor(getColorVariation(bruceConfig.priColor), bruceConfig.bgColor);
-    int escW = 5 * LW * FM + 4;
-    tft.drawString("[ x ]", tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW,
-                   BORDER_OFFSET_FROM_SCREEN_EDGE + 2, 1);
+    drawTouchEscButton(bruceConfig.bgColor);
     TouchFooter();
 #endif
 }
@@ -1532,6 +1549,9 @@ void drawMainBorder(bool clear) {
 void drawMainBorderWithTitle(const String &title, bool clear) {
     drawMainBorder(clear);
     printTitle(title);
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
 }
 
 void printTitle(const String &title) {
