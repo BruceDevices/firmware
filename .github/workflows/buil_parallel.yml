@@ -47,6 +47,7 @@ jobs:
           - { env: "m5stack-cores3",                  family: "ESP32-S3",}
           - { env: "m5stack-dinmeter",                family: "ESP32-S3",}
           - { env: "m5stack-tab5",                    family: "ESP32-P4",}
+          - { env: "m5stack-paper-mono",              family: "ESP32-S3",}
           - { env: "m5stack-stackchan",               family: "ESP32-S3",}
           - { env: "esp32-s3-devkitc-1",              family: "ESP32-S3",}
           - { env: "Freenove-FNK0104AB",              family: "ESP32-S3",}
@@ -92,6 +93,7 @@ jobs:
           - { env: "elecrow-advance-35-s3",           family: "ESP32-S3",}
           - { env: "smoochiee-board",                 family: "ESP32-S3",}
           - { env: "S3_supermini_madara",             family: "ESP32-S3",}
+          - { env: "seeedstudio-reterminal-sticky",   family: "ESP32-S3",}
           - { env: "seeedstudio-xiao-esp32s3",        family: "ESP32-S3",}
           - { env: "reaper",                          family: "ESP32-S3",}
           - { env: "Phantom_S024R",                   family: "ESP32",}
