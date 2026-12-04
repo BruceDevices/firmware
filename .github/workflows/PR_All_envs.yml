@@ -25,6 +25,7 @@ jobs:
           - { env: "m5stack-core16mb",                family: "ESP32",}
           - { env: "m5stack-core4mb",                 family: "ESP32",}
           - { env: "m5stack-cores3",                  family: "ESP32-S3",}
+          - { env: "m5stack-paper-mono",              family: "ESP32-S3",}
           - { env: "m5stack-stackchan",               family: "ESP32-S3",}
           - { env: "m5stack-tab5",                    family: "ESP32-P4",}
           - { env: "esp32-s3-devkitc-1",              family: "ESP32-S3",}
@@ -56,6 +57,7 @@ jobs:
           - { env: "lilygo-t-watch-s3",               family: "ESP32-S3",}
           - { env: "lilygo-t-watch-ultra",            family: "ESP32-S3",}
           - { env: "lilygo-t-deck-pro",               family: "ESP32-S3",}
+          - { env: "lilygo-t-deck-epd-pro",           family: "ESP32-S3",}
           - { env: "lilygo-t-display-s3",             family: "ESP32-S3",}
           - { env: "lilygo-t-display-s3-touch",       family: "ESP32-S3",}
           - { env: "lilygo-t-display-s3-mmc",         family: "ESP32-S3",}
@@ -65,8 +67,10 @@ jobs:
           - { env: "lilygo-t4",                       family: "ESP32",}
           - { env: "lilygo-t-hmi",                    family: "ESP32-S3",}
           - { env: "lilygo-t-lora-pager",             family: "ESP32-S3",}
+          - { env: "lilygo-t5-epaper-s3-pro",         family: "ESP32-S3",}
           - { env: "smoochiee-board",                 family: "ESP32-S3",}
           - { env: "S3_supermini_madara",             family: "ESP32-S3",}
+          - { env: "seeedstudio-reterminal-sticky",   family: "ESP32-S3",}
           - { env: "seeedstudio-xiao-esp32s3",        family: "ESP32-S3",}
           - { env: "Phantom_S024R",                   family: "ESP32",}
           - { env: "LAUNCHER_Phantom_S024R",          family: "ESP32",}

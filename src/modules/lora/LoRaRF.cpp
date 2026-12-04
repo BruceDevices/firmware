@@ -63,11 +63,15 @@ int getLoraIrqPin() {
 #endif
 }
 
+// Boards whose BUSY pin is only known at runtime (hardware variants probed at
+// boot) override this instead of setting LORA_BUSY.
+int __attribute__((weak)) boardLoraBusyPin() { return GPIO_NUM_NC; }
+
 int getLoraBusyPin() {
 #ifdef LORA_BUSY
     return LORA_BUSY;
 #else
-    return GPIO_NUM_NC;
+    return boardLoraBusyPin();
 #endif
 }
 

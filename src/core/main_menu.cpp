@@ -58,7 +58,11 @@ void MainMenu::begin(void) {
 
         MenuItemInterface *obj = static_cast<MenuItemInterface *>(menuItem);
         float scale = float((float)tftWidth / (float)240);
-        if (bruceConfigPins.rotation & 0b01) scale = float((float)tftHeight / (float)135);
+        // Odd rotations are landscape on most boards, but not on panels mounted portrait at an
+        // odd rotation (e-paper 800x480 turned to 480x800): there the height rule would blow the
+        // icon past the screen width, so only apply it when the screen really is landscape.
+        if ((bruceConfigPins.rotation & 0b01) && tftWidth >= tftHeight)
+            scale = float((float)tftHeight / (float)135);
         obj->draw(scale);
 #if defined(HAS_TOUCH)
         TouchFooter();
