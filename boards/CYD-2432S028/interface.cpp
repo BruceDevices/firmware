@@ -132,7 +132,14 @@ void _setup_gpio() {
 #endif
 #endif
 
+    // Default color inversion for this panel; set before bruceConf.json is read so a value saved
+    // in Settings > Invert Color takes precedence. Variants built with TFT_INVERSION_ON already get
+    // INVON from the init sequence, so their default is 0 (normal colors).
+#ifdef TFT_INVERSION_ON
+    bruceConfig.colorInverted = 1;
+#else
     bruceConfig.colorInverted = 0;
+#endif
 }
 
 /***************************************************************************************
@@ -153,7 +160,9 @@ void _post_setup_gpio() {
     } else log_i("Touch IC Started");
 #endif
 #if defined(TOUCH_CTRL_XPT2046)
-    hal_touch_init(touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI); // shared with the display SPI bus or on its own pins
+    hal_touch_init(
+        touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI
+    ); // shared with the display SPI bus or on its own pins
     // calibration: loadTouchCalibration()/calibrateTouch() in main.cpp (NVS "touch_cal")
 #endif
 
@@ -161,16 +170,9 @@ void _post_setup_gpio() {
     hal_bright_attach(TFT_BL);
     hal_bright_set(TFT_BL, 100);
 
-    // Force sync color inversion to prevent bruceConf.json from overriding
-    // the value set in _setup_gpio(). For CYD variants with TFT_INVERSION_ON,
-    // the init() sequence sends INVON; we send INVOFF here to ensure normal colors.
-#ifdef TFT_INVERSION_ON
-    bruceConfig.colorInverted = 0;
-    tft.invertDisplay(0);
-#else
-    bruceConfig.colorInverted = 1;
-    tft.invertDisplay(1);
-#endif
+    // Re-apply the configured inversion (default from _setup_gpio() or the one saved in
+    // bruceConf.json) without overriding it, so the user's choice persists across reboots.
+    tft.invertDisplay(bruceConfig.colorInverted);
 
     bruceConfigPins.gpsBaudrate = 9600;
 
