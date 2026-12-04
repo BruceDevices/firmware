@@ -13,12 +13,15 @@
 		{ "id": "m5stack-cplus1_1", "name": "StickCPlus 1.1", "family": "ESP32" },
 		{ "id": "m5stack-cplus2", "name": "StickCPlus2", "family": "ESP32" },
 		{ "id": "m5stack-dinmeter", "name": "DinMeter", "family": "ESP32-S3" },
+		{ "id": "m5stack-paper-mono", "name": "Paper Mono", "family": "ESP32-S3" },
+		{ "id": "m5stack-stackchan", "name": "StackChan", "family": "ESP32-S3" },
 		{ "id": "m5stack-sticks3", "name": "StickS3", "family": "ESP32-S3" },
 		{ "id": "m5stack-tab5", "name": "Tab5", "family": "ESP32-P4" }
 	],
 	"Lilygo": [
 		{ "id": "lilygo-t-deck-pro", "name": "Lilygo T-Deck Plus", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-deck", "name": "Lilygo T-Deck", "family": "ESP32-S3" },
+		{ "id": "lilygo-t-deck-epd-pro", "name": "Lilygo T-Deck Pro (E-Paper) / MAX", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-display-S3-pro", "name": "Lilygo T-Display-S3 PRO", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-display-s3-mmc", "name": "Lilygo T-Display-S3 (SD_MMC)", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-display-s3-touch-mmc", "name": "Lilygo T-Display-S3 Touch (SD_MMC)", "family": "ESP32-S3" },
@@ -29,8 +32,11 @@
 		{ "id": "lilygo-t-embed", "name": "Lilygo T-Embed", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-watch-s3", "name": "Lilygo T-Watch S3", "family": "ESP32-S3" }, 
 		{ "id": "lilygo-t-watch-ultra", "name": "Lilygo T-Watch Ultra", "family": "ESP32-S3" }, 
-    { "id": "lilygo-t-hmi", "name": "Lilygo T-HMI", "family": "ESP32-S3" },
-		{ "id": "lilygo-t-lora-pager", "name": "Lilygo T-LoRa Pager", "family": "ESP32-S3" }
+    	{ "id": "lilygo-t-hmi", "name": "Lilygo T-HMI", "family": "ESP32-S3" },
+		{ "id": "lilygo-t-lora-pager", "name": "Lilygo T-LoRa Pager", "family": "ESP32-S3" },
+		{ "id": "lilygo-t4", "name": "Lilygo T4 v1.3", "family": "ESP32" },
+		{ "id": "lilygo-t-display-c5", "name": "Lilygo T-Display-C5", "family": "ESP32-C5" },
+		{ "id": "lilygo-t5-epaper-s3-pro", "name": "Lilygo T5 E-Paper S3 Pro", "family": "ESP32-S3" }
 	],
 	"Elecrow": [
 		{ "id": "elecrow-advance-35-s3", "name": "elecrow-advance-35-s3", "family": "ESP32-S3" },
@@ -39,8 +45,14 @@
 		{ "id": "elecrow-28B", "name": "elecrow-28B", "family": "ESP32" },
 		{ "id": "elecrow-24B", "name": "elecrow-24B", "family": "ESP32" }
 	],
-	"Seeed Studio": [{ "id": "seeedstudio-xiao-esp32s3", "name": "XIAO ESP32S3", "family": "ESP32-S3" }],
-	"WaveShare": [{ "id": "waveshare-c5-35", "name": "ESP32-C5-Touch-LCD-3.5", "family": "ESP32-C5" }],
+	"Seeed Studio": [
+		{ "id": "seeedstudio-xiao-esp32s3", "name": "XIAO ESP32S3", "family": "ESP32-S3" },
+		{ "id": "seeedstudio-reterminal-sticky", "name": "reTerminal Sticky", "family": "ESP32-S3" }
+	],
+	"WaveShare": [
+		{ "id": "waveshare-c5-35", "name": "ESP32-C5-Touch-LCD-3.5", "family": "ESP32-C5" },
+		{ "id": "waveshare-c5-tft", "name": "ESP32-C5 TFT 172x320", "family": "ESP32-C5" }
+	],
 	"CYD": [
 		{ "id": "CYD-2432S028", "name": "CYD-2432S028", "family": "ESP32" },
 		{ "id": "CYD-2432W328C", "name": "CYD-2432W328C", "family": "ESP32" },
@@ -58,7 +70,9 @@
 		{ "id": "esp32-c5", "name": "ESP32-C5", "family": "ESP32-C5" },
     { "id": "esp-wroom32-ili9341", "name": "ESP-WROOM32 ili9341", "family": "ESP32"},
     { "id": "esp-wroom32-st7789", "name": "ESP-WROOM32 st7789", "family": "ESP32"},
-    { "id": "esp32-c5-tft", "name": "ESP32-C5-TFT", "family": "ESP32-C5" }
+    { "id": "esp32-c5-tft", "name": "ESP32-C5-TFT", "family": "ESP32-C5" },
+		{ "id": "esp32-c5-tft-ST7789-170x320", "name": "ESP32-C5-TFT ST7789 170x320", "family": "ESP32-C5" },
+		{ "id": "esp32-c5-tft-ST7789-240x320", "name": "ESP32-C5-TFT ST7789 240x320", "family": "ESP32-C5" }
   ],
 	"Custom Boards": [
 		{ "id": "arduino-nesso-n1", "name": "Arduino Nesso N1", "family": "ESP32-C6" },
@@ -72,7 +86,9 @@
 		{ "id": "WaveSentry-R1", "name": "WaveSentry", "family": "ESP32" },
 		{ "id": "Phantom_S024R", "name": "The Phantom (Rabbit Labs)", "family": "ESP32" },
 		{ "id": "smoochiee-board", "name": "Smoochiee-Board (ESP32-S3)", "family": "ESP32-S3" },
-		{ "id": "reaper", "name": "RF-Reaper-Board (ESP32-S3)", "family": "ESP32-S3" }
+		{ "id": "reaper", "name": "RF-Reaper-Board (ESP32-S3)", "family": "ESP32-S3" },
+		{ "id": "Freenove-FNK0104AB", "name": "Freenove FNK0104AB", "family": "ESP32-S3" },
+		{ "id": "S3_supermini_madara", "name": "Madara Board (S3 SuperMini)", "family": "ESP32-S3" }
 	],
 	"Launcher": [
 		{ "id": "LAUNCHER_CYD-2432S028", "name": "CYD-2432S028", "family": "ESP32" },
