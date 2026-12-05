@@ -123,6 +123,16 @@ void WifiMenu::configMenu() {
     std::vector<Option> wifiOptions;
 
     wifiOptions.push_back({"Change MAC", wifiMACMenu});
+    wifiOptions.push_back(
+        {String("Random hostname: ") + (bruceConfig.wifiHostnameRandom ? "ON" : "OFF"), [this]() {
+             bruceConfig.wifiHostnameRandom = !bruceConfig.wifiHostnameRandom;
+             bruceConfig.saveFile();
+             configMenu();
+         }}
+    );
+    if (!bruceConfig.wifiHostnameRandom) {
+        wifiOptions.push_back({"Device hostname", setWifiHostnameMenu});
+    }
     wifiOptions.push_back({"Add Evil Wifi", addEvilWifiMenu});
     wifiOptions.push_back({"Remove Evil Wifi", removeEvilWifiMenu});
     wifiOptions.push_back({bruceConfig.TerminalLog ? "SSH/Telnet Log OFF" : "SSH/Telnet Log ON", [this]() {

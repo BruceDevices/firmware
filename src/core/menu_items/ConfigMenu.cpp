@@ -222,6 +222,11 @@ void ConfigMenu::advancedMenu() {
                  String name = keyboard(bruceConfigPins.bleName, 30, "BLE device name");
                  if (name.length() > 0 && name != "\x1B") bruceConfigPins.setBleName(name);
              }                                                     },
+            {String("Hostname: ") + (bruceConfig.wifiHostnameEnabled ? "ON" : "OFF"),
+             [this]() {
+                 bruceConfig.wifiHostnameEnabled = !bruceConfig.wifiHostnameEnabled;
+                 bruceConfig.saveFile();
+             }                                                     },
             {"Network Creds",   [this]() { setNetworkCredsMenu(); }},
             {"Factory Reset",
              []() {
