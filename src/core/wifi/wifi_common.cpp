@@ -23,11 +23,18 @@ static void setConfiguredWifiHostname() {
     if (bruceConfig.wifiHostnameEnabled) {
         if (bruceConfig.wifiHostnameRandom) {
             static const char *const randomHostnames[] = {
-                "esp32-node",
-                "sensor-hub",
-                "iot-device",
-                "wireless-unit",
-                "device-01",
+                "Samsung-S22",
+                "iPhone-15",
+                "Desktop-PC",
+                "MacBook-Pro",
+                "Pixel-8",
+                "ThinkPad-T14",
+                "iPad-Pro",
+                "Galaxy-Tab",
+                "OnePlus-12",
+                "Xiaomi-14",
+                "PlayStation-5",
+                "Xbox-SeriesX",
             };
             const size_t index = esp_random() % (sizeof(randomHostnames) / sizeof(randomHostnames[0]));
             hostname = randomHostnames[index];
