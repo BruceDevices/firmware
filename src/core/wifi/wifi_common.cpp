@@ -62,7 +62,9 @@ void wifiApplyMaxTxPower() {
         return;
     }
     int8_t qdbm = 0;
-    if (esp_wifi_get_max_tx_power(&qdbm) == ESP_OK) {
+    static int8_t lastLoggedQdbm = -128;
+    if (esp_wifi_get_max_tx_power(&qdbm) == ESP_OK && qdbm != lastLoggedQdbm) {
+        lastLoggedQdbm = qdbm;
         Serial.printf("[WiFi] TX power: %.2f dBm (max)\n", qdbm / 4.0f);
     }
 }

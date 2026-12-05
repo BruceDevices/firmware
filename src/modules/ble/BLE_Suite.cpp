@@ -288,7 +288,7 @@ const FastPairModelInfo fastpair_models[] = {
 // BLE State Manager - FIXED: Always init, handle deinit'd stack
 //=============================================================================
 
-bool BLEStateManager::initBLE(const String &name, int powerLevel) {
+bool BLEStateManager::initBLE(const String &name, int8_t powerDbm) {
     if (FORCE_RADIO_TEARDOWN_ON_SWITCH) {
         if (WiFi.getMode() != WIFI_MODE_NULL || wifiConnected) {
             if (wifiConnected) {
@@ -307,7 +307,12 @@ bool BLEStateManager::initBLE(const String &name, int powerLevel) {
 
     std::string nameStr = name.c_str();
     NimBLEDevice::init(nameStr);
-    NimBLEDevice::setPower((esp_power_level_t)powerLevel);
+    NimBLEDevice::setPower(powerDbm);
+    static int8_t lastLoggedPower = -128;
+    if (powerDbm != lastLoggedPower) {
+        lastLoggedPower = powerDbm;
+        Serial.printf("[BLE] TX power: %d dBm\n", powerDbm);
+    }
 
     currentDeviceName = name;
     bleInitialized = true;

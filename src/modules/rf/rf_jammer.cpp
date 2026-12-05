@@ -12,6 +12,16 @@ static const uint32_t DURATION_CYCLES = 3;
 
 static const char *JAM_MODE_NAMES[] = {"FULL POWER", "INTERMITTENT", "NOISE STORM", "FREQ SWEEP"};
 
+static bool confirmRegulatedTx() {
+    bool confirmed = false;
+    std::vector<Option> confirmOptions = {
+        {"Start (I understand)", [&]() { confirmed = true; }},
+        {"Cancel",                [&]() { confirmed = false; }},
+    };
+    loopOptions(confirmOptions, MENU_TYPE_SUBMENU, "Regulated RF TX");
+    return confirmed;
+}
+
 RFJammer::RFJammer(bool full) {
     jamMode = full ? RF_JAM_FULL : RF_JAM_ITMT;
     setup();
@@ -92,6 +102,14 @@ void RFJammer::setup() {
     }
     jamMode = selected;
 
+    // Confirm before initRfModule("tx"), which keys the CC1101 into TX with no
+    // further warning; ESC/cancel must return without transmitting.
+    if (!confirmRegulatedTx()) {
+        sendRF = false;
+        return;
+    }
+    const uint32_t jamStartMs = millis();
+
     nTransmitterPin = bruceConfigPins.rfTx;
     if (!initRfModule("tx")) {
         sendRF = false;
@@ -104,9 +122,6 @@ void RFJammer::setup() {
     sendRF = true;
     pulseCount = 0;
     sweepCount = 0;
-
-    displayWarning("Continuous RF TX is regulated. Use only where authorized.", true);
-
     display_banner();
 
     switch (jamMode) {
@@ -116,6 +131,10 @@ void RFJammer::setup() {
         case RF_JAM_SWEEP: run_sweep_jammer(); break;
         default: break;
     }
+
+    Serial.printf("[RF] Jammer stopped after %lu ms (cutoff %s)\n",
+                  (unsigned long)(millis() - jamStartMs),
+                  bruceConfig.jammerSafetyTimeout ? "on" : "off");
 }
 
 void RFJammer::display_banner() {
@@ -170,7 +189,7 @@ void RFJammer::display_banner() {
     // Footer
     int footerY = tftHeight - BORDER_PAD_X - FP * LH - 2;
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-    tft.drawCentreString("[ESC] Stop | RF TX regulated", tftWidth / 2, footerY, 1);
+    tft.drawCentreString("[ESC] Stop | Regulated", tftWidth / 2, footerY, 1);
 }
 
 void RFJammer::update_display(uint32_t elapsedMs) {

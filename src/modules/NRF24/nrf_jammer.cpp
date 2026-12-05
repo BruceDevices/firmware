@@ -4,6 +4,16 @@
 #include "nrf_common.h"
 #include <globals.h>
 
+static bool confirmRegulatedTx() {
+    bool confirmed = false;
+    std::vector<Option> confirmOptions = {
+        {"Start (I understand)", [&]() { confirmed = true; }},
+        {"Cancel",                [&]() { confirmed = false; }},
+    };
+    loopOptions(confirmOptions, MENU_TYPE_SUBMENU, "Regulated RF TX");
+    return confirmed;
+}
+
 static void shuffleChannels(uint8_t *arr, size_t count) {
     for (size_t i = count - 1; i > 0; i--) {
         size_t j = esp_random() % (i + 1);
@@ -93,11 +103,11 @@ void nrf_jammer() {
         bool need_reshuffle = true;
         bool safetyTimeoutReached = false;
         const unsigned long safetyTimeoutMs = bruceConfig.jammerSafetyTimeout ? 30000UL : 0UL;
-        unsigned long jamStartMs = millis();
+        unsigned long jamStartMs;
         uint8_t shuffled_idx[124];
 
-        displayWarning("Continuous RF TX is regulated. Use only where authorized.", true);
-        jamStartMs = millis(); // warning ack time must not count against a safety cutoff
+        if (!confirmRegulatedTx()) return;
+        jamStartMs = millis();
 
         if (CHECK_NRF_SPI(mode)) {
             NRFradio.setPALevel(RF24_PA_MAX);
