@@ -7,6 +7,7 @@
 #include "core/settings.h"
 #include "core/utils.h"
 #include "core/wifi/wifi_mac.h"
+#include "esp_random.h"
 #include "esp_wifi.h"
 #include "modules/ble/ble_common.h"
 #include <array>
@@ -16,6 +17,32 @@
 
 static TaskHandle_t timezoneTaskHandle = NULL;
 static bool wifiTransitioning = false;
+
+static void setConfiguredWifiHostname() {
+    String hostname = "esp32-bruce";
+    if (bruceConfig.wifiHostnameEnabled) {
+        if (bruceConfig.wifiHostnameRandom) {
+            static const char *const randomHostnames[] = {
+                "esp32-node",
+                "sensor-hub",
+                "iot-device",
+                "wireless-unit",
+                "device-01",
+            };
+            const size_t index = esp_random() % (sizeof(randomHostnames) / sizeof(randomHostnames[0]));
+            hostname = randomHostnames[index];
+        } else {
+            hostname = bruceConfig.wifiHostname;
+        }
+    }
+
+    if (!WiFi.setHostname(hostname.c_str())) log_e("Failed to set WiFi hostname");
+    esp_netif_t *staNetif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+    if (staNetif != nullptr) {
+        esp_err_t err = esp_netif_set_hostname(staNetif, hostname.c_str());
+        if (err != ESP_OK) log_e("Failed to set station hostname: %s", esp_err_to_name(err));
+    }
+}
 
 esp_err_t wifiRawTx(wifi_interface_t ifx, const void *frame, int len, uint8_t retries) {
     esp_err_t err = esp_wifi_80211_tx(ifx, frame, len, false);
@@ -111,6 +138,7 @@ bool _connectToWifiNetwork(const String &ssid, const String &pwd, int32_t channe
     padprintln("");
     padprint("Connecting to: " + ssid + ".");
     WiFi.mode(WIFI_MODE_STA);
+    setConfiguredWifiHostname();
     RAM_LOG("wifi post-mode");
     vTaskDelay(10 / portTICK_PERIOD_MS);
     WiFi.begin(ssid.c_str(), pwd.length() > 0 ? pwd.c_str() : NULL, channel, bssid);
@@ -140,6 +168,7 @@ bool _connectToWifiNetwork(const String &ssid, const String &pwd, int32_t channe
 bool _setupAP() {
     IPAddress AP_GATEWAY(172, 0, 0, 1);
     WiFi.softAPConfig(AP_GATEWAY, AP_GATEWAY, IPAddress(255, 255, 255, 0));
+    setConfiguredWifiHostname();
     WiFi.softAP(bruceConfig.wifiAp.ssid, bruceConfig.wifiAp.pwd, 6, 0, 4, false);
     wifiIP = WiFi.softAPIP().toString(); // update global var
     Serial.println("IP: " + wifiIP);
@@ -198,6 +227,7 @@ bool wifiConnectMenu(wifi_mode_t mode) {
                 return false;
             }
             WiFi.mode(WIFI_MODE_STA);
+            setConfiguredWifiHostname();
 
             // wifiMACMenu();
             applyConfiguredMAC();
@@ -316,6 +346,7 @@ void wifiConnectTask(void *pvParameters) {
     }
 
     WiFi.mode(WIFI_MODE_STA);
+    setConfiguredWifiHostname();
     int nets = WiFi.scanNetworks();
     String ssid;
     String pwd;
@@ -381,6 +412,8 @@ bool wifiConnecttoKnownNet(void) {
     displayTextLine("Scanning Networks..");
     WiFi.disconnect(true, true);
     vTaskDelay(10 / portTICK_PERIOD_MS);
+    WiFi.mode(WIFI_MODE_STA);
+    setConfiguredWifiHostname();
     nets = WiFi.scanNetworks();
     for (int i = 0; i < nets; i++) {
         vTaskDelay(10 / portTICK_PERIOD_MS);
