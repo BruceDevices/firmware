@@ -1430,6 +1430,22 @@ void setNetworkCredsMenu() {
     loopOptions(options);
 }
 
+void setWifiHostnameMenu() {
+    String hostname = keyboard(bruceConfig.wifiHostname, 32, "Device hostname:");
+    if (hostname == "\x1B") return;
+    if (hostname.isEmpty()) {
+        displayError("Name cannot be empty", true);
+        return;
+    }
+    if (!bruceConfig.setWifiHostname(hostname)) {
+        displayError("Invalid hostname", true);
+        return;
+    }
+
+    if (WiFi.getMode() != WIFI_MODE_NULL) wifiDisconnect();
+    displayInfo("Device name: " + hostname, true);
+}
+
 /*********************************************************************
 **  Function: setBadUSBBLEMenu
 **  Main Menu for setting Bad USB/BLE options
