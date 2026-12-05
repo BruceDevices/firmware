@@ -171,6 +171,11 @@ void ConfigMenu::systemMenu() {
                  bruceConfig.wifiAtStartup = !bruceConfig.wifiAtStartup;
                  bruceConfig.saveFile();
              }                                                                                                           },
+            {String("Jammer 30s Cutoff: ") + (bruceConfig.jammerSafetyTimeout ? "ON" : "OFF"),
+             [this]() {
+                 bruceConfig.jammerSafetyTimeout = !bruceConfig.jammerSafetyTimeout;
+                 bruceConfig.saveFile();
+             }                                                                                                           },
             {"Startup App",                                                         [this]() { setStartupApp(); }        },
             {"Hide/Show Apps",                                                      [this]() { mainMenu.hideAppsMenu(); }},
             {"Clock",                                                               [this]() { setClock(); }             },

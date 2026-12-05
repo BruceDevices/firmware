@@ -4,8 +4,6 @@
 #include "nrf_common.h"
 #include <globals.h>
 
-static constexpr unsigned long NRF_SAFETY_TIMEOUT_MS = 30000UL;
-
 static void shuffleChannels(uint8_t *arr, size_t count) {
     for (size_t i = count - 1; i > 0; i--) {
         size_t j = esp_random() % (i + 1);
@@ -94,8 +92,13 @@ void nrf_jammer() {
         bool redraw = true;
         bool need_reshuffle = true;
         bool safetyTimeoutReached = false;
+        const unsigned long safetyTimeoutMs = bruceConfig.jammerSafetyTimeout ? 30000UL : 0UL;
         unsigned long jamStartMs = millis();
         uint8_t shuffled_idx[124];
+
+        displayWarning("Continuous RF TX is regulated. Use only where authorized.", true);
+        jamStartMs = millis(); // warning ack time must not count against a safety cutoff
+
         if (CHECK_NRF_SPI(mode)) {
             NRFradio.setPALevel(RF24_PA_MAX);
             NRFradio.startConstCarrier(RF24_PA_MAX, 50);
@@ -118,7 +121,7 @@ void nrf_jammer() {
         vTaskDelay(50 / portTICK_PERIOD_MS);
 
         while (true) {
-            if (millis() - jamStartMs >= NRF_SAFETY_TIMEOUT_MS) {
+            if (safetyTimeoutMs != 0 && millis() - jamStartMs >= safetyTimeoutMs) {
                 safetyTimeoutReached = true;
                 break;
             }
@@ -149,7 +152,7 @@ void nrf_jammer() {
                 _modeName = _modeName.substring(0, 13);
                 padprintln("MODE : " + _modeName);
                 padprintln("HOP  : " + String(hopping_mode == 0 ? "Sequential " : "FHSS        "));
-                padprintln("");
+                padprintln("! RF TX is regulated");
                 padprintln("> Switch Mode: Next/Prev");
                 padprintln("> Hop Mode: Sel");
                 padprintln("> Exit: Esc");
@@ -213,7 +216,7 @@ void nrf_jammer() {
         }
         if ((CHECK_NRF_UART(mode)) || (CHECK_NRF_BOTH(mode))) { NRFSerial.println("OFF"); }
 
-        if (safetyTimeoutReached) { displayWarning("Safety timeout (30s) reached", true); }
+        if (safetyTimeoutReached) { displayWarning("Safety cutoff (30s) reached", true); }
 
     } else {
         displayError("NRF24 not found", true);

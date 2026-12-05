@@ -5,7 +5,7 @@
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
 #include <globals.h>
 
-#define MAX_JAMMER_RUNTIME 30000 // 30 seconds max runtime for jammer (safety cutoff)
+static constexpr uint32_t JAMMER_SAFETY_TIMEOUT_MS = 30000; // optional 30 s safety cutoff
 
 static const uint32_t MAX_SEQUENCE = 50;
 static const uint32_t DURATION_CYCLES = 3;
@@ -104,6 +104,9 @@ void RFJammer::setup() {
     sendRF = true;
     pulseCount = 0;
     sweepCount = 0;
+
+    displayWarning("Continuous RF TX is regulated. Use only where authorized.", true);
+
     display_banner();
 
     switch (jamMode) {
@@ -167,7 +170,7 @@ void RFJammer::display_banner() {
     // Footer
     int footerY = tftHeight - BORDER_PAD_X - FP * LH - 2;
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-    tft.drawCentreString("[ESC] Stop", tftWidth / 2, footerY, 1);
+    tft.drawCentreString("[ESC] Stop | RF TX regulated", tftWidth / 2, footerY, 1);
 }
 
 void RFJammer::update_display(uint32_t elapsedMs) {
@@ -208,6 +211,7 @@ void RFJammer::update_display(uint32_t elapsedMs) {
 // pollution across the widest bandwidth possible.
 void RFJammer::run_full_jammer() {
     digitalWrite(nTransmitterPin, HIGH);
+    const uint32_t maxRuntime = bruceConfig.jammerSafetyTimeout ? JAMMER_SAFETY_TIMEOUT_MS : 0;
     uint32_t startTime = millis();
     uint32_t lastCheckTime = startTime;
     uint32_t lastDisplayTime = startTime;
@@ -268,13 +272,14 @@ void RFJammer::run_full_jammer() {
             update_display(currentTime - startTime);
         }
 
-        if (currentTime - startTime > MAX_JAMMER_RUNTIME) break;
+        if (maxRuntime != 0 && currentTime - startTime > maxRuntime) break;
     }
     digitalWrite(nTransmitterPin, LOW);
 }
 
 // ── INTERMITTENT: Varied pulse patterns + bursts ────────────────
 void RFJammer::run_itmt_jammer() {
+    const uint32_t maxRuntime = bruceConfig.jammerSafetyTimeout ? JAMMER_SAFETY_TIMEOUT_MS : 0;
     uint32_t startTime = millis();
     uint32_t lastCheckTime = startTime;
     uint32_t lastDisplayTime = startTime;
@@ -334,7 +339,7 @@ void RFJammer::run_itmt_jammer() {
             pulseCount += 200;
         }
 
-        if (millis() - startTime > MAX_JAMMER_RUNTIME) break;
+        if (maxRuntime != 0 && millis() - startTime > maxRuntime) break;
     }
     digitalWrite(nTransmitterPin, LOW);
 }
@@ -356,6 +361,7 @@ void RFJammer::run_noise_jammer() {
     ELECHOUSE_cc1101.setPA(12);          // Maximum TX power
     ELECHOUSE_cc1101.SetTx();
 
+    const uint32_t maxRuntime = bruceConfig.jammerSafetyTimeout ? JAMMER_SAFETY_TIMEOUT_MS : 0;
     uint32_t startTime = millis();
     uint32_t lastDisplayTime = startTime;
 
@@ -408,7 +414,7 @@ void RFJammer::run_noise_jammer() {
             break;
         }
 
-        if (currentTime - startTime > MAX_JAMMER_RUNTIME) break;
+        if (maxRuntime != 0 && currentTime - startTime > maxRuntime) break;
 
         delay(50); // Low CPU usage since hardware handles TX
     }
@@ -435,6 +441,7 @@ void RFJammer::run_sweep_jammer() {
     // Maximum CC1101 TX power
     ELECHOUSE_cc1101.setPA(12);
 
+    const uint32_t maxRuntime = bruceConfig.jammerSafetyTimeout ? JAMMER_SAFETY_TIMEOUT_MS : 0;
     uint32_t startTime = millis();
     uint32_t lastCheckTime = startTime;
     uint32_t lastDisplayTime = startTime;
@@ -500,7 +507,7 @@ void RFJammer::run_sweep_jammer() {
             update_display(currentTime - startTime);
         }
 
-        if (currentTime - startTime > MAX_JAMMER_RUNTIME) break;
+        if (maxRuntime != 0 && currentTime - startTime > maxRuntime) break;
     }
 
     digitalWrite(nTransmitterPin, LOW);
