@@ -543,7 +543,7 @@ struct RfCodes selectRecentRfMenu() {
     }
     options.emplace_back("Main Menu", []() {});
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) selected_code.frequency = 0; // Esc cancels, keeps the caller's loop idle
     options.clear();
 
     return selected_code;

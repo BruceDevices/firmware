@@ -263,7 +263,7 @@ void wifi_atk_menu() {
         {"Enhanced Deauth", [=]() { enhancedDeauthMenu(); }},
     };
     addOptionToMainMenu();
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without touching WiFi
     if (!returnToMenu) {
         if (!wifi_atk_setWifi()) return;
     }
@@ -658,7 +658,7 @@ AGAIN:
     };
     addOptionToMainMenu();
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc exits instead of reopening the menu
     if (!returnToMenu) goto AGAIN;
 }
 
