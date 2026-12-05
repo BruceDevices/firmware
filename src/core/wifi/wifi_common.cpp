@@ -53,8 +53,8 @@ void ensureWifiPlatform() {
 }
 
 void wifiApplyMaxTxPower() {
-    // esp_wifi_set_max_tx_power() only works once the driver is initialized, so
-    // the boot-time call in main.cpp is a no-op; this runs after start/begin.
+    // esp_wifi_set_max_tx_power() only works once the driver is initialized;
+    // this is called after start/begin, unlike the pre-init no-op it replaced.
     if (!WiFi.STA.started() && !WiFi.AP.started()) return;
     esp_err_t err = esp_wifi_set_max_tx_power(80); // 80 * 0.25 dBm = 20 dBm (hardware max)
     if (err != ESP_OK) {

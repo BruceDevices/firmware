@@ -68,8 +68,9 @@ static inline bool radioHasMemForWifi() {
 static inline bool radioHasMemForBle() {
     // return true; // uncomment to disable it
     if (radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK) {
-        // With the SDR bank reserved this gate is only met by boards that have
-        // not yet fenced it; log it so the live DMA block is visible on serial.
+        // Log the live block so a successful bring-up is visible on serial.
+        // This path is taken on non-SDR builds and after a successful SDR-bank
+        // hand-off (the bank is back in the heap and the block clears 48 KiB).
         Serial.printf("[RAM] BLE DMA block: %u bytes (min %u)\n",
                       (unsigned)radioLargestDmaBlock(), (unsigned)RADIO_BLE_MIN_DMA_BLOCK);
         return true;
