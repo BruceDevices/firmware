@@ -124,7 +124,7 @@ void WifiMenu::configMenu() {
 
     wifiOptions.push_back({"Change MAC", wifiMACMenu});
     wifiOptions.push_back(
-        {String("Random hostname: ") + (bruceConfig.wifiHostnameRandom ? "ON" : "OFF"), [this]() {
+        {String("Rand host: ") + (bruceConfig.wifiHostnameRandom ? "ON" : "OFF"), [this]() {
              bruceConfig.wifiHostnameRandom = !bruceConfig.wifiHostnameRandom;
              bruceConfig.saveFile();
              configMenu();
