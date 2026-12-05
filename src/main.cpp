@@ -520,6 +520,8 @@ void setup() {
         .policy = WIFI_COUNTRY_POLICY_MANUAL
     };
 
+    // Driver is not initialized yet, so these only take effect for country/PHY
+    // setup; TX power is applied post-start in wifiApplyMaxTxPower().
     esp_wifi_set_max_tx_power(80); // 80 translates to 20dBm
     esp_wifi_set_country(&country);
 

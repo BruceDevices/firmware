@@ -15,6 +15,16 @@
 #include <functional>
 #include <vector>
 
+// Maximum BLE TX power exposed by the controller on this target. The S3/C3
+// headers define ESP_PWR_LVL_P20 (+20 dBm); P21 is only a deprecated alias.
+// Other targets keep +9 dBm, which is their hardware maximum.
+#include <sdkconfig.h>
+#if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32C3)
+#define BRUCE_BLE_MAX_TX_POWER ESP_PWR_LVL_P20
+#else
+#define BRUCE_BLE_MAX_TX_POWER ESP_PWR_LVL_P9
+#endif
+
 extern volatile int tftWidth;
 extern volatile int tftHeight;
 class tft_logger;
@@ -198,7 +208,7 @@ private:
     static String currentDeviceName;
 
 public:
-    static bool initBLE(const String &name, int powerLevel = ESP_PWR_LVL_P9);
+    static bool initBLE(const String &name, int powerLevel = BRUCE_BLE_MAX_TX_POWER);
     static void deinitBLE(bool immediate = false);
     static void registerClient(NimBLEClient *client);
     static void unregisterClient(NimBLEClient *client);

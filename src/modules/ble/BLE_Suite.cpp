@@ -362,7 +362,7 @@ void BLEAttackManager::prepareForConnection() {
         delay(300);
     }
 
-    BLEStateManager::initBLE("Bruce-Attack", ESP_PWR_LVL_P9);
+    BLEStateManager::initBLE("Bruce-Attack", BRUCE_BLE_MAX_TX_POWER);
     NimBLEDevice::setMTU(250);
     NimBLEDevice::setSecurityAuth(true, true, true);
     delay(300);
@@ -471,7 +471,7 @@ NimBLEClient *attemptConnectionWithStrategies(NimBLEAddress target, String &conn
     delay(500);
     showAttackProgress("Trying aggressive connection...", TFT_YELLOW);
     bleManager.prepareForConnection();
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
     pClient = NimBLEDevice::createClient();
     if (pClient) {
         BLEStateManager::registerClient(pClient);
@@ -492,7 +492,7 @@ NimBLEClient *attemptConnectionWithStrategies(NimBLEAddress target, String &conn
     delay(800);
     std::string exploitName = "Bruce-Exploit";
     NimBLEDevice::init(exploitName);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
     NimBLEDevice::setSecurityAuth(false, false, false);
     delay(500);
 
@@ -629,7 +629,7 @@ bool HIDExploitEngine::tryAppleMagicSpoof(NimBLEAddress target, HIDDeviceProfile
     BLEStateManager::deinitBLE();
     delay(300);
     BLEStateManager::initBLE("Magic Keyboard");
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
     NimBLEDevice::setSecurityAuth(false, false, false);
 
     NimBLEAdvertising *pAdvertising = NimBLEDevice::getAdvertising();
@@ -674,7 +674,7 @@ bool HIDExploitEngine::tryWindowsHIDBypass(NimBLEAddress target, HIDDeviceProfil
     BLEStateManager::deinitBLE();
     delay(300);
     BLEStateManager::initBLE("HID Keyboard");
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
     NimBLEDevice::setSecurityAuth(true, false, false);
 
     for (int attempt = 0; attempt < 3; attempt++) {
@@ -715,7 +715,7 @@ bool HIDExploitEngine::tryAndroidJustWorks(NimBLEAddress target, HIDDeviceProfil
     delay(300);
     BLEStateManager::initBLE("Android Keyboard");
     NimBLEDevice::setSecurityAuth(false, false, false);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEClient *pClient = NimBLEDevice::createClient();
     if (!pClient) return false;
@@ -748,7 +748,7 @@ bool HIDExploitEngine::tryBootProtocolInjection(NimBLEAddress target, HIDDeviceP
     BLEStateManager::deinitBLE();
     delay(300);
     BLEStateManager::initBLE("Boot Keyboard");
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEClient *pClient = NimBLEDevice::createClient();
     if (!pClient) return false;
@@ -795,7 +795,7 @@ bool HIDExploitEngine::tryRapidStateConfusion(NimBLEAddress target, HIDDevicePro
         delay(50);
         std::string confusionName = "Confusion" + std::to_string(i);
         NimBLEDevice::init(confusionName);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
         if (pClient) {
@@ -829,7 +829,7 @@ bool HIDExploitEngine::tryHIDReportPreconnection(NimBLEAddress target, HIDDevice
     BLEStateManager::deinitBLE();
     delay(300);
     BLEStateManager::initBLE("Preconnect HID");
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEAdvertising *pAdvertising = NimBLEDevice::getAdvertising();
     if (pAdvertising) {
@@ -883,7 +883,7 @@ bool HIDExploitEngine::tryConnectionParameterAttack(NimBLEAddress target, HIDDev
         delay(100);
         std::string paramName = "ParamAttack" + std::to_string(i);
         NimBLEDevice::init(paramName);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
         if (pClient) {
@@ -927,7 +927,7 @@ bool HIDExploitEngine::trySecurityModeBypass(NimBLEAddress target, HIDDeviceProf
         delay(100);
         std::string secName = "SecBypass" + std::to_string(i);
         NimBLEDevice::init(secName);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
         NimBLEDevice::setSecurityAuth(securityModes[i][0], securityModes[i][1], securityModes[i][2]);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
@@ -962,7 +962,7 @@ bool HIDExploitEngine::tryAddressSpoofingAttack(NimBLEAddress target, HIDDeviceP
         BLEStateManager::deinitBLE(true);
         delay(300);
         NimBLEDevice::init(spoofedAddr);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
         if (pClient) {
@@ -992,7 +992,7 @@ bool HIDExploitEngine::tryServiceDiscoveryHijack(NimBLEAddress target, HIDDevice
     BLEStateManager::deinitBLE();
     delay(300);
     BLEStateManager::initBLE("ServiceHijack");
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEClient *pClient = NimBLEDevice::createClient();
     if (!pClient) return false;
@@ -2257,7 +2257,7 @@ bool AuthBypassEngine::attemptSpoofConnection(NimBLEAddress target, const String
     delay(500);
     std::string spoofAddrStr = spoofAddress.c_str();
     NimBLEDevice::init(spoofAddrStr);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
     NimBLEDevice::setSecurityAuth(true, true, true);
 
     NimBLEClient *pClient = NimBLEDevice::createClient();
@@ -2382,7 +2382,7 @@ bool MultiConnectionAttack::connectionFloodSingle(NimBLEAddress target, int time
     delay(100);
     std::string floodName = "Bruce-Flooder";
     NimBLEDevice::init(floodName);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEClient *pClient = NimBLEDevice::createClient();
     if (!pClient) return false;
@@ -2431,7 +2431,7 @@ bool MultiConnectionAttack::advertisingSpamSingle(NimBLEAddress target) {
     delay(300);
     std::string spamName = "Bruce-Spammer";
     NimBLEDevice::init(spamName);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEAdvertising *pAdvertising = NimBLEDevice::getAdvertising();
     if (!pAdvertising) return false;
@@ -2847,7 +2847,7 @@ bool PairingAttackServiceClass::bruteForcePIN(NimBLEAddress target) {
         std::string pinName = "Bruce-PINBrute";
         NimBLEDevice::init(pinName);
         NimBLEDevice::setSecurityAuth(true, true, true);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
         if (pClient) {
@@ -2903,7 +2903,7 @@ bool DoSAttackServiceClass::connectionFlood(NimBLEAddress target) {
         delay(100);
         std::string floodName = "Bruce-Flooder";
         NimBLEDevice::init(floodName);
-        NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+        NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
         NimBLEClient *pClient = NimBLEDevice::createClient();
         if (pClient) {
@@ -2933,7 +2933,7 @@ bool DoSAttackServiceClass::advertisingSpam(NimBLEAddress target) {
     delay(300);
     std::string spamName = "Bruce-Spammer";
     NimBLEDevice::init(spamName);
-    NimBLEDevice::setPower(ESP_PWR_LVL_P9);
+    NimBLEDevice::setPower(BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEAdvertising *pAdvertising = NimBLEDevice::getAdvertising();
     if (!pAdvertising) {
@@ -3302,7 +3302,7 @@ std::vector<FastPairDeviceInfo> FastPairExploitEngine::scanForFastPairDevices(in
     AutoCleanup cleanup([]() { BLEStateManager::deinitBLE(true); });
 
     showAttackProgress("Scanning for FastPair devices...", TFT_CYAN);
-    BLEStateManager::initBLE("FastPair-Scanner", ESP_PWR_LVL_P9);
+    BLEStateManager::initBLE("FastPair-Scanner", BRUCE_BLE_MAX_TX_POWER);
 
     NimBLEScan *pScan = NimBLEDevice::getScan();
     if (!pScan) return discoveredDevices;
@@ -3425,7 +3425,7 @@ void FastPairExploitEngine::spamFastPairPopups(FastPairPopupType popupType, int 
         generateRandomMac(mac);
         uint32_t modelId = selectModelForPopup(popupType);
 
-        BLEStateManager::initBLE("", ESP_PWR_LVL_P9);
+        BLEStateManager::initBLE("", BRUCE_BLE_MAX_TX_POWER);
         NimBLEAdvertising *pAdvertising = NimBLEDevice::getAdvertising();
 
         if (pAdvertising) {
@@ -3901,7 +3901,7 @@ static String parseManufacturerData(const std::vector<uint8_t> &payload) {
 
 void BLE_Sniffer() {
     // FIX: Always init - handles case where stack was deinit'd by another module
-    BLEStateManager::initBLE("BruceSniffer", ESP_PWR_LVL_P9);
+    BLEStateManager::initBLE("BruceSniffer", BRUCE_BLE_MAX_TX_POWER);
     NimBLEScan *pScan = nullptr;
     bool firstRun = true;
     bool redraw = true;
@@ -3928,7 +3928,7 @@ void BLE_Sniffer() {
         bool isSelPressed = check(SelPress);
         if (isSelPressed && snifferPacketCount == 0) {
             if (firstRun) {
-                BLEStateManager::initBLE("BruceSniffer", ESP_PWR_LVL_P9);
+                BLEStateManager::initBLE("BruceSniffer", BRUCE_BLE_MAX_TX_POWER);
                 pScan = NimBLEDevice::getScan();
                 if (!pScan) {
                     displayError("Failed to init scanner");
@@ -4179,7 +4179,7 @@ String selectTargetFromScan(const char *title) {
 #endif
 
     // FIX: Always call initBLE - it handles the case where stack was deinit'd
-    if (!BLEStateManager::initBLE("Bruce-Scanner", ESP_PWR_LVL_P9)) {
+    if (!BLEStateManager::initBLE("Bruce-Scanner", BRUCE_BLE_MAX_TX_POWER)) {
         displayError("Failed to init BLE");
         return "";
     }
@@ -4813,7 +4813,7 @@ void showWelcomeScreen() {
 
 void BleSuiteMenu() {
     // FIX: Init BLE stack ONCE when entering the suite
-    BLEStateManager::initBLE("Bruce-BLESuite", ESP_PWR_LVL_P9);
+    BLEStateManager::initBLE("Bruce-BLESuite", BRUCE_BLE_MAX_TX_POWER);
 
     // Clear data when entering the menu
     scannerData.clear();
@@ -4888,7 +4888,7 @@ const char *getScanTitle(int attackIndex) {
 
 void executeAttackWithTargetScan(int attackIndex) {
     // FIX: Ensure BLE is initialized for the attack
-    BLEStateManager::initBLE("Bruce-Attack", ESP_PWR_LVL_P9);
+    BLEStateManager::initBLE("Bruce-Attack", BRUCE_BLE_MAX_TX_POWER);
 
     String targetInfo = selectTargetFromScan(getScanTitle(attackIndex));
     if (targetInfo.isEmpty()) return;
