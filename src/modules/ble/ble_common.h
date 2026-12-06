@@ -42,7 +42,9 @@ constexpr bool FORCE_RADIO_TEARDOWN_ON_SWITCH = false;
 
 bool ble_scan_setup();
 void ble_scan();
-void stopBLEStack();
+// clearAll=true also frees every NimBLE object (scan/server/advertising) so the heap gets
+// its contiguous blocks back; use it when the stack won't be reused right away.
+void stopBLEStack(bool clearAll = false);
 
 bool bleNotifyRetry(NimBLECharacteristic *chr, const uint8_t *value, size_t length, uint8_t retries = 8);
 bool bleNotifyRetry(NimBLECharacteristic *chr, uint8_t retries = 8);
