@@ -116,6 +116,27 @@ sequences and protocol state machines follow the upstream NFC HAL/stack.
   RFAL fork has no native Crypto1 support.
   Files: `src/modules/rfid/crypto1.{h,cpp}`.
 
+## Meshtastic / LoRa module
+
+### PoisonMesh — MIT
+- Upstream: "PoisonMesh" by Teno (Marc Ferra), the Cardputer ADV Meshtastic
+  pentesting tool. MIT License, Copyright (c) 2026 Marc Ferra. No public
+  repository mirror at the time of porting; the MIT license text ships with
+  the upstream sources and continues to apply to the derived portions here.
+- References cited upstream: [meshtastic/firmware](https://github.com/meshtastic/firmware),
+  [meshtastic/protobufs](https://github.com/meshtastic/protobufs) and the
+  DarkMesh research ([@htotoo](https://github.com/htotoo/DarkMesh)).
+- Used by: the Meshtastic protocol primitives and attack builders in
+  `src/modules/lora/MeshProto.h` (hand-rolled protobuf wire-format
+  writer/parser, the 16-byte Meshtastic LoRa packet header, AES-CTR payload
+  encryption with the default public channel PSK, and the node flood / name
+  change / position poison / PKI poison (CVE-2025-55293) / DDoS amplification
+  (CVE-2024-51500) / waypoint flood / malformed-name (CVE-2026-42566) packet
+  builders), adapted to Bruce's radio stack and UI in
+  `src/modules/lora/MeshPoison.cpp` (SX126x/SX127x init with Meshtastic modem
+  parameters, attack runners and the packet sniffer) under the
+  `LoRa › Meshtastic` menu.
+
 ## Bundled libraries (linked dependencies)
 
 Fetched via PlatformIO `lib_deps` (see `platformio.ini`) and linked into the

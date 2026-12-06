@@ -3,12 +3,14 @@
 #include "core/display.h"
 #include "core/utils.h"
 #include "modules/lora/LoRaRF.h"
+#include "modules/lora/MeshPoison.h"
 
 void LoRaMenu::optionsMenu() {
     options = {
         {"Chat",             []() { lorachat(); }      },
         {"Change username",  []() { changeusername(); }},
         {"Change Frequency", []() { chfreq(); }        },
+        {"Meshtastic",       []() { meshtasticPoison(); }},
     };
     addOptionToMainMenu();
     String txt = "LoRa";

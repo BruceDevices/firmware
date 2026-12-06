@@ -310,6 +310,7 @@ which inspired features and code across the project:
 - [Launcher](https://github.com/bmorcelli/Launcher) by [@bmorcelli](https://github.com/bmorcelli) — the multi-app launcher/bootloader for the devices.
 - [Evil-M5Project](https://github.com/7h30th3r0n3/Evil-M5Project) by [@7h30th3r0n3](https://github.com/7h30th3r0n3) — WiFi attack suite for M5Stack.
 - [M5Stick-Nemo](https://github.com/n0xa/m5stick-nemo) by [@n0xa](https://github.com/n0xa) — multi-tool firmware for M5Stick devices.
+- **PoisonMesh** by Teno (Marc Ferra, MIT) — Meshtastic attack suite; its protocol primitives and attack builders power the `LoRa › Meshtastic` module, based on the DarkMesh research by [@htotoo](https://github.com/htotoo).
 
 Bruce builds on many free-software libraries, and parts of the RF and NFC/RFID
 modules are derived from other projects. See [THIRD_PARTY.md](./THIRD_PARTY.md)

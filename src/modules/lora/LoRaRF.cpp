@@ -42,7 +42,6 @@ SX1276 *lora1276 = nullptr;
 SX1262 *lora1262 = nullptr;
 volatile bool loraPacketReceived = false;
 volatile bool loraInterruptEnabled = true;
-enum class LoRaRadioVariant { SX1276, SX1262 };
 LoRaRadioVariant loraRadioVariant = LoRaRadioVariant::SX1276;
 
 #ifndef DEFAULT_LORA_RADIO
