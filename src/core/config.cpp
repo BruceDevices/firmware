@@ -21,6 +21,7 @@ JsonDocument BruceConfig::toJson() const {
     setting["clock24hr"] = clock24hr;
     setting["soundEnabled"] = soundEnabled;
     setting["soundVolume"] = soundVolume;
+    setting["systemSoundsEnabled"] = systemSoundsEnabled;
     setting["wifiAtStartup"] = wifiAtStartup;
     setting["instantBoot"] = instantBoot;
     setting["keyboardLang"] = keyboardLang;
@@ -198,6 +199,12 @@ void BruceConfig::fromFile(bool checkFS) {
     }
     if (!setting["soundVolume"].isNull()) {
         soundVolume = setting["soundVolume"].as<int>();
+    } else {
+        count++;
+        log_e("Fail");
+    }
+    if (!setting["systemSoundsEnabled"].isNull()) {
+        systemSoundsEnabled = setting["systemSoundsEnabled"].as<int>();
     } else {
         count++;
         log_e("Fail");
@@ -478,6 +485,7 @@ void BruceConfig::validateConfig() {
     validateTmzValue();
     validateSoundEnabledValue();
     validateSoundVolumeValue();
+    validateSystemSoundsEnabledValue();
     validateWifiAtStartupValue();
 #ifdef HAS_RGB_LED
     validateLedBrightValue();
@@ -568,6 +576,17 @@ void BruceConfig::validateSoundEnabledValue() {
 
 void BruceConfig::validateSoundVolumeValue() {
     if (soundVolume > 100) soundVolume = 100;
+}
+
+void BruceConfig::setSystemSoundsEnabled(int value) {
+    systemSoundsEnabled = value;
+    validateSystemSoundsEnabledValue();
+    saveFile();
+}
+
+void BruceConfig::validateSystemSoundsEnabledValue() {
+    if (systemSoundsEnabled > 1) systemSoundsEnabled = 1;
+    if (systemSoundsEnabled < 0) systemSoundsEnabled = 0;
 }
 
 void BruceConfig::setWifiAtStartup(int value) {

@@ -6,6 +6,7 @@
 #include "core/settings.h"
 #include "core/utils.h"
 #include "core/wifi/wifi_common.h"
+#include "modules/others/system_sounds.h"
 #ifdef HAS_RGB_LED
 #include "core/led_control.h"
 #endif
@@ -137,6 +138,12 @@ void ConfigMenu::audioMenu() {
                  bruceConfig.soundEnabled = !bruceConfig.soundEnabled;
                  bruceConfig.saveFile();
              }                                                                            },
+            {String("Sys Sounds: ") + (bruceConfig.systemSoundsEnabled ? "ON" : "OFF"),
+                                                                [this]() {
+                 // Toggle system sounds setting
+                 bruceConfig.systemSoundsEnabled = !bruceConfig.systemSoundsEnabled;
+                 bruceConfig.saveFile();
+             }                                                                            },
 #if defined(HAS_SPEAKER)
             {"Sound Volume",                                                [this]() { setSoundVolume(); }},
 #endif  //  HAS_SPEAKER
@@ -241,7 +248,7 @@ void ConfigMenu::advancedMenu() {
 void ConfigMenu::powerMenu() {
     while (true) {
         std::vector<Option> localOptions = {
-            {"Deep Sleep", goToDeepSleep          },
+            {"Deep Sleep", []() { soundSystemShutdown(); goToDeepSleep(); }},
             {"Sleep",      setSleepMode           },
             {"Restart",    []() { ESP.restart(); }},
             {"Power Off",
@@ -250,7 +257,10 @@ void ConfigMenu::powerMenu() {
                  drawMainBorder(true);
                  int8_t choice = displayMessage("Power Off Device?", "No", nullptr, "Yes", TFT_RED);
 
-                 if (choice == 1) { powerOff(); }
+                 if (choice == 1) {
+                     soundSystemShutdown();
+                     powerOff();
+                 }
              }                                    },
             {"Back",       []() {}                },
         };
