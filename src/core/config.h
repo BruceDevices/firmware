@@ -54,6 +54,8 @@ public:
     bool clock24hr = true;
     int soundEnabled = 1;
     int soundVolume = 100;
+    // UI/system buzzer feedback (menu, boot/shutdown jingles), separate from soundEnabled
+    int systemSoundsEnabled = 0;
     int wifiAtStartup = 0;
     int instantBoot = 0;
     String keyboardLang = "QWERTY"; // "QWERTY" | "AZERTY" | "QWERTZ"
@@ -149,6 +151,8 @@ public:
     void setSoundVolume(int value);
     void validateSoundEnabledValue();
     void validateSoundVolumeValue();
+    void setSystemSoundsEnabled(int value);
+    void validateSystemSoundsEnabledValue();
     void setWifiAtStartup(int value);
     void validateWifiAtStartupValue();
 

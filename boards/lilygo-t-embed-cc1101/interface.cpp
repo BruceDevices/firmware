@@ -1,4 +1,5 @@
 #include "core/bus_HAL.h"
+#include "modules/others/system_sounds.h"
 #include "core/powerSave.h"
 #include <bq27220.h>
 #include <globals.h>
@@ -353,6 +354,7 @@ void checkReboot() {
                     tft.fillScreen(bruceConfig.bgColor);
                     while (digitalRead(BK_BTN) == BTN_ACT);
                     delay(200);
+                    soundSystemShutdown();
                     powerDownNFC();
                     powerDownCC1101();
                     tft.sleep(true);
@@ -371,6 +373,7 @@ void checkReboot() {
                     bannerY,
                     1
                 );
+                soundSystemConfirm(); // countdown tick
             }
         }
 

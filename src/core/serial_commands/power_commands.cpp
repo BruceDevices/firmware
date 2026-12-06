@@ -1,8 +1,10 @@
 #include "power_commands.h"
 #include "core/settings.h"
+#include "modules/others/system_sounds.h"
 #include <globals.h>
 
 uint32_t poweroffCallback(cmd *c) {
+    soundSystemShutdown();
     powerOff();
     esp_deep_sleep_start(); // only wake up via hardware reset
     return true;
