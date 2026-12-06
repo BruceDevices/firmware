@@ -48,8 +48,15 @@ static inline void sdrBankReleaseForRadio() {}
 static inline void sdrBankHeapInit() {}
 #endif
 
+// Defined in modules/ble/ble_common.cpp; weak so builds without it still link.
+bool bleReleaseIdleScanStack() __attribute__((weak));
+
 static inline bool radioHasMemForWifi() {
     if (radioLargestDmaBlock() >= RADIO_WIFI_MIN_DMA_BLOCK) return true;
+    // Release the idle BLE scan stack first
+    if (bleReleaseIdleScanStack && bleReleaseIdleScanStack() &&
+        radioLargestDmaBlock() >= RADIO_WIFI_MIN_DMA_BLOCK)
+        return true;
     // Heap looks tight: hand the SDR bank back to the heap before Wi-Fi init
     sdrBankHeapInit();
     sdrBankReleaseForRadio();
@@ -59,6 +66,11 @@ static inline bool radioHasMemForWifi() {
 static inline bool radioHasMemForBle() {
     // return true; // uncomment to disable it
     if (radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK) return true;
+
+    // Release the idle BLE scan stack first
+    if (bleReleaseIdleScanStack && bleReleaseIdleScanStack() &&
+        radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK)
+        return true;
 
     // Not enough DMA memory - first hand the SDR bank back to the heap
     sdrBankHeapInit();
