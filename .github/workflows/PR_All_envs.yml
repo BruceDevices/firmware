@@ -70,7 +70,9 @@ jobs:
           - { env: "lilygo-t5-epaper-s3-pro",         family: "ESP32-S3",}
           - { env: "smoochiee-board",                 family: "ESP32-S3",}
           - { env: "S3_supermini_madara",             family: "ESP32-S3",}
+          - { env: "seeedstudio-meshpager-x2",        family: "ESP32-S3",}
           - { env: "seeedstudio-reterminal-sticky",   family: "ESP32-S3",}
+          - { env: "seeedstudio-wio-tracker-l2",      family: "ESP32-S3",}
           - { env: "seeedstudio-xiao-esp32s3",        family: "ESP32-S3",}
           - { env: "Phantom_S024R",                   family: "ESP32",}
           - { env: "LAUNCHER_Phantom_S024R",          family: "ESP32",}
