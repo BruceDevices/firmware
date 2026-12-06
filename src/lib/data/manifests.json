@@ -47,7 +47,9 @@
 	],
 	"Seeed Studio": [
 		{ "id": "seeedstudio-xiao-esp32s3", "name": "XIAO ESP32S3", "family": "ESP32-S3" },
-		{ "id": "seeedstudio-reterminal-sticky", "name": "reTerminal Sticky", "family": "ESP32-S3" }
+		{ "id": "seeedstudio-reterminal-sticky", "name": "reTerminal Sticky", "family": "ESP32-S3" },
+		{ "id": "seeedstudio-wio-tracker-l2", "name": "Wio Tracker L2 / L2 Pro", "family": "ESP32-S3" },
+		{ "id": "seeedstudio-meshpager-x2", "name": "SenseCAP MeshPager X2", "family": "ESP32-S3" }
 	],
 	"WaveShare": [
 		{ "id": "waveshare-c5-35", "name": "ESP32-C5-Touch-LCD-3.5", "family": "ESP32-C5" },
