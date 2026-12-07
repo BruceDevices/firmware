@@ -957,18 +957,6 @@ static void duckyTrimTrailingSpaces(String &s) {
     while (s.length() > 0 && s[s.length() - 1] == ' ') { s.remove(s.length() - 1); }
 }
 
-// Types one STRING/STRINGLN payload using STRING_DELAY (one-shot) or DEFAULT_STRING_DELAY,
-// then restores the normal key delay so the string delays never affect other keys.
-static void duckyTypeString(
-    HIDInterface *hid, const String &text, bool newline, int &nextStringDelay, int defaultStringDelay
-) {
-    hid->setDelay(nextStringDelay >= 0 ? nextStringDelay : defaultStringDelay);
-    hid->print(text);
-    if (newline) hid->println();
-    nextStringDelay = -1;
-    hid->setDelay(bruceConfig.badUSBBLEKeyDelay);
-}
-
 // Presses the keys that follow a key/modifier command, e.g. the "ALT DELETE" in "CTRL ALT DELETE".
 // If the first token is a key name, every space-separated token is pressed as a key (or typed
 // character by character when it is not a key name). Otherwise the whole argument is typed ("GUI r").
@@ -1370,18 +1358,29 @@ struct DuckyRunner {
         return (int)random(0, (long)jitterMax + 1);
     }
 
-    // Types STRING / STRINGLN / RANDOM_* text. With jitter on, each character gets its own random delay.
+    // Types STRING / STRINGLN / RANDOM_* text in short chunks to allow for pause detection.
+    // With jitter on, each character gets its own random delay.
     void typeText(const String &text, bool newline) {
-        if (!jitterEnabled) {
-            duckyTypeString(kb, text, newline, nextStringDelay, defaultStringDelay);
-            return;
-        }
+        const unsigned int CHUNK = 12;
         const int base = nextStringDelay >= 0 ? nextStringDelay : defaultStringDelay;
-        for (unsigned int i = 0; i < text.length(); i++) {
-            kb->setDelay(base + jitterDelay());
-            kb->print(String(text.charAt(i)));
+        const unsigned int len = text.length();
+        for (unsigned int i = 0; i < len && !stopped; i += CHUNK) {
+            const unsigned int end = (i + CHUNK < len) ? i + CHUNK : len;
+            if (!jitterEnabled) {
+                kb->setDelay(base);
+                kb->print(text.substring(i, end));
+            } else {
+                for (unsigned int j = i; j < end; j++) {
+                    kb->setDelay(base + jitterDelay());
+                    kb->print(String(text.charAt(j)));
+                }
+            }
+            if (end < len && !pausePoll()) break;
         }
-        if (newline) kb->println();
+        if (newline && !stopped) {
+            kb->setDelay(base);
+            kb->println();
+        }
         nextStringDelay = -1;
         kb->setDelay(bruceConfig.badUSBBLEKeyDelay);
     }
@@ -1572,6 +1571,26 @@ struct DuckyRunner {
 
     // ---- Execution ------------------------------------------------------------------------------
 
+    // Polls for a pause/resume request
+    bool pausePoll() {
+        if (!check(SelPress)) return true;
+        if (handlePauseResume()) return true;
+        stopped = true;
+        aborted = true;
+        return false;
+    }
+
+    // Delay that stays responsive
+    void waitMs(int ms) {
+        const uint32_t until = millis() + (uint32_t)ms;
+        while (!stopped) {
+            const int32_t left = (int32_t)(until - millis());
+            if (left <= 0) break;
+            delay(left < 20 ? left : 20);
+            if (!pausePoll()) break;
+        }
+    }
+
     // Runs lines [start, end) until the range ends, or the script stops, restarts or returns.
     void runRange(size_t start, size_t end) {
         size_t pc = start;
@@ -1610,7 +1629,7 @@ struct DuckyRunner {
             t.trim();
             if (t == (stringBlock == 1 ? "END_STRING" : "END_STRINGLN")) {
                 stringBlock = 0;
-                if (defaultCmdDelay > 0) delay(defaultCmdDelay);
+                if (defaultCmdDelay > 0) waitMs(defaultCmdDelay);
                 return;
             }
             if (!duckyDefines.empty()) applyDuckyDefines(line, duckyDefines);
@@ -1823,8 +1842,8 @@ struct DuckyRunner {
             } else if (PriCmd->type == DuckyCommandType_Delay) {
                 int delayTime = 0;
                 if (!numArg(curLine, Argument, delayTime)) return;
-                if (delayTime > 0) delay(delayTime < MIN_DELAY ? MIN_DELAY : delayTime);
-                else delay(DEF_DELAY);
+                if (delayTime > 0) waitMs(delayTime < MIN_DELAY ? MIN_DELAY : delayTime);
+                else waitMs(DEF_DELAY);
             } else if (PriCmd->type == DuckyCommandType_DefaultDelay) {
                 int delayValue = 0;
                 if (!numArg(curLine, Argument, delayValue)) return;
@@ -1954,7 +1973,7 @@ struct DuckyRunner {
                 }
 
                 if (defaultCmdDelay > 0 && PriCmd->type != DuckyCommandType_DefaultDelay) {
-                    delay(defaultCmdDelay);
+                    waitMs(defaultCmdDelay);
                 }
             }
         }
@@ -2453,8 +2472,10 @@ bool waitForButtonPress() {
 }
 
 bool handlePauseResume() {
-    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
     printStatusBadUSBBLE("Paused - " + String(BTN_ALIAS) + " to resume");
+    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
+    delay(500);
+    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
     if (!waitForButtonPress()) {
         printStatusBadUSBBLE("Canceled");
         return false;
