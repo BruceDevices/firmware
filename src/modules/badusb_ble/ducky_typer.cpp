@@ -1,7 +1,7 @@
 #if !defined(LITE_VERSION)
 #include "ducky_typer.h"
-#include "ducky_expr.h"
 #include "core/display.h"
+#include "ducky_expr.h"
 #if defined(HAS_RGB_LED)
 #include "core/led_control.h"
 #endif
@@ -183,7 +183,8 @@ enum DuckyCommandType {
     DuckyCommandType_Reset,
     DuckyCommandType_Random,      // key = class: 0 lower, 1 upper, 2 letter, 3 number, 4 special, 5 any
     DuckyCommandType_Led,         // key = 0 red, 1 green, 2 off, 3 custom RGB (HAS_RGB_LED only)
-    DuckyCommandType_WaitForLock, // key = lock * 4 + mode: lock 0 num, 1 caps, 2 scroll; mode 0 on, 1 off, 2 change
+    DuckyCommandType_WaitForLock, // key = lock * 4 + mode: lock 0 num, 1 caps, 2 scroll; mode 0 on, 1 off, 2
+                                  // change
     DuckyCommandType_LockState    // key = 0 save, 1 restore the host Num / Caps / Scroll Lock state
 };
 
@@ -217,126 +218,126 @@ const DuckyCombination duckyComb[] PROGMEM = {
 };
 
 const DuckyCommandLookup duckyCmds[] PROGMEM = {
-    {"REM",                   0,                DuckyCommandType_Comment           },
-    {"//",                    0,                DuckyCommandType_Comment           },
-    {"STRING",                0,                DuckyCommandType_Print             },
-    {"STRINGLN",              0,                DuckyCommandType_Print             },
-    {"DELAY",                 0,                DuckyCommandType_Delay             },
-    {"DEFAULTDELAY",          0,                DuckyCommandType_DefaultDelay      },
-    {"DEFAULT_DELAY",         0,                DuckyCommandType_DefaultDelay      },
-    {"STRING_DELAY",          0,                DuckyCommandType_StringDelay       },
-    {"STRINGDELAY",           0,                DuckyCommandType_StringDelay       },
-    {"DEFAULT_STRING_DELAY",  0,                DuckyCommandType_DefaultStringDelay},
-    {"DEFAULTSTRINGDELAY",    0,                DuckyCommandType_DefaultStringDelay},
-    {"HOLD",                  0,                DuckyCommandType_Hold              },
-    {"RELEASE",               0,                DuckyCommandType_Release           },
-    {"INJECT_MOD",            0,                DuckyCommandType_InjectMod         },
-    {"RESET",                 0,                DuckyCommandType_Reset             },
-    {"RANDOM_LOWERCASE_LETTER", 0,              DuckyCommandType_Random            },
-    {"RANDOM_UPPERCASE_LETTER", 1,              DuckyCommandType_Random            },
-    {"RANDOM_LETTER",         2,                DuckyCommandType_Random            },
-    {"RANDOM_NUMBER",         3,                DuckyCommandType_Random            },
-    {"RANDOM_SPECIAL",        4,                DuckyCommandType_Random            },
-    {"RANDOM_CHAR",           5,                DuckyCommandType_Random            },
-    {"WAIT_FOR_CAPS_ON",      1 * 4 + 0,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_CAPS_OFF",     1 * 4 + 1,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_CAPS_CHANGE",  1 * 4 + 2,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_NUM_ON",       0 * 4 + 0,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_NUM_OFF",      0 * 4 + 1,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_NUM_CHANGE",   0 * 4 + 2,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_SCROLL_ON",    2 * 4 + 0,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_SCROLL_OFF",   2 * 4 + 1,        DuckyCommandType_WaitForLock       },
-    {"WAIT_FOR_SCROLL_CHANGE", 2 * 4 + 2,       DuckyCommandType_WaitForLock       },
-    {"SAVE_HOST_KEYBOARD_LOCK_STATE", 0,        DuckyCommandType_LockState         },
-    {"RESTORE_HOST_KEYBOARD_LOCK_STATE", 1,     DuckyCommandType_LockState         },
+    {"REM",                              0,                DuckyCommandType_Comment           },
+    {"//",                               0,                DuckyCommandType_Comment           },
+    {"STRING",                           0,                DuckyCommandType_Print             },
+    {"STRINGLN",                         0,                DuckyCommandType_Print             },
+    {"DELAY",                            0,                DuckyCommandType_Delay             },
+    {"DEFAULTDELAY",                     0,                DuckyCommandType_DefaultDelay      },
+    {"DEFAULT_DELAY",                    0,                DuckyCommandType_DefaultDelay      },
+    {"STRING_DELAY",                     0,                DuckyCommandType_StringDelay       },
+    {"STRINGDELAY",                      0,                DuckyCommandType_StringDelay       },
+    {"DEFAULT_STRING_DELAY",             0,                DuckyCommandType_DefaultStringDelay},
+    {"DEFAULTSTRINGDELAY",               0,                DuckyCommandType_DefaultStringDelay},
+    {"HOLD",                             0,                DuckyCommandType_Hold              },
+    {"RELEASE",                          0,                DuckyCommandType_Release           },
+    {"INJECT_MOD",                       0,                DuckyCommandType_InjectMod         },
+    {"RESET",                            0,                DuckyCommandType_Reset             },
+    {"RANDOM_LOWERCASE_LETTER",          0,                DuckyCommandType_Random            },
+    {"RANDOM_UPPERCASE_LETTER",          1,                DuckyCommandType_Random            },
+    {"RANDOM_LETTER",                    2,                DuckyCommandType_Random            },
+    {"RANDOM_NUMBER",                    3,                DuckyCommandType_Random            },
+    {"RANDOM_SPECIAL",                   4,                DuckyCommandType_Random            },
+    {"RANDOM_CHAR",                      5,                DuckyCommandType_Random            },
+    {"WAIT_FOR_CAPS_ON",                 1 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_CAPS_OFF",                1 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_CAPS_CHANGE",             1 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_ON",                  0 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_OFF",                 0 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_CHANGE",              0 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_ON",               2 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_OFF",              2 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_CHANGE",           2 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"SAVE_HOST_KEYBOARD_LOCK_STATE",    0,                DuckyCommandType_LockState         },
+    {"RESTORE_HOST_KEYBOARD_LOCK_STATE", 1,                DuckyCommandType_LockState         },
 #if defined(HAS_RGB_LED)
-    {"LED_R",                 0,                DuckyCommandType_Led               },
-    {"LED_G",                 1,                DuckyCommandType_Led               },
-    {"LED_OFF",               2,                DuckyCommandType_Led               },
-    {"LED_RGB",               3,                DuckyCommandType_Led               },
+    {"LED_R",                            0,                DuckyCommandType_Led               },
+    {"LED_G",                            1,                DuckyCommandType_Led               },
+    {"LED_OFF",                          2,                DuckyCommandType_Led               },
+    {"LED_RGB",                          3,                DuckyCommandType_Led               },
 #endif
-    {"REPEAT",                0,                DuckyCommandType_Repeat            },
-    {"WAIT_FOR_BUTTON_PRESS", 0,                DuckyCommandType_WaitForButtonPress},
-    {"ALTCHAR",               0,                DuckyCommandType_AltChar           },
-    {"ALTSTRING",             0,                DuckyCommandType_AltString         },
-    {"ALTCODE",               0,                DuckyCommandType_AltString         },
-    {"CTRL-ALT",              0,                DuckyCommandType_Combination       },
-    {"CTRL-SHIFT",            0,                DuckyCommandType_Combination       },
-    {"CTRL-GUI",              0,                DuckyCommandType_Combination       },
-    {"CTRL-ESCAPE",           0,                DuckyCommandType_Combination       },
-    {"ALT-SHIFT",             0,                DuckyCommandType_Combination       },
-    {"ALT-GUI",               0,                DuckyCommandType_Combination       },
-    {"GUI-SHIFT",             0,                DuckyCommandType_Combination       },
-    {"GUI-SPACE",             0,                DuckyCommandType_Combination       },
-    {"CTRL-ALT-SHIFT",        0,                DuckyCommandType_Combination       },
-    {"CTRL-ALT-GUI",          0,                DuckyCommandType_Combination       },
-    {"ALT-SHIFT-GUI",         0,                DuckyCommandType_Combination       },
-    {"CTRL-SHIFT-GUI",        0,                DuckyCommandType_Combination       },
-    {"SYSREQ",                0,                DuckyCommandType_Combination       },
-    {"BACKSPACE",             KEYBACKSPACE,     DuckyCommandType_Cmd               },
-    {"DELETE",                KEY_DELETE,       DuckyCommandType_Cmd               },
-    {"DEL",                   KEY_DELETE,       DuckyCommandType_Cmd               },
-    {"ALT",                   KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
-    {"OPTION",                KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
-    {"CTRL",                  KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
-    {"CONTROL",               KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
-    {"GUI",                   KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
-    {"WINDOWS",               KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
-    {"COMMAND",               KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
-    {"SHIFT",                 KEY_LEFT_SHIFT,   DuckyCommandType_Cmd               },
-    {"ESCAPE",                KEY_ESC,          DuckyCommandType_Cmd               },
-    {"ESC",                   KEY_ESC,          DuckyCommandType_Cmd               },
-    {"TAB",                   KEYTAB,           DuckyCommandType_Cmd               },
-    {"ENTER",                 KEY_RETURN,       DuckyCommandType_Cmd               },
-    {"DOWNARROW",             KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
-    {"DOWN",                  KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
-    {"LEFTARROW",             KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
-    {"LEFT",                  KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
-    {"RIGHTARROW",            KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
-    {"RIGHT",                 KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
-    {"UPARROW",               KEY_UP_ARROW,     DuckyCommandType_Cmd               },
-    {"UP",                    KEY_UP_ARROW,     DuckyCommandType_Cmd               },
-    {"BREAK",                 KEY_PAUSE,        DuckyCommandType_Cmd               },
-    {"PAUSE",                 KEY_PAUSE,        DuckyCommandType_Cmd               },
-    {"CAPSLOCK",              KEY_CAPS_LOCK,    DuckyCommandType_Cmd               },
-    {"END",                   KEY_END,          DuckyCommandType_Cmd               },
-    {"HOME",                  KEY_HOME,         DuckyCommandType_Cmd               },
-    {"INSERT",                KEY_INSERT,       DuckyCommandType_Cmd               },
-    {"NUMLOCK",               KEY_NUM_LOCK,     DuckyCommandType_Cmd               },
-    {"PAGEUP",                KEY_PAGE_UP,      DuckyCommandType_Cmd               },
-    {"PAGEDOWN",              KEY_PAGE_DOWN,    DuckyCommandType_Cmd               },
-    {"PRINTSCREEN",           KEY_PRINT_SCREEN, DuckyCommandType_Cmd               },
-    {"SCROLLOCK",             KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
-    {"SCROLLLOCK",            KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
-    {"MENU",                  KEY_MENU,         DuckyCommandType_Cmd               },
-    {"APP",                   KEY_MENU,         DuckyCommandType_Cmd               },
-    {"F1",                    KEY_F1,           DuckyCommandType_Cmd               },
-    {"F2",                    KEY_F2,           DuckyCommandType_Cmd               },
-    {"F3",                    KEY_F3,           DuckyCommandType_Cmd               },
-    {"F4",                    KEY_F4,           DuckyCommandType_Cmd               },
-    {"F5",                    KEY_F5,           DuckyCommandType_Cmd               },
-    {"F6",                    KEY_F6,           DuckyCommandType_Cmd               },
-    {"F7",                    KEY_F7,           DuckyCommandType_Cmd               },
-    {"F8",                    KEY_F8,           DuckyCommandType_Cmd               },
-    {"F9",                    KEY_F9,           DuckyCommandType_Cmd               },
-    {"F10",                   KEY_F10,          DuckyCommandType_Cmd               },
-    {"F11",                   KEY_F11,          DuckyCommandType_Cmd               },
-    {"F12",                   KEY_F12,          DuckyCommandType_Cmd               },
-    {"F13",                   KEY_F13,          DuckyCommandType_Cmd               },
-    {"F14",                   KEY_F14,          DuckyCommandType_Cmd               },
-    {"F15",                   KEY_F15,          DuckyCommandType_Cmd               },
-    {"F16",                   KEY_F16,          DuckyCommandType_Cmd               },
-    {"F17",                   KEY_F17,          DuckyCommandType_Cmd               },
-    {"F18",                   KEY_F18,          DuckyCommandType_Cmd               },
-    {"F19",                   KEY_F19,          DuckyCommandType_Cmd               },
-    {"F20",                   KEY_F20,          DuckyCommandType_Cmd               },
-    {"F21",                   KEY_F21,          DuckyCommandType_Cmd               },
-    {"F22",                   KEY_F22,          DuckyCommandType_Cmd               },
-    {"F23",                   KEY_F23,          DuckyCommandType_Cmd               },
-    {"F24",                   KEY_F24,          DuckyCommandType_Cmd               },
-    {"SPACE",                 KEY_SPACE,        DuckyCommandType_Cmd               },
-    {"FN",                    KEYFN,            DuckyCommandType_Cmd               },
-    {"GLOBE",                 KEYFN,            DuckyCommandType_Cmd               },
+    {"REPEAT",                           0,                DuckyCommandType_Repeat            },
+    {"WAIT_FOR_BUTTON_PRESS",            0,                DuckyCommandType_WaitForButtonPress},
+    {"ALTCHAR",                          0,                DuckyCommandType_AltChar           },
+    {"ALTSTRING",                        0,                DuckyCommandType_AltString         },
+    {"ALTCODE",                          0,                DuckyCommandType_AltString         },
+    {"CTRL-ALT",                         0,                DuckyCommandType_Combination       },
+    {"CTRL-SHIFT",                       0,                DuckyCommandType_Combination       },
+    {"CTRL-GUI",                         0,                DuckyCommandType_Combination       },
+    {"CTRL-ESCAPE",                      0,                DuckyCommandType_Combination       },
+    {"ALT-SHIFT",                        0,                DuckyCommandType_Combination       },
+    {"ALT-GUI",                          0,                DuckyCommandType_Combination       },
+    {"GUI-SHIFT",                        0,                DuckyCommandType_Combination       },
+    {"GUI-SPACE",                        0,                DuckyCommandType_Combination       },
+    {"CTRL-ALT-SHIFT",                   0,                DuckyCommandType_Combination       },
+    {"CTRL-ALT-GUI",                     0,                DuckyCommandType_Combination       },
+    {"ALT-SHIFT-GUI",                    0,                DuckyCommandType_Combination       },
+    {"CTRL-SHIFT-GUI",                   0,                DuckyCommandType_Combination       },
+    {"SYSREQ",                           0,                DuckyCommandType_Combination       },
+    {"BACKSPACE",                        KEYBACKSPACE,     DuckyCommandType_Cmd               },
+    {"DELETE",                           KEY_DELETE,       DuckyCommandType_Cmd               },
+    {"DEL",                              KEY_DELETE,       DuckyCommandType_Cmd               },
+    {"ALT",                              KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
+    {"OPTION",                           KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
+    {"CTRL",                             KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
+    {"CONTROL",                          KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
+    {"GUI",                              KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"WINDOWS",                          KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"COMMAND",                          KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"SHIFT",                            KEY_LEFT_SHIFT,   DuckyCommandType_Cmd               },
+    {"ESCAPE",                           KEY_ESC,          DuckyCommandType_Cmd               },
+    {"ESC",                              KEY_ESC,          DuckyCommandType_Cmd               },
+    {"TAB",                              KEYTAB,           DuckyCommandType_Cmd               },
+    {"ENTER",                            KEY_RETURN,       DuckyCommandType_Cmd               },
+    {"DOWNARROW",                        KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
+    {"DOWN",                             KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
+    {"LEFTARROW",                        KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
+    {"LEFT",                             KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
+    {"RIGHTARROW",                       KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
+    {"RIGHT",                            KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
+    {"UPARROW",                          KEY_UP_ARROW,     DuckyCommandType_Cmd               },
+    {"UP",                               KEY_UP_ARROW,     DuckyCommandType_Cmd               },
+    {"BREAK",                            KEY_PAUSE,        DuckyCommandType_Cmd               },
+    {"PAUSE",                            KEY_PAUSE,        DuckyCommandType_Cmd               },
+    {"CAPSLOCK",                         KEY_CAPS_LOCK,    DuckyCommandType_Cmd               },
+    {"END",                              KEY_END,          DuckyCommandType_Cmd               },
+    {"HOME",                             KEY_HOME,         DuckyCommandType_Cmd               },
+    {"INSERT",                           KEY_INSERT,       DuckyCommandType_Cmd               },
+    {"NUMLOCK",                          KEY_NUM_LOCK,     DuckyCommandType_Cmd               },
+    {"PAGEUP",                           KEY_PAGE_UP,      DuckyCommandType_Cmd               },
+    {"PAGEDOWN",                         KEY_PAGE_DOWN,    DuckyCommandType_Cmd               },
+    {"PRINTSCREEN",                      KEY_PRINT_SCREEN, DuckyCommandType_Cmd               },
+    {"SCROLLOCK",                        KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
+    {"SCROLLLOCK",                       KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
+    {"MENU",                             KEY_MENU,         DuckyCommandType_Cmd               },
+    {"APP",                              KEY_MENU,         DuckyCommandType_Cmd               },
+    {"F1",                               KEY_F1,           DuckyCommandType_Cmd               },
+    {"F2",                               KEY_F2,           DuckyCommandType_Cmd               },
+    {"F3",                               KEY_F3,           DuckyCommandType_Cmd               },
+    {"F4",                               KEY_F4,           DuckyCommandType_Cmd               },
+    {"F5",                               KEY_F5,           DuckyCommandType_Cmd               },
+    {"F6",                               KEY_F6,           DuckyCommandType_Cmd               },
+    {"F7",                               KEY_F7,           DuckyCommandType_Cmd               },
+    {"F8",                               KEY_F8,           DuckyCommandType_Cmd               },
+    {"F9",                               KEY_F9,           DuckyCommandType_Cmd               },
+    {"F10",                              KEY_F10,          DuckyCommandType_Cmd               },
+    {"F11",                              KEY_F11,          DuckyCommandType_Cmd               },
+    {"F12",                              KEY_F12,          DuckyCommandType_Cmd               },
+    {"F13",                              KEY_F13,          DuckyCommandType_Cmd               },
+    {"F14",                              KEY_F14,          DuckyCommandType_Cmd               },
+    {"F15",                              KEY_F15,          DuckyCommandType_Cmd               },
+    {"F16",                              KEY_F16,          DuckyCommandType_Cmd               },
+    {"F17",                              KEY_F17,          DuckyCommandType_Cmd               },
+    {"F18",                              KEY_F18,          DuckyCommandType_Cmd               },
+    {"F19",                              KEY_F19,          DuckyCommandType_Cmd               },
+    {"F20",                              KEY_F20,          DuckyCommandType_Cmd               },
+    {"F21",                              KEY_F21,          DuckyCommandType_Cmd               },
+    {"F22",                              KEY_F22,          DuckyCommandType_Cmd               },
+    {"F23",                              KEY_F23,          DuckyCommandType_Cmd               },
+    {"F24",                              KEY_F24,          DuckyCommandType_Cmd               },
+    {"SPACE",                            KEY_SPACE,        DuckyCommandType_Cmd               },
+    {"FN",                               KEYFN,            DuckyCommandType_Cmd               },
+    {"GLOBE",                            KEYFN,            DuckyCommandType_Cmd               },
 };
 
 const uint8_t *keyboardLayouts[] PROGMEM = {
@@ -830,6 +831,30 @@ void ducky_startKb(HIDInterface *&hid, bool ble, int functionId) {
 // DUCKY SETUP - Main entry for BadUSB/BLE script runner
 // ============================================================================
 
+// Shown when the user backs out (Esc)
+// Returns true to go back to the start prompt, false to leave BadUSB.
+static bool duckyBackOutMenu(FS *fs, String &script, bool afterRun) {
+    while (true) {
+        int choice = 0; // 0 = exit
+        options = {};
+        options.push_back({afterRun ? "Run again" : "Start script", [&]() { choice = 1; }});
+        options.push_back({"Load new script", [&]() { choice = 2; }});
+        options.push_back({"Exit", [&]() { choice = 0; }});
+        loopOptions(options);
+
+        if (choice == 1) return true;
+        if (choice == 2) {
+            String newScript = loopSD(*fs, true);
+            if (newScript != "") {
+                script = newScript;
+                return true;
+            }
+            continue; // file picker cancelled: back to this menu
+        }
+        return false; // Exit, or backing out of the menu
+    }
+}
+
 void ducky_setup(HIDInterface *&hid, bool ble) {
     Serial.println("Ducky typer begin");
 
@@ -903,36 +928,18 @@ void ducky_setup(HIDInterface *&hid, bool ble) {
                 }
             }
         }
-        printStatusBadUSBBLE(String(BTN_ALIAS) + " to start");
-        if (!waitForButtonPress()) { goto EXIT; }
+        printStatusBadUSBBLE(String(BTN_ALIAS) + " to start, Esc for more");
+        if (!waitForButtonPress()) {
+            if (duckyBackOutMenu(fs, bad_script, false)) goto StartRunningScript;
+            goto EXIT;
+        }
         delay(200);
         key_input(*fs, bad_script, hid);
 
         printStatusBadUSBBLE("Finished - " + String(BTN_ALIAS) + " to restart, Esc for more");
         if (waitForButtonPress()) goto StartRunningScript;
 
-        // Esc after a run: choose between running the script again, loading another one, or leaving.
-        {
-            while (true) {
-                int choice = 0; // 0 = exit
-                options = {};
-                options.push_back({"Run again", [&]() { choice = 1; }});
-                options.push_back({"Load new script", [&]() { choice = 2; }});
-                options.push_back({"Exit", [&]() { choice = 0; }});
-                loopOptions(options);
-
-                if (choice == 1) goto StartRunningScript;
-                if (choice == 2) {
-                    String newScript = loopSD(*fs, true);
-                    if (newScript != "") {
-                        bad_script = newScript;
-                        goto StartRunningScript;
-                    }
-                    continue; // file picker cancelled: back to the choice menu
-                }
-                goto EXIT; // Exit, or backing out of the menu
-            }
-        }
+        if (duckyBackOutMenu(fs, bad_script, true)) goto StartRunningScript;
     }
 EXIT:
     if (!ble) {
@@ -947,9 +954,7 @@ EXIT:
 }
 
 static void duckyTrimTrailingSpaces(String &s) {
-    while (s.length() > 0 && s[s.length() - 1] == ' ') {
-        s.remove(s.length() - 1);
-    }
+    while (s.length() > 0 && s[s.length() - 1] == ' ') { s.remove(s.length() - 1); }
 }
 
 // Types one STRING/STRINGLN payload using STRING_DELAY (one-shot) or DEFAULT_STRING_DELAY,
@@ -1105,7 +1110,8 @@ bool duckyCallName(const String &t, String &name) {
 }
 
 // Matches block keywords once, before anything is typed. Lines inside REM_BLOCK and STRING blocks are
-// skipped, using the same opener rules as the runner. On error `err` gets "Line N: ..." and false is returned.
+// skipped, using the same opener rules as the runner. On error `err` gets "Line N: ..." and false is
+// returned.
 bool duckyBuildProgram(const std::vector<String> &lines, DuckyProgram &prog, String &err) {
     struct Open {
         DuckyBlockKind kind;
@@ -1296,13 +1302,13 @@ struct DuckyRunner {
     bool ledTouched = false;
 
     // Control flow and status
-    bool stopped = false;        // stop executing (error, Esc, STOP_PAYLOAD)
-    bool aborted = false;        // stopped by an error or by the user (no "Finished" status)
+    bool stopped = false; // stop executing (error, Esc, STOP_PAYLOAD)
+    bool aborted = false; // stopped by an error or by the user (no "Finished" status)
     bool restartRequested = false;
-    bool returning = false;      // RETURN executed inside a function
+    bool returning = false; // RETURN executed inside a function
     uint16_t returnValue = 0;
     int callDepth = 0;
-    size_t curLine = 0;          // line being executed (for error messages)
+    size_t curLine = 0; // line being executed (for error messages)
     uint32_t startMillis = 0;
 
     explicit DuckyRunner(HIDInterface *hid) : kb(hid) {
@@ -1446,7 +1452,8 @@ struct DuckyRunner {
             kb->press(lockKeys[lock]);
             kb->release(lockKeys[lock]);
             // The host answers with an LED report; wait up to 1 s for it.
-            for (int i = 0; i < 100 && ((hostLeds() ^ wanted) & mask) != 0; i++) vTaskDelay(pdMS_TO_TICKS(10));
+            for (int i = 0; i < 100 && ((hostLeds() ^ wanted) & mask) != 0; i++)
+                vTaskDelay(pdMS_TO_TICKS(10));
             if (((hostLeds() ^ wanted) & mask) != 0) ok = false;
         }
         return ok;
@@ -1891,7 +1898,8 @@ struct DuckyRunner {
             }
 #if defined(HAS_RGB_LED)
             if (PriCmd->type == DuckyCommandType_Led) {
-                // A running LED effect task would overwrite the colour, so stop it first (no-op if none runs).
+                // A running LED effect task would overwrite the colour, so stop it first (no-op if none
+                // runs).
                 ledEffects(false);
                 ledTouched = true;
                 CRGB color = CRGB::Black;
@@ -1935,12 +1943,14 @@ struct DuckyRunner {
 
             if (PriCmd->type != DuckyCommandType_Comment) {
                 if (!keepKeys) {
-                    if ((PriCmd->type == DuckyCommandType_Cmd || PriCmd->type == DuckyCommandType_Combination) &&
+                    if ((PriCmd->type == DuckyCommandType_Cmd ||
+                         PriCmd->type == DuckyCommandType_Combination) &&
                         Argument.length() > 0) {
                         duckyPressKeys(kb, Argument);
                     }
                     kb->releaseAll();
-                    for (size_t i = 0; i < held.size(); i++) kb->press(held[i]); // HOLD survives other commands
+                    for (size_t i = 0; i < held.size(); i++)
+                        kb->press(held[i]); // HOLD survives other commands
                 }
 
                 if (defaultCmdDelay > 0 && PriCmd->type != DuckyCommandType_DefaultDelay) {
