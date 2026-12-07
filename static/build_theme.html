@@ -647,8 +647,33 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
     <script>
-        const fileNames = ["wifi", "ble", "ethernet", "rf", "rfid", "ir", "fm", "files", "gps", "nrf", "interpreter", "lora", "others", "clock", "connect", "config"];
-        //const fileNames = ["wifi", "ble", "rf"];
+        const THEME_SRC_URL = "https://raw.githubusercontent.com/BruceDevices/firmware/refs/heads/dev/src/core/theme.cpp";
+        const NON_IMAGE_KEYS = ["boot_sound"];
+        let fileNames = ["boot_img", "wifi", "ble", "ethernet", "rf", "nrf", "lora", "fm", "ir", "gps", "rfid", "files", "interpreter", "clock", "connect", "wire", "others", "config"];
+
+        async function loadFileNames() {
+            try {
+                const res = await fetch(THEME_SRC_URL);
+                if (!res.ok) throw new Error(res.status);
+                const src = await res.text();
+                const block = src.match(/ThemeEntry\s+entries\[\]\s*=\s*\{([\s\S]*?)\};/);
+                if (!block) throw new Error("entries not found");
+                const keys = [...block[1].matchAll(/\{\s*"([^"]+)"/g)]
+                    .map(m => m[1])
+                    .filter(k => !NON_IMAGE_KEYS.includes(k));
+                if (keys.length) {
+                    // keep original order, drop removed keys, insert new keys before "config"
+                    const kept = fileNames.filter(k => keys.includes(k));
+                    const added = keys.filter(k => !fileNames.includes(k));
+                    const cfg = kept.indexOf("config");
+                    if (cfg === -1) kept.push(...added);
+                    else kept.splice(cfg, 0, ...added);
+                    fileNames = kept;
+                }
+            } catch (e) {
+                console.warn("Could not load theme file names, using defaults:", e);
+            }
+        }
         const selectedImages = {};
         const placeholderUrl = "https://via.placeholder.com/150";
         const unassignedImages = new Map();
@@ -1038,9 +1063,12 @@
             return guidRegex.test(str);
         }
 
-        createFileInputs();
         setupDragAndDrop();
         updateColorDisplay();
+        loadFileNames().then(() => {
+            createFileInputs();
+            renderPreviewBar();
+        });
     </script>
 </body>
 
