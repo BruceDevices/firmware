@@ -1,4 +1,5 @@
 #include "display.h"
+#include "epaper.h"
 #include "core/wifi/webInterface.h" // for server
 #include "core/wifi/wg.h"           //for isConnectedWireguard to print wireguard lock
 #include "hal/power/gauge.h"
@@ -42,33 +43,43 @@ bool __attribute__((weak)) isCharging() { return hal_gauge_is_charging(); }
 ** Function name: displayScrollingText
 ** Description:   Scroll large texts into screen
 ***************************************************************************************/
+// E-paper can't animate: every step costs a panel refresh, so scroll less often and
+// further per step.
+#if defined(E_PAPER_DISPLAY)
+#define SCROLL_TEXT_INTERVAL_MS 2000
+#define SCROLL_TEXT_STEP 5
+#else
+#define SCROLL_TEXT_INTERVAL_MS 200
+#define SCROLL_TEXT_STEP 1
+#endif
+
 void displayScrollingText(const String &text, Opt_Coord &coord, bool highlight) {
     int len = text.length();
     String displayText = text + "        "; // Add spaces for smooth looping
     int scrollLen = len + 8;                // Full text plus space buffer
     static int i = 0;
     static long _lastmillis = 0;
-    if (highlight) tft.setTextColor(coord.bgcolor, coord.fgcolor);
-    else tft.setTextColor(coord.fgcolor, coord.bgcolor);
+    uint16_t fg = highlight ? coord.bgcolor : coord.fgcolor;
+    uint16_t bg = highlight ? coord.fgcolor : coord.bgcolor;
+    tft.setTextColor(fg, bg);
     if (len < coord.size) {
         // Text fits within limit, no scrolling needed
         return;
-    } else if (millis() > _lastmillis + 200) {
+    } else if (millis() > _lastmillis + SCROLL_TEXT_INTERVAL_MS) {
         String scrollingPart =
             displayText.substring(i, i + (coord.size - 1)); // Display charLimit characters at a time
-        tft.fillRect(
-            coord.x,
-            coord.y,
-            (coord.size - 1) * LW * tft.getTextSize(),
-            LH * tft.getTextSize(),
-            highlight ? coord.fgcolor : bruceConfig.bgColor
-        ); // Clear display area
+        // Clear the previous text before printing the new one, on the same background the
+        // text is printed on.
+        tft.fillRect(coord.x, coord.y, (coord.size - 1) * LW * tft.getTextSize(), LH * tft.getTextSize(), bg);
         tft.setCursor(coord.x, coord.y);
         tft.print(scrollingPart);
-        if (i >= scrollLen - coord.size) i = -1; // Loop back
         _lastmillis = millis();
-        i++;
-        if (i == 1) _lastmillis = millis() + 1000;
+        if (i == 0) _lastmillis += 1000;        // linger on the start of the text
+        if (i >= scrollLen - coord.size) i = 0; // Loop back
+        else {
+            i += SCROLL_TEXT_STEP;
+            if (i > scrollLen - coord.size) i = scrollLen - coord.size; // last step lands on the end
+        }
     }
 }
 
@@ -671,7 +682,8 @@ int loopOptions(
     // Compact menus and the main menu keep the plain drawOptions().
     const bool itemList = menuType == MENU_TYPE_SUBMENU || (menuType == MENU_TYPE_REGULAR && !compact);
 
-    bool useTapToSelect = menuType == MENU_TYPE_REGULAR ||
+    // Tap an item to select it, tap it again to enter it (see the tap handling below).
+    bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
     if (itemList) {
         useTapToSelect = false;
@@ -681,6 +693,11 @@ int loopOptions(
         touchZoneOutsideFooterEnabled = true;
 #endif
     }
+
+    // E-paper: partial refreshes leave ghosts of the previous screen behind. Entering (or
+    // coming back to) the main menu or a submenu repaints the whole glass once instead;
+    // the screen itself is cleared by drawMainBorder() below. No-op on other displays.
+    if (menuType == MENU_TYPE_MAIN || menuType == MENU_TYPE_SUBMENU) epaperRequestFullRefresh();
 
     bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     if (useTapToSelect) touchZoneOutsideFooterEnabled = false;
@@ -1550,7 +1567,19 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
         else if (selected) borderColor = secondary;
         else borderColor = accent;
 
+#if defined(E_PAPER_DISPLAY)
+        // E-paper is 1-bit: the gradient's blended colours get thresholded into specks around
+        // the text. Plain background instead, and the selection shown by a thicker border
+        // (pri/sec are usually the same colour there).
+        tft.fillRoundRect(x, y, w, h, 5, background);
+        tft.drawRoundRect(x, y, w, h, 5, borderColor);
+        if (selected) {
+            tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, 4, borderColor);
+            tft.drawRoundRect(x + 2, y + 2, w - 4, h - 4, 3, borderColor);
+        }
+#else
         drawGradientButton(x, y, w, h, gradientStart, gradientEnd, borderColor, 5);
+#endif
 
         tft.setTextSize(itemTextSize);
         String text = options[idx].label;
@@ -1567,8 +1596,13 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
             itemTextSize; // glyph width of the font drawString() uses below (font 1 = 6 px); LW can differ
         const int maxChars = max(1, (w - (textX - x) - textPadRight) / charW);
         const int textLen = static_cast<int>(text.length());
+#if defined(E_PAPER_DISPLAY)
+        const bool marquee = false; // every step would cost a panel refresh
+#else
+        const bool marquee = selected;
+#endif
         if (textLen > maxChars) {
-            if (selected) {
+            if (marquee) {
                 const int overflow = textLen - maxChars;
                 const uint32_t stepMs = 300;   // time per character shift
                 const uint32_t pauseMs = 1200; // hold at start and at end
@@ -1590,8 +1624,13 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
             }
         }
 
+#if defined(E_PAPER_DISPLAY)
+        // no filled highlight there, so the selected text cannot be drawn in the background colour
+        uint16_t textColor = !enabled ? TFT_DARKGREY : (selected ? accent : (marked ? secondary : accent));
+#else
         uint16_t textColor =
             !enabled ? TFT_DARKGREY : (selected ? background : (marked ? secondary : accent));
+#endif
         tft.setTextColor(textColor);
         tft.setTextDatum(ML_DATUM);
         tft.drawString(text, textX, y + h / 2 + itemTextSize / 2, SMOOTH_FONT);

@@ -141,5 +141,5 @@ bool BruceTheme::validateImgFile(FS *fs, String filepath) {
 void BruceTheme::_setUiColor(uint16_t primary, uint16_t *secondary, uint16_t *background) {
     priColor = primary;
     secColor = secondary == nullptr ? primary - 0x2000 : *secondary;
-    bgColor = background == nullptr ? 0x0 : *background;
+    bgColor = background == nullptr ? DEFAULT_BGCOLOR : *background;
 }
