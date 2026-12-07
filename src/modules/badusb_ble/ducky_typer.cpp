@@ -1380,12 +1380,12 @@ void printTFTBadUSBBLE(const String &text, uint16_t color, bool newline) {
     int cursorX = tft.getCursorX();
     if (cursorX < leftX || cursorX > rightLimit) { cursorX = leftX; }
 
-    if (currentOutputY == 0 || currentOutputY > tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE * 2 - lineHeight) {
+    if (currentOutputY == 0 || currentOutputY > tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM - lineHeight) {
         tft.fillRect(
             leftX,
             bottomHalfStartY,
             rightLimit - leftX,
-            tftHeight - bottomHalfStartY - BORDER_OFFSET_FROM_SCREEN_EDGE * 2,
+            tftHeight - bottomHalfStartY - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM,
             bruceConfig.bgColor
         );
         currentOutputY = bottomHalfStartY;

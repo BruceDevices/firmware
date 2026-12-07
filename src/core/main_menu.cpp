@@ -138,7 +138,7 @@ void MainMenu::buildGridLayout(int itemCount) {
     int areaX = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
     int areaY = STATUS_BAR_HEIGHT - 2; // first line free under the status bar separator
     int areaW = tftWidth - 2 * areaX - PAGE_TAP_W;
-    int areaH = tftHeight - areaY - areaX;
+    int areaH = tftHeight - areaY - BORDER_OFFSET_BOTTOM - 2;
 
     // Try every column count down to the MIN_CELL_W floor and keep the one whose resulting cells
     // are largest in their smaller dimension (min(cellW, cellH)) — that's what a lopsided grid

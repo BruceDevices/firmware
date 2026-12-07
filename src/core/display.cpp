@@ -110,8 +110,10 @@ void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
     const int third = tftWidth / 3;
     const int gap = 2;
-    const int top = tftHeight + BORDER_OFFSET_FROM_SCREEN_EDGE - 6;
-    const int height = TOUCH_FOOTER_HEIGHT - BORDER_OFFSET_FROM_SCREEN_EDGE + 5;
+    // Fixed size, ending 1 px above the bottom of the screen; the main border stays clear of them
+    // (BORDER_OFFSET_BOTTOM).
+    const int top = tftHeight - 1;
+    const int height = TOUCH_FOOTER_HEIGHT;
     tft.setTextColor(color);
     tft.setTextSize(FM);
     for (int i = 0; i < 3; i++) {
@@ -366,7 +368,7 @@ int8_t displayMessage(
 
     tft.setTextDatum(BC_DATUM);
     int16_t buttonHeight = LH * FM + 4;
-    int16_t buttonY = tftHeight - buttonHeight - BORDER_OFFSET_FROM_SCREEN_EDGE;
+    int16_t buttonY = tftHeight - buttonHeight - BORDER_OFFSET_BOTTOM;
     int16_t buttonWidth = tftWidth / 3 - BORDER_PAD_X;
 
     int8_t totalButtons = (leftButton ? 1 : 0) + (centerButton ? 1 : 0) + (rightButton ? 1 : 0);
@@ -730,7 +732,7 @@ int loopOptions(
                 BORDER_OFFSET_FROM_SCREEN_EDGE,
                 BORDER_OFFSET_FROM_SCREEN_EDGE,
                 tftWidth - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
-                tftHeight - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
+                tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM,
                 5,
                 bruceConfig.bgColor
             );
@@ -1133,7 +1135,7 @@ void progressHandler(int progress, size_t total, const String &message) {
             BORDER_OFFSET_FROM_SCREEN_EDGE + 1,
             STATUS_BAR_HEIGHT - 3,
             tftWidth - 2 * (BORDER_OFFSET_FROM_SCREEN_EDGE + 1),
-            tftHeight - STATUS_BAR_HEIGHT - BORDER_OFFSET_FROM_SCREEN_EDGE,
+            tftHeight - STATUS_BAR_HEIGHT - BORDER_OFFSET_BOTTOM,
             bruceConfig.bgColor
         );
         tft.drawRect(
@@ -1245,7 +1247,8 @@ Opt_Coord drawOptions(
     int32_t boxW = border ? tftWidth * 0.8 : tftWidth - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE;
     int32_t contentTopY = border ? tftHeight / 2 - totalRows * rowHeightPx / 2 : margin;
     int32_t boxTopY = border ? contentTopY - BORDER_OFFSET_FROM_SCREEN_EDGE : BORDER_OFFSET_FROM_SCREEN_EDGE;
-    int32_t boxH = border ? rowHeightPx * totalRows + 10 : tftHeight - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE;
+    int32_t boxH = border ? rowHeightPx * totalRows + 10
+                          : tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM;
 
     // Uncomment to update the statusBar (causes flickering)
     // drawStatusBar();
@@ -1417,7 +1420,7 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     const int titleGap = max(1, unit - 1);
     int contentTop = titleY + max(2, unit / 2 + 1); // no title: just clear the status bar
     if (hasTitle) contentTop = titleY + LH * FP + titleGap;
-    const int contentBottom = tftHeight - itemMargin; // was: tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - 2
+    const int contentBottom = tftHeight - BORDER_OFFSET_BOTTOM - (itemMargin - BORDER_OFFSET_FROM_SCREEN_EDGE);
     const int contentH = contentBottom - contentTop;
 
     // Always show at least 3 items
@@ -1620,16 +1623,13 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     const int indicatorTravel = contentH - indicatorH;
 #if defined(HAS_TOUCH)
     // While scrolled by touch track the first visible row (the selection may be off screen).
-    const int indicatorY = contentTop + (s_subScrollRow >= 0
-                                             ? (first * indicatorTravel) / max(1, maxFirstRow)
-                                             : (index * indicatorTravel) / max(1, menuSize - 1));
+    const int indicatorY =
+        contentTop + (s_subScrollRow >= 0 ? (first * indicatorTravel) / max(1, maxFirstRow)
+                                          : (index * indicatorTravel) / max(1, menuSize - 1));
 #else
     const int indicatorY = contentTop + (index * indicatorTravel) / max(1, menuSize - 1);
 #endif
-    if (hasScroll) {
-        tft.fillRect(scrollX, contentTop, scrollW, contentH, background); // can lie outside the content fill
-        tft.fillRoundRect(scrollX, indicatorY, scrollW, indicatorH, 2, primary);
-    }
+    if (hasScroll) { tft.fillRoundRect(scrollX, indicatorY, scrollW, indicatorH, 2, primary); }
 
 #if defined(HAS_TOUCH)
     // Page up/down buttons fill the reserved right space, half of the vertical height each.
@@ -1672,7 +1672,7 @@ void drawStatusBar(bool showBattery) {
             BORDER_OFFSET_FROM_SCREEN_EDGE,
             BORDER_OFFSET_FROM_SCREEN_EDGE,
             tftWidth - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
-            tftHeight - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
+            tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM,
             5,
             bruceConfig.priColor
         );
@@ -1689,7 +1689,7 @@ void drawStatusBar(bool showBattery) {
             BORDER_OFFSET_FROM_SCREEN_EDGE,
             BORDER_OFFSET_FROM_SCREEN_EDGE,
             tftWidth - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
-            tftHeight - 2 * BORDER_OFFSET_FROM_SCREEN_EDGE,
+            tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM,
             5,
             bruceConfig.priColor
         );
@@ -1703,8 +1703,8 @@ void drawStatusBar(bool showBattery) {
     }
 
     if (clock_set) {
-        setTftDisplay(BORDER_PAD_X, BORDER_PAD_X, bruceConfig.priColor, FP, bruceConfig.bgColor);
-        tft.fillRect(BORDER_PAD_X, BORDER_PAD_X, LW * FP * 10, LH * FP, bruceConfig.bgColor);
+        setTftDisplay(BORDER_PAD_X, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
+        tft.fillRect(BORDER_PAD_X, STATUS_TEXT_Y, LW * FP * 10, LH * FP, bruceConfig.bgColor);
 #if defined(HAS_RTC)
         updateTimeStr(_rtc.getTimeStruct());
 #else
@@ -1712,7 +1712,7 @@ void drawStatusBar(bool showBattery) {
 #endif
         tft.print(timeStr);
     } else {
-        setTftDisplay(BORDER_PAD_X, BORDER_PAD_X + 1, bruceConfig.priColor, FP, bruceConfig.bgColor);
+        setTftDisplay(BORDER_PAD_X, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
         tft.print("BRUCE " + String(BRUCE_VERSION));
     }
 
@@ -1879,7 +1879,7 @@ void drawBatteryStatus(uint8_t bat) {
     const int textClearW = 4 * LW * FP + 4; // fits "100%" / "CHG"
 
     tft.fillRect(battX - textGap - textClearW, battY, textClearW, battH + 1, bruceConfig.bgColor);
-    int textY = BORDER_PAD_X + 1; // top-align with the clock/version text drawn at BORDER_PAD_X
+    int textY = STATUS_TEXT_Y; // top-align with the clock/version text drawn at STATUS_TEXT_Y
 
     tft.setTextSize(FP);
     if (charging) {

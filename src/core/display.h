@@ -15,15 +15,25 @@
 #define BORDER_PAD_X (LW * FP)
 #else
 #define BORDER_ENABLED (bruceConfig.theme.border)
-#define BORDER_OFFSET_FROM_SCREEN_EDGE 5
+#define BORDER_OFFSET_FROM_SCREEN_EDGE 2
 #define BORDER_PAD_X (LW * FP + 4)
 #endif
-// -DHIDE_STATUS_BAR: no clock/version, icons, battery or header separator; content starts just inside the border.
+// Gap between the main border and the bottom of the UI area (tftHeight). On touch screens the footer buttons
+// start right there, so the border keeps clear of them whatever the side offset is.
+#if defined(HAS_TOUCH) && !defined(HIDE_BORDER)
+#define BORDER_OFFSET_BOTTOM 5
+#else
+#define BORDER_OFFSET_BOTTOM BORDER_OFFSET_FROM_SCREEN_EDGE
+#endif
+// -DHIDE_STATUS_BAR: no clock/version, icons, battery or header separator; content starts just inside the
+// border.
 #if defined(HIDE_STATUS_BAR)
 #define STATUS_BAR_HEIGHT (BORDER_OFFSET_FROM_SCREEN_EDGE + 6)
 #else
-#define STATUS_BAR_HEIGHT (LH * FM + 14)
+// The separator line is at STATUS_BAR_HEIGHT - 5, so the bar keeps its size and follows the border's offset.
+#define STATUS_BAR_HEIGHT (LH * FM + 9 + BORDER_OFFSET_FROM_SCREEN_EDGE)
 #endif
+#define STATUS_TEXT_Y (BORDER_OFFSET_FROM_SCREEN_EDGE + 10 - 3 * FP)
 #define BORDER_PAD_Y (STATUS_BAR_HEIGHT - 2)
 #define MENU_TYPE_MAIN 0
 #define MENU_TYPE_SUBMENU 1
