@@ -1439,13 +1439,11 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     // Spacing scales with the screen: unit is ~2 px on 128 px screens, 4 on 160, 6 on 240+. Every padding
     // below is a multiple of it so tiny, small and big screens keep the same proportions.
     const int unit = max(2, min(tftWidth, tftHeight) / 40);
-#if defined(HIDE_BORDER)
-    const int menuRowInset = 0; // no border to clear: menu rows run to the screen edge margin
-    const int outerX = BORDER_OFFSET_FROM_SCREEN_EDGE;
-#else
-    const int menuRowInset = max(2, unit * 3 / 4); // gap between the border and the menu rows
-    const int outerX = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
-#endif
+    // Without a border (theme.border off, or HIDE_BORDER) the menu runs to the screen edge offset, lined up
+    // with the touch footer buttons
+    const bool hasBorder = BORDER_ENABLED;
+    const int menuRowInset = hasBorder ? max(2, unit * 3 / 4) : 0; // gap between the border and the menu rows
+    const int outerX = hasBorder ? BORDER_OFFSET_FROM_SCREEN_EDGE + 2 : BORDER_OFFSET_FROM_SCREEN_EDGE;
     const int outerW = tftWidth - 2 * outerX;
     const int itemMargin = outerX + menuRowInset; // distance from screen edge to menu item row (left/right)
     // Heading band: tighter on small screens (<= 170 px tall), and none at all when there is no title
@@ -1454,7 +1452,13 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     const int titleGap = max(1, unit - 1);
     int contentTop = titleY + max(2, unit / 2 + 1); // no title: just clear the status bar
     if (hasTitle) contentTop = titleY + LH * FP + titleGap;
-    const int contentBottom = tftHeight - BORDER_OFFSET_BOTTOM - (itemMargin - BORDER_OFFSET_FROM_SCREEN_EDGE);
+#if defined(HAS_TOUCH)
+    const int noBorderBottom = tftHeight - 5; // keep a gap above the footer buttons
+#else
+    const int noBorderBottom = tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE;
+#endif
+    const int contentBottom =
+        hasBorder ? tftHeight - BORDER_OFFSET_BOTTOM - (itemMargin - BORDER_OFFSET_FROM_SCREEN_EDGE) : noBorderBottom;
     const int contentH = contentBottom - contentTop;
 
     // Always show at least 3 items
@@ -1497,14 +1501,10 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     const int arrowW = 0;
 #endif
     // A list that overflows gets a scrollbar at the far right: just inside the border, or at the screen edge
-    // when the border is hidden. The rows give up only as much width as it needs, plus a 2 px gap.
+    // when there is no border. The rows give up only as much width as it needs, plus a 2 px gap.
     const bool hasScroll = menuSize > visibleItems;
     const int scrollW = 4;
-#if defined(HIDE_BORDER)
-    const int scrollX = tftWidth - 1 - scrollW;
-#else
     const int scrollX = outerX + outerW - scrollW;
-#endif
     const int scrollSpace = hasScroll ? max(0, outerX + outerW - menuRowInset - (scrollX - 2)) : 0;
     const int itemTextSize = itemH >= textH + 2 ? FM : FP;
 
