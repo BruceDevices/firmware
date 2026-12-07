@@ -28,6 +28,7 @@ MainMenu::MainMenu() {
         &clockMenu,
         &othersMenu,
 #if !defined(LITE_VERSION)
+        &connectMenu,
         &wireToolsMenu,
 #endif
         &configMenu,
