@@ -7,9 +7,23 @@
 #include <LittleFS.h>
 #include <SD.h>
 #include <globals.h>
+// -DHIDE_BORDER: never draw the rounded border or the status bar separator line (overrides theme.border), and
+// let the UI use the space the border occupied: edge offset 5 -> 1 px, text padding LW*FP+4 -> LW*FP.
+#if defined(HIDE_BORDER)
+#define BORDER_ENABLED false
+#define BORDER_OFFSET_FROM_SCREEN_EDGE 1
+#define BORDER_PAD_X (LW * FP)
+#else
+#define BORDER_ENABLED (bruceConfig.theme.border)
 #define BORDER_OFFSET_FROM_SCREEN_EDGE 5
 #define BORDER_PAD_X (LW * FP + 4)
+#endif
+// -DHIDE_STATUS_BAR: no clock/version, icons, battery or header separator; content starts just inside the border.
+#if defined(HIDE_STATUS_BAR)
+#define STATUS_BAR_HEIGHT (BORDER_OFFSET_FROM_SCREEN_EDGE + 6)
+#else
 #define STATUS_BAR_HEIGHT (LH * FM + 14)
+#endif
 #define BORDER_PAD_Y (STATUS_BAR_HEIGHT - 2)
 #define MENU_TYPE_MAIN 0
 #define MENU_TYPE_SUBMENU 1
