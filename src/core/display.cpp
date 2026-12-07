@@ -94,6 +94,10 @@ static void drawGradientButton(
     int x, int y, int w, int h, uint16_t topColor, uint16_t bottomColor, uint16_t borderColor, int maxRadius
 ) {
     const int r = min(maxRadius, h / 2);
+#if defined(E_PAPER_DISPLAY)
+    // E-paper is 1-bit: blended colours get thresholded into specks, so plain background instead.
+    tft.fillRoundRect(x, y, w, h, r, bruceConfig.bgColor);
+#else
     const int midTop = y + r;
     const int midH = h - 2 * r;
     if (midH < r || midH < 2) {
@@ -110,6 +114,7 @@ static void drawGradientButton(
             tft.fillRect(x, y0, w, y1 - y0, blendColors(topColor, bottomColor, amount));
         }
     }
+#endif
     tft.drawRoundRect(x, y, w, h, r, borderColor);
 }
 
@@ -186,7 +191,11 @@ static void drawCloseButton() {
 static void drawPageButton(int x, int y, int w, int h, bool up, bool enabled) {
     const uint16_t pri = bruceConfig.priColor;
     const uint16_t bg = bruceConfig.bgColor;
+#if defined(E_PAPER_DISPLAY)
+    const uint16_t color = pri;
+#else
     const uint16_t color = enabled ? pri : blendColors(bg, pri, 60);
+#endif
     // The up button gradient is reversed
     const uint16_t dark = blendColors(bg, pri, enabled ? 15 : 5);
     const uint16_t light = blendColors(bg, pri, enabled ? 60 : 20);
@@ -194,6 +203,14 @@ static void drawPageButton(int x, int y, int w, int h, bool up, bool enabled) {
     const int cx = x + w / 2;
     const int cy = y + h / 2;
     const int tri = 7;
+#if defined(E_PAPER_DISPLAY)
+    // A faded colour does not survive 1-bit: a button that cannot be used gets an outlined arrow instead
+    if (!enabled) {
+        if (up) tft.drawTriangle(cx, cy - tri, cx - tri, cy + tri - 2, cx + tri, cy + tri - 2, pri);
+        else tft.drawTriangle(cx, cy + tri, cx - tri, cy - tri + 2, cx + tri, cy - tri + 2, pri);
+        return;
+    }
+#endif
     if (up) tft.fillTriangle(cx, cy - tri, cx - tri, cy + tri - 2, cx + tri, cy + tri - 2, color);
     else tft.fillTriangle(cx, cy + tri, cx - tri, cy - tri + 2, cx + tri, cy - tri + 2, color);
 }
@@ -1567,18 +1584,14 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
         else if (selected) borderColor = secondary;
         else borderColor = accent;
 
+        drawGradientButton(x, y, w, h, gradientStart, gradientEnd, borderColor, 5);
 #if defined(E_PAPER_DISPLAY)
-        // E-paper is 1-bit: the gradient's blended colours get thresholded into specks around
-        // the text. Plain background instead, and the selection shown by a thicker border
-        // (pri/sec are usually the same colour there).
-        tft.fillRoundRect(x, y, w, h, 5, background);
-        tft.drawRoundRect(x, y, w, h, 5, borderColor);
+        // No filled highlight there: the selection is shown by a thicker border (pri/sec are usually
+        // the same colour).
         if (selected) {
             tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, 4, borderColor);
             tft.drawRoundRect(x + 2, y + 2, w - 4, h - 4, 3, borderColor);
         }
-#else
-        drawGradientButton(x, y, w, h, gradientStart, gradientEnd, borderColor, 5);
 #endif
 
         tft.setTextSize(itemTextSize);
