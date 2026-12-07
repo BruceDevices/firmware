@@ -7,6 +7,7 @@ concurrency:
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
     branches:
       - main
       - dev
@@ -27,6 +28,7 @@ on:
 jobs:
   compile_sketch:
     name: Build ${{ matrix.board.name }}
+    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
