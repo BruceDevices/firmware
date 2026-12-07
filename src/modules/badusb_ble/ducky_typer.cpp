@@ -1263,7 +1263,7 @@ struct DuckyRunner {
 
     // Delay and block state (reset on every run)
     int nextStringDelay = -1;
-    int defaultStringDelay = 0;
+    int defaultStringDelay = -1; // -1: not set by the script, use the key delay setting
     int defaultCmdDelay = 0;
     bool inRemBlock = false;
     int stringBlock = 0; // 1 = STRING ... END_STRING, 2 = STRINGLN ... END_STRINGLN
@@ -1318,7 +1318,7 @@ struct DuckyRunner {
         vars.clear();
         duckyDefines.clear();
         nextStringDelay = -1;
-        defaultStringDelay = bruceConfig.badUSBBLEKeyDelay;
+        defaultStringDelay = -1;
         defaultCmdDelay = 0;
         inRemBlock = false;
         stringBlock = 0;
@@ -1358,28 +1358,28 @@ struct DuckyRunner {
         return (int)random(0, (long)jitterMax + 1);
     }
 
-    // Types STRING / STRINGLN / RANDOM_* text in short chunks to allow for pause detection.
-    // With jitter on, each character gets its own random delay.
+    // Types STRING / STRINGLN / RANDOM_* text, polling for pause between characters.
+    // STRING_DELAY / DEFAULT_STRING_DELAY is the time per character. It is spent after the key is released:
+    // a key held for long makes the host auto-repeat it. With jitter on, each character also gets a random delay.
     void typeText(const String &text, bool newline) {
         const unsigned int CHUNK = 12;
-        const int base = nextStringDelay >= 0 ? nextStringDelay : defaultStringDelay;
+        const int scriptDelay = nextStringDelay >= 0 ? nextStringDelay : defaultStringDelay; // -1: not set
+        // The keyboard waits `hold` twice per character: after the press and after the release
+        // Split the script delay in half, but never more than the configured key delay (which is already split in half).
+        int hold = bruceConfig.badUSBBLEKeyDelay;
+        if (scriptDelay >= 0) hold = min(hold, scriptDelay / 2);
+        const int gap = scriptDelay >= 0 ? scriptDelay - 2 * hold : 0;
         const unsigned int len = text.length();
-        for (unsigned int i = 0; i < len && !stopped; i += CHUNK) {
-            const unsigned int end = (i + CHUNK < len) ? i + CHUNK : len;
-            if (!jitterEnabled) {
-                kb->setDelay(base);
-                kb->print(text.substring(i, end));
-            } else {
-                for (unsigned int j = i; j < end; j++) {
-                    kb->setDelay(base + jitterDelay());
-                    kb->print(String(text.charAt(j)));
-                }
-            }
-            if (end < len && !pausePoll()) break;
+        kb->setDelay(hold);
+        for (unsigned int i = 0; i < len && !stopped; i++) {
+            kb->print(String(text.charAt(i)));
+            const int extra = gap + jitterDelay();
+            if (extra > 0) waitMs(extra);
+            else if ((i + 1) % CHUNK == 0 && !pausePoll()) break;
         }
         if (newline && !stopped) {
-            kb->setDelay(base);
             kb->println();
+            waitMs(gap);
         }
         nextStringDelay = -1;
         kb->setDelay(bruceConfig.badUSBBLEKeyDelay);
