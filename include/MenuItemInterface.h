@@ -89,8 +89,8 @@ public:
         int arrowSize = scale * 10;
         int lineWidth = scale * 3;
 
-        int arrowX = BORDER_PAD_X + 1.5 * arrowSize;
-        int arrowY = iconCenterY + 1.5 * arrowSize;
+        int arrowX = BORDER_PAD_X + arrowSize;
+        int arrowY = iconCenterY + arrowSize;
 
         // Left Arrow
         tft.drawWideLine(
