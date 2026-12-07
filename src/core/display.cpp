@@ -1459,6 +1459,16 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
 #else
     const int arrowW = 0;
 #endif
+    // A list that overflows gets a scrollbar at the far right: just inside the border, or at the screen edge
+    // when the border is hidden. The rows give up only as much width as it needs, plus a 2 px gap.
+    const bool hasScroll = menuSize > visibleItems;
+    const int scrollW = 4;
+#if defined(HIDE_BORDER)
+    const int scrollX = tftWidth - 1 - scrollW;
+#else
+    const int scrollX = outerX + outerW - scrollW;
+#endif
+    const int scrollSpace = hasScroll ? max(0, outerX + outerW - menuRowInset - (scrollX - 2)) : 0;
     const int itemTextSize = itemH >= textH + 2 ? FM : FP;
 
     // Keep the selected item visible while scrolling through long submenus. The view only moves when the
@@ -1479,7 +1489,7 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     s_subRows = min(visibleItems, SUBMENU_MAX_ROWS);
     s_subFirst = first;
     s_subCardX = outerX + menuRowInset;
-    s_subCardW = outerW - 2 * menuRowInset - arrowW;
+    s_subCardW = outerW - 2 * menuRowInset - arrowW - scrollSpace;
     s_subPitch = max(1, (contentH + itemGap) / visibleItems);
     s_subUpRow = max(0, first - visibleItems);
     s_subDownRow = min(maxFirstRow, first + visibleItems);
@@ -1516,7 +1526,7 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
         const int y = contentTop + (row * (contentH + itemGap)) / visibleItems;
         const int yNext = contentTop + ((row + 1) * (contentH + itemGap)) / visibleItems;
         const int h = yNext - y - itemGap;
-        const int w = outerW - 2 * menuRowInset - arrowW;
+        const int w = outerW - 2 * menuRowInset - arrowW - scrollSpace;
 
         const uint16_t gradientStart =
             enabled ? selected ? blendColors(background, primary, 150) : blendColors(background, primary, 15)
@@ -1603,25 +1613,23 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     if (partial) return; // marquee tick - nothing changed
 
     // Thin scrollbar on the right shows the current position in the submenu.
-    tft.fillRect(
-        tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE, 0, BORDER_OFFSET_FROM_SCREEN_EDGE, tftHeight, background
-    );
-    const int indicatorH = max(4, tftHeight / menuSize);
+    // It travels only between the top and bottom of the menu rows (contentTop .. contentTop + contentH).
+    // Height shows how much of the list is on screen, never less than a quarter of the track so it stays
+    // easy to see on small screens.
+    const int indicatorH = min(contentH, max(contentH / 4, contentH * visibleItems / menuSize));
+    const int indicatorTravel = contentH - indicatorH;
 #if defined(HAS_TOUCH)
     // While scrolled by touch track the first visible row (the selection may be off screen).
-    const int indicatorY = s_subScrollRow >= 0 ? (first * (tftHeight - indicatorH)) / max(1, maxFirstRow)
-                                               : (index * (tftHeight - indicatorH)) / max(1, menuSize - 1);
+    const int indicatorY = contentTop + (s_subScrollRow >= 0
+                                             ? (first * indicatorTravel) / max(1, maxFirstRow)
+                                             : (index * indicatorTravel) / max(1, menuSize - 1));
 #else
-    const int indicatorY = (index * (tftHeight - indicatorH)) / max(1, menuSize - 1);
+    const int indicatorY = contentTop + (index * indicatorTravel) / max(1, menuSize - 1);
 #endif
-    tft.fillRoundRect(
-        tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE,
-        indicatorY,
-        BORDER_OFFSET_FROM_SCREEN_EDGE,
-        indicatorH,
-        2,
-        primary
-    );
+    if (hasScroll) {
+        tft.fillRect(scrollX, contentTop, scrollW, contentH, background); // can lie outside the content fill
+        tft.fillRoundRect(scrollX, indicatorY, scrollW, indicatorH, 2, primary);
+    }
 
 #if defined(HAS_TOUCH)
     // Page up/down buttons fill the reserved right space, half of the vertical height each.
@@ -1629,7 +1637,7 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
     s_pageUpVisible = false;
     s_pageDownVisible = false;
     if (arrowW > 0) {
-        const int colX = outerX + outerW - menuRowInset - arrowW;
+        const int colX = outerX + outerW - menuRowInset - scrollSpace - arrowW;
         const int halfH = contentH / 2;
 
         s_pageUpVisible = first > 0; // top half
