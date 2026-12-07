@@ -43,23 +43,23 @@ bool BruceTheme::openThemeFile(FS *fs, String filepath, bool overwriteConfigSett
     ThemeEntry entries[] = {
         {"wifi",        &theme.wifi,        theme.paths.wifi       },
         {"ble",         &theme.ble,         theme.paths.ble        },
-        {"ethernet",    &theme.ethernet,    theme.paths.ethernet   },
         {"rf",          &theme.rf,          theme.paths.rf         },
-        {"rfid",        &theme.rfid,        theme.paths.rfid       },
-        {"fm",          &theme.fm,          theme.paths.fm         },
-        {"ir",          &theme.ir,          theme.paths.ir         },
-        {"files",       &theme.files,       theme.paths.files      },
-        {"gps",         &theme.gps,         theme.paths.gps        },
         {"nrf",         &theme.nrf,         theme.paths.nrf        },
+        {"ir",          &theme.ir,          theme.paths.ir         },
+        {"rfid",        &theme.rfid,        theme.paths.rfid       },
+        {"gps",         &theme.gps,         theme.paths.gps        },
+        {"ethernet",    &theme.ethernet,    theme.paths.ethernet   },
+        {"fm",          &theme.fm,          theme.paths.fm         },
+        {"lora",        &theme.lora,        theme.paths.lora       },
+        {"files",       &theme.files,       theme.paths.files      },
         {"interpreter", &theme.interpreter, theme.paths.interpreter},
         {"clock",       &theme.clock,       theme.paths.clock      },
-        {"others",      &theme.others,      theme.paths.others     },
         {"connect",     &theme.connect,     theme.paths.connect    },
+        {"wire",        &theme.wire,        theme.paths.wire       },
+        {"others",      &theme.others,      theme.paths.others     },
         {"config",      &theme.config,      theme.paths.config     },
         {"boot_img",    &theme.boot_img,    theme.paths.boot_img   },
-        {"boot_sound",  &theme.boot_sound,  theme.paths.boot_sound },
-        {"lora",        &theme.lora,        theme.paths.lora       },
-        {"wire",        &theme.wire,        theme.paths.wire       }
+        {"boot_sound",  &theme.boot_sound,  theme.paths.boot_sound }
     };
 
     JsonObject _th = jsonDoc.as<JsonObject>();
@@ -117,23 +117,23 @@ bool BruceTheme::validateImgFile(FS *fs, String filepath) {
     // Check if file exists
     if (fs == nullptr || filepath.isEmpty()) return false;
     if (!fs->exists(filepath)) return false;
-    
+
     // Check file is not empty
     File file = fs->open(filepath, FILE_READ);
     if (!file) return false;
-    
+
     size_t fileSize = file.size();
     file.close();
-    
+
     // Reject obviously invalid files (too small to be valid images)
     if (fileSize < 64) return false;
-    
+
     // Reject unreasonably large files (likely not intended as menu icons)
     // Menu icons should be small - 500KB is plenty for even high-res icons
     const size_t MAX_ICON_SIZE = 500 * 1024;
     if (fileSize > MAX_ICON_SIZE) return false;
-    
-    // For more advanced validation (checking actual image dimensions), 
+
+    // For more advanced validation (checking actual image dimensions),
     // we would need to decode the image. For now, basic checks above.
     return true;
 }
