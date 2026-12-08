@@ -2322,7 +2322,7 @@ void MediaCommands(HIDInterface *hid, bool ble) {
         addOptionToMainMenu();
         index = loopOptions(options, index);
         hid->releaseAll();
-        if (!returnToMenu) goto reMenu;
+        if (index >= 0 && !returnToMenu) goto reMenu; // Esc falls through to cleanup
     }
 
     safeCleanupDuckyBLE(hid);

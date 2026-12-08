@@ -786,7 +786,7 @@ void startWebUi(bool mode_ap) {
 
     loopOptions(options);
 
-    if (closeServer) {
+    if (closeServer || returnToMenu) {
         stopWebUi();
         vTaskDelay(pdMS_TO_TICKS(100));
         if (!keepWifiConnected) { wifiDisconnect(); }
