@@ -9,27 +9,24 @@ MainMenu::MainMenu() {
         &bleMenu,
         &rfMenu,
         &nrf24Menu,
-#if !defined(LITE_VERSION)
-        &loraMenu,
-#endif
-#if !defined(LITE_VERSION)
-        &fmMenu,
-#endif
         &irMenu,
+        &rfidMenu,
+        &gpsMenu,
 #if !defined(LITE_VERSION)
         &ethernetMenu,
+        &fmMenu,
+        &loraMenu,
 #endif
-        &gpsMenu,
-        &rfidMenu,
         &fileMenu,
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
         &scriptsMenu,
 #endif
         &clockMenu,
-        &othersMenu,
 #if !defined(LITE_VERSION)
+        &connectMenu,
         &wireToolsMenu,
 #endif
+        &othersMenu,
         &configMenu,
     };
 
