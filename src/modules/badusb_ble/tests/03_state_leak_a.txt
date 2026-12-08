@@ -1,0 +1,27 @@
+REM_BLOCK
+============================================================
+File: 03_state_leak_a.txt
+Feature: state leak test, part A. Sets slow delays.
+============================================================
+
+SETUP:
+  RUN THIS FIRST, then 03_state_leak_b.txt.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+slow A line 1
+slow A line 2
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Typing is slow: DEFAULT_STRING_DELAY 300 per character, DEFAULT_DELAY 500 after each command.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+DEFAULT_STRING_DELAY 300
+DEFAULT_DELAY 500
+STRINGLN slow A line 1
+STRINGLN slow A line 2

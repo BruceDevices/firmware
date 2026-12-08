@@ -1,0 +1,24 @@
+REM_BLOCK
+============================================================
+File: 03_state_leak_b.txt
+Feature: state leak test, part B. Sets NO delays.
+============================================================
+
+SETUP:
+  Sequence: A, then B, then A again through the restart prompt, then B again.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+B normal speed sentence here
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * The sentence must type at NORMAL speed, straight after A.
+  * If it types slowly, DEFAULT_STRING_DELAY or DEFAULT_DELAY leaked from A. That is a FAIL.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+STRINGLN B normal speed sentence here

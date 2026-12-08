@@ -441,9 +441,13 @@ void BleKeyboard::ServerCallbacks::onAuthenticationComplete(NimBLEConnInfo &conn
 void BleKeyboard::CharacteristicCallbacks::onWrite(
     NimBLECharacteristic *pCharacteristic, NimBLEConnInfo &connInfo
 ) {
-    uint8_t *value = (uint8_t *)(pCharacteristic->getValue().c_str());
-    (void)value;
-    ESP_LOGI(LOG_TAG, "special keys: %d", *value);
+    // getValue() returns a temporary: copy it, a pointer into it would dangle.
+    NimBLEAttValue attValue = pCharacteristic->getValue();
+    if (attValue.length() >= 1) {
+        const uint8_t first = attValue.data()[0];
+        ESP_LOGI(LOG_TAG, "special keys: %d", first);
+        if (pCharacteristic == parent->outputKeyboard) parent->_hostLeds = first;
+    }
 }
 void BleKeyboard::CharacteristicCallbacks::onSubscribe(
     NimBLECharacteristic *pCharacteristic, NimBLEConnInfo &connInfo, uint16_t subValue
