@@ -98,6 +98,8 @@ void fillInfo(ScrollableTextArea &area) {
     area.addLine("SSID: " + String((char *)ap_info.ssid));
     area.addLine("PSK: " + bruceConfig.getWifiPassword((char *)ap_info.ssid));
     area.addLine("Internet: " + String(internetConnection() ? "avail" : "unavail"));
+    const char *hostname = WiFi.getHostname();
+    area.addLine("My Hostname: " + String(hostname != nullptr ? hostname : "Unavailable"));
     area.addLine("Modes: " + phyModes2String(ap_info));
     area.addLine("Signal strength: " + String(ap_info.rssi) + "db");
     // AP might not have assigned IP and gateway ip might differ from an ap ip
