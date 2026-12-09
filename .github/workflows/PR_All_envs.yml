@@ -43,6 +43,7 @@ jobs:
           - { env: "CYD-2432W328R-or-S024R",          family: "ESP32",}
           - { env: "CYD-3248S035R",                   family: "ESP32",}
           - { env: "CYD-3248S035C",                   family: "ESP32",}
+          - { env: "Aether-Board",                    family: "ESP32-S3",}
           - { env: "ES3C28P",                         family: "ESP32-S3",}
           - { env: "LAUNCHER_CYD-2432W328R-or-S024R", family: "ESP32",}
           - { env: "LAUNCHER_CYD-2432S028",           family: "ESP32",}
