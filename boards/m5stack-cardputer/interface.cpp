@@ -105,7 +105,7 @@ void _setup_gpio() {
     bruceConfigPins.rfRx = 1;
     bruceConfigPins.irTx = 44;
     bruceConfigPins.irRx = 1;
-    bruceConfigPins.rotation = 1;
+    bruceConfigPins.rotation = ROTATION;
     bruceConfigPins.badusb_bus = {(gpio_num_t)1, (gpio_num_t)2}; // rx, tx (CH9329)
     // Board's default/generic SPI bus, shared with SDCARD (used by drivers without their own bus,
     // e.g. the RC522-SPI RFID2 driver)
@@ -121,9 +121,16 @@ void _setup_gpio() {
     bruceConfigPins.W5500_bus = {
         (gpio_num_t)40, (gpio_num_t)39, (gpio_num_t)14, (gpio_num_t)1, (gpio_num_t)2, GPIO_NUM_NC
     }; // sck,miso,mosi,cs,int,rst
+#if defined(CARDPUTER_EXT_TFT)
+    // CapTFT/TERM512 owns G5 (CS) and G3 (RST); leave LoRa unassigned on this build.
+    bruceConfigPins.LoRa_bus = {
+        (gpio_num_t)40, (gpio_num_t)39, (gpio_num_t)14, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
+    };
+#else
     bruceConfigPins.LoRa_bus = {
         (gpio_num_t)40, (gpio_num_t)39, (gpio_num_t)14, (gpio_num_t)5, (gpio_num_t)3, (gpio_num_t)4
     }; // sck,miso,mosi,cs,rst,dio0
+#endif
 #endif
     bruceConfigPins.SDCARD_bus = {
         (gpio_num_t)40, (gpio_num_t)39, (gpio_num_t)14, (gpio_num_t)12
@@ -132,7 +139,8 @@ void _setup_gpio() {
     bruceConfigPins.PN532_bus = {(gpio_num_t)40, (gpio_num_t)39, (gpio_num_t)14, (gpio_num_t)1};
     // Alt wiring: M5Stack Cap CC1101, shares the default SPI port with the SD card and the cap's
     // own ST25R3916. https://docs.m5stack.com/en/cap/Cap_CC1101
-#ifdef CAP_CC1101_SS_PIN
+    // Not available with CARDPUTER_EXT_TFT: Cap CS/DC/RST collide with the panel.
+#if defined(CAP_CC1101_SS_PIN) && !defined(CARDPUTER_EXT_TFT)
     bruceConfigPins.CC1101_presets = {
         {"M5 Cap",
          {bruceConfigPins.outer_bus.sck,
@@ -146,9 +154,18 @@ void _setup_gpio() {
 
     //    Keyboard.begin();
     pinMode(0, INPUT);
+#if defined(CARDPUTER_EXT_TFT)
+    // Deselect microSD before the panel claims the shared Cap SPI bus (Area512 CapTFT).
+    pinMode(12, OUTPUT);
+    digitalWrite(12, HIGH);
+    // Keep the built-in ST7789 backlight off; this build drives only the external ILI9341.
+    pinMode(38, OUTPUT);
+    digitalWrite(38, LOW);
+#else
     pinMode(5, OUTPUT);
     // Set GPIO5 HIGH for SD card compatibility (thx for the tip @bmorcelli & 7h30th3r0n3)
     digitalWrite(5, HIGH);
+#endif
 }
 volatile bool kb_interrupt = false;
 void IRAM_ATTR gpio_isr_handler(void *arg) {
@@ -157,8 +174,10 @@ void IRAM_ATTR gpio_isr_handler(void *arg) {
     // Serial.printf("interrupt %ld\n", i++);
 }
 void _post_setup_gpio() {
+#if TFT_BL >= 0
     hal_bright_attach(TFT_BL);
     hal_bright_set(TFT_BL, 100, brightCurve);
+#endif
     // Initialize TCA8418 I2C keyboard controller
     Serial.println("DEBUG: Cardputer ADV - Initializing TCA8418 keyboard");
 
@@ -219,6 +238,17 @@ void _post_setup_gpio() {
     );
     // GPIO13 is the Cardputer ADV GPS TX pin; leave CC1101 CS unassigned by default.
     applyBoardDefault(bruceConfigPins.CC1101_bus.cs, brucePinsSetupDefaults.CC1101_bus.cs, (gpio_num_t)-1);
+#if defined(CARDPUTER_EXT_TFT)
+    // G5 is the external panel CS — do not park CC1101/NRF24 chip-selects there.
+    applyBoardDefault(
+        bruceConfigPins.CC1101_bus.io0, brucePinsSetupDefaults.CC1101_bus.io0, (gpio_num_t)-1
+    );
+    applyBoardDefault(bruceConfigPins.NRF24_bus.sck, brucePinsSetupDefaults.NRF24_bus.sck, (gpio_num_t)40);
+    applyBoardDefault(bruceConfigPins.NRF24_bus.miso, brucePinsSetupDefaults.NRF24_bus.miso, (gpio_num_t)39);
+    applyBoardDefault(bruceConfigPins.NRF24_bus.mosi, brucePinsSetupDefaults.NRF24_bus.mosi, (gpio_num_t)14);
+    applyBoardDefault(bruceConfigPins.NRF24_bus.cs, brucePinsSetupDefaults.NRF24_bus.cs, (gpio_num_t)-1);
+    applyBoardDefault(bruceConfigPins.NRF24_bus.io0, brucePinsSetupDefaults.NRF24_bus.io0, (gpio_num_t)4);
+#else
     applyBoardDefault(bruceConfigPins.CC1101_bus.io0, brucePinsSetupDefaults.CC1101_bus.io0, (gpio_num_t)5);
 
     applyBoardDefault(bruceConfigPins.NRF24_bus.sck, brucePinsSetupDefaults.NRF24_bus.sck, (gpio_num_t)40);
@@ -231,6 +261,7 @@ void _post_setup_gpio() {
     pinMode(bruceConfigPins.LoRa_bus.cs, OUTPUT);
     digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
     digitalWrite(bruceConfigPins.LoRa_bus.cs, HIGH);
+#endif
 
     tca.matrix(7, 8);
     tca.flush();
@@ -244,7 +275,13 @@ void _post_setup_gpio() {
 ** location: settings.cpp
 ** set brightness value
 **********************************************************************/
-void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval, brightCurve); }
+void _setBrightness(uint8_t brightval) {
+#if TFT_BL >= 0
+    hal_bright_set(TFT_BL, brightval, brightCurve);
+#else
+    (void)brightval; // CapTFT/TERM512 backlight is hard-wired on.
+#endif
+}
 
 /*********************************************************************
 ** Function: InputHandler
