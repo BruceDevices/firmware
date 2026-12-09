@@ -496,16 +496,19 @@ void ibeacon(const char *DeviceName, const char *BEACON_UUID, int ManufacturerId
     NextPress = false;
     AnyKeyPress = false;
 
-    uint8_t macAddr[6];
-    generateRandomMac(macAddr);
-    esp_iface_mac_addr_set(macAddr, ESP_MAC_BT);
-
     // Same DMA-memory guard as bleSpamInitAdvertiser: a half-initialized
     // controller crashes on the first advertisement call
     if (!radioHasMemForBle() || !radioSafeBleInit(DeviceName)) {
         displayError(radioLowRamError("Low RAM: free WiFi/SD"), true);
         return;
     }
+
+    // The BT interface MAC can only be set once the controller exists.
+    // Calling it before init() left the stack half configured and the first
+    // advertisement crashed the BT controller.
+    uint8_t macAddr[6];
+    generateRandomMac(macAddr);
+    esp_iface_mac_addr_set(macAddr, ESP_MAC_BT);
 
     vTaskDelay(5 / portTICK_PERIOD_MS);
     esp_ble_tx_power_set(ESP_BLE_PWR_TYPE_ADV, MAX_TX_POWER);
@@ -529,28 +532,24 @@ void ibeacon(const char *DeviceName, const char *BEACON_UUID, int ManufacturerId
     padprintln("");
     padprintln("Press Any key to STOP.");
 
-    // Main loop - with proper button handling
+    // Advertise once and hold it. Re-issuing start() every few milliseconds
+    // floods the NimBLE host task until it overflows; the crash lands on
+    // nimble_host, so the whole device reboots.
+    pAdvertising->start();
+
     bool running = true;
     while (running) {
-        pAdvertising->start();
-        Serial.println("Advertising started...");
-
-        // Check for button press with debounce
-        for (int i = 0; i < 20; i++) {
-            vTaskDelay(1 / portTICK_PERIOD_MS);
-            if (check(AnyKeyPress) || check(EscPress) || check(SelPress)) {
-                running = false;
-                break;
-            }
-        }
-
-        pAdvertising->stop();
-        vTaskDelay(5 / portTICK_PERIOD_MS);
-        Serial.println("Advertising stop");
+        vTaskDelay(20 / portTICK_PERIOD_MS);
+        if (check(AnyKeyPress) || check(EscPress) || check(SelPress)) { running = false; break; }
     }
 
-    // Deinit the BLE stack - self-contained module
+    pAdvertising->stop();
+    vTaskDelay(5 / portTICK_PERIOD_MS);
+
+    // Deinit the BLE stack - self-contained module. Give the host task time to
+    // drain so the next command does not arrive mid-teardown.
     BLEDevice::deinit();
+    vTaskDelay(120 / portTICK_PERIOD_MS);
     Serial.println("[iBeacon] BLE stack deinitialized");
 }
 
