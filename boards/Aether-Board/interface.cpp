@@ -154,7 +154,7 @@ void _setup_gpio() {
     bruceConfigPins.rfModule = CC1101_SPI_MODULE;
     bruceConfigPins.rfidModule = PN532_I2C_MODULE;
 
-    bruceConfig.colorInverted = 0;
+    bruceConfig.colorInverted = 1;
 
     // ---- Touch FT6336U ----
     if (!hal_touch_init(touchCfg(), FT6336U_ADDR)) { Serial.println("Touch IC not Started"); }
@@ -166,23 +166,15 @@ void _setup_gpio() {
 ** Description:   second stage gpio setup after the TFT is initialized
 ***************************************************************************************/
 void _post_setup_gpio() {
-    // Brightness control must be initialized after the tft
     hal_bright_attach(TFT_BL);
-    hal_bright_set(TFT_BL, 100);
 
-    // TFT_INVERSION_ON sends INVON during init: keep bruceConfig in sync so a saved
-    // bruceConf.json can't flip the colors.
-#ifdef TFT_INVERSION_ON
-    bruceConfig.colorInverted = 0;
-    tft.invertDisplay(0);
-#else
     bruceConfig.colorInverted = 1;
-    tft.invertDisplay(1);
-#endif
+    tft.invertDisplay(true);
+
+    hal_bright_set(TFT_BL, 100);
 
     bruceConfigPins.gpsBaudrate = 9600;
 }
-
 /*********************************************************************
 ** Function: setBrightness
 ** location: settings.cpp
