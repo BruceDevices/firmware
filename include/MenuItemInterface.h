@@ -16,7 +16,7 @@ public:
     virtual void drawIconImg() {
         drawImg(
             *bruceConfig.themeFS(),
-            bruceConfig.getThemeItemImg(themePath()),  // const String& - no heap alloc
+            bruceConfig.getThemeItemImg(themePath()), // const String& - no heap alloc
             0,
             imgCenterY,
             true,
@@ -25,7 +25,7 @@ public:
         );
     }
     virtual bool hasTheme() = 0;
-    virtual const String& themePath() = 0;
+    virtual const String &themePath() = 0;
 
     bool checkTheme() { return hasTheme() && themePath().length() > 0; }
     String getName() const { return String(_name); }
@@ -89,8 +89,8 @@ public:
         int arrowSize = scale * 10;
         int lineWidth = scale * 3;
 
-        int arrowX = BORDER_PAD_X + 1.5 * arrowSize;
-        int arrowY = iconCenterY + 1.5 * arrowSize;
+        int arrowX = BORDER_PAD_X + arrowSize;
+        int arrowY = iconCenterY + arrowSize;
 
         // Left Arrow
         tft.drawWideLine(
@@ -153,7 +153,11 @@ protected:
     int iconAreaW = iconAreaH;
 
     int iconCenterX = tftWidth / 2;
+#if !defined(HIDE_STATUS_BAR)
     int iconCenterY = tftHeight / 2;
+#else
+    int iconCenterY = (tftHeight) / 2 - STATUS_BAR_HEIGHT;
+#endif
     int imgCenterY = 13;
 
     int iconAreaX = iconCenterX - iconAreaW / 2;

@@ -58,6 +58,10 @@ private:
     uint8_t _keySlotMap[6];
     uint8_t _shiftCache[128];
     bool _cacheValid;
+    // Static on purpose: USBHID keeps the first USBHIDKeyboard registered forever, but Bruce deletes
+    // its keyboard after every run, so TinyUSB can call _onOutput on a freed object. Statics are safe.
+    static volatile uint8_t _hostLeds;
+    static volatile bool _hasEventHandler;
 
 public:
     USBHIDKeyboard();
@@ -89,6 +93,9 @@ public:
     void _buildShiftCache();
 
     void setDelay(uint32_t ms);
+
+    bool hasLedState() override { return true; }
+    uint8_t getLedState() override { return _hostLeds; }
 };
 
 #endif /* CONFIG_TINYUSB_HID_ENABLED */

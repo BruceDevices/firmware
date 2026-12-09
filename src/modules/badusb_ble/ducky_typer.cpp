@@ -1,6 +1,10 @@
 #if !defined(LITE_VERSION)
 #include "ducky_typer.h"
 #include "core/display.h"
+#include "ducky_expr.h"
+#if defined(HAS_RGB_LED)
+#include "core/led_control.h"
+#endif
 #include "core/mykeyboard.h"
 #include "core/radio_mem.h"
 #include "core/sd_functions.h"
@@ -8,12 +12,15 @@
 #include "esp_mac.h"
 #include "modules/ble/ble_common.h"
 #include <NimBLEDevice.h>
+#include <algorithm>
 #include <map>
+#include <vector>
 #if defined(USB_as_HID)
 #include "tusb.h"
 #endif
 
 #define DEF_DELAY 100
+#define MIN_DELAY 20 // DuckyScript: "The minimum delay value is 20"
 
 int currentOutputY = 0;
 
@@ -23,6 +30,20 @@ HardwareSerial mySerial(1);
 
 HIDInterface *hid_usb = nullptr;
 HIDInterface *hid_ble = nullptr;
+
+#if defined(USB_as_HID)
+// USBHID registers only the first USBHIDKeyboard ever created and keeps a pointer to it, so a keyboard
+// that is deleted leaves TinyUSB calling into freed memory. One instance is created and reused forever.
+static USBHIDKeyboard *duckyUsbKeyboard = nullptr;
+#endif
+
+// Releases a wired (USB / CH9329) keyboard. The USB one is persistent and must not be deleted.
+static void duckyReleaseWiredHid(HIDInterface *&h) {
+#if !defined(USB_as_HID)
+    delete h;
+#endif
+    h = nullptr;
+}
 
 // Track active BLE instances to know when to deinit
 int activeBLEInstances = 0;
@@ -147,6 +168,7 @@ enum DuckyCommandType {
     DuckyCommandType_Cmd,
     DuckyCommandType_Print,
     DuckyCommandType_Delay,
+    DuckyCommandType_DefaultDelay,
     DuckyCommandType_Comment,
     DuckyCommandType_Repeat,
     DuckyCommandType_Combination,
@@ -154,7 +176,16 @@ enum DuckyCommandType {
     DuckyCommandType_AltChar,
     DuckyCommandType_AltString,
     DuckyCommandType_StringDelay,
-    DuckyCommandType_DefaultStringDelay
+    DuckyCommandType_DefaultStringDelay,
+    DuckyCommandType_Hold,
+    DuckyCommandType_Release,
+    DuckyCommandType_InjectMod,
+    DuckyCommandType_Reset,
+    DuckyCommandType_Random,      // key = class: 0 lower, 1 upper, 2 letter, 3 number, 4 special, 5 any
+    DuckyCommandType_Led,         // key = 0 red, 1 green, 2 off, 3 custom RGB (HAS_RGB_LED only)
+    DuckyCommandType_WaitForLock, // key = lock * 4 + mode: lock 0 num, 1 caps, 2 scroll; mode 0 on, 1 off, 2
+                                  // change
+    DuckyCommandType_LockState    // key = 0 save, 1 restore the host Num / Caps / Scroll Lock state
 };
 
 struct DuckyCommandLookup {
@@ -187,95 +218,126 @@ const DuckyCombination duckyComb[] PROGMEM = {
 };
 
 const DuckyCommandLookup duckyCmds[] PROGMEM = {
-    {"REM",                   0,                DuckyCommandType_Comment           },
-    {"//",                    0,                DuckyCommandType_Comment           },
-    {"STRING",                0,                DuckyCommandType_Print             },
-    {"STRINGLN",              0,                DuckyCommandType_Print             },
-    {"DELAY",                 0,                DuckyCommandType_Delay             },
-    {"DEFAULTDELAY",          DEF_DELAY,        DuckyCommandType_Delay             },
-    {"DEFAULT_DELAY",         DEF_DELAY,        DuckyCommandType_Delay             },
-    {"STRING_DELAY",          0,                DuckyCommandType_StringDelay       },
-    {"STRINGDELAY",           0,                DuckyCommandType_StringDelay       },
-    {"DEFAULT_STRING_DELAY",  0,                DuckyCommandType_DefaultStringDelay},
-    {"DEFAULTSTRINGDELAY",    0,                DuckyCommandType_DefaultStringDelay},
-    {"REPEAT",                0,                DuckyCommandType_Repeat            },
-    {"WAIT_FOR_BUTTON_PRESS", 0,                DuckyCommandType_WaitForButtonPress},
-    {"ALTCHAR",               0,                DuckyCommandType_AltChar           },
-    {"ALTSTRING",             0,                DuckyCommandType_AltString         },
-    {"ALTCODE",               0,                DuckyCommandType_AltString         },
-    {"CTRL-ALT",              0,                DuckyCommandType_Combination       },
-    {"CTRL-SHIFT",            0,                DuckyCommandType_Combination       },
-    {"CTRL-GUI",              0,                DuckyCommandType_Combination       },
-    {"CTRL-ESCAPE",           0,                DuckyCommandType_Combination       },
-    {"ALT-SHIFT",             0,                DuckyCommandType_Combination       },
-    {"ALT-GUI",               0,                DuckyCommandType_Combination       },
-    {"GUI-SHIFT",             0,                DuckyCommandType_Combination       },
-    {"GUI-SPACE",             0,                DuckyCommandType_Combination       },
-    {"CTRL-ALT-SHIFT",        0,                DuckyCommandType_Combination       },
-    {"CTRL-ALT-GUI",          0,                DuckyCommandType_Combination       },
-    {"ALT-SHIFT-GUI",         0,                DuckyCommandType_Combination       },
-    {"CTRL-SHIFT-GUI",        0,                DuckyCommandType_Combination       },
-    {"SYSREQ",                0,                DuckyCommandType_Combination       },
-    {"BACKSPACE",             KEYBACKSPACE,     DuckyCommandType_Cmd               },
-    {"DELETE",                KEY_DELETE,       DuckyCommandType_Cmd               },
-    {"ALT",                   KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
-    {"CTRL",                  KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
-    {"CONTROL",               KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
-    {"GUI",                   KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
-    {"WINDOWS",               KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
-    {"SHIFT",                 KEY_LEFT_SHIFT,   DuckyCommandType_Cmd               },
-    {"ESCAPE",                KEY_ESC,          DuckyCommandType_Cmd               },
-    {"ESC",                   KEY_ESC,          DuckyCommandType_Cmd               },
-    {"TAB",                   KEYTAB,           DuckyCommandType_Cmd               },
-    {"ENTER",                 KEY_RETURN,       DuckyCommandType_Cmd               },
-    {"DOWNARROW",             KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
-    {"DOWN",                  KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
-    {"LEFTARROW",             KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
-    {"LEFT",                  KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
-    {"RIGHTARROW",            KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
-    {"RIGHT",                 KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
-    {"UPARROW",               KEY_UP_ARROW,     DuckyCommandType_Cmd               },
-    {"UP",                    KEY_UP_ARROW,     DuckyCommandType_Cmd               },
-    {"BREAK",                 KEY_PAUSE,        DuckyCommandType_Cmd               },
-    {"PAUSE",                 KEY_PAUSE,        DuckyCommandType_Cmd               },
-    {"CAPSLOCK",              KEY_CAPS_LOCK,    DuckyCommandType_Cmd               },
-    {"END",                   KEY_END,          DuckyCommandType_Cmd               },
-    {"HOME",                  KEY_HOME,         DuckyCommandType_Cmd               },
-    {"INSERT",                KEY_INSERT,       DuckyCommandType_Cmd               },
-    {"NUMLOCK",               LED_NUMLOCK,      DuckyCommandType_Cmd               },
-    {"PAGEUP",                KEY_PAGE_UP,      DuckyCommandType_Cmd               },
-    {"PAGEDOWN",              KEY_PAGE_DOWN,    DuckyCommandType_Cmd               },
-    {"PRINTSCREEN",           KEY_PRINT_SCREEN, DuckyCommandType_Cmd               },
-    {"SCROLLOCK",             KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
-    {"MENU",                  KEY_MENU,         DuckyCommandType_Cmd               },
-    {"APP",                   KEY_MENU,         DuckyCommandType_Cmd               },
-    {"F1",                    KEY_F1,           DuckyCommandType_Cmd               },
-    {"F2",                    KEY_F2,           DuckyCommandType_Cmd               },
-    {"F3",                    KEY_F3,           DuckyCommandType_Cmd               },
-    {"F4",                    KEY_F4,           DuckyCommandType_Cmd               },
-    {"F5",                    KEY_F5,           DuckyCommandType_Cmd               },
-    {"F6",                    KEY_F6,           DuckyCommandType_Cmd               },
-    {"F7",                    KEY_F7,           DuckyCommandType_Cmd               },
-    {"F8",                    KEY_F8,           DuckyCommandType_Cmd               },
-    {"F9",                    KEY_F9,           DuckyCommandType_Cmd               },
-    {"F10",                   KEY_F10,          DuckyCommandType_Cmd               },
-    {"F11",                   KEY_F11,          DuckyCommandType_Cmd               },
-    {"F12",                   KEY_F12,          DuckyCommandType_Cmd               },
-    {"F13",                   KEY_F13,          DuckyCommandType_Cmd               },
-    {"F14",                   KEY_F14,          DuckyCommandType_Cmd               },
-    {"F15",                   KEY_F15,          DuckyCommandType_Cmd               },
-    {"F16",                   KEY_F16,          DuckyCommandType_Cmd               },
-    {"F17",                   KEY_F17,          DuckyCommandType_Cmd               },
-    {"F18",                   KEY_F18,          DuckyCommandType_Cmd               },
-    {"F19",                   KEY_F19,          DuckyCommandType_Cmd               },
-    {"F20",                   KEY_F20,          DuckyCommandType_Cmd               },
-    {"F21",                   KEY_F21,          DuckyCommandType_Cmd               },
-    {"F22",                   KEY_F22,          DuckyCommandType_Cmd               },
-    {"F23",                   KEY_F23,          DuckyCommandType_Cmd               },
-    {"F24",                   KEY_F24,          DuckyCommandType_Cmd               },
-    {"SPACE",                 KEY_SPACE,        DuckyCommandType_Cmd               },
-    {"FN",                    KEYFN,            DuckyCommandType_Cmd               },
-    {"GLOBE",                 KEYFN,            DuckyCommandType_Cmd               },
+    {"REM",                              0,                DuckyCommandType_Comment           },
+    {"//",                               0,                DuckyCommandType_Comment           },
+    {"STRING",                           0,                DuckyCommandType_Print             },
+    {"STRINGLN",                         0,                DuckyCommandType_Print             },
+    {"DELAY",                            0,                DuckyCommandType_Delay             },
+    {"DEFAULTDELAY",                     0,                DuckyCommandType_DefaultDelay      },
+    {"DEFAULT_DELAY",                    0,                DuckyCommandType_DefaultDelay      },
+    {"STRING_DELAY",                     0,                DuckyCommandType_StringDelay       },
+    {"STRINGDELAY",                      0,                DuckyCommandType_StringDelay       },
+    {"DEFAULT_STRING_DELAY",             0,                DuckyCommandType_DefaultStringDelay},
+    {"DEFAULTSTRINGDELAY",               0,                DuckyCommandType_DefaultStringDelay},
+    {"HOLD",                             0,                DuckyCommandType_Hold              },
+    {"RELEASE",                          0,                DuckyCommandType_Release           },
+    {"INJECT_MOD",                       0,                DuckyCommandType_InjectMod         },
+    {"RESET",                            0,                DuckyCommandType_Reset             },
+    {"RANDOM_LOWERCASE_LETTER",          0,                DuckyCommandType_Random            },
+    {"RANDOM_UPPERCASE_LETTER",          1,                DuckyCommandType_Random            },
+    {"RANDOM_LETTER",                    2,                DuckyCommandType_Random            },
+    {"RANDOM_NUMBER",                    3,                DuckyCommandType_Random            },
+    {"RANDOM_SPECIAL",                   4,                DuckyCommandType_Random            },
+    {"RANDOM_CHAR",                      5,                DuckyCommandType_Random            },
+    {"WAIT_FOR_CAPS_ON",                 1 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_CAPS_OFF",                1 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_CAPS_CHANGE",             1 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_ON",                  0 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_OFF",                 0 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_NUM_CHANGE",              0 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_ON",               2 * 4 + 0,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_OFF",              2 * 4 + 1,        DuckyCommandType_WaitForLock       },
+    {"WAIT_FOR_SCROLL_CHANGE",           2 * 4 + 2,        DuckyCommandType_WaitForLock       },
+    {"SAVE_HOST_KEYBOARD_LOCK_STATE",    0,                DuckyCommandType_LockState         },
+    {"RESTORE_HOST_KEYBOARD_LOCK_STATE", 1,                DuckyCommandType_LockState         },
+#if defined(HAS_RGB_LED)
+    {"LED_R",                            0,                DuckyCommandType_Led               },
+    {"LED_G",                            1,                DuckyCommandType_Led               },
+    {"LED_OFF",                          2,                DuckyCommandType_Led               },
+    {"LED_RGB",                          3,                DuckyCommandType_Led               },
+#endif
+    {"REPEAT",                           0,                DuckyCommandType_Repeat            },
+    {"WAIT_FOR_BUTTON_PRESS",            0,                DuckyCommandType_WaitForButtonPress},
+    {"ALTCHAR",                          0,                DuckyCommandType_AltChar           },
+    {"ALTSTRING",                        0,                DuckyCommandType_AltString         },
+    {"ALTCODE",                          0,                DuckyCommandType_AltString         },
+    {"CTRL-ALT",                         0,                DuckyCommandType_Combination       },
+    {"CTRL-SHIFT",                       0,                DuckyCommandType_Combination       },
+    {"CTRL-GUI",                         0,                DuckyCommandType_Combination       },
+    {"CTRL-ESCAPE",                      0,                DuckyCommandType_Combination       },
+    {"ALT-SHIFT",                        0,                DuckyCommandType_Combination       },
+    {"ALT-GUI",                          0,                DuckyCommandType_Combination       },
+    {"GUI-SHIFT",                        0,                DuckyCommandType_Combination       },
+    {"GUI-SPACE",                        0,                DuckyCommandType_Combination       },
+    {"CTRL-ALT-SHIFT",                   0,                DuckyCommandType_Combination       },
+    {"CTRL-ALT-GUI",                     0,                DuckyCommandType_Combination       },
+    {"ALT-SHIFT-GUI",                    0,                DuckyCommandType_Combination       },
+    {"CTRL-SHIFT-GUI",                   0,                DuckyCommandType_Combination       },
+    {"SYSREQ",                           0,                DuckyCommandType_Combination       },
+    {"BACKSPACE",                        KEYBACKSPACE,     DuckyCommandType_Cmd               },
+    {"DELETE",                           KEY_DELETE,       DuckyCommandType_Cmd               },
+    {"DEL",                              KEY_DELETE,       DuckyCommandType_Cmd               },
+    {"ALT",                              KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
+    {"OPTION",                           KEY_LEFT_ALT,     DuckyCommandType_Cmd               },
+    {"CTRL",                             KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
+    {"CONTROL",                          KEY_LEFT_CTRL,    DuckyCommandType_Cmd               },
+    {"GUI",                              KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"WINDOWS",                          KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"COMMAND",                          KEY_LEFT_GUI,     DuckyCommandType_Cmd               },
+    {"SHIFT",                            KEY_LEFT_SHIFT,   DuckyCommandType_Cmd               },
+    {"ESCAPE",                           KEY_ESC,          DuckyCommandType_Cmd               },
+    {"ESC",                              KEY_ESC,          DuckyCommandType_Cmd               },
+    {"TAB",                              KEYTAB,           DuckyCommandType_Cmd               },
+    {"ENTER",                            KEY_RETURN,       DuckyCommandType_Cmd               },
+    {"DOWNARROW",                        KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
+    {"DOWN",                             KEY_DOWN_ARROW,   DuckyCommandType_Cmd               },
+    {"LEFTARROW",                        KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
+    {"LEFT",                             KEY_LEFT_ARROW,   DuckyCommandType_Cmd               },
+    {"RIGHTARROW",                       KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
+    {"RIGHT",                            KEY_RIGHT_ARROW,  DuckyCommandType_Cmd               },
+    {"UPARROW",                          KEY_UP_ARROW,     DuckyCommandType_Cmd               },
+    {"UP",                               KEY_UP_ARROW,     DuckyCommandType_Cmd               },
+    {"BREAK",                            KEY_PAUSE,        DuckyCommandType_Cmd               },
+    {"PAUSE",                            KEY_PAUSE,        DuckyCommandType_Cmd               },
+    {"CAPSLOCK",                         KEY_CAPS_LOCK,    DuckyCommandType_Cmd               },
+    {"END",                              KEY_END,          DuckyCommandType_Cmd               },
+    {"HOME",                             KEY_HOME,         DuckyCommandType_Cmd               },
+    {"INSERT",                           KEY_INSERT,       DuckyCommandType_Cmd               },
+    {"NUMLOCK",                          KEY_NUM_LOCK,     DuckyCommandType_Cmd               },
+    {"PAGEUP",                           KEY_PAGE_UP,      DuckyCommandType_Cmd               },
+    {"PAGEDOWN",                         KEY_PAGE_DOWN,    DuckyCommandType_Cmd               },
+    {"PRINTSCREEN",                      KEY_PRINT_SCREEN, DuckyCommandType_Cmd               },
+    {"SCROLLOCK",                        KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
+    {"SCROLLLOCK",                       KEY_SCROLL_LOCK,  DuckyCommandType_Cmd               },
+    {"MENU",                             KEY_MENU,         DuckyCommandType_Cmd               },
+    {"APP",                              KEY_MENU,         DuckyCommandType_Cmd               },
+    {"F1",                               KEY_F1,           DuckyCommandType_Cmd               },
+    {"F2",                               KEY_F2,           DuckyCommandType_Cmd               },
+    {"F3",                               KEY_F3,           DuckyCommandType_Cmd               },
+    {"F4",                               KEY_F4,           DuckyCommandType_Cmd               },
+    {"F5",                               KEY_F5,           DuckyCommandType_Cmd               },
+    {"F6",                               KEY_F6,           DuckyCommandType_Cmd               },
+    {"F7",                               KEY_F7,           DuckyCommandType_Cmd               },
+    {"F8",                               KEY_F8,           DuckyCommandType_Cmd               },
+    {"F9",                               KEY_F9,           DuckyCommandType_Cmd               },
+    {"F10",                              KEY_F10,          DuckyCommandType_Cmd               },
+    {"F11",                              KEY_F11,          DuckyCommandType_Cmd               },
+    {"F12",                              KEY_F12,          DuckyCommandType_Cmd               },
+    {"F13",                              KEY_F13,          DuckyCommandType_Cmd               },
+    {"F14",                              KEY_F14,          DuckyCommandType_Cmd               },
+    {"F15",                              KEY_F15,          DuckyCommandType_Cmd               },
+    {"F16",                              KEY_F16,          DuckyCommandType_Cmd               },
+    {"F17",                              KEY_F17,          DuckyCommandType_Cmd               },
+    {"F18",                              KEY_F18,          DuckyCommandType_Cmd               },
+    {"F19",                              KEY_F19,          DuckyCommandType_Cmd               },
+    {"F20",                              KEY_F20,          DuckyCommandType_Cmd               },
+    {"F21",                              KEY_F21,          DuckyCommandType_Cmd               },
+    {"F22",                              KEY_F22,          DuckyCommandType_Cmd               },
+    {"F23",                              KEY_F23,          DuckyCommandType_Cmd               },
+    {"F24",                              KEY_F24,          DuckyCommandType_Cmd               },
+    {"SPACE",                            KEY_SPACE,        DuckyCommandType_Cmd               },
+    {"FN",                               KEYFN,            DuckyCommandType_Cmd               },
+    {"GLOBE",                            KEYFN,            DuckyCommandType_Cmd               },
 };
 
 const uint8_t *keyboardLayouts[] PROGMEM = {
@@ -540,7 +602,7 @@ sendQueuedKeys(HIDInterface *hid, bool &queueRecording, const std::vector<Queued
 
 DuckyCommandLookup *findDuckyCommand(const char *cmd) {
     static DuckyCommandLookup cached;
-    static char cachedCmd[25] = "";
+    static char cachedCmd[40] = "";
 
     if (strcmp(cmd, cachedCmd) == 0) { return &cached; }
 
@@ -598,17 +660,29 @@ static bool parseDuckyDefine(const String &line, std::map<String, String> &defin
 }
 
 // Replaces whole-token matches only, so a name never matches inside a larger token.
+// '#'-prefixed names are replaced anywhere (even touching other characters, e.g. "abc#NAME");
+// other names only as a whole token.
 static void applyDuckyDefines(String &line, const std::map<String, String> &defines) {
-    for (const auto &entry : defines) {
-        const String &name = entry.first;
-        const String &value = entry.second;
+    // Longest names first so "#AB" is preferred over a shorter "#A".
+    std::vector<const std::pair<const String, String> *> ordered;
+    ordered.reserve(defines.size());
+    for (const auto &entry : defines) ordered.push_back(&entry);
+    std::sort(ordered.begin(), ordered.end(), [](const auto *a, const auto *b) {
+        return a->first.length() > b->first.length();
+    });
+
+    for (const auto *entry : ordered) {
+        const String &name = entry->first;
+        const String &value = entry->second;
+        const bool anywhere = name.startsWith("#");
         int from = 0;
         while (true) {
             int pos = line.indexOf(name, from);
             if (pos < 0) break;
             int after = pos + name.length();
-            bool leftOk = (pos == 0) || !isDuckyDefineTokenChar(line.charAt(pos - 1));
-            bool rightOk = (after >= (int)line.length()) || !isDuckyDefineTokenChar(line.charAt(after));
+            bool leftOk = anywhere || (pos == 0) || !isDuckyDefineTokenChar(line.charAt(pos - 1));
+            bool rightOk =
+                anywhere || (after >= (int)line.length()) || !isDuckyDefineTokenChar(line.charAt(after));
             if (leftOk && rightOk) {
                 line = line.substring(0, pos) + value + line.substring(after);
                 from = pos + value.length();
@@ -701,7 +775,8 @@ void ducky_startKb(HIDInterface *&hid, bool ble, int functionId) {
             return;
         } else {
 #if defined(USB_as_HID)
-            hid = new USBHIDKeyboard();
+            if (duckyUsbKeyboard == nullptr) duckyUsbKeyboard = new USBHIDKeyboard();
+            hid = duckyUsbKeyboard;
             USB.begin();
 
             while (!tud_mounted()) {
@@ -712,7 +787,10 @@ void ducky_startKb(HIDInterface *&hid, bool ble, int functionId) {
             printStatusBadUSBBLE("USB Host Connected");
 #else
             mySerial.begin(
-                CH9329_DEFAULT_BAUDRATE, SERIAL_8N1, bruceConfigPins.badusb_bus.rx, bruceConfigPins.badusb_bus.tx
+                CH9329_DEFAULT_BAUDRATE,
+                SERIAL_8N1,
+                bruceConfigPins.badusb_bus.rx,
+                bruceConfigPins.badusb_bus.tx
             );
             delay(100);
             hid = new CH9329_Keyboard_();
@@ -757,6 +835,30 @@ void ducky_startKb(HIDInterface *&hid, bool ble, int functionId) {
 // ============================================================================
 // DUCKY SETUP - Main entry for BadUSB/BLE script runner
 // ============================================================================
+
+// Shown when the user backs out (Esc)
+// Returns true to go back to the start prompt, false to leave BadUSB.
+static bool duckyBackOutMenu(FS *fs, String &script, bool afterRun) {
+    while (true) {
+        int choice = 0; // 0 = exit
+        options = {};
+        options.push_back({afterRun ? "Run again" : "Start script", [&]() { choice = 1; }});
+        options.push_back({"Load new script", [&]() { choice = 2; }});
+        options.push_back({"Exit", [&]() { choice = 0; }});
+        loopOptions(options);
+
+        if (choice == 1) return true;
+        if (choice == 2) {
+            String newScript = loopSD(*fs, true);
+            if (newScript != "") {
+                script = newScript;
+                return true;
+            }
+            continue; // file picker cancelled: back to this menu
+        }
+        return false; // Exit, or backing out of the menu
+    }
+}
 
 void ducky_setup(HIDInterface *&hid, bool ble) {
     Serial.println("Ducky typer begin");
@@ -831,20 +933,22 @@ void ducky_setup(HIDInterface *&hid, bool ble) {
                 }
             }
         }
-        printStatusBadUSBBLE(String(BTN_ALIAS) + " to start");
-        if (!waitForButtonPress()) { goto EXIT; }
+        printStatusBadUSBBLE(String(BTN_ALIAS) + " to start, Esc for more");
+        if (!waitForButtonPress()) {
+            if (duckyBackOutMenu(fs, bad_script, false)) goto StartRunningScript;
+            goto EXIT;
+        }
         delay(200);
         key_input(*fs, bad_script, hid);
 
-        printStatusBadUSBBLE("Finished - " + String(BTN_ALIAS) + " to restart");
-        if (!waitForButtonPress()) { goto EXIT; }
+        printStatusBadUSBBLE("Finished - " + String(BTN_ALIAS) + " to restart, Esc for more");
+        if (waitForButtonPress()) goto StartRunningScript;
 
-        goto StartRunningScript;
+        if (duckyBackOutMenu(fs, bad_script, true)) goto StartRunningScript;
     }
 EXIT:
     if (!ble) {
-        delete hid;
-        hid = nullptr;
+        duckyReleaseWiredHid(hid);
 #if !defined(USB_as_HID)
         mySerial.end();
         Serial.begin(115200);
@@ -854,23 +958,1086 @@ EXIT:
     returnToMenu = true;
 }
 
+static void duckyTrimTrailingSpaces(String &s) {
+    while (s.length() > 0 && s[s.length() - 1] == ' ') { s.remove(s.length() - 1); }
+}
+
+// Presses the keys that follow a key/modifier command, e.g. the "ALT DELETE" in "CTRL ALT DELETE".
+// If the first token is a key name, every space-separated token is pressed as a key (or typed
+// character by character when it is not a key name). Otherwise the whole argument is typed ("GUI r").
+static void duckyPressKeys(HIDInterface *hid, const String &arg) {
+    int sp = arg.indexOf(' ');
+    String first = (sp < 0) ? arg : arg.substring(0, sp);
+    DuckyCommandLookup *firstCmd = findDuckyCommand(first.c_str());
+    if (firstCmd == nullptr || firstCmd->type != DuckyCommandType_Cmd) {
+        for (int idx = 0; idx < (int)arg.length(); idx++) hid->press(arg.charAt(idx));
+        return;
+    }
+
+    int start = 0;
+    while (start < (int)arg.length()) {
+        int end = arg.indexOf(' ', start);
+        if (end < 0) end = arg.length();
+        String token = arg.substring(start, end);
+        if (token.length() > 0) {
+            DuckyCommandLookup *tokenCmd = findDuckyCommand(token.c_str());
+            if (tokenCmd != nullptr && tokenCmd->type == DuckyCommandType_Cmd) {
+                hid->press(tokenCmd->key);
+            } else {
+                for (int idx = 0; idx < (int)token.length(); idx++) hid->press(token.charAt(idx));
+            }
+        }
+        start = end + 1;
+    }
+}
+
+// True when a line at or after index `from` is exactly `token` (trimmed). Used for the STRING /
+// STRINGLN opener rule, so a bare STRINGLN only opens a block when its END_ marker exists later.
+static bool duckyLineExistsAfter(const std::vector<String> &lines, size_t from, const char *token) {
+    for (size_t i = from; i < lines.size(); i++) {
+        String t = lines[i];
+        t.trim();
+        if (t == token) return true;
+    }
+    return false;
+}
+
 // ============================================================================
-// KEY_INPUT - Main Ducky script parser
+// DUCKYSCRIPT 3.0 - Line-index interpreter
+// All interpreter state lives in one DuckyRunner per run (no static state).
+// ============================================================================
+
+#define DUCKY_MAX_LINES 4000
+#define DUCKY_MIN_FREE_HEAP 20000
+#define DUCKY_MAX_CALL_DEPTH 8
+
+namespace {
+
+enum DuckyBlockKind {
+    DuckyBlock_None,
+    DuckyBlock_If,
+    DuckyBlock_ElseIf,
+    DuckyBlock_Else,
+    DuckyBlock_EndIf,
+    DuckyBlock_While,
+    DuckyBlock_EndWhile,
+    DuckyBlock_Function,
+    DuckyBlock_EndFunction
+};
+
+// Jump table built once by duckyBuildProgram(). Indexed by line; -1 means "no target".
+struct DuckyProgram {
+    // IF / ELSE IF: next branch line (ELSE IF or ELSE) or END_IF, taken when the condition is false.
+    // WHILE: END_WHILE. END_WHILE: WHILE. FUNCTION: END_FUNCTION.
+    std::vector<int> jump;
+    // ELSE / ELSE IF: its END_IF, taken when the line is reached by falling out of a true branch.
+    std::vector<int> blockEnd;
+    // Function name -> line index of its FUNCTION line.
+    std::map<String, size_t> functions;
+};
+
+// "Line N: " prefix used by parse and runtime messages (N is 1-based).
+String duckyLineTag(size_t lineIndex) { return "Line " + String((unsigned long)(lineIndex + 1)) + ": "; }
+
+// True when trimmed text `t` is `word`, or starts with `word` followed by a space or '('.
+bool duckyStartsWithWord(const String &t, const char *word) {
+    size_t n = strlen(word);
+    if (!t.startsWith(word)) return false;
+    if (t.length() == n) return true;
+    char c = t.charAt(n);
+    return c == ' ' || c == '(';
+}
+
+// Classifies a trimmed line as a block keyword (IF, ELSE IF, WHILE, FUNCTION, ...).
+DuckyBlockKind duckyBlockKind(const String &t) {
+    if (t == "END_IF") return DuckyBlock_EndIf;
+    if (t == "END_WHILE") return DuckyBlock_EndWhile;
+    if (t == "END_FUNCTION") return DuckyBlock_EndFunction;
+    if (t == "ELSE") return DuckyBlock_Else;
+    if (duckyStartsWithWord(t, "ELSE IF")) return DuckyBlock_ElseIf;
+    if (duckyStartsWithWord(t, "IF")) return DuckyBlock_If;
+    if (duckyStartsWithWord(t, "WHILE")) return DuckyBlock_While;
+    if (duckyStartsWithWord(t, "FUNCTION")) return DuckyBlock_Function;
+    return DuckyBlock_None;
+}
+
+// Condition text after a keyword (keywordLen chars), with a trailing " THEN" removed.
+String duckyConditionText(const String &t, size_t keywordLen) {
+    String rest = t.substring(keywordLen);
+    rest.trim();
+    if (rest.endsWith("THEN")) {
+        int p = rest.length() - 4;
+        if (p == 0 || rest.charAt(p - 1) == ' ' || rest.charAt(p - 1) == ')') {
+            rest = rest.substring(0, p);
+            rest.trim();
+        }
+    }
+    return rest;
+}
+
+// Function name from "FUNCTION NAME" or "FUNCTION NAME()". Empty when there is no name.
+String duckyFunctionName(const String &t) {
+    String name = t.substring(strlen("FUNCTION"));
+    name.trim();
+    if (name.endsWith("()")) name = name.substring(0, name.length() - 2);
+    name.trim();
+    return name;
+}
+
+bool duckyIsIdentifier(const String &s) {
+    if (s.length() == 0) return false;
+    char first = s.charAt(0);
+    if (first >= '0' && first <= '9') return false;
+    for (unsigned int i = 0; i < s.length(); i++) {
+        char c = s.charAt(i);
+        if (!(isAlphaNumeric(c) || c == '_')) return false;
+    }
+    return true;
+}
+
+// Recognises a function call statement "NAME()". On success `name` holds NAME.
+bool duckyCallName(const String &t, String &name) {
+    if (!t.endsWith("()")) return false;
+    name = t.substring(0, t.length() - 2);
+    return duckyIsIdentifier(name);
+}
+
+// Matches block keywords once, before anything is typed. Lines inside REM_BLOCK and STRING blocks are
+// skipped, using the same opener rules as the runner. On error `err` gets "Line N: ..." and false is
+// returned.
+bool duckyBuildProgram(const std::vector<String> &lines, DuckyProgram &prog, String &err) {
+    struct Open {
+        DuckyBlockKind kind;
+        size_t line;
+        size_t lastBranch; // the IF, or the latest ELSE / ELSE IF
+        bool hasElse;
+        std::vector<size_t> branches; // ELSE / ELSE IF lines of this IF
+    };
+
+    prog.jump.assign(lines.size(), -1);
+    prog.blockEnd.assign(lines.size(), -1);
+    prog.functions.clear();
+    std::vector<Open> open;
+    bool inRem = false;
+    int strBlock = 0; // 1 = STRING, 2 = STRINGLN
+
+    for (size_t i = 0; i < lines.size(); i++) {
+        String t = lines[i];
+        t.trim();
+        if (inRem) {
+            if (t == "END_REM") inRem = false;
+            continue;
+        }
+        if (strBlock != 0) {
+            if (t == (strBlock == 1 ? "END_STRING" : "END_STRINGLN")) strBlock = 0;
+            continue;
+        }
+        if (t == "REM_BLOCK") {
+            inRem = true;
+            continue;
+        }
+        if (t == "STRING" && duckyLineExistsAfter(lines, i + 1, "END_STRING")) {
+            strBlock = 1;
+            continue;
+        }
+        if (t == "STRINGLN" && duckyLineExistsAfter(lines, i + 1, "END_STRINGLN")) {
+            strBlock = 2;
+            continue;
+        }
+
+        DuckyBlockKind kind = duckyBlockKind(t);
+        if (kind == DuckyBlock_None) continue;
+
+        if (kind == DuckyBlock_If || kind == DuckyBlock_While) {
+            Open o = {kind, i, i, false, {}};
+            open.push_back(o);
+        } else if (kind == DuckyBlock_Function) {
+            if (!open.empty()) {
+                err = duckyLineTag(i) + "FUNCTION inside block";
+                return false;
+            }
+            String name = duckyFunctionName(t);
+            if (!duckyIsIdentifier(name)) {
+                err = duckyLineTag(i) + "bad FUNCTION name";
+                return false;
+            }
+            if (prog.functions.count(name) > 0) {
+                err = duckyLineTag(i) + "duplicate FUNCTION";
+                return false;
+            }
+            prog.functions[name] = i;
+            Open o = {kind, i, i, false, {}};
+            open.push_back(o);
+        } else if (kind == DuckyBlock_Else || kind == DuckyBlock_ElseIf) {
+            if (open.empty() || open.back().kind != DuckyBlock_If) {
+                err = duckyLineTag(i) + (kind == DuckyBlock_Else ? "ELSE without IF" : "ELSE IF without IF");
+                return false;
+            }
+            Open &b = open.back();
+            if (b.hasElse) {
+                err = duckyLineTag(i) + "ELSE after ELSE";
+                return false;
+            }
+            prog.jump[b.lastBranch] = (int)i; // the previous branch, when false, continues here
+            b.lastBranch = i;
+            b.branches.push_back(i);
+            if (kind == DuckyBlock_Else) b.hasElse = true;
+        } else if (kind == DuckyBlock_EndIf) {
+            if (open.empty() || open.back().kind != DuckyBlock_If) {
+                err = duckyLineTag(i) + "END_IF without IF";
+                return false;
+            }
+            Open b = open.back();
+            open.pop_back();
+            prog.jump[b.lastBranch] = (int)i; // last branch, when false, goes to END_IF
+            for (size_t br : b.branches) prog.blockEnd[br] = (int)i;
+        } else if (kind == DuckyBlock_EndWhile) {
+            if (open.empty() || open.back().kind != DuckyBlock_While) {
+                err = duckyLineTag(i) + "END_WHILE without WHILE";
+                return false;
+            }
+            size_t w = open.back().line;
+            open.pop_back();
+            prog.jump[w] = (int)i;
+            prog.jump[i] = (int)w;
+        } else if (kind == DuckyBlock_EndFunction) {
+            if (open.empty() || open.back().kind != DuckyBlock_Function) {
+                err = duckyLineTag(i) + "END_FUNCTION without FUNCTION";
+                return false;
+            }
+            size_t f = open.back().line;
+            open.pop_back();
+            prog.jump[f] = (int)i;
+        }
+    }
+
+    if (!open.empty()) {
+        const Open &b = open.back();
+        const char *endName = "END_FUNCTION";
+        if (b.kind == DuckyBlock_If) endName = "END_IF";
+        else if (b.kind == DuckyBlock_While) endName = "END_WHILE";
+        err = duckyLineTag(b.line) + "missing " + endName;
+        return false;
+    }
+    return true;
+}
+
+const char duckyRandomLowerPool[] = "abcdefghijklmnopqrstuvwxyz";
+const char duckyRandomUpperPool[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const char duckyRandomDigitPool[] = "0123456789";
+const char duckyRandomSpecialPool[] = "!@#$%^&*()";
+const char duckyRandomAnyPool[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()";
+
+// One random character of a RANDOM_* class: 0 lowercase, 1 uppercase, 2 letter, 3 number, 4 special, 5 any.
+char duckyRandomChar(uint8_t cls) {
+    const char *pool = duckyRandomAnyPool;
+    long count = (long)(sizeof(duckyRandomAnyPool) - 1);
+    switch (cls) {
+        case 0:
+            pool = duckyRandomLowerPool;
+            count = (long)(sizeof(duckyRandomLowerPool) - 1);
+            break;
+        case 1:
+            pool = duckyRandomUpperPool;
+            count = (long)(sizeof(duckyRandomUpperPool) - 1);
+            break;
+        case 2: // the first 52 entries of the any-pool are the letters
+            count = 52;
+            break;
+        case 3:
+            pool = duckyRandomDigitPool;
+            count = (long)(sizeof(duckyRandomDigitPool) - 1);
+            break;
+        case 4:
+            pool = duckyRandomSpecialPool;
+            count = (long)(sizeof(duckyRandomSpecialPool) - 1);
+            break;
+        default: break;
+    }
+    return pool[random(0, count)];
+}
+
+// Interpreter state for one run of a script. Created fresh by key_input() for every script.
+struct DuckyRunner {
+    HIDInterface *kb;
+    std::vector<String> lines;
+    DuckyProgram prog;
+    std::map<String, String> duckyDefines;
+    std::map<String, uint16_t> vars;
+    DuckyExprContext ctx;
+
+    // Delay and block state (reset on every run)
+    int nextStringDelay = -1;
+    int defaultStringDelay = -1; // -1: not set by the script, use the key delay setting
+    int defaultCmdDelay = 0;
+    bool inRemBlock = false;
+    int stringBlock = 0; // 1 = STRING ... END_STRING, 2 = STRINGLN ... END_STRINGLN
+
+    // Host lock state saved by SAVE_HOST_KEYBOARD_LOCK_STATE (bit0 Num, bit1 Caps, bit2 Scroll).
+    uint8_t savedLocks = 0;
+    bool hasSavedLocks = false;
+
+    // Keys held by HOLD. They are re-pressed after every other command's releaseAll().
+    std::vector<uint8_t> held;
+
+    // Last command. REPEAT re-runs it, so these persist across lines.
+    String Command;
+    String Argument;
+    char cmdName[40] = "";
+
+    // DuckyScript 3.0 built-in settings ($_JITTER_*, $_RANDOM_*)
+    bool jitterEnabled = false;
+    uint16_t jitterMax = 20;
+    uint16_t randomMin = 0;
+    uint16_t randomMax = 9;
+
+    // Set when LED_R / LED_G / LED_OFF ran, so the configured LED state is restored when the run ends.
+    bool ledTouched = false;
+
+    // Control flow and status
+    bool stopped = false; // stop executing (error, Esc, STOP_PAYLOAD)
+    bool aborted = false; // stopped by an error or by the user (no "Finished" status)
+    bool restartRequested = false;
+    bool returning = false; // RETURN executed inside a function
+    uint16_t returnValue = 0;
+    int callDepth = 0;
+    size_t curLine = 0; // line being executed (for error messages)
+    uint32_t startMillis = 0;
+
+    explicit DuckyRunner(HIDInterface *hid) : kb(hid) {
+        ctx.vars = &vars;
+        ctx.user = this;
+        ctx.getBuiltin = &DuckyRunner::hookGetBuiltin;
+        ctx.setBuiltin = &DuckyRunner::hookSetBuiltin;
+        ctx.callFunction = &DuckyRunner::hookCallFunction;
+    }
+
+    ~DuckyRunner() {
+#if defined(HAS_RGB_LED)
+        if (ledTouched) ledSetup(); // back to the colour / effect from the LED settings
+#endif
+    }
+
+    // Resets everything to the state of a fresh run (used for the first run and after RESTART_PAYLOAD).
+    void reset() {
+        vars.clear();
+        duckyDefines.clear();
+        nextStringDelay = -1;
+        defaultStringDelay = -1;
+        defaultCmdDelay = 0;
+        inRemBlock = false;
+        stringBlock = 0;
+        held.clear();
+        savedLocks = 0;
+        hasSavedLocks = false;
+        Command = "";
+        Argument = "";
+        cmdName[0] = '\0';
+        jitterEnabled = false;
+        jitterMax = 20;
+        randomMin = 0;
+        randomMax = 9;
+        stopped = false;
+        aborted = false;
+        restartRequested = false;
+        returning = false;
+        returnValue = 0;
+        callDepth = 0;
+        curLine = 0;
+        startMillis = millis();
+        kb->setDelay(bruceConfig.badUSBBLEKeyDelay);
+        kb->releaseAll();
+    }
+
+    // Shows a runtime error in red and stops the script. Only the first error is shown.
+    void fail(size_t lineIndex, const String &msg) {
+        if (stopped) return;
+        stopped = true;
+        aborted = true;
+        printTFTBadUSBBLE(duckyLineTag(lineIndex) + msg, ALCOLOR, true);
+    }
+
+    // Extra delay in ms for jitter (0 when off). The key commands apply it.
+    int jitterDelay() {
+        if (!jitterEnabled) return 0;
+        return (int)random(0, (long)jitterMax + 1);
+    }
+
+    // Types STRING / STRINGLN / RANDOM_* text, polling for pause between characters.
+    // STRING_DELAY / DEFAULT_STRING_DELAY is the time per character. It is spent after the key is released:
+    // a key held for long makes the host auto-repeat it. With jitter on, each character also gets a random delay.
+    void typeText(const String &text, bool newline) {
+        const unsigned int CHUNK = 12;
+        const int scriptDelay = nextStringDelay >= 0 ? nextStringDelay : defaultStringDelay; // -1: not set
+        // The keyboard waits `hold` twice per character: after the press and after the release
+        // Split the script delay in half, but never more than the configured key delay (which is already split in half).
+        int hold = bruceConfig.badUSBBLEKeyDelay;
+        if (scriptDelay >= 0) hold = min(hold, scriptDelay / 2);
+        const int gap = scriptDelay >= 0 ? scriptDelay - 2 * hold : 0;
+        const unsigned int len = text.length();
+        kb->setDelay(hold);
+        for (unsigned int i = 0; i < len && !stopped; i++) {
+            kb->print(String(text.charAt(i)));
+            const int extra = gap + jitterDelay();
+            if (extra > 0) waitMs(extra);
+            else if ((i + 1) % CHUNK == 0 && !pausePoll()) break;
+        }
+        if (newline && !stopped) {
+            kb->println();
+            waitMs(gap);
+        }
+        nextStringDelay = -1;
+        kb->setDelay(bruceConfig.badUSBBLEKeyDelay);
+    }
+
+    // Resolves a HOLD / RELEASE argument: a single character or a key name. False when unknown.
+    bool resolveHoldKey(const String &arg, uint8_t &out) {
+        String a = arg;
+        a.trim();
+        if (a.length() == 1) {
+            out = (uint8_t)a.charAt(0);
+            return true;
+        }
+        DuckyCommandLookup *cmd = findDuckyCommand(a.c_str());
+        if (cmd == nullptr || cmd->type != DuckyCommandType_Cmd) return false;
+        out = (uint8_t)cmd->key; // copied before any other lookup (shared cache)
+        return true;
+    }
+
+    // HOLD <key> (press == true) or RELEASE <key> (press == false). `verb` is used in the error text.
+    void holdOrRelease(const char *verb, const String &arg, bool press) {
+        uint8_t k = 0;
+        if (!resolveHoldKey(arg, k)) {
+            fail(curLine, String(verb) + " needs a key");
+            return;
+        }
+        auto it = std::find(held.begin(), held.end(), k);
+        if (press) {
+            kb->press(k);
+            if (it == held.end()) held.push_back(k);
+        } else {
+            kb->release(k);
+            if (it != held.end()) held.erase(it);
+        }
+    }
+
+    // Waits until host LED `lock` (0 num, 1 caps, 2 scroll) matches `mode` (0 on, 1 off, 2 change).
+    // False when the user cancelled with Esc (the script is stopped).
+    bool waitForHostLed(int lock, int mode) {
+        const char *const lockNames[] = {"NUM", "CAPS", "SCROLL"};
+        const uint8_t mask = (uint8_t)(1 << lock); // bit0 NumLock, bit1 CapsLock, bit2 ScrollLock
+        const bool startedOn = (hostLeds() & mask) != 0;
+        printStatusBadUSBBLE(String("Waiting for ") + lockNames[lock]);
+        while (true) {
+            const bool on = (hostLeds() & mask) != 0;
+            const bool done = mode == 0 ? on : (mode == 1 ? !on : on != startedOn);
+            if (done) break;
+            vTaskDelay(pdMS_TO_TICKS(10));
+            if (check(EscPress)) {
+                stopped = true;
+                aborted = true;
+                printStatusBadUSBBLE("Canceled");
+                return false;
+            }
+        }
+        printStatusBadUSBBLE("Running");
+        tft.setTextSize(FP);
+        return true;
+    }
+
+    // Presses the lock keys whose host state differs from `wanted` (bit0 Num, bit1 Caps, bit2 Scroll).
+    // Each press is confirmed through the host LED report. False when a lock never changed.
+    bool restoreHostLocks(uint8_t wanted) {
+        static const uint8_t lockKeys[3] = {KEY_NUM_LOCK, KEY_CAPS_LOCK, KEY_SCROLL_LOCK};
+        bool ok = true;
+        for (int lock = 0; lock < 3 && !stopped; lock++) {
+            const uint8_t mask = (uint8_t)(1 << lock);
+            if (((hostLeds() ^ wanted) & mask) == 0) continue;
+            kb->press(lockKeys[lock]);
+            kb->release(lockKeys[lock]);
+            // The host answers with an LED report; wait up to 1 s for it.
+            for (int i = 0; i < 100 && ((hostLeds() ^ wanted) & mask) != 0; i++)
+                vTaskDelay(pdMS_TO_TICKS(10));
+            if (((hostLeds() ^ wanted) & mask) != 0) ok = false;
+        }
+        return ok;
+    }
+
+    // ---- Built-in variables -------------------------------------------------------------------
+
+    // Host keyboard LEDs: bit0 NumLock, bit1 CapsLock, bit2 ScrollLock. 0 when the host reports nothing.
+    uint8_t hostLeds() {
+        if (kb == nullptr || !kb->hasLedState()) return 0;
+        return kb->getLedState();
+    }
+
+    uint16_t randomInt() {
+        long lo = randomMin;
+        long hi = randomMax;
+        if (lo > hi) {
+            long tmp = lo;
+            lo = hi;
+            hi = tmp;
+        }
+        return (uint16_t)random(lo, hi + 1);
+    }
+
+    bool getBuiltin(const String &name, uint16_t &out) {
+        if (name == "$_JITTER_ENABLED") out = jitterEnabled ? 1 : 0;
+        else if (name == "$_JITTER_MAX") out = jitterMax;
+        else if (name == "$_RANDOM_MIN") out = randomMin;
+        else if (name == "$_RANDOM_MAX") out = randomMax;
+        else if (name == "$_RANDOM_INT") out = randomInt();
+        else if (name == "$_NUMLOCK_ON") out = static_cast<uint16_t>(hostLeds() & 1);
+        else if (name == "$_CAPSLOCK_ON") out = static_cast<uint16_t>((hostLeds() >> 1) & 1);
+        else if (name == "$_SCROLLLOCK_ON") out = static_cast<uint16_t>((hostLeds() >> 2) & 1);
+        else return false;
+        return true;
+    }
+
+    bool setBuiltin(const String &name, uint16_t value) {
+        if (name == "$_JITTER_ENABLED") jitterEnabled = value != 0;
+        else if (name == "$_JITTER_MAX") jitterMax = value;
+        else if (name == "$_RANDOM_MIN") randomMin = value;
+        else if (name == "$_RANDOM_MAX") randomMax = value;
+        else return false; // read-only or unknown
+        return true;
+    }
+
+    static bool hookGetBuiltin(void *user, const String &name, uint16_t &out) {
+        return static_cast<DuckyRunner *>(user)->getBuiltin(name, out);
+    }
+    static bool hookSetBuiltin(void *user, const String &name, uint16_t value) {
+        return static_cast<DuckyRunner *>(user)->setBuiltin(name, value);
+    }
+    static bool hookCallFunction(void *user, const String &name, uint16_t &out) {
+        return static_cast<DuckyRunner *>(user)->callFunction(name, out);
+    }
+
+    // ---- Expressions ----------------------------------------------------------------------------
+
+    // Evaluates an expression. On error the message is shown on line `lineIndex` and false is returned.
+    bool eval(size_t lineIndex, const String &expr, uint16_t &out) {
+        String err;
+        if (duckyEvalExpr(expr, ctx, out, err)) return true;
+        fail(lineIndex, err);
+        return false;
+    }
+
+    bool evalCondition(size_t lineIndex, const String &expr, bool &out) {
+        uint16_t v = 0;
+        if (!eval(lineIndex, expr, v)) return false;
+        out = v != 0;
+        return true;
+    }
+
+    // Numeric argument of DELAY, DEFAULT_DELAY, STRING_DELAY, REPEAT, ... Expressions and variables are
+    // evaluated; a plain number that is not an expression keeps the old Argument.toInt() meaning.
+    bool numArg(size_t lineIndex, const String &arg, int &out) {
+        uint16_t v = 0;
+        String err;
+        if (duckyEvalExpr(arg, ctx, v, err)) {
+            out = v;
+            return true;
+        }
+        if (arg.indexOf('$') < 0 && arg.indexOf('(') < 0) {
+            out = arg.toInt();
+            return true;
+        }
+        fail(lineIndex, err);
+        return false;
+    }
+
+    // ---- Functions ------------------------------------------------------------------------------
+
+    // Runs a user function. Returns false if the script stopped inside it.
+    bool callFunction(const String &name, uint16_t &out) {
+        const size_t callerLine = curLine;
+        std::map<String, size_t>::iterator it = prog.functions.find(name);
+        if (it == prog.functions.end()) {
+            fail(callerLine, "unknown function " + name);
+            return false;
+        }
+        if (callDepth >= DUCKY_MAX_CALL_DEPTH) {
+            fail(callerLine, "Function depth > 8");
+            return false;
+        }
+        const size_t funcLine = it->second;
+        callDepth++;
+        returnValue = 0;
+        returning = false;
+        runRange(funcLine + 1, (size_t)prog.jump[funcLine]); // body ends before END_FUNCTION
+        out = returnValue;
+        returning = false;
+        callDepth--;
+        curLine = callerLine;
+        return !stopped;
+    }
+
+    // ---- Execution ------------------------------------------------------------------------------
+
+    // Polls for a pause/resume request
+    bool pausePoll() {
+        if (!check(SelPress)) return true;
+        if (handlePauseResume()) return true;
+        stopped = true;
+        aborted = true;
+        return false;
+    }
+
+    // Delay that stays responsive
+    void waitMs(int ms) {
+        const uint32_t until = millis() + (uint32_t)ms;
+        while (!stopped) {
+            const int32_t left = (int32_t)(until - millis());
+            if (left <= 0) break;
+            delay(left < 20 ? left : 20);
+            if (!pausePoll()) break;
+        }
+    }
+
+    // Runs lines [start, end) until the range ends, or the script stops, restarts or returns.
+    void runRange(size_t start, size_t end) {
+        size_t pc = start;
+        while (pc < end && !stopped && !restartRequested && !returning) {
+            previousMillis = millis();
+            if (check(SelPress)) {
+                if (!handlePauseResume()) {
+                    stopped = true;
+                    aborted = true;
+                    break;
+                }
+            }
+            execLine(pc);
+            if (!stopped) printDecimalTime(millis() - startMillis);
+        }
+    }
+
+    // Executes the line at pc and sets pc to the next line to run.
+    void execLine(size_t &pc) {
+        const size_t here = pc;
+        pc = here + 1; // default: next line. Jumps overwrite pc below.
+        curLine = here;
+        String line = lines[here];
+
+        // REM_BLOCK ... END_REM: everything is ignored.
+        if (inRemBlock) {
+            String t = line;
+            t.trim();
+            if (t == "END_REM") inRemBlock = false;
+            return;
+        }
+
+        // STRING ... END_STRING / STRINGLN ... END_STRINGLN: each line is typed as text.
+        if (stringBlock != 0) {
+            String t = line;
+            t.trim();
+            if (t == (stringBlock == 1 ? "END_STRING" : "END_STRINGLN")) {
+                stringBlock = 0;
+                if (defaultCmdDelay > 0) waitMs(defaultCmdDelay);
+                return;
+            }
+            if (!duckyDefines.empty()) applyDuckyDefines(line, duckyDefines);
+            String text = line;
+            if (stringBlock == 1) text.trim();                 // STRING: whitespace stripped, lines joined
+            else if (text.startsWith("\t")) text.remove(0, 1); // STRINGLN: only the first tab stripped
+            if (text.length() > 0 || stringBlock == 2) {
+                typeText(text, stringBlock == 2);
+                printTFTBadUSBBLE(text, TFT_WHITE, true);
+            }
+            return;
+        }
+
+        if (line.length() == 0) return;
+
+        // Block openers. A bare STRING/STRINGLN only opens a block when its END_ marker exists later,
+        // so older scripts using a bare STRINGLN as "press ENTER" keep working.
+        String bare = line;
+        bare.trim();
+        if (bare == "REM_BLOCK") {
+            inRemBlock = true;
+            return;
+        }
+        if (bare == "STRING" && duckyLineExistsAfter(lines, here + 1, "END_STRING")) {
+            stringBlock = 1;
+            return;
+        }
+        if (bare == "STRINGLN" && duckyLineExistsAfter(lines, here + 1, "END_STRINGLN")) {
+            stringBlock = 2;
+            return;
+        }
+
+        // DEFINE stores a constant; every other line has its constants expanded first.
+        if (parseDuckyDefine(line, duckyDefines)) return;
+        if (!duckyDefines.empty()) applyDuckyDefines(line, duckyDefines);
+
+        String t = line; // trimmed, after DEFINE expansion
+        t.trim();
+
+        // (a) Variables: VAR $X = expr, VAR $X, $X = expr
+        {
+            String err;
+            int assigned = duckyTryAssign(t, ctx, err);
+            if (assigned == 1) return;
+            if (assigned < 0) {
+                fail(here, err);
+                return;
+            }
+        }
+
+        // (b) Flow control and script-level keywords
+        DuckyBlockKind kind = duckyBlockKind(t);
+        // A block keyword the pre-scan did not match (only possible when a DEFINE creates it) must not jump.
+        const bool needsJump = kind == DuckyBlock_If || kind == DuckyBlock_While ||
+                               kind == DuckyBlock_EndWhile || kind == DuckyBlock_Function;
+        const bool needsBlockEnd = kind == DuckyBlock_Else || kind == DuckyBlock_ElseIf;
+        if ((needsJump && prog.jump[here] < 0) || (needsBlockEnd && prog.blockEnd[here] < 0)) {
+            fail(here, "unmatched block keyword");
+            return;
+        }
+        if (kind == DuckyBlock_If) {
+            bool cond = false;
+            if (!evalCondition(here, duckyConditionText(t, 2), cond)) return;
+            if (cond) return; // take this branch: the body follows
+
+            // False: walk ELSE IF / ELSE / END_IF until a branch is taken. The chain is handled here, so an
+            // ELSE IF is only ever run by its own condition, never by falling through.
+            size_t next = (size_t)prog.jump[here];
+            while (true) {
+                String nt = lines[next];
+                if (!duckyDefines.empty()) applyDuckyDefines(nt, duckyDefines);
+                nt.trim();
+                if (duckyBlockKind(nt) == DuckyBlock_ElseIf) {
+                    if (!evalCondition(next, duckyConditionText(nt, 7), cond)) return;
+                    if (cond) {
+                        pc = next + 1;
+                        return;
+                    }
+                    next = (size_t)prog.jump[next];
+                    continue;
+                }
+                pc = next + 1; // ELSE body, or END_IF when there is no ELSE
+                return;
+            }
+        }
+        if (kind == DuckyBlock_Else || kind == DuckyBlock_ElseIf) {
+            // Reached by falling out of a true branch: skip the rest of the IF.
+            pc = (size_t)prog.blockEnd[here] + 1;
+            return;
+        }
+        if (kind == DuckyBlock_EndIf) return;
+        if (kind == DuckyBlock_While) {
+            vTaskDelay(1);
+            if (check(EscPress)) {
+                printStatusBadUSBBLE("Canceled");
+                stopped = true;
+                aborted = true;
+                return;
+            }
+            bool cond = false;
+            if (!evalCondition(here, duckyConditionText(t, 5), cond)) return;
+            if (!cond) pc = (size_t)prog.jump[here] + 1; // leave the loop
+            return;
+        }
+        if (kind == DuckyBlock_EndWhile) {
+            pc = (size_t)prog.jump[here]; // back to WHILE, which tests the condition again
+            return;
+        }
+        if (kind == DuckyBlock_Function) {
+            pc = (size_t)prog.jump[here] + 1; // definitions are skipped, not run
+            return;
+        }
+        if (kind == DuckyBlock_EndFunction) {
+            // Only reached if a body runs into END_FUNCTION (runRange normally stops before it).
+            if (callDepth == 0) {
+                fail(here, "END_FUNCTION outside function");
+                return;
+            }
+            returnValue = 0;
+            returning = true;
+            return;
+        }
+        if (duckyStartsWithWord(t, "RETURN")) {
+            if (callDepth == 0) {
+                fail(here, "RETURN outside function");
+                return;
+            }
+            uint16_t v = 0;
+            String expr = t.substring(6);
+            expr.trim();
+            if (expr.length() > 0 && !eval(here, expr, v)) return;
+            returnValue = v;
+            returning = true;
+            return;
+        }
+        if (t == "RESTART_PAYLOAD") {
+            restartRequested = true;
+            return;
+        }
+        if (t == "STOP_PAYLOAD") {
+            stopped = true;
+            return;
+        }
+        String callee;
+        if (duckyCallName(t, callee)) {
+            uint16_t ignored = 0;
+            callFunction(callee, ignored);
+            return;
+        }
+
+        // (c) Commands: REPEAT, then the command table. A REPEAT line only sets the count; the
+        // previous command is run that many times.
+        // `t` is trimmed, so scripts may indent the lines inside IF / WHILE / FUNCTION bodies.
+        int spaceIndex = t.indexOf(' ');
+        int repeatCount = 1;
+        if (spaceIndex > 0 && t.substring(0, spaceIndex) == "REPEAT") {
+            String countArg = t.substring(spaceIndex + 1);
+            countArg.trim();
+            if (!numArg(here, countArg, repeatCount)) return;
+            if (repeatCount <= 0) {
+                repeatCount = 1;
+                printTFTBadUSBBLE("REPEAT argument NaN, repeating once", ALCOLOR, true);
+            }
+        } else if (spaceIndex == -1 && t == "REPEAT") {
+            repeatCount = 1;
+            printTFTBadUSBBLE("REPEAT without argument, repeating once", ALCOLOR, true);
+        } else {
+            if (spaceIndex > 0) {
+                Command = t.substring(0, spaceIndex);
+                Argument = t.substring(spaceIndex + 1);
+            } else {
+                Command = t;
+                Argument = "";
+            }
+            strlcpy(cmdName, Command.c_str(), sizeof(cmdName));
+        }
+
+        for (int r = 0; r < repeatCount && !stopped; r++) execCommand();
+    }
+
+    // Runs the current command (cmdName / Command / Argument) once and prints it on the TFT.
+    void execCommand() {
+        // findDuckyCommand() returns a pointer to one shared cache entry, so PriCmd must be copied
+        // before any second lookup (e.g. "STRING DELETE" used to become DELETE).
+        DuckyCommandLookup priEntry;
+        DuckyCommandLookup *PriCmd = findDuckyCommand(cmdName);
+        if (PriCmd != nullptr) {
+            priEntry = *PriCmd;
+            PriCmd = &priEntry;
+        }
+
+        bool keepKeys = false; // HOLD / RELEASE (and INJECT_MOD HOLD/RELEASE) skip the releaseAll tail
+
+        if (PriCmd != nullptr) {
+            vTaskDelay(1);
+            if (PriCmd->type == DuckyCommandType_Comment) {
+            } else if (PriCmd->type == DuckyCommandType_Print) {
+                String text = Argument;
+                duckyTrimTrailingSpaces(text); // the DuckyScript spec states it omits trailing spaces
+                typeText(text, strcmp(PriCmd->command, "STRINGLN") == 0);
+            } else if (PriCmd->type == DuckyCommandType_WaitForButtonPress) {
+                printStatusBadUSBBLE("Waiting for button press");
+                bool waitSelect = false;
+                while (!waitSelect) {
+                    waitSelect = check(SelPress);
+                    delay(50);
+                }
+                printStatusBadUSBBLE("Running");
+                tft.setTextSize(FP);
+            } else if (PriCmd->type == DuckyCommandType_Delay) {
+                int delayTime = 0;
+                if (!numArg(curLine, Argument, delayTime)) return;
+                if (delayTime > 0) waitMs(delayTime < MIN_DELAY ? MIN_DELAY : delayTime);
+                else waitMs(DEF_DELAY);
+            } else if (PriCmd->type == DuckyCommandType_DefaultDelay) {
+                int delayValue = 0;
+                if (!numArg(curLine, Argument, delayValue)) return;
+                if (delayValue >= 0) { defaultCmdDelay = delayValue; }
+            } else if (PriCmd->type == DuckyCommandType_AltChar) {
+                int charCode = Argument.toInt();
+                if (charCode > 0 && charCode <= 255) { sendAltChar(kb, (uint8_t)charCode); }
+            } else if (PriCmd->type == DuckyCommandType_AltString) {
+                sendAltString(kb, Argument);
+            } else if (PriCmd->type == DuckyCommandType_StringDelay) {
+                int delayValue = 0;
+                if (!numArg(curLine, Argument, delayValue)) return;
+                if (delayValue >= 0) { nextStringDelay = delayValue; }
+            } else if (PriCmd->type == DuckyCommandType_DefaultStringDelay) {
+                int delayValue = 0;
+                if (!numArg(curLine, Argument, delayValue)) return;
+                if (delayValue >= 0) { defaultStringDelay = delayValue; }
+            } else if (PriCmd->type == DuckyCommandType_Cmd) {
+                if (jitterEnabled) delay(jitterDelay());
+                kb->press(PriCmd->key);
+            } else if (PriCmd->type == DuckyCommandType_Combination) {
+                if (jitterEnabled) delay(jitterDelay());
+                DuckyCombination *comb = findDuckyCombination(cmdName);
+                if (comb != nullptr) {
+                    kb->press(comb->key1);
+                    kb->press(comb->key2);
+                    if (comb->key3 != 0) kb->press(comb->key3);
+                }
+            } else if (PriCmd->type == DuckyCommandType_Hold) {
+                holdOrRelease("HOLD", Argument, true);
+                keepKeys = true;
+            } else if (PriCmd->type == DuckyCommandType_Release) {
+                holdOrRelease("RELEASE", Argument, false);
+                keepKeys = true;
+            } else if (PriCmd->type == DuckyCommandType_InjectMod) {
+                String arg = Argument;
+                arg.trim();
+                if (arg == "HOLD" || arg.startsWith("HOLD ")) {
+                    holdOrRelease("HOLD", arg.substring(4), true);
+                    keepKeys = true;
+                } else if (arg == "RELEASE" || arg.startsWith("RELEASE ")) {
+                    holdOrRelease("RELEASE", arg.substring(7), false);
+                    keepKeys = true;
+                } else if (arg.length() > 0) {
+                    duckyPressKeys(kb, arg); // the tail releases them
+                }
+            } else if (PriCmd->type == DuckyCommandType_Reset) {
+                kb->releaseAll();
+                held.clear();
+            } else if (PriCmd->type == DuckyCommandType_Random) {
+                typeText(String(duckyRandomChar((uint8_t)PriCmd->key)), false);
+            } else if (PriCmd->type == DuckyCommandType_LockState) {
+                if (!kb->hasLedState()) {
+                    printTFTBadUSBBLE("Host LED state not available", ALCOLOR, true);
+                    return; // not fatal: the script continues
+                }
+                if (PriCmd->key == 0) {
+                    savedLocks = hostLeds() & 0x07;
+                    hasSavedLocks = true;
+                } else if (!hasSavedLocks) {
+                    printTFTBadUSBBLE("RESTORE without SAVE_HOST_KEYBOARD_LOCK_STATE", ALCOLOR, true);
+                } else if (!restoreHostLocks(savedLocks)) {
+                    printTFTBadUSBBLE("Host lock state did not restore", ALCOLOR, true);
+                }
+            } else if (PriCmd->type == DuckyCommandType_WaitForLock) {
+                if (!kb->hasLedState()) {
+                    printTFTBadUSBBLE("Host LED state not available", ALCOLOR, true);
+                    return; // not fatal: the script continues
+                }
+                if (!waitForHostLed(PriCmd->key / 4, PriCmd->key % 4)) return;
+            }
+#if defined(HAS_RGB_LED)
+            if (PriCmd->type == DuckyCommandType_Led) {
+                // A running LED effect task would overwrite the colour, so stop it first (no-op if none
+                // runs).
+                ledEffects(false);
+                ledTouched = true;
+                CRGB color = CRGB::Black;
+                if (PriCmd->key == 0) color = CRGB::Red;
+                else if (PriCmd->key == 1) color = CRGB::Green;
+                else if (PriCmd->key == 3) {
+                    // LED_RGB <r> <g> <b>: three values 0-255, each a number, $VAR or ( expression ).
+                    // Parentheses group an expression that contains spaces. Values above 255 clamp to 255.
+                    int comp[3] = {0, 0, 0};
+                    int found = 0;
+                    int pos = 0;
+                    const int alen = (int)Argument.length();
+                    while (found < 3 && pos < alen) {
+                        while (pos < alen && Argument.charAt(pos) == ' ') pos++;
+                        if (pos >= alen) break;
+                        int depth = 0;
+                        int start = pos;
+                        while (pos < alen && (depth > 0 || Argument.charAt(pos) != ' ')) {
+                            if (Argument.charAt(pos) == '(') depth++;
+                            else if (Argument.charAt(pos) == ')') depth--;
+                            pos++;
+                        }
+                        if (!numArg(curLine, Argument.substring(start, pos), comp[found])) return;
+                        found++;
+                    }
+                    if (found != 3 || pos < alen) {
+                        // pos < alen means a 4th value (extra text) follows
+                        while (pos < alen && Argument.charAt(pos) == ' ') pos++;
+                        if (found != 3 || pos < alen) {
+                            fail(curLine, "LED_RGB needs 3 values: LED_RGB r g b");
+                            return;
+                        }
+                    }
+                    color = CRGB(
+                        (uint8_t)min(comp[0], 255), (uint8_t)min(comp[1], 255), (uint8_t)min(comp[2], 255)
+                    );
+                }
+                setLedColor(color);
+            }
+#endif
+
+            if (PriCmd->type != DuckyCommandType_Comment) {
+                if (!keepKeys) {
+                    if ((PriCmd->type == DuckyCommandType_Cmd ||
+                         PriCmd->type == DuckyCommandType_Combination) &&
+                        Argument.length() > 0) {
+                        duckyPressKeys(kb, Argument);
+                    }
+                    kb->releaseAll();
+                    for (size_t i = 0; i < held.size(); i++)
+                        kb->press(held[i]); // HOLD survives other commands
+                }
+
+                if (defaultCmdDelay > 0 && PriCmd->type != DuckyCommandType_DefaultDelay) {
+                    waitMs(defaultCmdDelay);
+                }
+            }
+        }
+
+        if (PriCmd == nullptr) {
+            // Not a command: type the whole line as plain text (no Enter) and keep going.
+            String raw = Argument.length() > 0 ? Command + " " + Argument : Command;
+            typeText(raw, false);
+            printTFTBadUSBBLE(raw + " - unknown, typed as text", ALCOLOR, true);
+        } else if (PriCmd->type != DuckyCommandType_Comment) {
+            printTFTBadUSBBLE(Command, bruceConfig.priColor);
+            if (Argument.length() > 0) {
+                printTFTBadUSBBLE(" " + Argument, TFT_WHITE, true);
+            } else printTFTBadUSBBLE("", TFT_WHITE, true);
+        } else if (PriCmd->type == DuckyCommandType_Comment) {
+            printTFTBadUSBBLE(Argument, TFT_DARKGREEN, true);
+        }
+    }
+};
+
+} // namespace
+
+// ============================================================================
+// KEY_INPUT - Main Ducky script interpreter
 // ============================================================================
 
 void key_input(FS fs, const String &bad_script, HIDInterface *_hid) {
     if (!fs.exists(bad_script) || bad_script == "") return;
     File payloadFile = fs.open(bad_script, "r");
     if (!payloadFile) return;
-    String lineContent = "";
-    String Command = "";
-    char Cmd[25];
-    String Argument = "";
-    String RepeatTmp = "";
-    std::map<String, String> duckyDefines;
 
-    static int nextStringDelay = -1;
-    static int defaultStringDelay = bruceConfig.badUSBBLEKeyDelay;
+    DuckyRunner runner(_hid);
+
+    // Load the whole script once. Blank lines are kept so line numbers match the file.
+    while (payloadFile.available()) {
+        String l = payloadFile.readStringUntil('\n');
+        if (l.endsWith("\r")) l.remove(l.length() - 1);
+        runner.lines.push_back(l);
+        if (runner.lines.size() > DUCKY_MAX_LINES) break;
+    }
+    payloadFile.close();
+
+    if (runner.lines.size() > DUCKY_MAX_LINES || ESP.getFreeHeap() < DUCKY_MIN_FREE_HEAP) {
+        displayError("Script too large", true);
+        tft.setTextSize(FP);
+        _hid->releaseAll();
+        return;
+    }
+
+    // Match blocks before anything is typed.
+    String buildErr;
+    if (!duckyBuildProgram(runner.lines, runner.prog, buildErr)) {
+        displayError(buildErr, true);
+        tft.setTextSize(FP);
+        _hid->releaseAll();
+        return;
+    }
+
+    _hid->setDelay(bruceConfig.badUSBBLEKeyDelay);
     currentOutputY = 0;
 
     _hid->releaseAll();
@@ -898,135 +2065,15 @@ void key_input(FS fs, const String &bad_script, HIDInterface *_hid) {
         tft.print("Script output disabled");
     }
 
-    uint32_t startMillisBADUSBBLE = millis();
+    // RESTART_PAYLOAD runs the whole script again from a clean state, exactly like a fresh run.
+    do {
+        runner.reset();
+        runner.runRange(0, runner.lines.size());
+    } while (runner.restartRequested && !runner.stopped);
 
-    while (payloadFile.available()) {
-        previousMillis = millis();
-        if (check(SelPress)) {
-            if (!handlePauseResume()) { goto EXIT; }
-        }
-        lineContent = payloadFile.readStringUntil('\n');
-        if (lineContent.endsWith("\r")) lineContent.remove(lineContent.length() - 1);
+    if (!runner.aborted) printStatusBadUSBBLE("Finished");
 
-        if (lineContent.length() == 0) continue;
-
-        // DEFINE stores a constant; every other line has its constants expanded first.
-        if (parseDuckyDefine(lineContent, duckyDefines)) continue;
-        if (!duckyDefines.empty()) applyDuckyDefines(lineContent, duckyDefines);
-
-        int spaceIndex = lineContent.indexOf(' ');
-
-        if (spaceIndex > 0 && lineContent.substring(0, spaceIndex) == "REPEAT") {
-            RepeatTmp = lineContent.substring(spaceIndex + 1);
-            if (RepeatTmp.toInt() <= 0) {
-                RepeatTmp = "1";
-                printTFTBadUSBBLE("REPEAT argument NaN, repeating once", ALCOLOR, true);
-            }
-        } else if (spaceIndex == -1 && lineContent == "REPEAT") {
-            RepeatTmp = "1";
-            printTFTBadUSBBLE("REPEAT without argument, repeating once", ALCOLOR, true);
-        } else {
-            if (spaceIndex > 0) {
-                Command = lineContent.substring(0, spaceIndex);
-                Argument = lineContent.substring(spaceIndex + 1);
-            } else {
-                Command = lineContent;
-                Argument = "";
-            }
-            strlcpy(Cmd, Command.c_str(), sizeof(Cmd));
-            RepeatTmp = "1";
-        }
-
-        uint16_t i;
-        uint16_t repeatCount = RepeatTmp.toInt();
-        for (i = 0; i < repeatCount; i++) {
-            DuckyCommandLookup *PriCmd = findDuckyCommand(Cmd);
-            DuckyCommandLookup *ArgCmd = findDuckyCommand(Argument.c_str());
-
-            if (PriCmd != nullptr) {
-                vTaskDelay(1);
-                if (PriCmd->type == DuckyCommandType_Comment) {
-                } else if (PriCmd->type == DuckyCommandType_Print) {
-                    int currentDelay = (nextStringDelay >= 0) ? nextStringDelay : defaultStringDelay;
-                    _hid->setDelay(currentDelay);
-
-                    _hid->print(Argument);
-                    if (strcmp(PriCmd->command, "STRINGLN") == 0) _hid->println();
-
-                    if (nextStringDelay >= 0) { nextStringDelay = -1; }
-                } else if (PriCmd->type == DuckyCommandType_WaitForButtonPress) {
-                    printStatusBadUSBBLE("Waiting for button press");
-                    bool waitSelect = false;
-                    while (!waitSelect) {
-                        waitSelect = check(SelPress);
-                        delay(50);
-                    }
-                    printStatusBadUSBBLE("Running");
-                    tft.setTextSize(FP);
-                } else if (PriCmd->type == DuckyCommandType_Delay) {
-                    if ((int)PriCmd->key > 0) delay(DEF_DELAY);
-                    else {
-                        int delayTime = Argument.toInt();
-                        if (delayTime > 0) delay(delayTime);
-                        else delay(DEF_DELAY);
-                    }
-                } else if (PriCmd->type == DuckyCommandType_AltChar) {
-                    int charCode = Argument.toInt();
-                    if (charCode > 0 && charCode <= 255) { sendAltChar(_hid, (uint8_t)charCode); }
-                } else if (PriCmd->type == DuckyCommandType_AltString) {
-                    sendAltString(_hid, Argument);
-                } else if (PriCmd->type == DuckyCommandType_StringDelay) {
-                    int delayValue = Argument.toInt();
-                    if (delayValue >= 0) { nextStringDelay = delayValue; }
-                } else if (PriCmd->type == DuckyCommandType_DefaultStringDelay) {
-                    int delayValue = Argument.toInt();
-                    if (delayValue >= 0) { defaultStringDelay = delayValue; }
-                } else if (PriCmd->type == DuckyCommandType_Cmd) {
-                    _hid->press(PriCmd->key);
-                } else if (PriCmd->type == DuckyCommandType_Combination) {
-                    DuckyCombination *comb = findDuckyCombination(Cmd);
-                    if (comb != nullptr) {
-                        _hid->press(comb->key1);
-                        _hid->press(comb->key2);
-                        if (comb->key3 != 0) _hid->press(comb->key3);
-                    }
-                }
-
-                if (PriCmd->type != DuckyCommandType_Comment) {
-                    if (ArgCmd != nullptr && PriCmd != nullptr && ArgCmd->type == DuckyCommandType_Cmd &&
-                        PriCmd->type == DuckyCommandType_Cmd) {
-                        _hid->press(ArgCmd->key);
-                    } else if (
-                        PriCmd != nullptr && PriCmd->type == DuckyCommandType_Cmd && Argument.length() > 0
-                    ) {
-                        for (int idx = 0; idx < Argument.length(); idx++) {
-                            _hid->press(Argument.charAt(idx));
-                        }
-                    }
-                    _hid->releaseAll();
-                }
-            }
-
-            if (PriCmd == nullptr) {
-                printTFTBadUSBBLE(Command + " - UNKNOWN COMMAND", ALCOLOR, true);
-            } else if (PriCmd->type != DuckyCommandType_Comment) {
-                printTFTBadUSBBLE(Command, bruceConfig.priColor);
-                if (Argument.length() > 0) {
-                    printTFTBadUSBBLE(" " + Argument, (ArgCmd == nullptr ? TFT_WHITE : TFT_WHITE), true);
-                } else printTFTBadUSBBLE("", TFT_WHITE, true);
-            } else if (PriCmd->type == DuckyCommandType_Comment) {
-                printTFTBadUSBBLE(Argument, TFT_DARKGREEN, true);
-            }
-        }
-
-        printDecimalTime(millis() - startMillisBADUSBBLE);
-    }
-
-    printStatusBadUSBBLE("Finished");
-
-EXIT:
     tft.setTextSize(FP);
-    payloadFile.close();
     _hid->releaseAll();
 }
 
@@ -1037,8 +2084,7 @@ EXIT:
 void key_input_from_string(const String &text) {
     ducky_startKb(hid_usb, false, 0);
     hid_usb->print(text.c_str());
-    delete hid_usb;
-    hid_usb = nullptr;
+    duckyReleaseWiredHid(hid_usb);
 #if !defined(USB_as_HID)
     mySerial.end();
 #endif
@@ -1230,8 +2276,7 @@ EXIT:
     if (ble) safeCleanupDuckyBLE(hid);
 
     if (!ble) {
-        delete hid;
-        hid = nullptr;
+        duckyReleaseWiredHid(hid);
 #if !defined(USB_as_HID)
         mySerial.end();
         Serial.begin(115200);
@@ -1385,12 +2430,12 @@ void printTFTBadUSBBLE(const String &text, uint16_t color, bool newline) {
     int cursorX = tft.getCursorX();
     if (cursorX < leftX || cursorX > rightLimit) { cursorX = leftX; }
 
-    if (currentOutputY == 0 || currentOutputY > tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE * 2 - lineHeight) {
+    if (currentOutputY == 0 || currentOutputY > tftHeight - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM - lineHeight) {
         tft.fillRect(
             leftX,
             bottomHalfStartY,
             rightLimit - leftX,
-            tftHeight - bottomHalfStartY - BORDER_OFFSET_FROM_SCREEN_EDGE * 2,
+            tftHeight - bottomHalfStartY - BORDER_OFFSET_FROM_SCREEN_EDGE - BORDER_OFFSET_BOTTOM,
             bruceConfig.bgColor
         );
         currentOutputY = bottomHalfStartY;
@@ -1432,8 +2477,10 @@ bool waitForButtonPress() {
 }
 
 bool handlePauseResume() {
-    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
     printStatusBadUSBBLE("Paused - " + String(BTN_ALIAS) + " to resume");
+    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
+    delay(500);
+    while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
     if (!waitForButtonPress()) {
         printStatusBadUSBBLE("Canceled");
         return false;

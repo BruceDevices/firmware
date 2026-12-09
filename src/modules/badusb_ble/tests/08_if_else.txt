@@ -1,0 +1,64 @@
+REM_BLOCK
+============================================================
+File: 08_if_else.txt
+Feature: IF, ELSE IF, ELSE, nested IF, && and ||, single-variable IF
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PASS: else if branch
+PASS: nested if
+PASS: and operator
+PASS: or operator
+PASS: single variable true
+PASS: single variable false
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Every line must start with PASS:. Any FAIL: line is a failure.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+VAR $X = 2
+IF ( $X == 1 ) THEN
+STRINGLN FAIL: wrong branch taken
+ELSE IF ( $X == 2 ) THEN
+STRINGLN PASS: else if branch
+ELSE
+STRINGLN FAIL: else reached wrongly
+END_IF
+VAR $N = 5
+IF ( $N > 3 ) THEN
+IF ( $N < 10 ) THEN
+STRINGLN PASS: nested if
+ELSE
+STRINGLN FAIL: nested inner else
+END_IF
+ELSE
+STRINGLN FAIL: outer else
+END_IF
+IF ( ( $N > 3 ) && ( $N < 10 ) ) THEN
+STRINGLN PASS: and operator
+ELSE
+STRINGLN FAIL: and operator
+END_IF
+IF ( ( $N == 1 ) || ( $N == 5 ) ) THEN
+STRINGLN PASS: or operator
+ELSE
+STRINGLN FAIL: or operator
+END_IF
+VAR $FLAG = TRUE
+IF $FLAG THEN
+STRINGLN PASS: single variable true
+ELSE
+STRINGLN FAIL: single variable true
+END_IF
+VAR $FLAG2 = FALSE
+IF $FLAG2 THEN
+STRINGLN FAIL: single variable false
+ELSE
+STRINGLN PASS: single variable false
+END_IF

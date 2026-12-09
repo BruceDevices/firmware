@@ -1,0 +1,26 @@
+REM_BLOCK
+============================================================
+File: 16e_unmatched_while.txt
+Feature: error handling for a WHILE with no END_WHILE
+============================================================
+
+EXPECTED ON DEVICE:
+  the script refuses to start and names the WHILE line (line 25)
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+<nothing: no text at all>
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Neither STRINGLN line in the script may be typed. (If you edit the header, the line number above changes.)
+  * If anything is typed, the firmware did not reject the script. Report it.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+STRINGLN should not be typed
+WHILE ( FALSE )
+STRINGLN FAIL: unmatched while

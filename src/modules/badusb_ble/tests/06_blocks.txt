@@ -1,0 +1,43 @@
+REM_BLOCK
+============================================================
+File: 06_blocks.txt
+Feature: REM_BLOCK, STRING block, STRINGLN block, bare STRINGLN as the final section
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PASS: REM_BLOCK hid two lines
+helloworld
+line one
+line two
+<blank line>
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * The blank line at the end comes from the final bare STRINGLN.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+REM_BLOCK
+STRINGLN FAIL: this line must not be typed
+END_REM
+REM_BLOCK
+STRINGLN FAIL: this line must not be typed either
+END_REM
+STRINGLN PASS: REM_BLOCK hid two lines
+REM STRING block: lines are joined with whitespace stripped
+STRING
+hello
+world
+END_STRING
+ENTER
+REM STRINGLN block: each line is typed followed by ENTER
+STRINGLN
+line one
+line two
+END_STRINGLN
+REM Bare STRINGLN with no END_STRINGLN must be the LAST section. It presses ENTER only.
+STRINGLN
