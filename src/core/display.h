@@ -256,6 +256,9 @@ void drawMfkey32Icon(int x, int y);
 void drawMfkey64Icon(int x, int y);
 
 void TouchFooter(uint16_t color = bruceConfig.priColor);
+#if defined(HAS_TOUCH)
+void drawTouchEscButton(uint16_t bgcolor = bruceConfig.bgColor);
+#endif
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
 

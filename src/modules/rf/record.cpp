@@ -216,11 +216,17 @@ void rf_raw_record_create(RawRecording &recorded, bool &returnToMenu) {
 
     tft.fillScreen(bruceConfig.bgColor);
     drawMainBorder();
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
 
     if (rssiFeature) rf_range_selection(bruceConfigPins.rfFreq);
 
     tft.fillScreen(bruceConfig.bgColor);
     drawMainBorder();
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
     rf_raw_record_draw(status);
 
     // Initialize RF module and update display

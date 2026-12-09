@@ -122,6 +122,23 @@ static void drawGradientButton(
 ** Function name: TouchFooter
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
+#if defined(HAS_TOUCH)
+void drawTouchEscButton(uint16_t bgcolor) {
+    uint8_t prevSize = tft.getTextSize();
+    uint8_t prevDatum = tft.getTextDatum();
+    int escW = 5 * LW * FM + 4;
+    int escX = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - 2 - escW;
+    int escY = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
+    tft.setTextDatum(TL_DATUM);
+    tft.setTextColor(getColorVariation(bruceConfig.priColor), bgcolor);
+    tft.setTextSize(FM);
+    tft.drawString("[ x ]", escX, escY, 1);
+    tft.setTextSize(prevSize);
+    tft.setTextDatum(prevDatum);
+    tft.setTextColor(bruceConfig.priColor, bgcolor);
+}
+#endif
+
 void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
     const int third = tftWidth / 3;
@@ -699,6 +716,7 @@ int loopOptions(
     // Compact menus and the main menu keep the plain drawOptions().
     const bool itemList = menuType == MENU_TYPE_SUBMENU || (menuType == MENU_TYPE_REGULAR && !compact);
 
+    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     // Tap an item to select it, tap it again to enter it (see the tap handling below).
     bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
@@ -709,6 +727,8 @@ int loopOptions(
 #else
         touchZoneOutsideFooterEnabled = true;
 #endif
+    } else if (useTapToSelect) {
+        touchZoneOutsideFooterEnabled = false;
     }
 
     // E-paper: partial refreshes leave ghosts of the previous screen behind. Entering (or
@@ -716,8 +736,6 @@ int loopOptions(
     // the screen itself is cleared by drawMainBorder() below. No-op on other displays.
     if (menuType == MENU_TYPE_MAIN || menuType == MENU_TYPE_SUBMENU) epaperRequestFullRefresh();
 
-    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
-    if (useTapToSelect) touchZoneOutsideFooterEnabled = false;
 
     auto findFirstEnabled = [&]() -> int {
         for (size_t i = 0; i < options.size(); i++) {
@@ -1136,6 +1154,11 @@ int loopOptions(
             }
             if (chosen >= options.size() || !options[chosen].enabled) continue;
             Serial.println("Selected: " + String(options[chosen].label));
+            // Re-enable full-screen touch zones (including top-right EscPress) BEFORE
+            // launching the selected screen/tool, otherwise screens launched from
+            // MENU_TYPE_REGULAR or MAIN_MENU_GRID cannot receive EscPress via touch.
+            touchZoneOutsideFooterEnabled = true;
+            touchPoint.Clear();
             options[chosen].operation();
             break;
         }
@@ -1856,6 +1879,9 @@ void drawMainBorder(bool clear) {
 void drawMainBorderWithTitle(const String &title, bool clear) {
     drawMainBorder(clear);
     printTitle(title);
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
 }
 
 void printTitle(const String &title) {

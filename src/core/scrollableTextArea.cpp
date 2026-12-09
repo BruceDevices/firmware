@@ -5,6 +5,9 @@ ScrollableTextArea::ScrollableTextArea(const String &title)
       _startY(BORDER_PAD_Y), _width(tftWidth - 2 * BORDER_PAD_X),
       _height(tftHeight - BORDER_OFFSET_BOTTOM - BORDER_PAD_X - BORDER_PAD_Y) {
     drawMainBorder();
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
 
     if (!_title.isEmpty()) {
         printTitle(_title);
@@ -21,7 +24,12 @@ ScrollableTextArea::ScrollableTextArea(
 )
     : firstVisibleLine{0}, _redraw{true}, _title(""), _fontSize(fontSize), _startX(startX), _startY(startY),
       _width(width), _height(height), _indentWrappedLines(indentWrappedLines) {
-    if (drawBorders) { drawMainBorder(); }
+    if (drawBorders) {
+        drawMainBorder();
+#if defined(HAS_TOUCH)
+        drawTouchEscButton(bruceConfig.bgColor);
+#endif
+    }
     setup();
 }
 
@@ -66,7 +74,8 @@ void ScrollableTextArea::scrollToLine(size_t lineNumber) {
 }
 
 String ScrollableTextArea::getLine(size_t lineNumber) {
-    return linesBuffer[(lineNumber >= linesBuffer.size()) ? linesBuffer.size() : lineNumber];
+    if (linesBuffer.empty()) return "";
+    return linesBuffer[(lineNumber >= linesBuffer.size()) ? linesBuffer.size() - 1 : lineNumber];
 }
 
 size_t ScrollableTextArea::getMaxLines() { return linesBuffer.size(); }
@@ -78,7 +87,7 @@ void ScrollableTextArea::show(bool force) {
         update();
         yield();
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         update();
         yield();
     }

@@ -102,6 +102,9 @@ static int i2c_pick_register(const char *msg) {
 // power or brick a setting, so it takes an explicit confirmation once per device menu.
 static bool i2c_confirm_sys_write() {
     drawMainBorder(true);
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
     int8_t choice = displayMessage(
         "Write to the SYSTEM\nI2C bus?\nPMIC/IMU/RTC live here!", "No", nullptr, "Yes", TFT_RED
     );
