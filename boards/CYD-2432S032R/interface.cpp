@@ -77,8 +77,8 @@ void _setup_gpio() {
 ***************************************************************************************/
 void _post_setup_gpio() {
 #if defined(TOUCH_CTRL_XPT2046)
-    // Touch uses its own SPI pins (not shared with display on this board)
-    hal_touch_init(touchCfg(), 0, false);
+    // Touch shares display HSPI (same as SlabyLol/ESP32touch: TOUCH_CS=33 on HSPI)
+    hal_touch_init(touchCfg(), 0, true);
 #endif
 
     // Brightness control must be initialized after tft
