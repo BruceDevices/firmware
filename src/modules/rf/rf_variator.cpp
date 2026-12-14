@@ -16,6 +16,14 @@ static int variator_te_mult = 100;
 static const char *power_names[] = {"MIN", "LOW", "MID", "HIGH", "MAX"};
 static const int power_values[] = {0, 4, 8, 11, 12};
 
+// Label for the current PA setting.
+static String power_label() {
+    for (int i = 0; i < 5; i++) {
+        if (power_values[i] == variator_power) return String(power_names[i]);
+    }
+    return String(variator_power);
+}
+
 static RfCodes variator_code;
 
 static void pick_signal() {
@@ -89,7 +97,11 @@ static void do_transmit() {
     RfCodes modified = variator_code;
 
     if (variator_te_mult != 100 && modified.te > 0) {
-        modified.te = (modified.te * variator_te_mult) / 100;
+        // te comes from an SD file; scale in 64-bit and clamp to a sane range.
+        int64_t scaled = (int64_t)modified.te * variator_te_mult / 100;
+        if (scaled < 1) scaled = 1;
+        if (scaled > 65535) scaled = 65535;
+        modified.te = (int)scaled;
     }
 
     for (int r = 0; r < variator_repeats; r++) {
@@ -126,7 +138,7 @@ void rf_replay_variator() {
         options = {
             {"Pick Signal",     [&]() { choice = 1; }},
             {"Freq: " + String(variator_freq, 2) + "MHz", [&]() { choice = 2; }},
-            {"Power: " + String(power_names[5]), [&]() {
+            {"Power: " + power_label(), [&]() {
                 for (int i = 0; i < 5; i++) {
                     if (power_values[i] == variator_power) {
                         choice = 3;

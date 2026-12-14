@@ -3,6 +3,7 @@
 #include "core/mykeyboard.h"
 #include "core/sd_functions.h"
 #include "core/type_convertion.h"
+#include "protocols/rf_codec.h" // rf_decode_ook(durations, out, skipStream)
 #include "protocols/rf_decoder.h"
 #include "protocols/rf_keeloq.h"
 #include "rf_send.h"
@@ -109,7 +110,9 @@ static bool wait_for_signal(float freq, int timeoutMs, RfCodes &out) {
                 while (millis() - captureStart < 1000) {
                     std::vector<int> durations;
                     if (rx.poll(durations)) {
-                        if (rf_decode_ook(durations, out)) {
+                        // rf_decode_ook with skipStream lives in rf_codec; the
+                        // 2-arg declaration in rf_decoder.h has no definition.
+                        if (rf_decode_ook(durations, out, false)) {
                             out.frequency = (uint32_t)(freq * 1000000);
                             gotSignal = true;
                             break;
