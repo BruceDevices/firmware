@@ -73,6 +73,7 @@ JsonDocument BruceConfig::toJson() const {
     setting["badUSBBLEKeyboardLayout"] = badUSBBLEKeyboardLayout;
     setting["badUSBBLEKeyDelay"] = badUSBBLEKeyDelay;
     setting["badUSBBLEShowOutput"] = badUSBBLEShowOutput;
+    setting["jammerSafetyTimeout"] = jammerSafetyTimeout;
 
     JsonArray dm = setting["disabledMenus"].to<JsonArray>();
     for (int i = 0; i < disabledMenus.size(); i++) { dm.add(disabledMenus[i]); }
@@ -413,6 +414,12 @@ void BruceConfig::fromFile(bool checkFS) {
     } else {
         count++;
         log_e("Fail");
+    }
+
+    // Optional setting added after 1.17: absent in existing config files, so a
+    // missing key keeps the default instead of counting as a config error.
+    if (!setting["jammerSafetyTimeout"].isNull()) {
+        jammerSafetyTimeout = setting["jammerSafetyTimeout"].as<bool>();
     }
 
     if (!setting["disabledMenus"].isNull()) {

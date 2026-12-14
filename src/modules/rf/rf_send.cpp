@@ -11,6 +11,8 @@
 
 #define CLOSE_MENU 3
 #define MAIN_MENU 4
+#define MAX_SUB_FILE_BYTES 131072 // reject oversized .sub files (untrusted SD input)
+#define MAX_SUB_LINE_BYTES 2048   // longest legitimate RAW_Data line is ~1 KB
 
 std::vector<int> bitList;
 std::vector<int> bitRawList;
@@ -257,15 +259,40 @@ bool readSubFile(FS *fs, const String &filepath, RfCodes &data) {
         displayError("Fail to open file", true);
         return false;
     }
+    // SD files are untrusted input: bound the size before parsing into heap.
+    if (databaseFile.size() > MAX_SUB_FILE_BYTES) {
+        databaseFile.close();
+        displayError("File too large", true);
+        return false;
+    }
     Serial.println("Opened sub file.");
     selected_code.filepath = filepath.substring(1 + filepath.lastIndexOf("/"));
 
     if (!databaseFile) Serial.println("Fail opening file");
+    // Parse buffers are global and shared by every caller: clear at entry so
+    // codes from a previously opened file can never leak into this one or TX.
+    keyList.clear();
+    bitList.clear();
+    bitRawList.clear();
+    rawDataList.clear();
     // Store the code(s) in the signal
+    static char lineBuf[MAX_SUB_LINE_BYTES];
     while (databaseFile.available()) {
-        line = databaseFile.readStringUntil('\n');
+        size_t read = databaseFile.readBytesUntil('\n', lineBuf, sizeof(lineBuf) - 1);
+        if (read == 0) {
+            // Empty line (the '\n' was consumed) or EOF: never eat the next byte.
+            if (!databaseFile.available()) break;
+            continue;
+        }
+        if (read == sizeof(lineBuf) - 1) {
+            // Oversized line: drain the remainder instead of parsing a fragment.
+            while (databaseFile.available() && databaseFile.read() != '\n') {}
+            continue;
+        }
+        lineBuf[read] = '\0';
+        if (read > 0 && lineBuf[read - 1] == '\r') lineBuf[read - 1] = '\0';
+        line = String(lineBuf);
         txt = line.substring(line.indexOf(":") + 1);
-        if (txt.endsWith("\r")) txt.remove(txt.length() - 1);
         txt.trim();
         if (line.startsWith("Protocol:")) selected_code.protocol = txt;
         if (line.startsWith("Preset:")) selected_code.preset = txt;
@@ -289,10 +316,29 @@ bool readSubFile(FS *fs, const String &filepath, RfCodes &data) {
         if (line.startsWith("RAW_Data:") || line.startsWith("Data_RAW:"))
             rawDataList.push_back(txt); // selected_code.data = txt;
 
+        // Bound memory growth from hostile or corrupt files.
+        if (keyList.size() > 1024 || bitList.size() > 8192 || bitRawList.size() > 8192 ||
+            rawDataList.size() > 2048)
+            break;
+
         if (check(EscPress)) break;
     }
 
     databaseFile.close();
+
+    // Keep the single-code fields in sync with the parsed lists: callers that
+    // pass `data` straight to sendRfCommand() would otherwise transmit an
+    // empty key/data (the lists are only consumed by txSubFile()).
+    if (!keyList.empty()) {
+        selected_code.key = keyList[0];
+        if (!bitList.empty()) selected_code.Bit = bitList[0];
+    }
+    if (!rawDataList.empty()) {
+        selected_code.data = rawDataList[0];
+        if ((selected_code.protocol == "RAW" || selected_code.protocol == "BinRAW") && !bitRawList.empty())
+            selected_code.Bit = bitRawList[0];
+        if (selected_code.protocol.isEmpty()) selected_code.protocol = "RAW";
+    }
 
     if (!selected_code.protocol.isEmpty() && selected_code.protocol != "RAW" &&
         selected_code.protocol != "BinRAW" && selected_code.protocol != "KeeLoq" &&
@@ -388,7 +434,7 @@ bool txSubFile(RfCodes &selected_code, bool hideDefaultUI) {
     return true;
 }
 
-void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI) {
+void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI, int8_t txPower) {
     if (!rfcode.decodedFile.isEmpty() && rfcode.protocol != "RAW") {
         transmitDecoded(rfcode, hideDefaultUI);
         return;
@@ -460,9 +506,7 @@ void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI) {
             ); // Set the Receive Bandwidth in kHz. Value from 58.03 to 812.50. Default is 812.50 kHz.
         if (dataRate) ELECHOUSE_cc1101.setDRate(dataRate);
         pinMode(bruceConfigPins.CC1101_bus.io0, OUTPUT);
-        ELECHOUSE_cc1101.setPA(
-            12
-        ); // set TxPower. The following settings are possible depending on the frequency band.  (-30  -20 -15
+        ELECHOUSE_cc1101.setPA(txPower); // default 12 (max); caller may override (Replay Variator)
         // -10  -6    0    5    7    10   11   12)   Default is max!
         ioExpander.turnPinOnOff(IO_EXP_CC_RX, LOW);
         ioExpander.turnPinOnOff(IO_EXP_CC_TX, HIGH);

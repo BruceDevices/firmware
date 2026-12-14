@@ -15,6 +15,17 @@
 #include <functional>
 #include <vector>
 
+// Maximum BLE TX power in dBm. NimBLE 2.x setPower() takes dBm, not an
+// esp_power_level_t index. +20 dBm is the S3/C3/C2/C6/H2/C5 controller max;
+// classic ESP32 tops out at +9 dBm.
+#if defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32C3) || \
+    defined(CONFIG_IDF_TARGET_ESP32C2) || defined(CONFIG_IDF_TARGET_ESP32C6) || \
+    defined(CONFIG_IDF_TARGET_ESP32H2) || defined(CONFIG_IDF_TARGET_ESP32C5)
+#define BRUCE_BLE_MAX_TX_POWER 20
+#else
+#define BRUCE_BLE_MAX_TX_POWER 9
+#endif
+
 extern volatile int tftWidth;
 extern volatile int tftHeight;
 class tft_logger;
@@ -198,7 +209,7 @@ private:
     static String currentDeviceName;
 
 public:
-    static bool initBLE(const String &name, int powerLevel = ESP_PWR_LVL_P9);
+    static bool initBLE(const String &name, int8_t powerDbm = BRUCE_BLE_MAX_TX_POWER);
     static void deinitBLE(bool immediate = false);
     static void registerClient(NimBLEClient *client);
     static void unregisterClient(NimBLEClient *client);

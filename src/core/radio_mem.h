@@ -29,11 +29,20 @@ static inline size_t radioLargestDmaBlock() { return heap_caps_get_largest_free_
 constexpr size_t RADIO_WIFI_MIN_DMA_BLOCK = 15 * 1024;
 
 // Minimum contiguous DMA block required before bringing the BLE stack up.
-// Measured on Cardputer ADV: with the SDR bank reserved the menu heap only has
-// ~15.8 kB contiguous and the controller still fails ("Malloc failed"), so the
-// threshold must sit comfortably above that; the SDR bank hand-off below gives
-// the heap ~64 kB more when the check fails.
+// The raised 48 KiB gate applies ONLY where the SDR bank is reserved out of the
+// heap (see modules/wifi/sdr.cpp): there the menu heap has only ~15.8 kB
+// contiguous (measured on Cardputer ADV) and the controller still fails
+// ("Malloc failed") without the hand-off. On those builds the hand-off below
+// must actually return a >=48 KiB block, otherwise BLE is refused.
+// On every other board the bank is NOT reserved (BRUCE_NO_SDR_JAMMER), so there
+// is no hand-off that could grow the heap: those builds keep the pre-1.17
+// 15 KiB gate, otherwise BLE fails right after boot on T-Embed/T-Deck/etc. even
+// with WiFi off.
+#if !defined(LITE_VERSION) && !defined(BRUCE_NO_SDR_JAMMER)
 constexpr size_t RADIO_BLE_MIN_DMA_BLOCK = 48 * 1024;
+#else
+constexpr size_t RADIO_BLE_MIN_DMA_BLOCK = RADIO_WIFI_MIN_DMA_BLOCK;
+#endif
 
 // SDR bank hand-off (implemented in modules/wifi/sdr.cpp): the SDR engine's
 // 64 KiB SRAM bank is kept out of the heap behind a fence allocation so the IQ
@@ -58,7 +67,14 @@ static inline bool radioHasMemForWifi() {
 
 static inline bool radioHasMemForBle() {
     // return true; // uncomment to disable it
-    if (radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK) return true;
+    if (radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK) {
+        // Log the live block so a successful bring-up is visible on serial.
+        // This path is taken on non-SDR builds and after a successful SDR-bank
+        // hand-off (the bank is back in the heap and the block clears 48 KiB).
+        Serial.printf("[RAM] BLE DMA block: %u bytes (min %u)\n",
+                      (unsigned)radioLargestDmaBlock(), (unsigned)RADIO_BLE_MIN_DMA_BLOCK);
+        return true;
+    }
 
     // Not enough DMA memory - first hand the SDR bank back to the heap
     sdrBankHeapInit();
@@ -72,23 +88,27 @@ static inline bool radioHasMemForBle() {
 
     // Disconnect WiFi if active
     if (WiFi.getMode() != WIFI_MODE_NULL || wifiConnected) {
-        wifiDisconnect();
+        WiFi.scanDelete();   // drop stale scan results before releasing the driver
+        Serial.println("[RAM] Releasing WiFi DMA for BLE...");
+        wifiDisconnect();    // already does WiFi.mode(WIFI_OFF) -> esp_wifi_stop/deinit
         delay(200);
-        #ifdef WIFI_DEINIT_ON_DISCONNECT
-        WiFi.mode(WIFI_OFF);
-        #endif
-        delay(300);
+#ifndef CONFIG_IDF_TARGET_ESP32P4
+        if (WiFi.getMode() != WIFI_MODE_NULL) {
+            WiFi.mode(WIFI_OFF);
+            delay(200);
+        }
+#endif
     }
 
     // Recheck after freeing WiFi
     if (radioLargestDmaBlock() >= RADIO_BLE_MIN_DMA_BLOCK) {
-        Serial.printf("[RAM] WiFi freed, DMA block: %d bytes\n", radioLargestDmaBlock());
+        Serial.printf("[RAM] WiFi freed, DMA block: %u bytes\n", (unsigned)radioLargestDmaBlock());
         return true;
     }
 
     // Still not enough - return false, caller shows error
-    Serial.printf("[RAM] Still only %d bytes DMA block, minimum %d needed\n",
-                  radioLargestDmaBlock(), RADIO_BLE_MIN_DMA_BLOCK);
+    Serial.printf("[RAM] Still only %u bytes DMA block, minimum %u needed\n",
+                  (unsigned)radioLargestDmaBlock(), (unsigned)RADIO_BLE_MIN_DMA_BLOCK);
     return false;
 }
 

@@ -59,6 +59,12 @@ void wifiConnectTask(void *pvParameters);
  */
 void ensureWifiPlatform();
 
+/**
+ * @brief Applies the hardware maximum TX power (20 dBm) once WiFi is started
+ * @note Must be called after the driver is up; calls before init are no-ops.
+ */
+void wifiApplyMaxTxPower();
+
 // private
 /**
  * @brief Connects to wifiNetwork

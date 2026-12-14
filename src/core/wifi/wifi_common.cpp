@@ -52,6 +52,23 @@ void ensureWifiPlatform() {
     }
 }
 
+void wifiApplyMaxTxPower() {
+    // esp_wifi_set_max_tx_power() only works once the driver is initialized;
+    // this is called after start/begin, unlike the pre-init no-op it replaced.
+    if (!WiFi.STA.started() && !WiFi.AP.started()) return;
+    esp_err_t err = esp_wifi_set_max_tx_power(80); // 80 * 0.25 dBm = 20 dBm (hardware max)
+    if (err != ESP_OK) {
+        Serial.printf("[WiFi] Max TX power failed: %s\n", esp_err_to_name(err));
+        return;
+    }
+    int8_t qdbm = 0;
+    static int8_t lastLoggedQdbm = -128;
+    if (esp_wifi_get_max_tx_power(&qdbm) == ESP_OK && qdbm != lastLoggedQdbm) {
+        lastLoggedQdbm = qdbm;
+        Serial.printf("[WiFi] TX power: %.2f dBm (max)\n", qdbm / 4.0f);
+    }
+}
+
 bool _wifiConnect(const String &ssid, int encryption, int32_t channel, const uint8_t *bssid) {
     String password = bruceConfig.getWifiPassword(ssid);
     if (password == "" && encryption > 0) { password = keyboard(password, 63, "Network Password:", true); }
@@ -114,6 +131,7 @@ bool _connectToWifiNetwork(const String &ssid, const String &pwd, int32_t channe
     RAM_LOG("wifi post-mode");
     vTaskDelay(10 / portTICK_PERIOD_MS);
     WiFi.begin(ssid.c_str(), pwd.length() > 0 ? pwd.c_str() : NULL, channel, bssid);
+    wifiApplyMaxTxPower();
 
     int i = 1;
     while (!WiFi.isConnected()) {
@@ -141,6 +159,7 @@ bool _setupAP() {
     IPAddress AP_GATEWAY(172, 0, 0, 1);
     WiFi.softAPConfig(AP_GATEWAY, AP_GATEWAY, IPAddress(255, 255, 255, 0));
     WiFi.softAP(bruceConfig.wifiAp.ssid, bruceConfig.wifiAp.pwd, 6, 0, 4, false);
+    wifiApplyMaxTxPower();
     wifiIP = WiFi.softAPIP().toString(); // update global var
     Serial.println("IP: " + wifiIP);
     wifiConnected = true;
@@ -206,6 +225,7 @@ bool wifiConnectMenu(wifi_mode_t mode) {
             do {
                 displayTextLine("Scanning..");
                 nets = WiFi.scanNetworks();
+                wifiApplyMaxTxPower();
 
                 String selSsid = "";
                 int selEnc = 0;
@@ -317,6 +337,7 @@ void wifiConnectTask(void *pvParameters) {
 
     WiFi.mode(WIFI_MODE_STA);
     int nets = WiFi.scanNetworks();
+    wifiApplyMaxTxPower();
     String ssid;
     String pwd;
 
@@ -382,6 +403,7 @@ bool wifiConnecttoKnownNet(void) {
     WiFi.disconnect(true, true);
     vTaskDelay(10 / portTICK_PERIOD_MS);
     nets = WiFi.scanNetworks();
+    wifiApplyMaxTxPower();
     for (int i = 0; i < nets; i++) {
         vTaskDelay(10 / portTICK_PERIOD_MS);
         String ssid = WiFi.SSID(i);

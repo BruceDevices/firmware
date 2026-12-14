@@ -102,6 +102,7 @@ public:
     int badUSBBLEKeyboardLayout = 0;
     uint16_t badUSBBLEKeyDelay = 10;
     bool badUSBBLEShowOutput = true;
+    bool jammerSafetyTimeout = false; // false = run until user stops; true = 30 s safety cutoff
 
     std::vector<String> disabledMenus = {};
 
