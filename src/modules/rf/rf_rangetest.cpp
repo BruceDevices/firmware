@@ -21,7 +21,7 @@ void rf_range_test() {
 
     ELECHOUSE_cc1101.setRxBW(256);
 
-    int peakRssi = -100;
+    int peakRssi = -140; // RSSI can legitimately go below -100 dBm
     int minRssi = 0;
     int avgRssi = 0;
     int rssiHistory[MAX_RSSI_HISTORY] = {0};

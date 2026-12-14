@@ -102,7 +102,9 @@ static bool wait_for_signal(float freq, int timeoutMs, RfCodes &out) {
             rssi_samples++;
             if (rssi_samples > 3) {
                 RfRxSession rx;
-                if (!rx.begin()) return false;
+                // Radio is already configured for RX at freq by rf_rolljam();
+                // without radioReady=true begin() would re-init it to rfFreq.
+                if (!rx.begin(true)) return false;
 
                 unsigned long captureStart = millis();
                 bool gotSignal = false;
@@ -150,7 +152,7 @@ static bool wait_for_signal(float freq, int timeoutMs, RfCodes &out) {
 }
 
 static void do_jam(float freq, int durationMs) {
-    initRfModule("tx", freq);
+    if (!initRfModule("tx", freq)) return;
 
     unsigned long start = millis();
     int txPin = bruceConfigPins.CC1101_bus.io0;

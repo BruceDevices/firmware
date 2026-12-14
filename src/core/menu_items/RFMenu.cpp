@@ -77,34 +77,38 @@ void showAntennaInfo() {
 
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     tft.setCursor(10, y);
-    tft.printf("Module: CC1101");
+    if (bruceConfigPins.rfModule == CC1101_SPI_MODULE) tft.printf("Module: CC1101 (SPI)");
+    else tft.printf("Module: GPIO Tx:%d Rx:%d", bruceConfigPins.rfTx, bruceConfigPins.rfRx);
     y += lineH;
 
-#if defined(T_EMBED)
-    int sw0 = digitalRead(CC1101_SW0_PIN);
-    int sw1 = digitalRead(CC1101_SW1_PIN);
+    tft.setCursor(10, y);
+    tft.printf("RF Freq: %.2f MHz", bruceConfigPins.rfFreq);
+    y += lineH;
+
+#if defined(T_EMBED) || defined(T_EMBED_1101)
+    // setMHZ() drives the antenna switch from the configured frequency:
+    // SW1:1 SW0:0 -> 315 MHz, SW1:1 SW0:1 -> 434 MHz, SW1:0 SW0:1 -> 868/915 MHz.
+    // The pins are outputs, so report the selected band/path instead of reading them.
     float freq = bruceConfigPins.rfFreq;
-
-    tft.setCursor(10, y);
-    tft.printf("SW0: %s", sw0 ? "HIGH" : "LOW");
-    y += lineH;
-    tft.setCursor(10, y);
-    tft.printf("SW1: %s", sw1 ? "HIGH" : "LOW");
-    y += lineH;
-
-    const char *band = "Unknown";
-    if (!sw1 && sw0) band = "868/915 MHz";
-    else if (sw1 && !sw0) band = "315 MHz";
-    else if (sw1 && sw0) band = "434 MHz";
+    const char *band = "Out of band";
+    const char *path = "-";
+    if (freq <= 350) {
+        band = "315 MHz";
+        path = "SW1:1 SW0:0";
+    } else if (freq > 350 && freq < 468) {
+        band = "434 MHz";
+        path = "SW1:1 SW0:1";
+    } else if (freq > 778) {
+        band = "868/915 MHz";
+        path = "SW1:0 SW0:1";
+    }
     tft.setCursor(10, y);
     tft.printf("Active Band: %s", band);
     y += lineH;
-
     tft.setCursor(10, y);
-    tft.printf("Ext. Antenna: Active");
+    tft.printf("Path: %s", path);
     y += lineH;
 #else
-    (void)y;
     tft.setCursor(10, y);
     tft.printf("Antenna switching not available");
 #endif

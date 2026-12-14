@@ -326,6 +326,20 @@ bool readSubFile(FS *fs, const String &filepath, RfCodes &data) {
 
     databaseFile.close();
 
+    // Keep the single-code fields in sync with the parsed lists: callers that
+    // pass `data` straight to sendRfCommand() would otherwise transmit an
+    // empty key/data (the lists are only consumed by txSubFile()).
+    if (!keyList.empty()) {
+        selected_code.key = keyList[0];
+        if (!bitList.empty()) selected_code.Bit = bitList[0];
+    }
+    if (!rawDataList.empty()) {
+        selected_code.data = rawDataList[0];
+        if ((selected_code.protocol == "RAW" || selected_code.protocol == "BinRAW") && !bitRawList.empty())
+            selected_code.Bit = bitRawList[0];
+        if (selected_code.protocol.isEmpty()) selected_code.protocol = "RAW";
+    }
+
     if (!selected_code.protocol.isEmpty() && selected_code.protocol != "RAW" &&
         selected_code.protocol != "BinRAW" && selected_code.protocol != "KeeLoq" &&
         selected_code.protocol != "RcSwitch" && !rf_find_protocol(selected_code.protocol)) {
@@ -420,7 +434,7 @@ bool txSubFile(RfCodes &selected_code, bool hideDefaultUI) {
     return true;
 }
 
-void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI) {
+void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI, int8_t txPower) {
     if (!rfcode.decodedFile.isEmpty() && rfcode.protocol != "RAW") {
         transmitDecoded(rfcode, hideDefaultUI);
         return;
@@ -492,9 +506,7 @@ void sendRfCommand(struct RfCodes rfcode, bool hideDefaultUI) {
             ); // Set the Receive Bandwidth in kHz. Value from 58.03 to 812.50. Default is 812.50 kHz.
         if (dataRate) ELECHOUSE_cc1101.setDRate(dataRate);
         pinMode(bruceConfigPins.CC1101_bus.io0, OUTPUT);
-        ELECHOUSE_cc1101.setPA(
-            12
-        ); // set TxPower. The following settings are possible depending on the frequency band.  (-30  -20 -15
+        ELECHOUSE_cc1101.setPA(txPower); // default 12 (max); caller may override (Replay Variator)
         // -10  -6    0    5    7    10   11   12)   Default is max!
         ioExpander.turnPinOnOff(IO_EXP_CC_RX, LOW);
         ioExpander.turnPinOnOff(IO_EXP_CC_TX, HIGH);

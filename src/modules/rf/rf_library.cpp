@@ -40,8 +40,10 @@ static void show_signal_info(const String &filepath) {
     while (true) {
         if (check(SelPress)) {
             displayTextLine("Sending..");
-            sendRfCommand(data);
-            displaySuccess("Sent!", true);
+            // txSubFile() replays every code parsed by readSubFile() (the Key /
+            // RAW_Data lines live in its shared lists, not in `data`).
+            if (txSubFile(data)) displaySuccess("Sent!", true);
+            else displayError("Send failed", true);
             return;
         }
         if (check(EscPress)) return;
@@ -89,11 +91,12 @@ void rf_signal_library() {
             RfCodes data;
             if (readSubFile(selectedFS, filepath, data)) {
                 displayTextLine("Sending..");
-                sendRfCommand(data);
-                displaySuccess("Sent!", true);
+                if (txSubFile(data)) displaySuccess("Sent!", true);
+                else displayError("Send failed", true);
             }
         } else if (choice == 3) {
-            if (displayMessage("Delete this signal?", "NO", "YES", "", bruceConfig.secColor) == 2) {
+            // left "NO" -> 0, center nullptr, right "YES" -> 1
+            if (displayMessage("Delete this signal?", "NO", nullptr, "YES", bruceConfig.secColor) == 1) {
                 if (deleteFromSd(*selectedFS, filepath)) {
                     displaySuccess("Deleted!", true);
                 } else {

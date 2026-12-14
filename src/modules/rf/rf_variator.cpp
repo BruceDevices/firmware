@@ -67,17 +67,13 @@ static void set_repeats() {
 
 static void set_te_mult() {
     options = {};
+    int ind = 0;
     for (int i = 50; i <= 200; i += 25) {
         String label = String(i) + "%";
-        options.push_back({label.c_str(), [=]() { variator_te_mult = i; }});
-        if (variator_te_mult == i) break;
+        options.push_back({label, [=]() { variator_te_mult = i; }});
+        if (variator_te_mult == i) ind = options.size() - 1;
     }
-    if (variator_te_mult != 50 && variator_te_mult != 75 && variator_te_mult != 100 &&
-        variator_te_mult != 125 && variator_te_mult != 150 && variator_te_mult != 175 &&
-        variator_te_mult != 200) {
-        options.push_back({"100%", [=]() { variator_te_mult = 100; }});
-    }
-    loopOptions(options);
+    loopOptions(options, ind);
 }
 
 static void do_transmit() {
@@ -88,13 +84,8 @@ static void do_transmit() {
 
     displayTextLine("Sending with variator..");
 
-    if (bruceConfigPins.rfModule == CC1101_SPI_MODULE) {
-        initRfModule("tx", variator_freq);
-        ELECHOUSE_cc1101.setPA(variator_power);
-        deinitRfModule();
-    }
-
     RfCodes modified = variator_code;
+    modified.frequency = (uint32_t)(variator_freq * 1000000.0f); // honor Freq control
 
     if (variator_te_mult != 100 && modified.te > 0) {
         // te comes from an SD file; scale in 64-bit and clamp to a sane range.
@@ -105,7 +96,8 @@ static void do_transmit() {
     }
 
     for (int r = 0; r < variator_repeats; r++) {
-        sendRfCommand(modified);
+        // sendRfCommand() initialises the radio itself; pass the selected PA.
+        sendRfCommand(modified, false, (int8_t)variator_power);
         delay(50);
     }
 

@@ -129,8 +129,8 @@ void rf_freq_scanner() {
 
         listIdx++;
         if (listIdx > range_limits[rangeIdx][1]) {
-            listIdx = range_limits[rangeIdx][0];
             rangeIdx = (rangeIdx + 1) % 4;
+            listIdx = range_limits[rangeIdx][0];
             scanLogFile.println("--- Range Switch ---");
         }
 
