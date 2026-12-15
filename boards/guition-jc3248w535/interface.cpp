@@ -45,7 +45,10 @@ void _setup_gpio() {
     digitalWrite(bruceConfigPins.SDCARD_bus.cs, HIGH);
 }
 
-void _pre_storage_gpio() {}
+void _pre_storage_gpio() {
+    // begin_tft() sets the saved brightness before _post_setup_gpio() runs.
+    hal_bright_attach(TFT_BL);
+}
 
 void _post_setup_gpio() {
     touchReady = hal_touch_init(touchCfg(), 0x3B, false);
@@ -53,13 +56,14 @@ void _post_setup_gpio() {
     if (!touchReady) {
         Serial.println("[TOUCH] AXS15231B initialization failed");
     }
-
-    // main.cpp reapplies the saved brightness after setup.
-    hal_bright_attach(TFT_BL);
-    hal_bright_set(TFT_BL, 100);
 }
 
-void _late_setup_gpio() {}
+void _late_setup_gpio() {
+    // Local Guition preference, applied after loading the stored settings.
+    bruceConfig.bgColor = TFT_BLACK;
+    tft.fillScreen(TFT_BLACK);
+    tft.display(true);
+}
 
 void _setBrightness(uint8_t brightval) {
     hal_bright_set(TFT_BL, brightval);
