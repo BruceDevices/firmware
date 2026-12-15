@@ -5,6 +5,7 @@
 #include "core/display.h"
 #include "core/mykeyboard.h"
 #include "core/scrollableTextArea.h"
+#include "core/sd_functions.h"
 #include "core/utils.h"
 #include "core/wifi/webInterface.h"
 #include "core/wifi/wifi_common.h"
@@ -538,6 +539,27 @@ String statusText(bool seen, uint16_t status) {
     return seen ? String(status) : String("timeout");
 }
 
+// Every report is also persisted under /BruceMtpoc on the SD card (or
+// LittleFS when no card is mounted) so audit results survive the session.
+void saveTextReport(const String &title, const String &body) {
+    FS *fs = nullptr;
+    if (!getFsStorage(fs)) {
+        Serial.println("[mtpoc] report not saved: no SD card and no LittleFS space");
+        return;
+    }
+    String name = title;
+    name.toLowerCase();
+    name.replace(" ", "_");
+    File f = createNewFile(fs, "/BruceMtpoc", name + ".txt");
+    if (!f) {
+        Serial.println("[mtpoc] report not saved: cannot create file");
+        return;
+    }
+    f.print(body);
+    f.close();
+    Serial.println(String("[mtpoc] report saved: ") + f.name());
+}
+
 bool runVariant(size_t index, const TargetInfo &target, VariantResult &result) {
     result.label = VARIANT_NAMES[index];
     std::vector<uint8_t> sta = staAddress(index);
@@ -628,6 +650,7 @@ void showReport(const TargetInfo &target, const std::vector<VariantResult> &resu
     report += "\n" + verdict + "\n\n";
     report += "Safe port: mtpoc PoC 01 + PoC 04 probes only.\nNo crash, client-removal, zero-PMK or DHCP tests.\n";
 
+    saveTextReport("mtpoc_audit", report);
     ScrollableTextArea area("MTPoC result");
     area.fromString(report);
     area.show();
@@ -814,6 +837,7 @@ bool watchVictimDrop(const std::vector<uint8_t> &victimSta, uint32_t timeoutMs, 
 }
 
 void showSelfTestReport(const String &title, const String &body) {
+    saveTextReport(title, body);
     ScrollableTextArea area(title);
     area.fromString(body);
     area.show();
