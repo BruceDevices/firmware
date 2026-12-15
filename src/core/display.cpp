@@ -844,6 +844,12 @@ int loopOptions(
                         compact
                     );
             }
+
+            // Flush Canvas to physical display
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            tft.display(true);
+#endif
+
             if (firstRender) menuOpenTs = millis();
             firstRender = false;
             redraw = false;
@@ -2084,6 +2090,14 @@ void drawMfkey64Icon(int x, int y) {
     tft.drawCircle(x + 48, y + 12, 4, getColorVariation(bruceConfig.priColor, 3, -1));
 }
 
+static int imageCenterHeight(int height) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    // A full-panel image also covers the touch footer.
+    if (height == tft.height()) return height;
+#endif
+    return tftHeight;
+}
+
 // ####################################################################################################
 //  Draw a JPEG on the TFT, images will be cropped on the right/bottom sides if they do not fit
 // ####################################################################################################
@@ -2102,7 +2116,15 @@ void jpegRender(int xpos, int ypos) {
     uint32_t max_y = JpegDec.height;
 
     bool swapBytes = tft.getSwapBytes();
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    #ifdef SWAP_BYTES
     tft.setSwapBytes(true);
+    #else
+    tft.setSwapBytes(false);
+    #endif
+#else
+    tft.setSwapBytes(true);
+#endif
 
     // Jpeg images are draw as a set of image block (tiles) called Minimum Coding Units (MCUs)
     // Typically these MCUs are 16x16 pixel blocks
@@ -2150,14 +2172,27 @@ void jpegRender(int xpos, int ypos) {
             }
         }
 
-        // calculate how many pixels must be drawn
-        uint32_t mcu_pixels = win_w * win_h;
-
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        // Keep tile coordinates signed when centring crops the top or left edge.
+        if (mcu_y >= tft.height()) {
+            JpegDec.abort();
+            break;
+        }
+        const int left = mcu_x < 0 ? -mcu_x : 0;
+        const int right = jpg_min((int)win_w, (int)tft.width() - mcu_x);
+        if (left >= right) continue;
+        for (int row = 0; row < (int)win_h; ++row) {
+            const int line = mcu_y + row;
+            if (line >= 0 && line < tft.height())
+                tft.pushImage(mcu_x + left, line, right - left, 1, pImg + row * win_w + left);
+        }
+#else
         // draw image MCU block only if it will fit on the screen
         if ((mcu_x + win_w) <= tft.width() && (mcu_y + win_h) <= tft.height())
             tft.pushImage(mcu_x, mcu_y, win_w, win_h, pImg);
         else if ((mcu_y + win_h) > tft.height())
             JpegDec.abort(); // Image has run off bottom of screen so abort decoding
+#endif
     }
 
     tft.setSwapBytes(swapBytes);
@@ -2222,7 +2257,7 @@ bool showJpeg(FS &fs, const String &filename, int x, int y, bool center) {
     if (decoded) {
         if (center) {
             x = x + (tftWidth - JpegDec.width) / 2;
-            y = y + (tftHeight - JpegDec.height) / 2;
+            y = y + (imageCenterHeight(JpegDec.height) - JpegDec.height) / 2;
         }
         jpegRender(x, y);
     }
@@ -2250,7 +2285,7 @@ bool showJpeg(const uint8_t *data_array, size_t data_size, int x, int y, bool ce
     if (decoded) {
         if (center) {
             x = x + (tftWidth - JpegDec.width) / 2;
-            y = y + (tftHeight - JpegDec.height) / 2;
+            y = y + (imageCenterHeight(JpegDec.height) - JpegDec.height) / 2;
         }
         jpegRender(x, y);
     }
@@ -2337,6 +2372,11 @@ void Gif::GIFDraw(GIFDRAW *pDraw) {
     usPalette = pDraw->pPalette;
     y = pDraw->iY + pDraw->y; // current line
 
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    // AnimatedGIF was opened with BIG_ENDIAN_PIXELS.
+    const bool previousSwap = tft.getSwapBytes();
+    tft.setSwapBytes(true);
+#endif
     s = pDraw->pPixels;
     if (pDraw->ucDisposalMethod == 2) { // restore to background color
         for (x = 0; x < iWidth; x++) {
@@ -2364,7 +2404,9 @@ void Gif::GIFDraw(GIFDRAW *pDraw) {
                 }
             } // while looking for opaque pixels
             if (iCount) { // any opaque pixels?
+#if !defined(DISPLAY_DEVICE_CYD_3248W535C) || !defined(USE_CANVAS)
                 tft.drawPixel(0, 0, 0);
+#endif
                 tft.pushImage(pDraw->iX + x + position->x, y + position->y, iCount, 1, (uint16_t *)usTemp);
                 x += iCount;
                 iCount = 0;
@@ -2385,9 +2427,14 @@ void Gif::GIFDraw(GIFDRAW *pDraw) {
         s = pDraw->pPixels;
         // Translate the 8-bit pixels through the RGB565 palette (already byte reversed)
         for (x = 0; x < iWidth; x++) usTemp[x] = usPalette[*s++];
+#if !defined(DISPLAY_DEVICE_CYD_3248W535C) || !defined(USE_CANVAS)
         tft.drawPixel(0, 0, 0);
+#endif
         tft.pushImage(pDraw->iX + position->x, y + position->y, iWidth, 1, (uint16_t *)usTemp);
     }
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    tft.setSwapBytes(previousSwap);
+#endif
 } /* GIFDraw() */
 
 bool Gif::openGIF(FS *fs, const char *filename) {
@@ -2440,21 +2487,31 @@ bool showGif(
 
     if (center) {
         x = x + (tftWidth - gif.getCanvasWidth()) / 2;
-        y = y + (tftHeight - gif.getCanvasHeight()) / 2;
+        y = y + (imageCenterHeight(gif.getCanvasHeight()) - gif.getCanvasHeight()) / 2;
     }
 
     int result = 0;
     long timeStart = millis();
+
     do {
         result = gif.playFrame(x, y);
-        if (result == -1) log_e("GIF playFrame error: %d\n", gif.getLastError());
+
+        if (result >= 0) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            tft.display(true);
+#endif
+        }
+
+        if (result == -1) {
+            log_e("GIF playFrame error: %d\n", gif.getLastError());
+        }
 
         if (check(AnyKeyPress, resetButtonStatus)) break;
 
         if (playDurationMs > 0 && (millis() - timeStart) > playDurationMs) break;
         if (playDurationMs == 0 && result == 0) break;
-    } while (result >= 0);
 
+    } while (result >= 0);
     return true;
 }
 #endif
@@ -2625,14 +2682,23 @@ bool drawBmp(FS &fs, const String &filename, int x, int y, bool center) {
         h = read32(bmpFS);
         if (center) {
             x = x + (tftWidth - w) / 2;
-            y = y + (tftHeight - h) / 2;
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            if (h != tft.height()) y += (tftHeight - h) / 2;
+#else
+            y += (tftHeight - h) / 2;
+#endif
         }
 
         if ((read16(bmpFS) == 1) && (read16(bmpFS) == 24) && (read32(bmpFS) == 0)) {
             y += h - 1;
 
             bool oldSwapBytes = tft.getSwapBytes();
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+            // This decoder already builds native RGB565 words.
+            tft.setSwapBytes(false);
+#else
             tft.setSwapBytes(true);
+#endif
             bmpFS.seek(seekOffset);
 
             uint16_t padding = (4 - ((w * 3) & 3)) & 3;
@@ -2683,10 +2749,25 @@ bool drawImg(
     uint8_t fls = 2;         // 2 for Little FS
     if (&fs == &SD) fls = 0; // 0 for SD
     tft.imageToBin(fls, filename, x, y, center, playDurationMs);
-    if (ext.endsWith("jpg")) return showJpeg(fs, filename, x, y, center);
-    else if (ext.endsWith("bmp")) return drawBmp(fs, filename, x, y, center);
-    else if (ext.endsWith("png")) return drawPNG(fs, filename, x, y, center);
-
+    if (ext.endsWith("jpg")) {
+        bool result = showJpeg(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    } else if (ext.endsWith("bmp")) {
+        bool result = drawBmp(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    } else if (ext.endsWith("png")) {
+        bool result = drawPNG(fs, filename, x, y, center);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+        if (result) tft.display(true);
+#endif
+        return result;
+    }
 #if !defined(LITE_VERSION)
 
     else if (ext.endsWith("gif"))
@@ -2700,7 +2781,14 @@ bool drawImg(
 #if !defined(LITE_VERSION)
 /// Draw PNG files
 
+// Isolate PNGdec macros from AnimatedGIF.
+#pragma push_macro("INTELSHORT")
+#pragma push_macro("INTELLONG")
+#undef INTELSHORT
+#undef INTELLONG
 #include <PNGdec.h>
+#pragma pop_macro("INTELLONG")
+#pragma pop_macro("INTELSHORT")
 #if TFT_WIDTH > TFT_HEIGHT
 #define MAX_IMAGE_WIDTH TFT_WIDTH
 #else
@@ -2735,20 +2823,34 @@ int32_t mySeek(PNGFILE *handle, int32_t position) {
     if (!myfile) return 0;
     return myfile.seek(position);
 }
+// PNGdec and the cache both supply big-endian RGB565 rows.
+static void pushPngRow(int x, int y, int width, uint16_t *pixels) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    const bool previous = tft.getSwapBytes();
+    tft.setSwapBytes(true);
+#endif
+    tft.pushImage(x, y, width, 1, pixels);
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(USE_CANVAS)
+    tft.setSwapBytes(previous);
+#endif
+}
+
 // Function to draw pixels to the display
 int16_t xpos = 0;
 int16_t ypos = 0;
 int PNGDraw(PNGDRAW *pDraw) {
     uint16_t usPixels[MAX_IMAGE_WIDTH];
-    // static uint16_t dmaBuffer[MAX_IMAGE_WIDTH]; // static so buffer persists after fn exit
+    if (pDraw->iWidth <= 0 || pDraw->iWidth > MAX_IMAGE_WIDTH) return 0;
     uint8_t r = ((uint16_t)bruceConfig.bgColor & 0xF800) >> 8;
     uint8_t g = ((uint16_t)bruceConfig.bgColor & 0x07E0) >> 3;
     uint8_t b = ((uint16_t)bruceConfig.bgColor & 0x001F) << 3;
     png->getLineAsRGB565(pDraw, usPixels, PNG_RGB565_BIG_ENDIAN, b << 16 | g << 8 | r);
     if (!pngCacheOnly) {
+#if !defined(DISPLAY_DEVICE_CYD_3248W535C) || !defined(USE_CANVAS)
         tft.drawPixel(0, 0, 0);
         tft.drawPixel(0, 0, 0);
-        tft.pushImage(xpos, ypos + pDraw->y, pDraw->iWidth, 1, usPixels);
+#endif
+        pushPngRow(xpos, ypos + pDraw->y, pDraw->iWidth, usPixels);
     }
     if (pngBinOut) { pngBinOut->write((uint8_t *)usPixels, pDraw->iWidth * sizeof(uint16_t)); }
     return 1;
@@ -2776,7 +2878,7 @@ static bool ensureTmpDir(FS &fs, const String &binPath) {
     return fs.mkdir(dir);
 }
 
-// Render a previously cached BIN (RGB565 LE with 2-byte width/height header)
+// Render a previously cached BIN (big-endian RGB565 after two little-endian 16-bit dimensions)
 static bool drawPngBin(FS &fs, const String &binPath, int x, int y, bool center) {
     File f = fs.open(binPath, FILE_READ);
     if (!f) return false;
@@ -2788,9 +2890,17 @@ static bool drawPngBin(FS &fs, const String &binPath, int x, int y, bool center)
         return false;
     }
 
+    if (!w || !h || w > MAX_IMAGE_WIDTH || f.size() != 4ULL + 2ULL * w * h) {
+        f.close();
+        return false;
+    }
+    if (pngCacheOnly) {
+        f.close();
+        return true;
+    }
     if (center) {
-        x = x + (tftWidth - w) / 2;
-        y = y + (tftHeight - h) / 2;
+        x += (tftWidth - w) / 2;
+        y += (imageCenterHeight(h) - h) / 2;
     }
 
     if (x >= tft.width() || y >= tft.height()) {
@@ -2810,7 +2920,7 @@ static bool drawPngBin(FS &fs, const String &binPath, int x, int y, bool center)
             f.close();
             return false;
         }
-        tft.pushImage(x, y + row, w, 1, line.get());
+        pushPngRow(x, y + row, w, line.get());
     }
 
     f.close();
@@ -2824,7 +2934,6 @@ bool drawPNG(FS &fs, const String &filename, int x, int y, bool center) {
 
     String binPath = buildPngBinPath(filename);
     if (fs.exists(binPath)) {
-        if (pngCacheOnly) return true; // cache already ready
         if (drawPngBin(fs, binPath, x, y, center)) return true;
         fs.remove(binPath); // stale cache, fall back to decode
     }
@@ -2853,10 +2962,12 @@ bool drawPNG(FS &fs, const String &filename, int x, int y, bool center) {
 
     png = new (mem) PNG();
     int16_t rc = png->open(filename.c_str(), myOpen, myClose, myRead, mySeek, PNGDraw);
+    if (rc == PNG_SUCCESS && (png->getWidth() <= 0 || png->getHeight() <= 0 ||
+                              png->getWidth() > MAX_IMAGE_WIDTH || png->getHeight() > UINT16_MAX)) {
+        png->close();
+        rc = PNG_TOO_BIG;
+    }
     if (rc == PNG_SUCCESS) {
-        // Serial.printf("image specs: (%d x %d), %d bpp, pixel type: %d\n", png->getWidth(),
-        // png->getHeight(), png->getBpp(), png->getPixelType());
-
         File binFile;
         if (ensureTmpDir(fs, binPath)) {
             binFile = fs.open(binPath, FILE_WRITE);
@@ -2869,33 +2980,31 @@ bool drawPNG(FS &fs, const String &filename, int x, int y, bool center) {
             }
         }
 
+        xpos = x;
+        ypos = y;
+        const int height = png->getHeight();
+        const uint64_t expected = 4ULL + 2ULL * png->getWidth() * height;
         if (center) {
-            xpos = x + (tftWidth - png->getWidth()) / 2;
-            ypos = y + (tftHeight - png->getHeight()) / 2;
+            xpos += (tftWidth - png->getWidth()) / 2;
+            ypos += (imageCenterHeight(height) - height) / 2;
         }
 
-        if (png->getWidth() > MAX_IMAGE_WIDTH) {
-            Serial.println("Image too wide for allocated line buffer size!");
-        } else {
-            rc = png->decode(NULL, 0);
-            png->close();
-        }
-
+        rc = png->decode(nullptr, 0);
+        png->close();
+        bool cached = false;
         if (pngBinOut) {
+            pngBinOut->flush();
+            cached = rc == PNG_SUCCESS && pngBinOut->size() == expected;
             pngBinOut->close();
             pngBinOut = nullptr;
-        } else {
-            if (fs.exists(binPath) && rc != PNG_SUCCESS) fs.remove(binPath);
+            if (!cached) fs.remove(binPath);
         }
-        if (rc != PNG_SUCCESS && fs.exists(binPath)) { fs.remove(binPath); }
-
-        // How long did rendering take...
-        Serial.print("PNG Loaded in ");
-        Serial.print(millis() - dt);
-        Serial.println("ms");
+        if (pngCacheOnly && !cached && rc == PNG_SUCCESS) rc = PNG_NO_BUFFER;
+    }
+    if (rc != PNG_SUCCESS) {
+        log_e("PNG failed, code %d", (int)rc);
     } else {
-        // Decode/open failed, ensure no stale cache
-        if (fs.exists(binPath)) fs.remove(binPath);
+        Serial.printf("PNG Loaded in %lu ms\n", (unsigned long)(millis() - dt));
     }
 
     // Destroy placement-new object and free memory so RAM is available after rendering

@@ -1,0 +1,16 @@
+diff --git a/src/original/button_adc.c b/src/original/button_adc.c
+index 9138920..70b9700 100644
+--- a/src/original/button_adc.c
++++ b/src/original/button_adc.c
+@@ -37,7 +37,11 @@ static const char *TAG = "adc button";
+ #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
+ #define ADC_BUTTON_WIDTH        SOC_ADC_RTC_MAX_BITWIDTH
+ #define ADC1_BUTTON_CHANNEL_MAX SOC_ADC_MAX_CHANNEL_NUM
++#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 5, 0)
++#define ADC_BUTTON_ATTEN        ADC_ATTEN_DB_12
++#else
+ #define ADC_BUTTON_ATTEN        ADC_ATTEN_DB_11
++#endif
+ #else
+ #define ADC_BUTTON_WIDTH        ADC_WIDTH_MAX-1
+ #define ADC1_BUTTON_CHANNEL_MAX ADC1_CHANNEL_MAX
