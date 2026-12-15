@@ -19,6 +19,8 @@
 #include <string.h>
 #include <vector>
 
+extern bool showHiddenNetworks; // defined in WifiMenu.cpp
+
 namespace {
 
 constexpr uint8_t STA_BASE[6] = {0x02, 0x00, 0x00, 0x00, 0x01, 0x01};
@@ -729,7 +731,11 @@ void runDataTest(const TargetInfo &target) {
 
         // Probe 2: three unencrypted ARP who-has requests. Any data frame
         // delivered back to the unkeyed station means the plaintext path works.
-        if (!result.aborted) {
+        // Skipped when the device is not connected to the target: without its
+        // subnet the ARP request is meaningless anyway.
+        if (!result.aborted && (uint32_t)target.gatewayIp == 0) {
+            Serial.println("[mtpoc] data-test: ARP probe skipped (not connected to target)");
+        } else if (!result.aborted) {
             g_rx[DATA_STA_INDEX].dataSeen = false;
             g_rx[DATA_STA_INDEX].dataEtherType = 0;
             for (int k = 0; k < 3; k++) {
@@ -767,7 +773,9 @@ void runDataTest(const TargetInfo &target) {
     report += "Assoc via WSC bypass: " + String(result.associated ? "accepted (variant " + String(result.assocVariant) + ")" : "refused") + "\n";
     if (result.associated) report += "AID: " + String(result.assocAid) + "\n";
     report += "EAPOL-Start -> msg1: " + String(result.eapolSeen ? "seen" : "not seen") + "\n";
-    report += "ARP reply delivered: " + String(result.arpReplySeen ? "yes" : "no") + "\n";
+    report += (uint32_t)target.gatewayIp == 0
+                  ? "ARP probe: skipped (not connected)\n"
+                  : "ARP reply delivered: " + String(result.arpReplySeen ? "yes" : "no") + "\n";
     report += "Other data frames: " + String(result.otherDataSeen ? "yes" : "no") + "\n\n";
     report += verdict + "\n";
 
@@ -2249,7 +2257,101 @@ void runPmfCategoryTest(const TargetInfo &target) {
     showSelfTestReport("MTPoC PMF catbit", report);
 }
 
+// ---- target selection for the WiFi Atks menu ----
+
+// MTPoC target allowlist: only these APs may be audited from the
+// WiFi Atks -> MTPoC Audit network picker. The network the device is
+// currently connected to is always allowed automatically, so for the
+// common "audit my own AP" flow nothing has to be configured here.
+// To audit an AP you own but are not connected to, list its BSSID:
+//   {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF},
+constexpr uint8_t MTPOC_ALLOWED_BSSIDS[][6] = {
+    {0x02, 0x11, 0x22, 0x33, 0x44, 0x55}, // mock BSSID - replace with your own AP
+};
+
+bool mtpocBssidAllowed(const uint8_t *bssid) {
+    uint8_t *cur = WiFi.BSSID();
+    if (cur != nullptr && memcmp(cur, bssid, 6) == 0) return true;
+    for (auto &allowed : MTPOC_ALLOWED_BSSIDS)
+        if (memcmp(allowed, bssid, 6) == 0) return true;
+    return false;
+}
+
+// Live-link check, evaluated at click time (earlier tests may have dropped
+// the connection; victim tests need it up at the moment they run).
+bool linkedTo(const uint8_t *bssid) {
+    return WiFi.isConnected() && WiFi.BSSID() != nullptr && memcmp(WiFi.BSSID(), bssid, 6) == 0;
+}
+
+void mtpocTargetMenu(TargetInfo &target) {
+    options.clear();
+    options.push_back({"Run Safe Audit", [&]() { runAudit(target); }});
+    options.push_back({"Probe Matrix", [&]() { runProbeMatrix(target); }});
+    options.push_back({"Preauth Data Test", [&]() { runDataTest(target); }});
+    options.push_back({"Zero-PMK Probe", [&]() { runZeroPmkTest(target); }});
+    options.push_back({"Auth Removal Self", [&]() {
+                           if (!linkedTo(target.bssid)) {
+                               displayError("Needs live link to this AP (victim = own STA)", true);
+                               return;
+                           }
+                           runAuthRemovalTest(target);
+                       }});
+    options.push_back({"4Addr Removal Self", [&]() {
+                           if (!linkedTo(target.bssid)) {
+                               displayError("Needs live link to this AP (victim = own STA)", true);
+                               return;
+                           }
+                           runFourAddrRemovalTest(target);
+                       }});
+    options.push_back({"PMF CatBit Self", [&]() { runPmfCategoryTest(target); }});
+    options.push_back({"Back", [&]() { returnToMenu = true; }});
+    loopOptions(options, MENU_TYPE_SUBMENU, "MTPoC target");
+    options.clear();
+}
+
 } // namespace
+
+void mtpoc_target_select_menu() {
+    returnToMenu = false;
+    drawMainBorderWithTitle("MTPoC Audit");
+    padprintln("Scanning networks...");
+
+    int nets = WiFi.scanNetworks(false, showHiddenNetworks);
+    options.clear();
+    for (int i = 0; i < nets; i++) {
+        wifi_ap_record_t record = {};
+        memcpy(record.bssid, WiFi.BSSID(i), 6);
+        if (!mtpocBssidAllowed(record.bssid)) continue;
+        record.primary = static_cast<uint8_t>(WiFi.channel(i));
+        strncpy((char *)record.ssid, WiFi.SSID(i).c_str(), sizeof(record.ssid) - 1);
+
+        String label = WiFi.SSID(i);
+        if (!label.length()) label = "<Hidden " + WiFi.BSSIDstr(i) + ">";
+        label += " (" + String(WiFi.RSSI(i)) + "|ch." + String(WiFi.channel(i)) + ")";
+        options.push_back({label, [=]() {
+                               TargetInfo t;
+                               t.ssid = (const char *)record.ssid;
+                               memcpy(t.bssid, record.bssid, 6);
+                               memcpy(g_targetBssid, record.bssid, 6);
+                               t.channel = record.primary;
+                               t.rssi = WiFi.RSSI(i);
+                               t.authMode = WiFi.encryptionType(i);
+                               bool same = linkedTo(record.bssid);
+                               t.localIp = same ? WiFi.localIP() : IPAddress(0, 0, 0, 0);
+                               t.gatewayIp = same ? WiFi.gatewayIP() : IPAddress(0, 0, 0, 0);
+                               mtpocTargetMenu(t);
+                           }});
+    }
+
+    if (options.empty()) {
+        displayError("No allowlisted network in range (connect to it or add its BSSID)", true);
+        return;
+    }
+    Serial.printf("[mtpoc] target select: %u allowlisted network(s)\n", (unsigned)options.size());
+    options.push_back({"Back", [&]() { returnToMenu = true; }});
+    loopOptions(options, MENU_TYPE_SUBMENU, "MTPoC targets");
+    options.clear();
+}
 
 void mtpoc_menu() {
     returnToMenu = false;
@@ -2273,4 +2375,7 @@ void mtpoc_menu() {
     options.clear();
 }
 
+#else // LITE_VERSION: stubs so callers link
+void mtpoc_menu() {}
+void mtpoc_target_select_menu() {}
 #endif
