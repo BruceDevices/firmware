@@ -91,6 +91,7 @@ on:
           - "m5stack-paper-mono"
           - "m5stack-stackchan"
           - "m5stack-sticks3"
+          - "m5stack-stopwatch"
           - "m5stack-tab5"
           - "Mako"
           - "Marauder-Mini"
