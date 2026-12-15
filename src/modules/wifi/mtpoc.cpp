@@ -2259,24 +2259,6 @@ void runPmfCategoryTest(const TargetInfo &target) {
 
 // ---- target selection for the WiFi Atks menu ----
 
-// MTPoC target allowlist: only these APs may be audited from the
-// WiFi Atks -> MTPoC Audit network picker. The network the device is
-// currently connected to is always allowed automatically, so for the
-// common "audit my own AP" flow nothing has to be configured here.
-// To audit an AP you own but are not connected to, list its BSSID:
-//   {0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xFF},
-constexpr uint8_t MTPOC_ALLOWED_BSSIDS[][6] = {
-    {0x02, 0x11, 0x22, 0x33, 0x44, 0x55}, // mock BSSID - replace with your own AP
-};
-
-bool mtpocBssidAllowed(const uint8_t *bssid) {
-    uint8_t *cur = WiFi.BSSID();
-    if (cur != nullptr && memcmp(cur, bssid, 6) == 0) return true;
-    for (auto &allowed : MTPOC_ALLOWED_BSSIDS)
-        if (memcmp(allowed, bssid, 6) == 0) return true;
-    return false;
-}
-
 // Live-link check, evaluated at click time (earlier tests may have dropped
 // the connection; victim tests need it up at the moment they run).
 bool linkedTo(const uint8_t *bssid) {
@@ -2321,7 +2303,6 @@ void mtpoc_target_select_menu() {
     for (int i = 0; i < nets; i++) {
         wifi_ap_record_t record = {};
         memcpy(record.bssid, WiFi.BSSID(i), 6);
-        if (!mtpocBssidAllowed(record.bssid)) continue;
         record.primary = static_cast<uint8_t>(WiFi.channel(i));
         strncpy((char *)record.ssid, WiFi.SSID(i).c_str(), sizeof(record.ssid) - 1);
 
@@ -2344,10 +2325,10 @@ void mtpoc_target_select_menu() {
     }
 
     if (options.empty()) {
-        displayError("No allowlisted network in range (connect to it or add its BSSID)", true);
+        displayError("No networks found", true);
         return;
     }
-    Serial.printf("[mtpoc] target select: %u allowlisted network(s)\n", (unsigned)options.size());
+    Serial.printf("[mtpoc] target select: %u network(s) in range\n", (unsigned)options.size());
     options.push_back({"Back", [&]() { returnToMenu = true; }});
     loopOptions(options, MENU_TYPE_SUBMENU, "MTPoC targets");
     options.clear();
