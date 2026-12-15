@@ -16,6 +16,7 @@
 #include "esp_wifi.h"
 #include "evil_portal.h"
 #include "karma_attack.h"
+#include "mtpoc.h"
 #include "sniffer.h"
 #include "vector"
 #include <Arduino.h>
@@ -253,9 +254,11 @@ void wifi_atk_menu() {
     checkHeap("Wifi menu start");
 
     bool scanAtks = false;
+    bool mtpocScan = false;
     options = {
         {"Target Atks",     [&]() { scanAtks = true; }     },
 #ifndef LITE_VERSION
+        {"MTPoC Audit",     [&]() { mtpocScan = true; }    },
         {"Karma Attack",    [=]() { karma_setup(); }       },
 #endif
         {"Beacon SPAM",     [=]() { beaconAttack(); }      },
@@ -329,6 +332,7 @@ void wifi_atk_menu() {
         ap_records.clear();
         ap_records.shrink_to_fit();
     }
+    if (mtpocScan) mtpoc_target_select_menu();
     wifi_atk_unsetWifi();
     checkHeap("Wifi menu end");
 }
