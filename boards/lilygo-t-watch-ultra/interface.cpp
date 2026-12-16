@@ -24,8 +24,8 @@ HapticDriver_DRV2605 drv;
 #define NFC_CS 4
 #define NFC_INT 5
 #define TP_INT 12
-#define GNSS_RX 43 // MIA-M10Q TX output -> ESP32 UART RX
-#define GNSS_TX 44 // MIA-M10Q RX input  <- ESP32 UART TX
+#define GNSS_RX 44 // MIA-M10Q TX output -> ESP32 UART RX (LilyGO pins_arduino.h: GPS_RX 44)
+#define GNSS_TX 43 // MIA-M10Q RX input  <- ESP32 UART TX (LilyGO pins_arduino.h: GPS_TX 43)
 
 // XL9555 IO expander ports
 #define EXPANDS_DRV_EN 6     // DRV2605 haptic enable
@@ -194,7 +194,10 @@ void _setup_gpio() {
     }
 
     // Haptic driver (DRV2605 at 0x5A)
-    if (!drv.begin(Wire, bruceConfigPins.sys_i2c.sda, bruceConfigPins.sys_i2c.scl)) {
+    // SensorLib's signature is begin(Wire, addr, sda, scl): passing sda/scl here
+    // used pin 3 as the I2C address and re-initialised Wire with wrong pins, which
+    // broke the whole system I2C bus. Wire already runs on the sys_i2c pins.
+    if (!drv.begin(Wire, 0x5A)) {
         Serial.println("Failed to find DRV2605.");
     } else {
         drv.selectLibrary(1);
@@ -236,6 +239,11 @@ int getBattery() {
 ** The AMOLED has no backlight rail; brightness is a CO5300 register.
 **********************************************************************/
 void _setBrightness(uint8_t brightval) {
+#if defined(GUITION_AUTO_CANVAS)
+    // The canvas refresh task flushes over the same QSPI bus; hold the display
+    // mutex so this register write never interleaves with a flush.
+    GuitionCanvasGuard guard(false);
+#endif
     auto *panel = static_cast<Arduino_CO5300 *>(tft.outputDriver());
     if (panel) panel->setBrightness(brightval * 254 / 100);
 }
