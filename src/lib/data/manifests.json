@@ -1,5 +1,6 @@
 {
 	"Bruce Boards": [
+		{ "id": "Mako", "name": "Mako", "family": "ESP32-C5" },
 		{ "id": "reaper", "name": "Reaper RF", "family": "ESP32-S3" },
 		{ "id": "smoochiee-board", "name": "Smoochiee V2", "family": "ESP32-S3" }
 	],
@@ -16,6 +17,7 @@
 		{ "id": "m5stack-paper-mono", "name": "Paper Mono", "family": "ESP32-S3" },
 		{ "id": "m5stack-stackchan", "name": "StackChan", "family": "ESP32-S3" },
 		{ "id": "m5stack-sticks3", "name": "StickS3", "family": "ESP32-S3" },
+		{ "id": "m5stack-stopwatch", "name": "Stopwatch", "family": "ESP32-S3" },
 		{ "id": "m5stack-tab5", "name": "Tab5", "family": "ESP32-P4" }
 	],
 	"Lilygo": [
@@ -32,7 +34,7 @@
 		{ "id": "lilygo-t-embed", "name": "Lilygo T-Embed", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-watch-s3", "name": "Lilygo T-Watch S3", "family": "ESP32-S3" }, 
 		{ "id": "lilygo-t-watch-ultra", "name": "Lilygo T-Watch Ultra", "family": "ESP32-S3" }, 
-    	{ "id": "lilygo-t-hmi", "name": "Lilygo T-HMI", "family": "ESP32-S3" },
+    { "id": "lilygo-t-hmi", "name": "Lilygo T-HMI", "family": "ESP32-S3" },
 		{ "id": "lilygo-t-lora-pager", "name": "Lilygo T-LoRa Pager", "family": "ESP32-S3" },
 		{ "id": "lilygo-t4", "name": "Lilygo T4 v1.3", "family": "ESP32" },
 		{ "id": "lilygo-t-display-c5", "name": "Lilygo T-Display-C5", "family": "ESP32-C5" },
