@@ -17,8 +17,9 @@
 namespace {
 
 static constexpr uint32_t C5P_QUIET_IDLE_WAIT_MS = 60;
-static constexpr uint32_t C5P_QUIET_ACTIVE_WAIT_MS = 250;
-static constexpr uint32_t C5P_QUIET_HIZ_SETTLE_MS = 15;
+static constexpr uint32_t C5P_QUIET_ACTIVE_IDLE_MS = 120;
+static constexpr uint32_t C5P_QUIET_ACTIVE_MAX_WAIT_MS = 2500;
+static constexpr uint32_t C5P_QUIET_HIZ_SETTLE_MS = 20;
 static constexpr uint32_t C5P_POLL_SLICE_MS = 10;
 
 // Invoked automatically by Serial1Lease::release() right before Serial1.end() and SPI CS restore.
@@ -32,24 +33,40 @@ static void c5CompanionPreEndHook(HardwareSerial &serial) {
     C5ParsedLine parsed;
     bool quietAcked = false;
     bool sawAnyByte = false;
+    bool resentQuietAfterDone = false;
     const uint32_t startMs = millis();
+    uint32_t lastByteMs = startMs;
 
     while (true) {
         while (serial.available() > 0) {
             const int b = serial.read();
             if (b < 0) break;
             sawAnyByte = true;
+            lastByteMs = millis();
             if (acc.feedByte(static_cast<char>(b), parsed)) {
                 if (parsed.type == C5LineType::AckOk && std::strcmp(parsed.ackCmd, "QUIET") == 0) {
                     quietAcked = true;
                     break;
                 }
+                if (parsed.type == C5LineType::ScanDone && !resentQuietAfterDone) {
+                    // Companion finished synchronous @AP/@DONE burst; re-issue C5+QUIET in case
+                    // earlier command was dropped while its UART RX ring was busy.
+                    serial.print("C5+QUIET\n");
+                    serial.flush();
+                    resentQuietAfterDone = true;
+                    lastByteMs = millis();
+                }
             }
         }
         if (quietAcked) break;
-        const uint32_t elapsed = (uint32_t)(millis() - startMs);
-        const uint32_t limit = sawAnyByte ? C5P_QUIET_ACTIVE_WAIT_MS : C5P_QUIET_IDLE_WAIT_MS;
-        if (elapsed >= limit) break;
+        const uint32_t now = millis();
+        const uint32_t elapsed = (uint32_t)(now - startMs);
+        if (!sawAnyByte) {
+            if (elapsed >= C5P_QUIET_IDLE_WAIT_MS) break;
+        } else {
+            if (elapsed >= C5P_QUIET_ACTIVE_MAX_WAIT_MS) break;
+            if ((uint32_t)(now - lastByteMs) >= C5P_QUIET_ACTIVE_IDLE_MS) break;
+        }
         vTaskDelay(pdMS_TO_TICKS(5));
     }
 

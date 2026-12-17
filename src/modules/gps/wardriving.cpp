@@ -231,7 +231,7 @@ void Wardriving::loop() {
     while (1) {
         display_banner();
 
-        if (GPSserial.available() > 0) {
+        if (GPSserial.available() > 0 || gps.location.isUpdated()) {
             count = 0;
             while (GPSserial.available() > 0) gps.encode(GPSserial.read());
             String txt = "GPS Read: ";

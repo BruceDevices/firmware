@@ -2,6 +2,7 @@
 #include "core/configPins.h"
 #include "globals.h"
 #include "soc/soc_caps.h"
+#include <atomic>
 #include <esp32-hal-periman.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
@@ -625,7 +626,7 @@ SPIClass *acquireSPIBus(gpio_num_t sck, gpio_num_t miso, gpio_num_t mosi) {
 
 // ---------------- UART pin arbitration & Serial1 leases ----------------
 
-static bool serial1LeaseActive = false;
+static std::atomic<bool> serial1LeaseActive{false};
 
 const char *uartLeaseErrToStr(UartLeaseErr err) {
     switch (err) {
@@ -678,24 +679,24 @@ UartSpiPinState uartReleaseSpiPins(int8_t rx, int8_t tx, bool includeSdCard) {
 
 void uartRestoreSpiPins(UartSpiPinState &state) {
     if (state.rxReleased && state.rx >= 0) {
-        pinMode(state.rx, OUTPUT);
         digitalWrite(state.rx, uartPinIsSpiCs(state.rx) ? HIGH : LOW);
+        pinMode(state.rx, OUTPUT);
         state.rxReleased = false;
     }
     if (state.txWasSpiCs && state.tx >= 0) {
-        pinMode(state.tx, OUTPUT);
         digitalWrite(state.tx, HIGH);
+        pinMode(state.tx, OUTPUT);
         state.txWasSpiCs = false;
     }
 }
 
-bool isSerial1Leased() { return serial1LeaseActive; }
+bool isSerial1Leased() { return serial1LeaseActive.load(std::memory_order_acquire); }
 
 UartLeaseErr validateSerial1Pins(int8_t rx, int8_t tx, bool forbidGpsOverlap) {
     if (rx < 0 || tx < 0 || rx >= GPIO_PIN_COUNT || tx >= GPIO_PIN_COUNT) return UartLeaseErr::InvalidPins;
     if (rx == tx) return UartLeaseErr::SamePin;
     if (USBserial.getSerialOutput() == &Serial1) return UartLeaseErr::BusyUsbSerial;
-    if (serial1LeaseActive) return UartLeaseErr::BusyLease;
+    if (serial1LeaseActive.load(std::memory_order_acquire)) return UartLeaseErr::BusyLease;
     if (bruceConfigPins.SDCARD_bus.checkConflict(rx) || bruceConfigPins.SDCARD_bus.checkConflict(tx)) {
         return UartLeaseErr::ConflictSdCard;
     }
@@ -738,7 +739,7 @@ void Serial1Lease::release() {
     uartRestoreSpiPins(_pinState);
     _pinState = {};
     _active = false;
-    serial1LeaseActive = false;
+    serial1LeaseActive.store(false, std::memory_order_release);
 }
 
 Serial1Lease acquireSerial1Lease(
@@ -746,6 +747,12 @@ Serial1Lease acquireSerial1Lease(
 ) {
     Serial1Lease lease;
     UartLeaseErr err = validateSerial1Pins(rx, tx, forbidGpsOverlap);
+    if (err == UartLeaseErr::Ok) {
+        bool expected = false;
+        if (!serial1LeaseActive.compare_exchange_strong(expected, true, std::memory_order_acq_rel)) {
+            err = UartLeaseErr::BusyLease;
+        }
+    }
     lease._err = err;
     if (outErr) *outErr = err;
     if (err != UartLeaseErr::Ok) return lease;
@@ -755,6 +762,5 @@ Serial1Lease acquireSerial1Lease(
     if (rxBufSize > 0) Serial1.setRxBufferSize(rxBufSize);
     Serial1.begin(baud, SERIAL_8N1, rx, tx);
     lease._active = true;
-    serial1LeaseActive = true;
     return lease;
 }
