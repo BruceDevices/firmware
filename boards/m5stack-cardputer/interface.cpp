@@ -106,6 +106,7 @@ void _setup_gpio() {
     bruceConfigPins.irTx = 44;
     bruceConfigPins.irRx = 1;
     bruceConfigPins.rotation = 1;
+    bruceConfigPins.uart_bus = {(gpio_num_t)1, (gpio_num_t)2};   // rx, tx (Grove)
     bruceConfigPins.badusb_bus = {(gpio_num_t)1, (gpio_num_t)2}; // rx, tx (CH9329)
     // Board's default/generic SPI bus, shared with SDCARD (used by drivers without their own bus,
     // e.g. the RC522-SPI RFID2 driver)
@@ -209,6 +210,15 @@ void _post_setup_gpio() {
     applyBoardDefault(bruceConfigPins.gps_bus.rx, brucePinsSetupDefaults.gps_bus.rx, (gpio_num_t)15);
     applyBoardDefault(bruceConfigPins.gps_bus.tx, brucePinsSetupDefaults.gps_bus.tx, (gpio_num_t)13);
     applyBoardDefault(bruceConfigPins.gpsBaudrate, brucePinsSetupDefaults.gpsBaudrate, 115200);
+
+    // Secondary UART on the 14-pin expansion header (RX=GPIO6, TX=GPIO5), keeping Grove I2C
+    // (GPIO2/GPIO1) and GPS UART (GPIO15/GPIO13) concurrently usable.
+    applyBoardDefault(bruceConfigPins.uart_bus.rx, brucePinsSetupDefaults.uart_bus.rx, (gpio_num_t)6);
+    applyBoardDefault(bruceConfigPins.uart_bus.tx, brucePinsSetupDefaults.uart_bus.tx, (gpio_num_t)5);
+    bruceConfigPins.uart_presets = {
+        {"EXT14 (6/5)", {(gpio_num_t)6, (gpio_num_t)5}},
+        {"Grove (1/2)", {(gpio_num_t)1, (gpio_num_t)2}},
+    };
 
     applyBoardDefault(bruceConfigPins.CC1101_bus.sck, brucePinsSetupDefaults.CC1101_bus.sck, (gpio_num_t)40);
     applyBoardDefault(

@@ -1614,20 +1614,42 @@ RELOAD:
 **********************************************************************/
 void setUARTPinsMenu(BruceConfigPins::UARTPins &value) {
     uint8_t opt = 0;
+    int presetIdx = -1;
     bool changed = false;
     BruceConfigPins::UARTPins points = value;
+    const bool isUartBus = (&value == &bruceConfigPins.uart_bus);
 
 RELOAD:
+    opt = 0;
+    presetIdx = -1;
     options = {
         {String("RX = " + String(points.rx)).c_str(), [&]() { opt = 1; }},
         {String("TX = " + String(points.tx)).c_str(), [&]() { opt = 2; }},
-        {"Save Config", [&]() { opt = 7; }, changed},
-        {"Main Menu", [&]() { opt = 0; }},
     };
+    if (isUartBus) {
+        for (size_t i = 0; i < bruceConfigPins.uart_presets.size(); i++) {
+            const BruceConfigPins::UARTPinPreset &preset = bruceConfigPins.uart_presets[i];
+            const bool active = (points.rx == preset.pins.rx && points.tx == preset.pins.tx);
+            options.push_back(
+                {preset.label,
+                 [&, i]() {
+                     opt = 8;
+                     presetIdx = (int)i;
+                 },
+                 active}
+            );
+        }
+    }
+    options.push_back({"Save Config", [&]() { opt = 7; }, changed});
+    options.push_back({"Main Menu", [&]() { opt = 0; }});
 
     loopOptions(options);
     if (opt == 0) return;
-    else if (opt == 7) {
+    else if (opt == 8 && presetIdx >= 0) {
+        value = bruceConfigPins.uart_presets[presetIdx].pins;
+        bruceConfigPins.setUARTPins(value);
+        return;
+    } else if (opt == 7) {
         if (changed) {
             value = points;
             bruceConfigPins.setUARTPins(value);

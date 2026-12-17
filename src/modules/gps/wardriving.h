@@ -9,6 +9,7 @@
 #ifndef __WAR_DRIVING_H__
 #define __WAR_DRIVING_H__
 
+#include "core/bus_HAL.h"
 #include "modules/ble/ble_common.h"
 #include <TinyGPS++.h>
 #include <cstdint>
@@ -51,7 +52,7 @@ private:
     uint32_t macCacheClears = 0;                  // Number of times MAC cache was cleared
     static constexpr size_t MAX_REGISTERED_MACS = 250;
 
-    bool rxPinReleased = false;
+    UartSpiPinState gpsPinState;
 
     /////////////////////////////////////////////////////////////////////////////////////
     // Setup
