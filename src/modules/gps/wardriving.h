@@ -11,6 +11,7 @@
 
 #include "core/bus_HAL.h"
 #include "modules/ble/ble_common.h"
+#include "modules/wifi/c5_companion.h"
 #include <TinyGPS++.h>
 #include <cstdint>
 #include <esp_wifi_types.h>
@@ -22,7 +23,7 @@ public:
     /////////////////////////////////////////////////////////////////////////////////////
     // Constructor
     /////////////////////////////////////////////////////////////////////////////////////
-    Wardriving(bool scanWiFi = false, bool scanBLE = false);
+    Wardriving(bool scanWiFi = false, bool scanBLE = false, bool scanC5 = false);
     ~Wardriving();
 
     /////////////////////////////////////////////////////////////////////////////////////
@@ -53,12 +54,26 @@ private:
     static constexpr size_t MAX_REGISTERED_MACS = 250;
 
     UartSpiPinState gpsPinState;
+#if BRUCE_HAS_C5_WARDRIVING
+    bool scanC5 = false;
+    bool c5Connected = false;
+    int c5NetworkCount = 0;
+    uint8_t c5ConsecutiveErrors = 0;
+    bool c5InBackoff = false;
+    uint32_t c5BackoffUntilMs = 0;
+    C5CompanionSession c5Session;
+#endif
 
     /////////////////////////////////////////////////////////////////////////////////////
     // Setup
     /////////////////////////////////////////////////////////////////////////////////////
     void begin_wifi(void);
     bool begin_gps(void);
+#if BRUCE_HAS_C5_WARDRIVING
+    bool begin_c5(void);
+    void end_c5(void);
+    bool writeC5ApRecord(File &file, const C5ApInfo &ap);
+#endif
     void end(void);
     void releasePins(void);
     void restorePins(void);

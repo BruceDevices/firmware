@@ -14,6 +14,7 @@
  * PMIC, gauge, IO expander) keep using the board's own TwoWire directly.
  */
 
+#include <HardwareSerial.h>
 #include <SPI.h>
 #include <Wire.h>
 
