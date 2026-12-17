@@ -64,6 +64,44 @@ String psResult;
 uint16_t psSent = 0;
 uint16_t psCopies = 1;
 uint8_t psMode = 0; // 0=IPP 1=PS 2=PCL 3=Txt 4=Info 5=URF
+String psText = "YOU GOT PRANKED";
+
+#define PS_TEXT_MAX 40
+
+// Copies text into out for use inside a PDF/PostScript string literal:
+// escapes ( ) \ and replaces anything outside printable ASCII with '?'
+// (the standard Type1 fonts used here have no reliable mapping for it).
+void ps_escape_literal(const char *in, char *out, int cap) {
+    int o = 0;
+    for (const char *p = in; *p && o < cap - 2; p++) {
+        char ch = *p;
+        if ((uint8_t)ch < 0x20 || (uint8_t)ch > 0x7E) ch = '?';
+        if (ch == '(' || ch == ')' || ch == '\\') out[o++] = '\\';
+        out[o++] = ch;
+    }
+    out[o] = 0;
+}
+
+// Plain ASCII copy for PCL/Txt pages (non-ASCII -> '?').
+void ps_ascii(const char *in, char *out, int cap) {
+    int o = 0;
+    for (const char *p = in; *p && o < cap - 1; p++) {
+        char ch = *p;
+        if ((uint8_t)ch < 0x20 || (uint8_t)ch > 0x7E) ch = '?';
+        out[o++] = ch;
+    }
+    out[o] = 0;
+}
+
+// Font size (pt) so a single line of Helvetica-Bold fits ~455pt of A4 width.
+int ps_font_size(const char *text) {
+    int n = strlen(text);
+    if (n < 1) n = 1;
+    int sz = (int)(455.0f / (0.62f * n));
+    if (sz > 34) sz = 34;
+    if (sz < 8) sz = 8;
+    return sz;
+}
 
 bool psShouldAbort() {
     if (check(EscPress)) psAbort = true;
@@ -627,9 +665,9 @@ int ps_ipp_transact(
 
 /* ---- IPP print (tiny generated PDF) ---- */
 
-// Minimal one-page PDF with a big "YOU GOT PRANKED". xref offsets are
+// Minimal one-page PDF with the text in big letters. xref offsets are
 // computed at runtime (strict readers reject the file otherwise).
-int build_pdf(char *o, int cap) {
+int build_pdf(char *o, int cap, const char *text) {
     int off[6];
     int p = 0;
     p += snprintf(o + p, cap - p, "%%PDF-1.4\n");
@@ -649,12 +687,16 @@ int build_pdf(char *o, int cap) {
         o + p, cap - p, "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n"
     );
 
-    char stream[160];
+    char esc[PS_TEXT_MAX * 2 + 2];
+    ps_escape_literal(text, esc, sizeof(esc));
+    char stream[320];
     int slen = snprintf(
         stream,
         sizeof(stream),
-        "BT /F1 34 Tf 70 560 Td (YOU GOT PRANKED) Tj ET\n"
-        "BT /F1 12 Tf 70 525 Td (============================) Tj ET\n"
+        "BT /F1 %d Tf 70 560 Td (%s) Tj ET\n"
+        "BT /F1 12 Tf 70 525 Td (============================) Tj ET\n",
+        ps_font_size(text),
+        esc
     );
     off[5] = p;
     p += snprintf(o + p, cap - p, "5 0 obj\n<< /Length %d >>\nstream\n", slen);
@@ -721,10 +763,15 @@ int build_ipp(uint8_t *msg, const char *uri, uint16_t copies, const char *pdf, i
     return p;
 }
 
-void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies) {
-    (void)ctx;
+void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *text);
+
+// IPP status 0x040A = client-error-document-format-not-supported.
+#define IPP_ERR_FORMAT_NOT_SUPPORTED 0x040A
+
+void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *text) {
     char result[48];
     result[0] = 0;
+    bool fallback_urf = false;
 
     char *pdf = (char *)malloc(1024);
     uint8_t *msg = (uint8_t *)malloc(4096);
@@ -732,7 +779,7 @@ void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies) {
     if (!pdf || !msg || !resp) {
         snprintf(result, sizeof(result), "Out of memory");
     } else {
-        int pdf_len = build_pdf(pdf, 1024);
+        int pdf_len = build_pdf(pdf, 1024, text);
         const char *rp = pr->rp[0] ? pr->rp : "ipp/print";
         unsigned a = pr->ip & 0xFF, b = (pr->ip >> 8) & 0xFF, c = (pr->ip >> 16) & 0xFF,
                  d = (pr->ip >> 24) & 0xFF;
@@ -753,6 +800,8 @@ void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies) {
             int ic = (rl >= 4) ? ((resp[2] << 8) | resp[3]) : -1;
             if (ic >= 0 && ic <= 0x00FF)
                 snprintf(result, sizeof(result), "IPP ok (0x%04X) %ux", ic, (unsigned)copies);
+            else if (ic == IPP_ERR_FORMAT_NOT_SUPPORTED)
+                fallback_urf = true; // printer takes no PDF (e.g. many Brother lasers)
             else
                 snprintf(result, sizeof(result), "IPP error 0x%04X", ic);
         }
@@ -761,6 +810,13 @@ void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies) {
     if (pdf) free(pdf);
     if (msg) free(msg);
     if (resp) free(resp);
+
+    if (fallback_urf) {
+        // Free the PDF buffers first: the URF path needs its own ~22 KB.
+        ps_print_urf(ctx, pr, copies, text);
+        psResult = "No PDF -> " + psResult;
+        return;
+    }
     psResult = result;
 }
 
@@ -1290,30 +1346,58 @@ done:
 
 /* ---- raw port 9100 print (PS/PCL/Txt) ---- */
 
-const char PS_PS[] = "%!PS-Adobe-3.0\n"
-                      "/Helvetica-Bold findfont 30 scalefont setfont\n"
-                      "72 520 moveto (YOU GOT PRANKED) show\n"
-                      "showpage\n"
-                      "\x04";
+// Builds one raw page (1=PostScript, 2=PCL, else plain text) for the given
+// text into out; returns its length.
+int ps_build_raw_page(uint8_t mode, const char *text, char *out, int cap) {
+    if (mode == 1) {
+        char esc[PS_TEXT_MAX * 2 + 2];
+        ps_escape_literal(text, esc, sizeof(esc));
+        return snprintf(
+            out,
+            cap,
+            "%%!PS-Adobe-3.0\n"
+            "/Helvetica-Bold findfont %d scalefont setfont\n"
+            "72 520 moveto (%s) show\n"
+            "showpage\n"
+            "\x04",
+            ps_font_size(text),
+            esc
+        );
+    }
+    char plain[PS_TEXT_MAX + 1];
+    ps_ascii(text, plain, sizeof(plain));
+    if (mode == 2) {
+        return snprintf(
+            out,
+            cap,
+            "\x1B"
+            "E"
+            "\r\n\r\n\r\n       ============================\r\n\r\n"
+            "       %s\r\n\r\n"
+            "       ============================\r\n"
+            "\x0C"
+            "\x1B"
+            "E",
+            plain
+        );
+    }
+    return snprintf(
+        out,
+        cap,
+        "\r\n\r\n  ============================\r\n\r\n"
+        "  %s\r\n\r\n"
+        "  ============================\r\n\r\n\r\n"
+        "\x0C",
+        plain
+    );
+}
 
-const char PS_PCL[] = "\x1B"
-                      "E"
-                      "\r\n\r\n\r\n       ============================\r\n\r\n"
-                      "              YOU GOT PRANKED\r\n\r\n"
-                      "       ============================\r\n"
-                      "\x0C"
-                      "\x1B"
-                      "E";
-
-const char PS_TXT[] = "\r\n\r\n  ============================\r\n\r\n"
-                      "        YOU GOT PRANKED\r\n\r\n"
-                      "  ============================\r\n\r\n\r\n"
-                      "\x0C";
-
-void ps_print_raw(PsCtx *ctx, uint32_t ip, uint16_t copies, uint8_t mode) {
+void ps_print_raw(PsCtx *ctx, uint32_t ip, uint16_t copies, uint8_t mode, const char *text) {
     (void)ctx;
-    const char *page = mode == 1 ? PS_PS : mode == 2 ? PS_PCL : PS_TXT;
-    size_t page_len = (mode == 1 ? sizeof(PS_PS) : mode == 2 ? sizeof(PS_PCL) : sizeof(PS_TXT)) - 1;
+    char page[512];
+    int page_len = ps_build_raw_page(mode, text, page, sizeof(page));
+    if (page_len < 0) page_len = 0;
+    if (page_len >= (int)sizeof(page)) page_len = sizeof(page) - 1;
 
     char result[48];
     result[0] = 0;
@@ -1344,13 +1428,13 @@ void ps_print(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, uint8_t mode, co
     psResult = "";
 
     if (mode == 0)
-        ps_print_ipp(ctx, pr, copies);
+        ps_print_ipp(ctx, pr, copies, text);
     else if (mode == 4)
         ps_query_ipp(ctx, pr);
     else if (mode == 5)
         ps_print_urf(ctx, pr, copies, text);
     else
-        ps_print_raw(ctx, pr->ip, copies, mode);
+        ps_print_raw(ctx, pr->ip, copies, mode, text);
 }
 
 /* ---- Bruce UI ---- */
@@ -1405,6 +1489,16 @@ void psPrinterListMenu() {
         psPrinterListMenu();
     }));
 
+    String shown = psText.length() > 14 ? psText.substring(0, 13) + "~" : psText;
+    String textLabel = "Text: " + shown;
+    options.push_back(Option(textLabel.c_str(), [=]() {
+        String t = keyboard(psText, PS_TEXT_MAX, "Text to print:");
+        t.trim();
+        // keyboard() returns the escape marker when cancelled
+        if (t.length() && t != "\x1B") psText = t;
+        psPrinterListMenu();
+    }));
+
     for (int i = 0; i < psCtx.printer_count; i++) {
         String label = psCtx.printers[i].name[0] ? String(psCtx.printers[i].name) : String("Printer");
         options.push_back(Option(label.c_str(), [=]() {
@@ -1413,7 +1507,7 @@ void psPrinterListMenu() {
             padprintln("Printing...");
             psDrawCredit();
             psAbort = false;
-            ps_print(&psCtx, &psCtx.printers[i], psCopies, psMode, "YOU GOT PRANKED");
+            ps_print(&psCtx, &psCtx.printers[i], psCopies, psMode, psText.c_str());
             displayInfo(psResult.length() ? psResult : String("Done"), true);
             psPrinterListMenu();
         }));
