@@ -13,6 +13,7 @@
 #include "core/wifi/wifi_common.h"
 #include "current_year.h"
 #include "modules/ble/ble_common.h"
+#include "modules/wifi/c5_companion_parser.h"
 #include <cctype>
 
 #define MAX_WAIT 5000
@@ -273,6 +274,9 @@ void Wardriving::scanWiFiBLE() {
 
                 if (macKeyOk) registeredMACs.insert(macKey); // Adds MAC to cache
                 int32_t channel = WiFi.channel(i);
+                String rawSsid = WiFi.SSID(i);
+                char cleanSsid[C5P_CSV_SSID_BUF_LEN];
+                sanitizeWigleCsvSsid(rawSsid.c_str(), cleanSsid, sizeof(cleanSsid));
 
                 char buffer[512];
                 snprintf(
@@ -280,7 +284,7 @@ void Wardriving::scanWiFiBLE() {
                     sizeof(buffer),
                     "%s,\"%s\",[%s],%04d-%02d-%02d %02d:%02d:%02d,%ld,%ld,%ld,%f,%f,%f,%f,,,WIFI\n",
                     macAddress.c_str(),
-                    WiFi.SSID(i).c_str(),
+                    cleanSsid,
                     auth_mode_to_string(WiFi.encryptionType(i)).c_str(),
                     gps.date.year(),
                     gps.date.month(),
@@ -288,9 +292,9 @@ void Wardriving::scanWiFiBLE() {
                     gps.time.hour(),
                     gps.time.minute(),
                     gps.time.second(),
-                    channel,
-                    channel != 14 ? 2407 + (channel * 5) : 2484,
-                    WiFi.RSSI(i),
+                    (long)channel,
+                    (long)wifiChannelToFrequencyMhz(channel),
+                    (long)WiFi.RSSI(i),
                     gps.location.lat(),
                     gps.location.lng(),
                     gps.altitude.meters(),
@@ -299,7 +303,7 @@ void Wardriving::scanWiFiBLE() {
                 file.print(buffer);
 
                 // Check for alert
-                checkForAlert(macAddress, "WiFi", WiFi.SSID(i));
+                checkForAlert(macAddress, "WiFi", rawSsid);
 
                 wifiNetworkCount++;
             }
