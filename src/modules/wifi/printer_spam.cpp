@@ -1,21 +1,28 @@
 /*
  * PrinterSpam - see printer_spam.h.
  *
- * Networking core (mDNS discovery, subnet scan, IPP/URF/raw printing) is
- * ported near-verbatim from the original Flipper-Zero-ESP32-Port FAP
- * "print_prank" (github.com/HDMI1online/print_prank) by HDMI1online: that
- * code was already plain POSIX sockets over lwIP with no Flipper/furi
- * dependency, so it carries over to Bruce's Arduino/lwIP stack with only
- * mechanical changes (no furi_mutex - this module runs single-threaded like
- * the rest of Bruce's WiFi tools; no designated initializers / goto-past-
- * init, since this is compiled as C++, not C). The GUI/menu layer is new,
+ * Finds network printers (mDNS + active subnet scan on IPP port 631) and
+ * prints your text as a URF raster page. URF (image/urf, "AirPrint raster")
+ * is rendered by the printer itself from a bitmap we generate, so it works
+ * on basically every modern network printer - no PDF/PostScript/PCL support
+ * needed. That raster path is why we keep only URF: it is the one mode that
+ * is near-universal.
+ *
+ * Networking/protocol core is ported near-verbatim from the original
+ * Flipper-Zero-ESP32-Port FAP "print_prank" by HDMI1online
+ * (github.com/HDMI1online/print_prank): it was already plain POSIX sockets
+ * over lwIP with no Flipper/furi dependency, so it carries over to Bruce's
+ * Arduino/lwIP stack with only mechanical changes. The menu/UI layer is new,
  * written against Bruce's own display + Option/loopOptions APIs.
+ *
+ * Use only on your own or explicitly authorized network.
  */
 #ifndef LITE_VERSION
 
 #include "printer_spam.h"
 #include "core/display.h"
 #include "core/mykeyboard.h"
+#include "core/sd_functions.h"
 #include "core/wifi/wifi_common.h"
 
 #include <WiFi.h>
@@ -31,7 +38,6 @@
 #define PS_MAX_PRINTERS 16
 #define PS_NAME_MAX     42
 #define PS_RP_MAX       48
-#define PS_RAW_PORT     9100
 #define PS_SCAN_MS      3500
 
 #define MDNS_PORT    5353
@@ -40,8 +46,12 @@
 #define DNS_T_SRV    33
 #define MDNS_RECV_SZ 1500
 
-#define PS_SCAN_BATCH   10
-#define PS_SCAN_TMO_MS  500
+#define PS_SCAN_BATCH  10
+#define PS_SCAN_TMO_MS 500
+
+#define PS_TEXT_MAX  600 // max characters of print text we keep
+#define PS_MAX_COLS  48  // wrap buffer: chars per line
+#define PS_MAX_LINES 40  // wrap buffer: lines (1 A4 page)
 
 namespace {
 
@@ -61,47 +71,8 @@ struct PsCtx {
 PsCtx psCtx;
 bool psAbort = false; // set when the user backs out mid scan/print
 String psResult;
-uint16_t psSent = 0;
-uint16_t psCopies = 1;
-uint8_t psMode = 0; // 0=IPP 1=PS 2=PCL 3=Txt 4=Info 5=URF
+uint16_t psCopies = 1; // 1..100
 String psText = "YOU GOT PRANKED";
-
-#define PS_TEXT_MAX 40
-
-// Copies text into out for use inside a PDF/PostScript string literal:
-// escapes ( ) \ and replaces anything outside printable ASCII with '?'
-// (the standard Type1 fonts used here have no reliable mapping for it).
-void ps_escape_literal(const char *in, char *out, int cap) {
-    int o = 0;
-    for (const char *p = in; *p && o < cap - 2; p++) {
-        char ch = *p;
-        if ((uint8_t)ch < 0x20 || (uint8_t)ch > 0x7E) ch = '?';
-        if (ch == '(' || ch == ')' || ch == '\\') out[o++] = '\\';
-        out[o++] = ch;
-    }
-    out[o] = 0;
-}
-
-// Plain ASCII copy for PCL/Txt pages (non-ASCII -> '?').
-void ps_ascii(const char *in, char *out, int cap) {
-    int o = 0;
-    for (const char *p = in; *p && o < cap - 1; p++) {
-        char ch = *p;
-        if ((uint8_t)ch < 0x20 || (uint8_t)ch > 0x7E) ch = '?';
-        out[o++] = ch;
-    }
-    out[o] = 0;
-}
-
-// Font size (pt) so a single line of Helvetica-Bold fits ~455pt of A4 width.
-int ps_font_size(const char *text) {
-    int n = strlen(text);
-    if (n < 1) n = 1;
-    int sz = (int)(455.0f / (0.62f * n));
-    if (sz > 34) sz = 34;
-    if (sz < 8) sz = 8;
-    return sz;
-}
 
 bool psShouldAbort() {
     if (check(EscPress)) psAbort = true;
@@ -120,17 +91,6 @@ void ps_fmt_ip(uint32_t ip, char *out, size_t len) {
         (unsigned long)((ip >> 16) & 0xFF),
         (unsigned long)((ip >> 24) & 0xFF)
     );
-}
-
-const char *ps_mode_name(uint8_t mode) {
-    switch (mode) {
-        case 0: return "IPP";
-        case 1: return "PS";
-        case 2: return "PCL";
-        case 3: return "Txt";
-        case 4: return "Info";
-        default: return "URF";
-    }
 }
 
 /* ---- mDNS printer discovery ---- */
@@ -288,10 +248,9 @@ int mdns_build_query(uint8_t *buf, const char *const *labels, int nlabels) {
     return p;
 }
 
-// Active /24 subnet scan: non-blocking connect to a port, in batches. More
-// reliable than mDNS (doesn't depend on the printer answering QU-unicast).
-// raw_only marks hits as plain port-9100 printers (for PS/PCL/Txt).
-void ps_scan_subnet(PsCtx *ctx, uint32_t own_ip, uint16_t port, bool raw_only) {
+// Active /24 subnet scan: non-blocking connect to the IPP port, in batches.
+// More reliable than mDNS (doesn't depend on the printer answering QU).
+void ps_scan_subnet(PsCtx *ctx, uint32_t own_ip, uint16_t port) {
     for (int start = 1; start <= 254 && !psAbort; start += PS_SCAN_BATCH) {
         int socks[PS_SCAN_BATCH];
         uint32_t ips[PS_SCAN_BATCH];
@@ -350,13 +309,7 @@ void ps_scan_subnet(PsCtx *ctx, uint32_t own_ip, uint16_t port, bool raw_only) {
                 if (idx >= 0 && ctx->printers[idx].name[0] == '\0') {
                     char ips_s[16];
                     ps_fmt_ip(ips[j], ips_s, sizeof(ips_s));
-                    snprintf(
-                        ctx->printers[idx].name,
-                        PS_NAME_MAX,
-                        "%s%s",
-                        raw_only ? "RAW " : "",
-                        ips_s
-                    );
+                    snprintf(ctx->printers[idx].name, PS_NAME_MAX, "%s", ips_s);
                 }
             }
             close(socks[j]);
@@ -488,229 +441,6 @@ int ps_tcp_connect(uint32_t ip, uint16_t port) {
     return sock;
 }
 
-// Sends an HTTP POST (Content-Type application/ipp) and reads the whole
-// reply. Writes the body (after headers, de-chunked if needed) to
-// resp_body and returns its length, or -1 on a connection error.
-// *http_status gets the HTTP status code.
-int ps_http_post(
-    uint32_t ip,
-    uint16_t port,
-    const char *path,
-    const uint8_t *body,
-    int body_len,
-    uint8_t *resp_body,
-    int resp_cap,
-    int *http_status
-) {
-    *http_status = 0;
-    unsigned a = ip & 0xFF, b = (ip >> 8) & 0xFF, c = (ip >> 16) & 0xFF, d = (ip >> 24) & 0xFF;
-
-    char hdr[256];
-    int hl = snprintf(
-        hdr,
-        sizeof(hdr),
-        "POST /%s HTTP/1.1\r\nHost: %u.%u.%u.%u:%u\r\n"
-        "Content-Type: application/ipp\r\nAccept: application/ipp\r\n"
-        "Content-Length: %d\r\nConnection: close\r\n\r\n",
-        path,
-        a,
-        b,
-        c,
-        d,
-        port,
-        body_len
-    );
-
-    int sock = ps_tcp_connect(ip, port);
-    if (sock < 0) return -1;
-    struct timeval rtv;
-    rtv.tv_sec = 4;
-    rtv.tv_usec = 0;
-    setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, &rtv, sizeof(rtv));
-    if (!ps_send_all(sock, hdr, hl) || !ps_send_all(sock, (const char *)body, body_len)) {
-        close(sock);
-        return -1;
-    }
-
-    int cap = 8192;
-    uint8_t *raw = (uint8_t *)malloc(cap);
-    if (!raw) {
-        close(sock);
-        return -1;
-    }
-    int rn = 0, n;
-    while (rn < cap - 1 && (n = recv(sock, raw + rn, cap - 1 - rn, 0)) > 0) rn += n;
-    close(sock);
-    raw[rn] = 0;
-
-    if (rn > 12 && memcmp(raw, "HTTP/1.", 7) == 0) *http_status = atoi((char *)raw + 9);
-
-    int hdr_end = -1;
-    for (int i = 0; i + 3 < rn; i++)
-        if (raw[i] == '\r' && raw[i + 1] == '\n' && raw[i + 2] == '\r' && raw[i + 3] == '\n') {
-            hdr_end = i + 4;
-            break;
-        }
-    if (hdr_end < 0) {
-        free(raw);
-        return 0;
-    }
-
-    bool chunked = false;
-    for (int i = 0; i + 6 < hdr_end; i++)
-        if ((raw[i] | 0x20) == 'c' && (raw[i + 1] | 0x20) == 'h' && (raw[i + 2] | 0x20) == 'u' &&
-            (raw[i + 3] | 0x20) == 'n' && (raw[i + 4] | 0x20) == 'k' && (raw[i + 5] | 0x20) == 'e' &&
-            (raw[i + 6] | 0x20) == 'd') {
-            chunked = true;
-            break;
-        }
-
-    int out = 0;
-    if (chunked) {
-        int p = hdr_end;
-        while (p < rn && out < resp_cap) {
-            int sz = 0, got = 0;
-            while (p < rn && raw[p] != '\r') {
-                char ch = raw[p++];
-                int v = (ch >= '0' && ch <= '9') ? ch - '0'
-                    : (ch >= 'a' && ch <= 'f')    ? ch - 'a' + 10
-                    : (ch >= 'A' && ch <= 'F')    ? ch - 'A' + 10
-                                                  : -1;
-                if (v < 0) break;
-                sz = sz * 16 + v;
-                got = 1;
-            }
-            while (p < rn && raw[p] != '\n') p++;
-            if (p < rn) p++;
-            if (!got || sz == 0) break;
-            for (int i = 0; i < sz && p < rn && out < resp_cap; i++) resp_body[out++] = raw[p++];
-            if (p + 1 < rn && raw[p] == '\r' && raw[p + 1] == '\n') p += 2;
-        }
-    } else {
-        for (int i = hdr_end; i < rn && out < resp_cap; i++) resp_body[out++] = raw[i];
-    }
-    free(raw);
-    return out;
-}
-
-// Tries the IPP request against several endpoints (the printer's reported
-// rp first, then common paths). First HTTP 2xx wins; otherwise the first
-// real HTTP error is reported. port_out/path_out = endpoint actually used.
-int ps_ipp_transact(
-    const PsPrinter *pr,
-    const uint8_t *body,
-    int body_len,
-    uint8_t *resp,
-    int resp_cap,
-    int *status_out,
-    uint16_t *port_out,
-    char *path_out
-) {
-    struct {
-        uint16_t port;
-        char path[PS_RP_MAX];
-    } cand[5];
-    int nc = 0;
-    uint16_t pp = pr->ipp_port ? pr->ipp_port : 631;
-    cand[nc].port = pp;
-    strncpy(cand[nc].path, pr->rp[0] ? pr->rp : "ipp/print", PS_RP_MAX - 1);
-    cand[nc].path[PS_RP_MAX - 1] = 0;
-    nc++;
-
-    static const char *fallback[] = {"ipp/print", "ipp/printer", "ipp/lp", "ipp"};
-    for (int i = 0; i < 4 && nc < 5; i++) {
-        bool dup = false;
-        for (int j = 0; j < nc; j++)
-            if (cand[j].port == 631 && strcmp(cand[j].path, fallback[i]) == 0) dup = true;
-        if (dup) continue;
-        cand[nc].port = 631;
-        strncpy(cand[nc].path, fallback[i], PS_RP_MAX - 1);
-        cand[nc].path[PS_RP_MAX - 1] = 0;
-        nc++;
-    }
-
-    *status_out = 0;
-    *port_out = pp;
-    if (path_out) {
-        strncpy(path_out, cand[0].path, PS_RP_MAX - 1);
-        path_out[PS_RP_MAX - 1] = 0;
-    }
-
-    bool remembered = false;
-    for (int i = 0; i < nc; i++) {
-        int st = 0;
-        int rl =
-            ps_http_post(pr->ip, cand[i].port, cand[i].path, body, body_len, resp, resp_cap, &st);
-        if (rl >= 0 && st >= 200 && st < 300) {
-            *status_out = st;
-            *port_out = cand[i].port;
-            if (path_out) {
-                strncpy(path_out, cand[i].path, PS_RP_MAX - 1);
-                path_out[PS_RP_MAX - 1] = 0;
-            }
-            return rl;
-        }
-        if (rl >= 0 && st != 0 && !remembered) {
-            *status_out = st;
-            *port_out = cand[i].port;
-            if (path_out) {
-                strncpy(path_out, cand[i].path, PS_RP_MAX - 1);
-                path_out[PS_RP_MAX - 1] = 0;
-            }
-            remembered = true;
-        }
-    }
-    return -1;
-}
-
-/* ---- IPP print (tiny generated PDF) ---- */
-
-// Minimal one-page PDF with the text in big letters. xref offsets are
-// computed at runtime (strict readers reject the file otherwise).
-int build_pdf(char *o, int cap, const char *text) {
-    int off[6];
-    int p = 0;
-    p += snprintf(o + p, cap - p, "%%PDF-1.4\n");
-    off[1] = p;
-    p += snprintf(o + p, cap - p, "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-    off[2] = p;
-    p += snprintf(o + p, cap - p, "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-    off[3] = p;
-    p += snprintf(
-        o + p,
-        cap - p,
-        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
-        "/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"
-    );
-    off[4] = p;
-    p += snprintf(
-        o + p, cap - p, "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n"
-    );
-
-    char esc[PS_TEXT_MAX * 2 + 2];
-    ps_escape_literal(text, esc, sizeof(esc));
-    char stream[320];
-    int slen = snprintf(
-        stream,
-        sizeof(stream),
-        "BT /F1 %d Tf 70 560 Td (%s) Tj ET\n"
-        "BT /F1 12 Tf 70 525 Td (============================) Tj ET\n",
-        ps_font_size(text),
-        esc
-    );
-    off[5] = p;
-    p += snprintf(o + p, cap - p, "5 0 obj\n<< /Length %d >>\nstream\n", slen);
-    memcpy(o + p, stream, slen);
-    p += slen;
-    p += snprintf(o + p, cap - p, "endstream\nendobj\n");
-
-    int xref = p;
-    p += snprintf(o + p, cap - p, "xref\n0 6\n0000000000 65535 f \n");
-    for (int i = 1; i <= 5; i++) p += snprintf(o + p, cap - p, "%010d 00000 n \n", off[i]);
-    p += snprintf(o + p, cap - p, "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", xref);
-    return p;
-}
-
 int ipp_attr(uint8_t *b, int p, uint8_t tag, const char *name, const char *val) {
     int nl = strlen(name), vl = strlen(val);
     b[p++] = tag;
@@ -725,232 +455,79 @@ int ipp_attr(uint8_t *b, int p, uint8_t tag, const char *name, const char *val) 
     return p;
 }
 
-// Builds the IPP Print-Job message (incl. PDF) into msg, returns its length.
-int build_ipp(uint8_t *msg, const char *uri, uint16_t copies, const char *pdf, int pdf_len) {
-    int p = 0;
-    msg[p++] = 1;
-    msg[p++] = 1; // version 1.1
-    msg[p++] = 0;
-    msg[p++] = 2; // operation-id: Print-Job
-    msg[p++] = 0;
-    msg[p++] = 0;
-    msg[p++] = 0;
-    msg[p++] = 1; // request-id
-    msg[p++] = 0x01; // operation-attributes-tag
-    p = ipp_attr(msg, p, 0x47, "attributes-charset", "utf-8");
-    p = ipp_attr(msg, p, 0x48, "attributes-natural-language", "en");
-    p = ipp_attr(msg, p, 0x45, "printer-uri", uri);
-    p = ipp_attr(msg, p, 0x42, "requesting-user-name", "prank");
-    p = ipp_attr(msg, p, 0x42, "job-name", "YOU GOT PRANKED");
-    p = ipp_attr(msg, p, 0x49, "document-format", "application/pdf");
-    msg[p++] = 0x02; // job-attributes-tag
-    const char *cn = "copies";
-    int cnl = strlen(cn);
-    msg[p++] = 0x21; // integer
-    msg[p++] = 0;
-    msg[p++] = cnl;
-    memcpy(&msg[p], cn, cnl);
-    p += cnl;
-    msg[p++] = 0;
-    msg[p++] = 4;
-    msg[p++] = (copies >> 24) & 0xFF;
-    msg[p++] = (copies >> 16) & 0xFF;
-    msg[p++] = (copies >> 8) & 0xFF;
-    msg[p++] = copies & 0xFF;
-    msg[p++] = 0x03; // end-of-attributes-tag
-    memcpy(&msg[p], pdf, pdf_len);
-    p += pdf_len;
-    return p;
-}
+/* ---- text wrapping ---- */
 
-void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *text);
-
-// IPP status 0x040A = client-error-document-format-not-supported.
-#define IPP_ERR_FORMAT_NOT_SUPPORTED 0x040A
-
-void ps_print_ipp(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *text) {
-    char result[48];
-    result[0] = 0;
-    bool fallback_urf = false;
-
-    char *pdf = (char *)malloc(1024);
-    uint8_t *msg = (uint8_t *)malloc(4096);
-    uint8_t *resp = (uint8_t *)malloc(512);
-    if (!pdf || !msg || !resp) {
-        snprintf(result, sizeof(result), "Out of memory");
-    } else {
-        int pdf_len = build_pdf(pdf, 1024, text);
-        const char *rp = pr->rp[0] ? pr->rp : "ipp/print";
-        unsigned a = pr->ip & 0xFF, b = (pr->ip >> 8) & 0xFF, c = (pr->ip >> 16) & 0xFF,
-                 d = (pr->ip >> 24) & 0xFF;
-        char uri[96];
-        snprintf(uri, sizeof(uri), "ipp://%u.%u.%u.%u:%u/%s", a, b, c, d, pr->ipp_port, rp);
-
-        int ipp_len = build_ipp(msg, uri, copies, pdf, pdf_len);
-        int status = 0;
-        uint16_t uport = 0;
-        char upath[PS_RP_MAX];
-        int rl = ps_ipp_transact(pr, msg, ipp_len, resp, 512, &status, &uport, upath);
-
-        if (rl < 0 && status == 0) {
-            snprintf(result, sizeof(result), "IPP: no reply (TLS/port?)");
-        } else if (status < 200 || status >= 300) {
-            snprintf(result, sizeof(result), "IPP HTTP %d @%u/%s", status, uport, upath);
-        } else {
-            int ic = (rl >= 4) ? ((resp[2] << 8) | resp[3]) : -1;
-            if (ic >= 0 && ic <= 0x00FF)
-                snprintf(result, sizeof(result), "IPP ok (0x%04X) %ux", ic, (unsigned)copies);
-            else if (ic == IPP_ERR_FORMAT_NOT_SUPPORTED)
-                fallback_urf = true; // printer takes no PDF (e.g. many Brother lasers)
-            else
-                snprintf(result, sizeof(result), "IPP error 0x%04X", ic);
+// Wraps text into lines[] (top to bottom): honours explicit '\n', otherwise
+// word-wraps at maxCols; words longer than a line are hard-broken. Returns
+// the line count. Non-printable bytes are dropped (URF font is ASCII only).
+int ps_wrap(const char *text, int maxCols, char lines[][PS_MAX_COLS + 1], int maxLines) {
+    if (maxCols < 1) maxCols = 1;
+    if (maxCols > PS_MAX_COLS) maxCols = PS_MAX_COLS;
+    int nl = 0, col = 0;
+    lines[0][0] = 0;
+    int i = 0;
+    while (text[i] && nl < maxLines) {
+        char ch = text[i];
+        if (ch == '\n') {
+            i++;
+            lines[nl][col] = 0;
+            nl++;
+            col = 0;
+            if (nl < maxLines) lines[nl][0] = 0;
+            continue;
         }
-    }
-
-    if (pdf) free(pdf);
-    if (msg) free(msg);
-    if (resp) free(resp);
-
-    if (fallback_urf) {
-        // Free the PDF buffers first: the URF path needs its own ~22 KB.
-        ps_print_urf(ctx, pr, copies, text);
-        psResult = "No PDF -> " + psResult;
-        return;
-    }
-    psResult = result;
-}
-
-/* ---- IPP Get-Printer-Attributes: model + supported formats ---- */
-
-int build_ipp_getattr(uint8_t *msg, const char *uri) {
-    int p = 0;
-    msg[p++] = 1;
-    msg[p++] = 1;
-    msg[p++] = 0;
-    msg[p++] = 0x0B; // Get-Printer-Attributes
-    msg[p++] = 0;
-    msg[p++] = 0;
-    msg[p++] = 0;
-    msg[p++] = 1;
-    msg[p++] = 0x01; // operation-attributes-tag
-    p = ipp_attr(msg, p, 0x47, "attributes-charset", "utf-8");
-    p = ipp_attr(msg, p, 0x48, "attributes-natural-language", "en");
-    p = ipp_attr(msg, p, 0x45, "printer-uri", uri);
-    p = ipp_attr(msg, p, 0x44, "requested-attributes", "printer-make-and-model");
-    static const char *more[] = {"document-format-supported", "urf-supported"};
-    for (unsigned k = 0; k < 2; k++) {
-        int vl = strlen(more[k]);
-        msg[p++] = 0x44;
-        msg[p++] = 0;
-        msg[p++] = 0; // name length 0 => 1setOf continuation
-        msg[p++] = (vl >> 8) & 0xFF;
-        msg[p++] = vl & 0xFF;
-        memcpy(&msg[p], more[k], vl);
-        p += vl;
-    }
-    msg[p++] = 0x03; // end-of-attributes-tag
-    return p;
-}
-
-void ps_query_ipp(PsCtx *ctx, const PsPrinter *pr) {
-    (void)ctx;
-    char mm[40] = "?";
-    char fmt[48] = "";
-    char ep[28] = "-";
-    char result[48];
-    result[0] = 0;
-
-    uint8_t *msg = (uint8_t *)malloc(1024);
-    uint8_t *resp = (uint8_t *)malloc(8192);
-    if (!msg || !resp) {
-        snprintf(result, sizeof(result), "Out of memory");
-    } else {
-        const char *rp = pr->rp[0] ? pr->rp : "ipp/print";
-        unsigned a = pr->ip & 0xFF, b = (pr->ip >> 8) & 0xFF, c = (pr->ip >> 16) & 0xFF,
-                 d = (pr->ip >> 24) & 0xFF;
-        char uri[96];
-        snprintf(uri, sizeof(uri), "ipp://%u.%u.%u.%u:%u/%s", a, b, c, d, pr->ipp_port, rp);
-
-        int len = build_ipp_getattr(msg, uri);
-        int status = 0;
-        uint16_t uport = 0;
-        char upath[PS_RP_MAX];
-        int rl = ps_ipp_transact(pr, msg, len, resp, 8192, &status, &uport, upath);
-        snprintf(ep, sizeof(ep), "%u/%s", uport, upath);
-
-        if (rl < 0 && status == 0) {
-            snprintf(result, sizeof(result), "Info: no reply (TLS/port?)");
-        } else if (status < 200 || status >= 300) {
-            snprintf(result, sizeof(result), "Info HTTP %d", status);
-        } else {
-            bool pdf = false, urf = false, pwg = false, jpg = false, ps = false, pcl = false;
-            char lastname[48] = "";
-            int p = 8;
-            while (p < rl) {
-                uint8_t tag = resp[p++];
-                if (tag <= 0x05) {
-                    if (tag == 0x03) break; // end-of-attributes
-                    continue; // group delimiter
-                }
-                if (p + 2 > rl) break;
-                int nl = (resp[p] << 8) | resp[p + 1];
-                p += 2;
-                if (p + nl > rl) break;
-                char nm[48];
-                int cn = nl < 47 ? nl : 47;
-                memcpy(nm, &resp[p], cn);
-                nm[cn] = 0;
-                p += nl;
-                if (p + 2 > rl) break;
-                int vl = (resp[p] << 8) | resp[p + 1];
-                p += 2;
-                if (p + vl > rl) break;
-
-                const char *name = nl ? nm : lastname;
-                if (nl) {
-                    strncpy(lastname, nm, sizeof(lastname) - 1);
-                    lastname[sizeof(lastname) - 1] = 0;
-                }
-
-                if (!strcmp(name, "printer-make-and-model")) {
-                    int cv = vl < 39 ? vl : 39;
-                    memcpy(mm, &resp[p], cv);
-                    mm[cv] = 0;
-                } else if (!strcmp(name, "document-format-supported") || !strcmp(name, "urf-supported")) {
-                    char v[80];
-                    int cv = vl < 79 ? vl : 79;
-                    memcpy(v, &resp[p], cv);
-                    v[cv] = 0;
-                    if (strstr(v, "application/pdf")) pdf = true;
-                    if (strstr(v, "image/urf") || !strcmp(name, "urf-supported")) urf = true;
-                    if (strstr(v, "image/pwg-raster")) pwg = true;
-                    if (strstr(v, "image/jpeg")) jpg = true;
-                    if (strstr(v, "postscript")) ps = true;
-                    if (strstr(v, "pcl") || strstr(v, "PCL")) pcl = true;
-                }
-                p += vl;
+        if (ch == '\r') {
+            i++;
+            continue;
+        }
+        if (ch == ' ' || ch == '\t') {
+            i++;
+            if (col > 0 && col < maxCols) {
+                lines[nl][col++] = ' ';
+                lines[nl][col] = 0;
             }
-            snprintf(
-                fmt,
-                sizeof(fmt),
-                "%s%s%s%s%s%s",
-                pdf ? "PDF " : "",
-                urf ? "URF " : "",
-                pwg ? "PWG " : "",
-                jpg ? "JPG " : "",
-                ps ? "PS " : "",
-                pcl ? "PCL " : ""
-            );
-            if (!fmt[0]) strcpy(fmt, "(none detected)");
-            snprintf(result, sizeof(result), "Info (IPP 0x%04X)", (resp[2] << 8) | resp[3]);
+            continue;
         }
+        // read one word
+        char word[PS_MAX_COLS * 4 + 1];
+        int wl = 0;
+        while (text[i] && text[i] != ' ' && text[i] != '\t' && text[i] != '\n' && text[i] != '\r') {
+            char c = text[i++];
+            if (wl < (int)sizeof(word) - 1 && (uint8_t)c >= 0x20 && (uint8_t)c <= 0x7E) word[wl++] = c;
+        }
+        word[wl] = 0;
+        if (wl == 0) continue;
+        // wrap before the word if it no longer fits on the current line
+        if (col > 0 && col + wl > maxCols) {
+            if (col > 0 && lines[nl][col - 1] == ' ') col--;
+            lines[nl][col] = 0;
+            nl++;
+            if (nl >= maxLines) break;
+            col = 0;
+            lines[nl][0] = 0;
+        }
+        bool overflow = false;
+        for (int k = 0; k < wl; k++) {
+            if (col >= maxCols) {
+                lines[nl][col] = 0;
+                nl++;
+                if (nl >= maxLines) {
+                    overflow = true;
+                    break;
+                }
+                col = 0;
+                lines[nl][0] = 0;
+            }
+            lines[nl][col++] = word[k];
+        }
+        if (overflow) break;
+        lines[nl][col] = 0;
     }
-
-    if (msg) free(msg);
-    if (resp) free(resp);
-    char combined[160];
-    snprintf(combined, sizeof(combined), "%s | Model: %s | Fmt: %s | EP: %s", result, mm, fmt, ep);
-    psResult = combined;
+    if (nl < maxLines) {
+        lines[nl][col] = 0;
+        nl++;
+    }
+    return nl;
 }
 
 /* ---- URF raster (image/urf): a real bitmap the printer renders ---- */
@@ -1095,8 +672,7 @@ void ps_emit_line(ChunkW *w, const uint8_t *pixels, int bytesPerLine, int rep, i
     cw_push(w, out, o);
 }
 
-void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *text) {
-    (void)ctx;
+void ps_print_urf(const PsPrinter *pr, uint16_t copies, const char *text) {
     // All locals declared up front (no goto-past-initialization - this is
     // compiled as C++, unlike the C it was ported from).
     char result[48];
@@ -1118,15 +694,25 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
     int cnl;
     uint8_t fh[12] = {'U', 'N', 'I', 'R', 'A', 'S', 'T', 0, 0, 0, 0, 1};
     uint8_t ph[32];
-    int n;
-    int S, gw, tw, tleft, th, ttop;
     int rep;
+
+    // Layout: text flows from the TOP of the page, auto word-wrapped.
+    const int DPI = 300, W = 2480, H = 3508, BPP = 3; // A4 @300dpi, sRGB
+    const int BPL = W * BPP;
+    const int MARGIN = 72; // ~6 mm left/right
+    const int TOPMARGIN = 96; // start near the top
+    const int S = 12; // glyph scale (cell = 6*S px, height 7*S px)
+    const int CELL = 6 * S;
+    const int GLYPH_H = 7 * S;
+    const int PITCH = 10 * S; // line-to-line spacing
+    const int MAXCOLS = (W - 2 * MARGIN) / CELL;
+
+    char lines[PS_MAX_LINES][PS_MAX_COLS + 1];
+    int numLines;
 
     result[0] = 0;
     if (!text || !text[0]) text = "YOU GOT PRANKED";
-
-    const int DPI = 300, W = 2480, H = 3508, BPP = 3; // A4 @300dpi, sRGB
-    const int BPL = W * BPP;
+    numLines = ps_wrap(text, MAXCOLS, lines, PS_MAX_LINES);
 
     row = (uint8_t *)malloc(BPL);
     prev = (uint8_t *)malloc(BPL);
@@ -1147,7 +733,7 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
 
     sock = ps_tcp_connect(pr->ip, port);
     if (sock < 0) {
-        snprintf(result, sizeof(result), "URF: no connection :%u", port);
+        snprintf(result, sizeof(result), "No connection :%u", port);
         goto done;
     }
     {
@@ -1171,7 +757,7 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
         port
     );
     if (!ps_send_all(sock, hdr, hl)) {
-        snprintf(result, sizeof(result), "URF: send failed");
+        snprintf(result, sizeof(result), "Send failed");
         goto done;
     }
 
@@ -1197,7 +783,7 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
     ip = ipp_attr(ia, ip, 0x48, "attributes-natural-language", "en");
     ip = ipp_attr(ia, ip, 0x45, "printer-uri", uri);
     ip = ipp_attr(ia, ip, 0x42, "requesting-user-name", "prank");
-    ip = ipp_attr(ia, ip, 0x42, "job-name", "YOU GOT PRANKED");
+    ip = ipp_attr(ia, ip, 0x42, "job-name", "PrinterSpam");
     ip = ipp_attr(ia, ip, 0x49, "document-format", "image/urf");
     ia[ip++] = 0x02; // job-attributes
     cn = "copies";
@@ -1237,36 +823,29 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
     ph[23] = DPI & 0xFF;
     cw_push(&w, ph, 32);
 
-    // Text layout: scale so the text fits the page width.
-    n = strlen(text);
-    if (n < 1) n = 1;
-    S = (W - 60) / (6 * n); // 6 font columns (5 + 1 spacing) per char
-    if (S > 44) S = 44;
-    if (S < 3) S = 3;
-    gw = 6 * S;
-    tw = n * gw;
-    tleft = (W - tw) / 2;
-    if (tleft < 0) tleft = 0;
-    th = 7 * S;
-    ttop = (H - th) / 2;
-
     rep = 0;
     for (int y = 0; y < H && w.ok && !psAbort; y++) {
         memset(row, 0xFF, BPL);
-        if (y >= ttop && y < ttop + th) {
-            int frow = (y - ttop) / S;
-            for (int ci = 0; ci < n; ci++) {
-                const uint8_t *g = ps_glyph(text[ci]);
-                uint8_t bits = g[frow];
-                for (int fc = 0; fc < 5; fc++) {
-                    if (bits & (1 << (4 - fc))) {
-                        int x0 = tleft + ci * gw + fc * S;
-                        for (int xx = 0; xx < S; xx++) {
-                            int x = x0 + xx;
-                            if (x >= 0 && x < W) {
-                                row[x * 3] = 0;
-                                row[x * 3 + 1] = 0;
-                                row[x * 3 + 2] = 0;
+        if (y >= TOPMARGIN) {
+            int rel = y - TOPMARGIN;
+            int li = rel / PITCH;
+            int within = rel % PITCH;
+            if (li < numLines && within < GLYPH_H) {
+                int frow = within / S;
+                const char *ln = lines[li];
+                for (int ci = 0; ln[ci]; ci++) {
+                    const uint8_t *g = ps_glyph(ln[ci]);
+                    uint8_t bits = g[frow];
+                    for (int fc = 0; fc < 5; fc++) {
+                        if (bits & (1 << (4 - fc))) {
+                            int x0 = MARGIN + ci * CELL + fc * S;
+                            for (int xx = 0; xx < S; xx++) {
+                                int x = x0 + xx;
+                                if (x >= 0 && x < W) {
+                                    row[x * 3] = 0;
+                                    row[x * 3 + 1] = 0;
+                                    row[x * 3 + 2] = 0;
+                                }
                             }
                         }
                     }
@@ -1287,7 +866,7 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
     cw_end(&w);
 
     if (!w.ok) {
-        snprintf(result, sizeof(result), "URF: send aborted");
+        snprintf(result, sizeof(result), "Send aborted");
         goto done;
     }
 
@@ -1296,7 +875,7 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
         uint8_t rbuf[512];
         int rn = recv(sock, rbuf, sizeof(rbuf) - 1, 0);
         if (rn <= 0) {
-            snprintf(result, sizeof(result), "URF sent (no reply)");
+            snprintf(result, sizeof(result), "Sent (no reply)");
             goto done;
         }
         rbuf[rn] = 0;
@@ -1325,13 +904,13 @@ void ps_print_urf(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, const char *
         if (he >= 0 && body + 4 <= rn) {
             int ic = (rbuf[body + 2] << 8) | rbuf[body + 3];
             if (ic >= 0 && ic <= 0x00FF)
-                snprintf(result, sizeof(result), "URF ok (0x%04X) %ux", ic, (unsigned)copies);
+                snprintf(result, sizeof(result), "Printed! (0x%04X) %ux", ic, (unsigned)copies);
             else
-                snprintf(result, sizeof(result), "URF IPP 0x%04X", ic);
+                snprintf(result, sizeof(result), "IPP error 0x%04X", ic);
         } else if (http >= 200 && http < 300) {
-            snprintf(result, sizeof(result), "URF ok (HTTP %d) %ux", http, (unsigned)copies);
+            snprintf(result, sizeof(result), "Printed! (HTTP %d) %ux", http, (unsigned)copies);
         } else {
-            snprintf(result, sizeof(result), "URF HTTP %d", http);
+            snprintf(result, sizeof(result), "HTTP %d", http);
         }
     }
 
@@ -1344,105 +923,56 @@ done:
     psResult = result;
 }
 
-/* ---- raw port 9100 print (PS/PCL/Txt) ---- */
-
-// Builds one raw page (1=PostScript, 2=PCL, else plain text) for the given
-// text into out; returns its length.
-int ps_build_raw_page(uint8_t mode, const char *text, char *out, int cap) {
-    if (mode == 1) {
-        char esc[PS_TEXT_MAX * 2 + 2];
-        ps_escape_literal(text, esc, sizeof(esc));
-        return snprintf(
-            out,
-            cap,
-            "%%!PS-Adobe-3.0\n"
-            "/Helvetica-Bold findfont %d scalefont setfont\n"
-            "72 520 moveto (%s) show\n"
-            "showpage\n"
-            "\x04",
-            ps_font_size(text),
-            esc
-        );
-    }
-    char plain[PS_TEXT_MAX + 1];
-    ps_ascii(text, plain, sizeof(plain));
-    if (mode == 2) {
-        return snprintf(
-            out,
-            cap,
-            "\x1B"
-            "E"
-            "\r\n\r\n\r\n       ============================\r\n\r\n"
-            "       %s\r\n\r\n"
-            "       ============================\r\n"
-            "\x0C"
-            "\x1B"
-            "E",
-            plain
-        );
-    }
-    return snprintf(
-        out,
-        cap,
-        "\r\n\r\n  ============================\r\n\r\n"
-        "  %s\r\n\r\n"
-        "  ============================\r\n\r\n\r\n"
-        "\x0C",
-        plain
-    );
-}
-
-void ps_print_raw(PsCtx *ctx, uint32_t ip, uint16_t copies, uint8_t mode, const char *text) {
-    (void)ctx;
-    char page[512];
-    int page_len = ps_build_raw_page(mode, text, page, sizeof(page));
-    if (page_len < 0) page_len = 0;
-    if (page_len >= (int)sizeof(page)) page_len = sizeof(page) - 1;
-
-    char result[48];
-    result[0] = 0;
-    uint16_t sent = 0;
-
-    int sock = ps_tcp_connect(ip, PS_RAW_PORT);
-    if (sock < 0) {
-        snprintf(result, sizeof(result), "No port 9100 (not RAW?)");
-    } else {
-        bool ok = true;
-        for (uint16_t i = 0; i < copies && !psAbort; i++) {
-            if (!ps_send_all(sock, page, page_len)) {
-                ok = false;
-                break;
-            }
-            sent = i + 1;
-            psSent = sent;
-            if ((i & 7) == 0) psShouldAbort();
-        }
-        close(sock);
-        snprintf(result, sizeof(result), ok ? "Sent: %u page(s)" : "Aborted after %u", (unsigned)sent);
-    }
-    psResult = result;
-}
-
-void ps_print(PsCtx *ctx, const PsPrinter *pr, uint16_t copies, uint8_t mode, const char *text) {
-    psSent = 0;
-    psResult = "";
-
-    if (mode == 0)
-        ps_print_ipp(ctx, pr, copies, text);
-    else if (mode == 4)
-        ps_query_ipp(ctx, pr);
-    else if (mode == 5)
-        ps_print_urf(ctx, pr, copies, text);
-    else
-        ps_print_raw(ctx, pr->ip, copies, mode, text);
-}
-
 /* ---- Bruce UI ---- */
 
 void psDrawCredit() {
     tft.setTextSize(FP);
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     tft.drawRightString("by HDMI1online", tftWidth - 4, tftHeight - 10, 1);
+}
+
+// A short one-line preview of the current text for menu labels.
+String psTextPreview() {
+    String t = psText;
+    t.replace("\n", " ");
+    t.replace("\r", " ");
+    t.trim();
+    if (t.length() > 16) t = t.substring(0, 15) + "~";
+    if (t.length() == 0) t = "(empty)";
+    return t;
+}
+
+void psTextMenu() {
+    std::vector<Option> options;
+
+    options.push_back(Option("Type text", [=]() {
+        String t = keyboard(psText, PS_TEXT_MAX, "Text to print:");
+        if (t.length() && t != "\x1B") psText = t;
+    }));
+
+    options.push_back(Option("Load from file", [=]() {
+        FS *fs = nullptr;
+        if (!getFsStorage(fs) || fs == nullptr) {
+            displayError("No SD / storage", true);
+            return;
+        }
+        String path = loopSD(*fs, true, "txt|text|*", "/");
+        if (path.length() == 0) return; // cancelled
+        String content = readSmallFile(*fs, path);
+        if (content.length() == 0) {
+            displayError("Empty / too big", true);
+            return;
+        }
+        if (content.length() > PS_TEXT_MAX) content = content.substring(0, PS_TEXT_MAX);
+        psText = content;
+        displaySuccess("Loaded " + String(content.length()) + " chars", true);
+    }));
+
+    options.push_back(Option("Reset default", [=]() { psText = "YOU GOT PRANKED"; }));
+    options.push_back(Option("Back", [=]() {}));
+
+    String ttl = "Text: " + psTextPreview();
+    loopOptions(options, MENU_TYPE_SUBMENU, ttl.c_str());
 }
 
 void psPrinterListMenu();
@@ -1454,16 +984,15 @@ void psPrinterScan() {
 
     drawMainBorderWithTitle("PrinterSpam");
     padprintln("");
-    padprintln("Scanning for printers...");
-    padprintln("(mDNS + subnet, few sec)");
-    padprintln("Back cancels");
+    padprintln("Searching printers...");
+    padprintln("(a few seconds)");
+    padprintln("");
+    padprintln("Press Esc to cancel");
     psDrawCredit();
 
     uint32_t ownIp = (uint32_t)WiFi.localIP();
-
     ps_mdns_pass(&psCtx, ownIp);
-    if (!psAbort) ps_scan_subnet(&psCtx, ownIp, 631, false);
-    if (psCtx.printer_count == 0 && !psAbort) ps_scan_subnet(&psCtx, ownIp, PS_RAW_PORT, true);
+    if (!psAbort) ps_scan_subnet(&psCtx, ownIp, 631);
 
     if (psAbort) return;
 
@@ -1477,37 +1006,36 @@ void psPrinterScan() {
 void psPrinterListMenu() {
     std::vector<Option> options;
 
-    String copiesLabel = "Copies: " + String(psCopies) + "x";
+    // Settings on top, then one entry per printer, clearly labelled.
+    String copiesLabel = "Copies: " + String(psCopies);
     options.push_back(Option(copiesLabel.c_str(), [=]() {
-        psCopies = (psCopies == 1) ? 100 : 1;
+        String s = num_keyboard(String(psCopies), 3, "How many copies? (1-100)");
+        if (s.length() && s != "\x1B") {
+            int v = s.toInt();
+            if (v < 1) v = 1;
+            if (v > 100) v = 100;
+            psCopies = (uint16_t)v;
+        }
         psPrinterListMenu();
     }));
 
-    String modeLabel = "Mode: " + String(ps_mode_name(psMode));
-    options.push_back(Option(modeLabel.c_str(), [=]() {
-        psMode = (uint8_t)((psMode + 1) % 6);
-        psPrinterListMenu();
-    }));
-
-    String shown = psText.length() > 14 ? psText.substring(0, 13) + "~" : psText;
-    String textLabel = "Text: " + shown;
+    String textLabel = "Text: " + psTextPreview();
     options.push_back(Option(textLabel.c_str(), [=]() {
-        String t = keyboard(psText, PS_TEXT_MAX, "Text to print:");
-        t.trim();
-        // keyboard() returns the escape marker when cancelled
-        if (t.length() && t != "\x1B") psText = t;
+        psTextMenu();
         psPrinterListMenu();
     }));
 
     for (int i = 0; i < psCtx.printer_count; i++) {
         String label = psCtx.printers[i].name[0] ? String(psCtx.printers[i].name) : String("Printer");
+        label = "Print -> " + label;
         options.push_back(Option(label.c_str(), [=]() {
             drawMainBorderWithTitle("PrinterSpam");
             padprintln("");
             padprintln("Printing...");
+            padprintln("Press Esc to cancel");
             psDrawCredit();
             psAbort = false;
-            ps_print(&psCtx, &psCtx.printers[i], psCopies, psMode, psText.c_str());
+            ps_print_urf(&psCtx.printers[i], psCopies, psText.c_str());
             displayInfo(psResult.length() ? psResult : String("Done"), true);
             psPrinterListMenu();
         }));
