@@ -343,8 +343,8 @@ static void runC5ScanUi(C5ScanBand band) {
         bool stayInList = true;
         int lastIdx = 0;
         while (stayInList && !returnToMenu) {
-            std::vector<Option> apOpts;
-            apOpts.reserve(collector.aps.size() + 2);
+            options.clear();
+            options.reserve(collector.aps.size() + 2);
 
             for (size_t i = 0; i < collector.aps.size(); i++) {
                 const C5ApInfo &ap = collector.aps[i];
@@ -371,19 +371,19 @@ static void runC5ScanUi(C5ScanBand band) {
                         ssidText
                     );
                 }
-                apOpts.push_back({label, [&collector, i]() { showApDetail(collector.aps[i]); }});
+                options.push_back({label, [&collector, i]() { showApDetail(collector.aps[i]); }});
             }
 
             if (collector.aps.empty()) {
-                apOpts.push_back({"No networks found", []() {}});
+                options.push_back({"No networks found", []() {}});
             }
-            apOpts.push_back({"Rescan", [&]() {
-                                  rescan = true;
-                                  stayInList = false;
-                              }});
-            apOpts.push_back({"Back", [&]() { stayInList = false; }});
+            options.push_back({"Rescan", [&]() {
+                                   rescan = true;
+                                   stayInList = false;
+                               }});
+            options.push_back({"Back", [&]() { stayInList = false; }});
 
-            int chosen = loopOptions(apOpts, MENU_TYPE_SUBMENU, title, lastIdx);
+            int chosen = loopOptions(options, MENU_TYPE_SUBMENU, title, lastIdx);
             if (chosen < 0 || returnToMenu) break;
             lastIdx = chosen;
         }
@@ -582,7 +582,7 @@ void c5_companion_menu() {
         char pinLabel[32];
         std::snprintf(pinLabel, sizeof(pinLabel), "UART Pins (%d/%d)", (int)pins.rx, (int)pins.tx);
 
-        std::vector<Option> menuOpts = {
+        options = {
             {"Scan 5 GHz",      []() { runC5ScanUi(C5ScanBand::Band5G); }           },
             {"Scan Dual-Band",  []() { runC5ScanUi(C5ScanBand::DualBand); }         },
             {"Probe Companion", []() { runC5ProbeUi(); }                            },
@@ -590,7 +590,7 @@ void c5_companion_menu() {
             {"Back",            [&]() { stay = false; }                             },
         };
 
-        int chosen = loopOptions(menuOpts, MENU_TYPE_SUBMENU, "C5+ Companion", lastIdx);
+        int chosen = loopOptions(options, MENU_TYPE_SUBMENU, "C5+ Companion", lastIdx);
         if (chosen < 0 || returnToMenu) break;
         lastIdx = chosen;
     }

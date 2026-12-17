@@ -1626,8 +1626,8 @@ RELOAD:
         {String("RX = " + String(points.rx)).c_str(), [&]() { opt = 1; }},
         {String("TX = " + String(points.tx)).c_str(), [&]() { opt = 2; }},
     };
-    if (isUartBus) {
-        for (size_t i = 0; i < bruceConfigPins.uart_presets.size(); i++) {
+    if (isUartBus && bruceConfigPins.uart_presets != nullptr) {
+        for (size_t i = 0; i < bruceConfigPins.uart_presets_count; i++) {
             const BruceConfigPins::UARTPinPreset &preset = bruceConfigPins.uart_presets[i];
             const bool active = (points.rx == preset.pins.rx && points.tx == preset.pins.tx);
             options.push_back(
@@ -1645,7 +1645,8 @@ RELOAD:
 
     loopOptions(options);
     if (opt == 0) return;
-    else if (opt == 8 && presetIdx >= 0) {
+    else if (opt == 8 && bruceConfigPins.uart_presets != nullptr && presetIdx >= 0 &&
+             presetIdx < (int)bruceConfigPins.uart_presets_count) {
         value = bruceConfigPins.uart_presets[presetIdx].pins;
         bruceConfigPins.setUARTPins(value);
         return;

@@ -215,10 +215,13 @@ void _post_setup_gpio() {
     // (GPIO2/GPIO1) and GPS UART (GPIO15/GPIO13) concurrently usable.
     applyBoardDefault(bruceConfigPins.uart_bus.rx, brucePinsSetupDefaults.uart_bus.rx, (gpio_num_t)6);
     applyBoardDefault(bruceConfigPins.uart_bus.tx, brucePinsSetupDefaults.uart_bus.tx, (gpio_num_t)5);
-    bruceConfigPins.uart_presets = {
+    static const BruceConfigPins::UARTPinPreset kCardputerAdvUartPresets[] = {
         {"EXT14 (6/5)", {(gpio_num_t)6, (gpio_num_t)5}},
         {"Grove (1/2)", {(gpio_num_t)1, (gpio_num_t)2}},
     };
+    bruceConfigPins.uart_presets = kCardputerAdvUartPresets;
+    bruceConfigPins.uart_presets_count =
+        sizeof(kCardputerAdvUartPresets) / sizeof(kCardputerAdvUartPresets[0]);
 
     applyBoardDefault(bruceConfigPins.CC1101_bus.sck, brucePinsSetupDefaults.CC1101_bus.sck, (gpio_num_t)40);
     applyBoardDefault(
