@@ -26,39 +26,39 @@
 #include "core/wifi/wifi_common.h"
 
 #include <WiFi.h>
-#include <lwip/sockets.h>
-#include <lwip/inet.h>
 #include <errno.h>
-#include <stdlib.h>
-#include <stdio.h>
-#include <string.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/task.h>
+#include <lwip/inet.h>
+#include <lwip/sockets.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 #define PS_MAX_PRINTERS 16
-#define PS_NAME_MAX     42
-#define PS_RP_MAX       48
-#define PS_SCAN_MS      3500
+#define PS_NAME_MAX 42
+#define PS_RP_MAX 48
+#define PS_SCAN_MS 3500
 
-#define MDNS_PORT    5353
-#define DNS_T_PTR    12
-#define DNS_T_TXT    16
-#define DNS_T_SRV    33
+#define MDNS_PORT 5353
+#define DNS_T_PTR 12
+#define DNS_T_TXT 16
+#define DNS_T_SRV 33
 #define MDNS_RECV_SZ 1500
 
-#define PS_SCAN_BATCH  10
+#define PS_SCAN_BATCH 10
 #define PS_SCAN_TMO_MS 500
 
-#define PS_TEXT_MAX  600 // max characters of print text we keep
-#define PS_MAX_COLS  48  // wrap buffer: chars per line
-#define PS_MAX_LINES 40  // wrap buffer: lines (1 A4 page)
+#define PS_TEXT_MAX 600 // max characters of print text we keep
+#define PS_MAX_COLS 48  // wrap buffer: chars per line
+#define PS_MAX_LINES 40 // wrap buffer: lines (1 A4 page)
 
 namespace {
 
 struct PsPrinter {
     char name[PS_NAME_MAX];
-    uint32_t ip; // network byte order
-    uint16_t ipp_port; // from SRV, default 631
+    uint32_t ip;        // network byte order
+    uint16_t ipp_port;  // from SRV, default 631
     char rp[PS_RP_MAX]; // IPP resource path from TXT rp=, default "ipp/print"
 };
 
@@ -699,9 +699,9 @@ void ps_print_urf(const PsPrinter *pr, uint16_t copies, const char *text) {
     // Layout: text flows from the TOP of the page, auto word-wrapped.
     const int DPI = 300, W = 2480, H = 3508, BPP = 3; // A4 @300dpi, sRGB
     const int BPL = W * BPP;
-    const int MARGIN = 72; // ~6 mm left/right
+    const int MARGIN = 72;    // ~6 mm left/right
     const int TOPMARGIN = 96; // start near the top
-    const int S = 12; // glyph scale (cell = 6*S px, height 7*S px)
+    const int S = 12;         // glyph scale (cell = 6*S px, height 7*S px)
     const int CELL = 6 * S;
     const int GLYPH_H = 7 * S;
     const int PITCH = 10 * S; // line-to-line spacing
@@ -806,9 +806,9 @@ void ps_print_urf(const PsPrinter *pr, uint16_t copies, const char *text) {
     cw_push(&w, fh, 12);
     memset(ph, 0, sizeof(ph));
     ph[0] = 24; // bpp (sRGB)
-    ph[1] = 1; // colorspace sRGB
-    ph[2] = 0; // duplex none
-    ph[3] = 4; // quality normal
+    ph[1] = 1;  // colorspace sRGB
+    ph[2] = 0;  // duplex none
+    ph[3] = 4;  // quality normal
     ph[12] = (W >> 24) & 0xFF;
     ph[13] = (W >> 16) & 0xFF;
     ph[14] = (W >> 8) & 0xFF;
@@ -905,8 +905,7 @@ void ps_print_urf(const PsPrinter *pr, uint16_t copies, const char *text) {
             int ic = (rbuf[body + 2] << 8) | rbuf[body + 3];
             if (ic >= 0 && ic <= 0x00FF)
                 snprintf(result, sizeof(result), "Printed! (0x%04X) %ux", ic, (unsigned)copies);
-            else
-                snprintf(result, sizeof(result), "IPP error 0x%04X", ic);
+            else snprintf(result, sizeof(result), "IPP error 0x%04X", ic);
         } else if (http >= 200 && http < 300) {
             snprintf(result, sizeof(result), "Printed! (HTTP %d) %ux", http, (unsigned)copies);
         } else {
