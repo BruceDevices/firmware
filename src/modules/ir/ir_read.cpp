@@ -422,7 +422,7 @@ void IrRead::save_device() {
             {"LittleFS", [&]() { fs = &LittleFS; }},
         };
 
-        loopOptions(options);
+        if (loopOptions(options) < 0) return; // Esc cancels the save
     } else if (sdCardAvailable) {
         fs = &SD;
     } else if (littleFsAvailable) {
@@ -497,7 +497,7 @@ bool IrRead::write_file(String filename, FS *fs) {
             {"Change name",   [&]() { ch = 3; }},
         };
 
-        loopOptions(options);
+        if (loopOptions(options) < 0) return false; // Esc cancels saving
 
         switch (ch) {
             case 1:
