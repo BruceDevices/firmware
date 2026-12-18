@@ -2,18 +2,30 @@
 #include "uart_terminal.h"
 
 #include "core/display.h"
-#include <globals.h>
 #include "core/mykeyboard.h"
 #include "core/scrollableTextArea.h"
 #include "core/settings.h"
 #include "core/utils.h"
 #include "wire_tools.h"
 #include <HardwareSerial.h>
+#include <globals.h>
 
 // Quick presets offered in the baudrate menu; anything else goes through "Custom"
 static const uint32_t baudPresets[] = {
-    1200,   2400,   4800,   9600,   14400,  19200,  28800,  38400,
-    57600,  76800,  115200, 230400, 460800, 921600,
+    1200,
+    2400,
+    4800,
+    9600,
+    14400,
+    19200,
+    28800,
+    38400,
+    57600,
+    76800,
+    115200,
+    230400,
+    460800,
+    921600,
 };
 constexpr size_t BAUD_PRESET_COUNT = sizeof(baudPresets) / sizeof(baudPresets[0]);
 
@@ -32,6 +44,48 @@ constexpr size_t UART_TERM_INPUT_LEN = 128;
 static uint32_t uartBaud = 115200;
 // Set while a serial-command UART session is open, so the UI terminal refuses to steal Serial1
 static bool wireUartActive = false;
+
+// Some boards share the UART RX pin with an SPI chip-select or data pin.
+// GPS handles this by releasing the conflicting GPIO before starting UART
+// and restoring the board's idle state after UART stops. Keep Serial1 here:
+// the rest of Bruce's UART tools share this peripheral.
+static bool uartRxPinReleased = false;
+static int8_t uartRxPinInUse = -1;
+
+static bool uartRxPinHasConflict(int8_t rx) {
+    return bruceConfigPins.CC1101_bus.checkConflict(rx) || bruceConfigPins.NRF24_bus.checkConflict(rx) ||
+#if !defined(LITE_VERSION)
+           bruceConfigPins.W5500_bus.checkConflict(rx) || bruceConfigPins.LoRa_bus.checkConflict(rx) ||
+#endif
+           bruceConfigPins.SDCARD_bus.checkConflict(rx);
+}
+
+static void uartReleaseRxPin(int8_t rx) {
+    uartRxPinReleased = false;
+    if (uartRxPinHasConflict(rx)) {
+        pinMode(rx, INPUT);
+        uartRxPinReleased = true;
+    }
+}
+
+static void uartRestoreRxPin(int8_t rx) {
+    if (!uartRxPinReleased) return;
+
+    if (uartRxPinHasConflict(rx)) {
+        pinMode(rx, OUTPUT);
+        if (rx == bruceConfigPins.CC1101_bus.cs || rx == bruceConfigPins.NRF24_bus.cs ||
+#if !defined(LITE_VERSION)
+            rx == bruceConfigPins.W5500_bus.cs ||
+#endif
+            rx == bruceConfigPins.SDCARD_bus.cs) {
+            digitalWrite(rx, HIGH); // SPI chip-selects are inactive HIGH
+        } else {
+            digitalWrite(rx, LOW); // Keep shared radio/data lines inactive
+        }
+    }
+
+    uartRxPinReleased = false;
+}
 
 /*********************************************************************
 **  Function: uart_select_baudrate
@@ -93,6 +147,9 @@ static void uart_terminal_run() {
     }
 
     Serial1.end();
+    uartReleaseRxPin(pins.rx);
+    uartRxPinInUse = pins.rx;
+    pinMode(pins.rx, INPUT);
     Serial1.setRxBufferSize(4096); // ride out screen redraws at high baudrates
     Serial1.begin(uartBaud, SERIAL_8N1, pins.rx, pins.tx);
 
@@ -206,6 +263,8 @@ static void uart_terminal_run() {
     }
 
     Serial1.end();
+    if (uartRxPinInUse >= 0) uartRestoreRxPin(uartRxPinInUse);
+    uartRxPinInUse = -1;
     check(SelPress); // Enter on keyboards also raises SelPress; don't leak it into the menu
 }
 
@@ -220,6 +279,9 @@ bool wire_uart_begin(uint32_t baud, int8_t rx, int8_t tx) {
     if (wireUartActive) wire_uart_end();
 
     Serial1.end();
+    uartReleaseRxPin(rx);
+    uartRxPinInUse = rx;
+    pinMode(rx, INPUT);
     Serial1.setRxBufferSize(4096);
     Serial1.begin(baud, SERIAL_8N1, rx, tx);
     uartBaud = baud;
@@ -230,6 +292,8 @@ bool wire_uart_begin(uint32_t baud, int8_t rx, int8_t tx) {
 void wire_uart_end() {
     wireUartActive = false;
     Serial1.end();
+    if (uartRxPinInUse >= 0) uartRestoreRxPin(uartRxPinInUse);
+    uartRxPinInUse = -1;
 }
 
 int wire_uart_send(const String &text) {
@@ -251,23 +315,23 @@ int wire_uart_read(String &out, uint32_t timeoutMs) {
 
 String wire_uart_status() {
     BruceConfigPins::UARTPins pins = bruceConfigPins.uart_bus;
-    return String("baud=") + uartBaud + " rx=" + int(pins.rx) + " tx=" + int(pins.tx) + " active=" +
-           (wireUartActive ? "1" : "0");
+    return String("baud=") + uartBaud + " rx=" + int(pins.rx) + " tx=" + int(pins.tx) +
+           " active=" + (wireUartActive ? "1" : "0");
 }
 
 /*********************************************************************
 **  Function: uart_terminal_setup
-**  Configuration menu: baudrate (presets/custom), pins and start
+**  Configuration menu: baudrate (presets/custom), pins, mode, start
 **********************************************************************/
 void uart_terminal_setup() {
     returnToMenu = false;
     while (!returnToMenu) {
         BruceConfigPins::UARTPins &pins = bruceConfigPins.uart_bus;
         options = {
-            {String("Baudrate: ") + uartBaud, uart_select_baudrate},
+            {String("Baudrate: ") + uartBaud,                            uart_select_baudrate},
             {String("Pins: RX ") + int(pins.rx) + " TX " + int(pins.tx),
-             []() { setUARTPinsMenu(bruceConfigPins.uart_bus); }            },
-            {"Start Terminal", uart_terminal_run                          },
+             []() { setUARTPinsMenu(bruceConfigPins.uart_bus); }                             },
+            {"Start Terminal",                                           uart_terminal_run   },
         };
         addOptionToMainMenu();
         loopOptions(options, MENU_TYPE_SUBMENU, "UART Terminal");
