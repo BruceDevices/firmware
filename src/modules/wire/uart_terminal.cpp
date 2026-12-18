@@ -44,6 +44,43 @@ constexpr size_t UART_TERM_INPUT_LEN = 128;
 static uint32_t uartBaud = 115200;
 // Set while a serial-command UART session is open, so the UI terminal refuses to steal Serial1
 static bool wireUartActive = false;
+// Print mode
+static bool hexMode = false;
+
+// Convert a HEX input string into raw bytes.
+// Accepted separators: spaces, tabs, commas, colons and hyphens.
+// Examples: "48 65 6C 6C 6F" or "48656C6C6F".
+static bool uartParseHex(const String &input, uint8_t *out, size_t &outLen, size_t capacity) {
+    outLen = 0;
+    int highNibble = -1;
+
+    for (size_t i = 0; i < input.length(); ++i) {
+        char c = input[i];
+        if (c == ' ' || c == '\t' || c == ',' || c == ':' || c == '-') continue;
+
+        int value = -1;
+        if (c >= '0' && c <= '9') value = c - '0';
+        else if (c >= 'a' && c <= 'f') value = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') value = c - 'A' + 10;
+        else return false;
+
+        if (highNibble < 0) highNibble = value;
+        else {
+            if (outLen >= capacity) return false;
+            out[outLen++] = (uint8_t)((highNibble << 4) | value);
+            highNibble = -1;
+        }
+    }
+    return highNibble < 0 && outLen > 0;
+}
+
+static String uartByteToHex(uint8_t value) {
+    const char hex[] = "0123456789ABCDEF";
+    String result;
+    result += hex[(value >> 4) & 0x0F];
+    result += hex[value & 0x0F];
+    return result;
+}
 
 // Some boards share the UART RX pin with an SPI chip-select or data pin.
 // GPS handles this by releasing the conflicting GPIO before starting UART
@@ -153,7 +190,7 @@ static void uart_terminal_run() {
     Serial1.setRxBufferSize(4096); // ride out screen redraws at high baudrates
     Serial1.begin(uartBaud, SERIAL_8N1, pins.rx, pins.tx);
 
-    drawMainBorderWithTitle("UART Terminal");
+    drawMainBorderWithTitle(hexMode ? "UART Terminal [HEX]" : "UART Terminal");
     tft.setTextSize(FP);
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     String info = String(uartBaud) + " 8N1  RX:" + String(pins.rx) + " TX:" + String(pins.tx);
@@ -176,14 +213,25 @@ static void uart_terminal_run() {
         tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
         String view = input;
         if (view.length() > (size_t)inputMaxChars) view = view.substring(view.length() - inputMaxChars);
-        tft.drawString(">" + view + "_", BORDER_PAD_X, inputY);
+        tft.drawString(String(hexMode ? "HEX>" : ">") + view + "_", BORDER_PAD_X, inputY);
         inputDirty = false;
     };
 
     auto sendLine = [&]() {
-        Serial1.print(input);
-        Serial1.print('\n');
-        area.addLine("> " + input);
+        if (hexMode) {
+            uint8_t bytes[UART_TERM_INPUT_LEN / 2];
+            size_t byteCount = 0;
+            if (!uartParseHex(input, bytes, byteCount, sizeof(bytes))) {
+                area.addLine("Invalid HEX. Use pairs: 48 65 FF");
+                return;
+            }
+            Serial1.write(bytes, byteCount);
+            area.addLine("> " + input);
+        } else {
+            Serial1.print(input);
+            Serial1.print('\n');
+            area.addLine("> " + input);
+        }
         input = "";
         inputDirty = true;
     };
@@ -195,16 +243,32 @@ static void uart_terminal_run() {
         bool gotRx = false;
         bool wasAtBottom = area.lastVisibleLine >= area.getMaxLines();
         while (Serial1.available() > 0) {
-            char c = Serial1.read();
+            uint8_t value = (uint8_t)Serial1.read();
             gotRx = true;
-            if (c == '\r') continue;
-            if (c == '\n' || rxRun.length() >= UART_TERM_FLUSH_LEN) {
-                area.addLine(rxRun);
-                rxRun = "";
-                if (c != '\n') rxRun += c;
+
+            if (hexMode) {
+                if (!rxRun.isEmpty()) rxRun += ' ';
+                rxRun += uartByteToHex(value);
+                if (rxRun.length() >= 48) {
+                    area.addLine(rxRun);
+                    rxRun = "";
+                }
             } else {
-                rxRun += c;
+                char c = (char)value;
+                if (c == '\r') continue;
+                if (c == '\n' || rxRun.length() >= UART_TERM_FLUSH_LEN) {
+                    area.addLine(rxRun);
+                    rxRun = "";
+                    if (c != '\n') rxRun += c;
+                } else {
+                    rxRun += c;
+                }
             }
+        }
+
+        if (hexMode && !rxRun.isEmpty()) {
+            area.addLine(rxRun);
+            rxRun = "";
         }
         if (gotRx) {
             // Bound the history, keeping the viewport in sync
@@ -328,10 +392,11 @@ void uart_terminal_setup() {
     while (!returnToMenu) {
         BruceConfigPins::UARTPins &pins = bruceConfigPins.uart_bus;
         options = {
-            {String("Baudrate: ") + uartBaud,                            uart_select_baudrate},
+            {String("Baudrate: ") + uartBaud,                            uart_select_baudrate        },
             {String("Pins: RX ") + int(pins.rx) + " TX " + int(pins.tx),
-             []() { setUARTPinsMenu(bruceConfigPins.uart_bus); }                             },
-            {"Start Terminal",                                           uart_terminal_run   },
+             []() { setUARTPinsMenu(bruceConfigPins.uart_bus); }                                     },
+            {String("Mode: ") + (hexMode ? "HEX" : "Line"),              []() { hexMode = !hexMode; }},
+            {"Start Terminal",                                           uart_terminal_run           },
         };
         addOptionToMainMenu();
         loopOptions(options, MENU_TYPE_SUBMENU, "UART Terminal");
