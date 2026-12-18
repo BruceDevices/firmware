@@ -145,7 +145,7 @@ void jtag_scan_setup() {
              }},
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "JTAG Scanner");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "JTAG Scanner") < 0) return;
     }
 }
 #endif

@@ -498,7 +498,7 @@ void logic_analyzer_setup() {
             {"Save CSV",                   la_save_csv                                                         },
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "Logic Analyzer");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "Logic Analyzer") < 0) return;
     }
 }
 
