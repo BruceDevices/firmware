@@ -65,6 +65,9 @@ char strAddl[200];
 
 void ble_info(const String &name, const String &address, const String &signal) {
     drawMainBorder();
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+#endif
     tft.setTextColor(bruceConfig.priColor);
     int rowStep = LH * FP + 10;
     int row1Y = BORDER_PAD_Y + FM * LH + 4;
@@ -77,11 +80,8 @@ void ble_info(const String &name, const String &address, const String &signal) {
     );
 
     delay(300);
-    while (!check(SelPress)) {
-        while (!check(SelPress)) { yield(); }
-        returnToMenu = true;
-        break;
-    }
+    while (!check(SelPress) && !check(EscPress)) { yield(); }
+    returnToMenu = true;
 }
 
 class AdvertisedDeviceCallbacks : public NimBLEScanCallbacks {};

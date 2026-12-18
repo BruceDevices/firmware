@@ -46,7 +46,7 @@ String cypherType2String(wifi_cipher_type_t cipherType) {
 
 String phyModes2String(wifi_ap_record_t record) {
     String modes;
-    if (record.phy_11b || record.phy_11g || record.phy_11g || record.phy_11n) modes = "11";
+    if (record.phy_11b || record.phy_11g || record.phy_11n) modes = "11";
     if (record.phy_11b) modes += "b/";
     if (record.phy_11g) modes += "g/";
     if (record.phy_11n) modes += "n/";
@@ -83,10 +83,7 @@ void fillInfo(ScrollableTextArea &area) {
         }
 
         area.addLine(err);
-        area.show();
-
-        while (check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
-        while (!check(SelPress)) { vTaskDelay(pdMS_TO_TICKS(1)); }
+        return;
     }
 
     const auto mac = MAC(ap_info.bssid);
