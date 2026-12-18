@@ -14,6 +14,7 @@
  * PMIC, gauge, IO expander) keep using the board's own TwoWire directly.
  */
 
+#include <HardwareSerial.h>
 #include <SPI.h>
 #include <Wire.h>
 
@@ -167,3 +168,80 @@ bool trylockSysI2CBus();
 // bus only when the requested pins differ from whoever last used it). Returns nullptr if sck,
 // miso or mosi is unset, or if the pins matched the display's bus but the board is headless.
 SPIClass *acquireSPIBus(gpio_num_t sck, gpio_num_t miso, gpio_num_t mosi);
+
+/*
+ * UART pin conflict management and Serial1 session leases.
+ *
+ * Several boards multiplex external UART pins (gps_bus, uart_bus) with auxiliary SPI chip-select
+ * or data lines (for example, GPIO6 = NRF24 CS and GPIO5 = LoRa CS on the 14-pin header of the
+ * Cardputer ADV, or GPS RX tied to NRF24 CS on T-Embed CC1101 / T-Display S3 Touch).
+ *
+ * - uartReleaseSpiPins() / uartRestoreSpiPins() release conflicting SPI RX lines to INPUT before
+ *   a UART peripheral begins and restore conflicting SPI CS pins to OUTPUT HIGH (or non-CS SPI
+ *   lines to OUTPUT LOW) after the UART peripheral stops. Auxiliary control pins such as
+ *   NRF24_bus.io0 (CE / external reset on GPIO4) are intentionally never touched.
+ * - acquireSerial1Lease() validates Serial1 pin safety (rejecting invalid/matching pins, active
+ *   USBserial forwarding on Serial1, another active Serial1 lease, SDCARD_bus conflicts, and
+ *   optional gps_bus overlap when GPS runs concurrently) and wraps teardown in an RAII lease.
+ */
+enum class UartLeaseErr : uint8_t {
+    Ok = 0,
+    InvalidPins,
+    SamePin,
+    BusyUsbSerial,
+    BusyLease,
+    ConflictSdCard,
+    ConflictGps,
+};
+
+const char *uartLeaseErrToStr(UartLeaseErr err);
+
+struct UartSpiPinState {
+    int8_t rx = -1;
+    int8_t tx = -1;
+    bool rxReleased = false;
+    bool txWasSpiCs = false;
+};
+
+bool uartPinIsSpiCs(int8_t pin);
+bool uartPinConflictsSpi(int8_t pin, bool includeSdCard = true);
+UartSpiPinState uartReleaseSpiPins(int8_t rx, int8_t tx, bool includeSdCard = true);
+void uartRestoreSpiPins(UartSpiPinState &state);
+
+UartLeaseErr validateSerial1Pins(int8_t rx, int8_t tx, bool forbidGpsOverlap = false);
+bool isSerial1Leased();
+
+class Serial1Lease {
+public:
+    using PreEndHook = void (*)(HardwareSerial &serial);
+
+    Serial1Lease() = default;
+    ~Serial1Lease() { release(); }
+    Serial1Lease(const Serial1Lease &) = delete;
+    Serial1Lease &operator=(const Serial1Lease &) = delete;
+    Serial1Lease(Serial1Lease &&other) noexcept;
+    Serial1Lease &operator=(Serial1Lease &&other) noexcept;
+
+    HardwareSerial *serial() const { return _active ? &Serial1 : nullptr; }
+    int8_t rx() const { return _pinState.rx; }
+    int8_t tx() const { return _pinState.tx; }
+    UartLeaseErr error() const { return _err; }
+    explicit operator bool() const { return _active; }
+
+    void setPreEndHook(PreEndHook hook) { _preEndHook = hook; }
+    void release();
+
+private:
+    friend Serial1Lease acquireSerial1Lease(
+        uint32_t baud, int8_t rx, int8_t tx, size_t rxBufSize, bool forbidGpsOverlap, UartLeaseErr *outErr
+    );
+    UartSpiPinState _pinState;
+    PreEndHook _preEndHook = nullptr;
+    UartLeaseErr _err = UartLeaseErr::InvalidPins;
+    bool _active = false;
+};
+
+Serial1Lease acquireSerial1Lease(
+    uint32_t baud, int8_t rx, int8_t tx, size_t rxBufSize = 0, bool forbidGpsOverlap = false,
+    UartLeaseErr *outErr = nullptr
+);

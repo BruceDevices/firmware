@@ -2,6 +2,7 @@
 #include "core/configPins.h"
 #include "globals.h"
 #include "soc/soc_caps.h"
+#include <atomic>
 #include <esp32-hal-periman.h>
 #include <freertos/FreeRTOS.h>
 #include <freertos/semphr.h>
@@ -621,4 +622,145 @@ SPIClass *acquireSPIBus(gpio_num_t sck, gpio_num_t miso, gpio_num_t mosi) {
     // Neither the display nor the SD card own these pins: fall back to the one remaining hardware
     // SPI controller, shared across every other peripheral one owner at a time.
     return acquireSharedSPI(sck, miso, mosi);
+}
+
+// ---------------- UART pin arbitration & Serial1 leases ----------------
+
+static std::atomic<bool> serial1LeaseActive{false};
+
+const char *uartLeaseErrToStr(UartLeaseErr err) {
+    switch (err) {
+        case UartLeaseErr::Ok: return "OK";
+        case UartLeaseErr::InvalidPins: return "Set RX/TX pins first";
+        case UartLeaseErr::SamePin: return "UART RX/TX share same pin";
+        case UartLeaseErr::BusyUsbSerial: return "(E) UART already in use";
+        case UartLeaseErr::BusyLease: return "UART busy";
+        case UartLeaseErr::ConflictSdCard: return "UART conflicts with SD card";
+        case UartLeaseErr::ConflictGps: return "UART conflicts with GPS pins";
+        default: return "UART unavailable";
+    }
+}
+
+bool uartPinIsSpiCs(int8_t pin) {
+    if (pin < 0) return false;
+    const gpio_num_t g = (gpio_num_t)pin;
+    return g == bruceConfigPins.CC1101_bus.cs || g == bruceConfigPins.NRF24_bus.cs ||
+#if !defined(LITE_VERSION)
+           g == bruceConfigPins.W5500_bus.cs || g == bruceConfigPins.LoRa_bus.cs ||
+#endif
+           g == bruceConfigPins.SDCARD_bus.cs;
+}
+
+bool uartPinConflictsSpi(int8_t pin, bool includeSdCard) {
+    if (pin < 0) return false;
+    if (bruceConfigPins.CC1101_bus.checkConflict(pin) || bruceConfigPins.NRF24_bus.checkConflict(pin)) {
+        return true;
+    }
+#if !defined(LITE_VERSION)
+    if (bruceConfigPins.W5500_bus.checkConflict(pin) || bruceConfigPins.LoRa_bus.checkConflict(pin)) {
+        return true;
+    }
+#endif
+    if (includeSdCard && bruceConfigPins.SDCARD_bus.checkConflict(pin)) return true;
+    return false;
+}
+
+UartSpiPinState uartReleaseSpiPins(int8_t rx, int8_t tx, bool includeSdCard) {
+    UartSpiPinState state;
+    state.rx = rx;
+    state.tx = tx;
+    if (rx >= 0 && uartPinConflictsSpi(rx, includeSdCard)) {
+        pinMode(rx, INPUT);
+        state.rxReleased = true;
+    }
+    if (tx >= 0 && uartPinIsSpiCs(tx)) { state.txWasSpiCs = true; }
+    return state;
+}
+
+void uartRestoreSpiPins(UartSpiPinState &state) {
+    if (state.rxReleased && state.rx >= 0) {
+        digitalWrite(state.rx, uartPinIsSpiCs(state.rx) ? HIGH : LOW);
+        pinMode(state.rx, OUTPUT);
+        state.rxReleased = false;
+    }
+    if (state.txWasSpiCs && state.tx >= 0) {
+        digitalWrite(state.tx, HIGH);
+        pinMode(state.tx, OUTPUT);
+        state.txWasSpiCs = false;
+    }
+}
+
+bool isSerial1Leased() { return serial1LeaseActive.load(std::memory_order_acquire); }
+
+UartLeaseErr validateSerial1Pins(int8_t rx, int8_t tx, bool forbidGpsOverlap) {
+    if (rx < 0 || tx < 0 || rx >= GPIO_PIN_COUNT || tx >= GPIO_PIN_COUNT) return UartLeaseErr::InvalidPins;
+    if (rx == tx) return UartLeaseErr::SamePin;
+    if (USBserial.getSerialOutput() == &Serial1) return UartLeaseErr::BusyUsbSerial;
+    if (serial1LeaseActive.load(std::memory_order_acquire)) return UartLeaseErr::BusyLease;
+    if (bruceConfigPins.SDCARD_bus.checkConflict(rx) || bruceConfigPins.SDCARD_bus.checkConflict(tx)) {
+        return UartLeaseErr::ConflictSdCard;
+    }
+    if (forbidGpsOverlap &&
+        (bruceConfigPins.gps_bus.checkConflict(rx) || bruceConfigPins.gps_bus.checkConflict(tx))) {
+        return UartLeaseErr::ConflictGps;
+    }
+    return UartLeaseErr::Ok;
+}
+
+Serial1Lease::Serial1Lease(Serial1Lease &&other) noexcept
+    : _pinState(other._pinState), _preEndHook(other._preEndHook), _err(other._err), _active(other._active) {
+    other._pinState = {};
+    other._preEndHook = nullptr;
+    other._err = UartLeaseErr::InvalidPins;
+    other._active = false;
+}
+
+Serial1Lease &Serial1Lease::operator=(Serial1Lease &&other) noexcept {
+    if (this != &other) {
+        release();
+        _pinState = other._pinState;
+        _preEndHook = other._preEndHook;
+        _err = other._err;
+        _active = other._active;
+        other._pinState = {};
+        other._preEndHook = nullptr;
+        other._err = UartLeaseErr::InvalidPins;
+        other._active = false;
+    }
+    return *this;
+}
+
+void Serial1Lease::release() {
+    if (!_active) return;
+    PreEndHook hook = _preEndHook;
+    _preEndHook = nullptr;
+    if (hook) hook(Serial1);
+    Serial1.end();
+    uartRestoreSpiPins(_pinState);
+    _pinState = {};
+    _active = false;
+    serial1LeaseActive.store(false, std::memory_order_release);
+}
+
+Serial1Lease acquireSerial1Lease(
+    uint32_t baud, int8_t rx, int8_t tx, size_t rxBufSize, bool forbidGpsOverlap, UartLeaseErr *outErr
+) {
+    Serial1Lease lease;
+    UartLeaseErr err = validateSerial1Pins(rx, tx, forbidGpsOverlap);
+    if (err == UartLeaseErr::Ok) {
+        bool expected = false;
+        if (!serial1LeaseActive.compare_exchange_strong(expected, true, std::memory_order_acq_rel)) {
+            err = UartLeaseErr::BusyLease;
+        }
+    }
+    lease._err = err;
+    if (outErr) *outErr = err;
+    if (err != UartLeaseErr::Ok) return lease;
+
+    Serial1.end();
+    lease._pinState = uartReleaseSpiPins(rx, tx, false);
+    if (rxBufSize > 0) Serial1.setRxBufferSize(rxBufSize);
+    Serial1.begin(baud, SERIAL_8N1, rx, tx);
+    lease._active = true;
+    return lease;
 }

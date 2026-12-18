@@ -4,6 +4,7 @@
 #include "core/utils.h"
 #include "modules/gps/gps_tracker.h"
 #include "modules/gps/wardriving.h"
+#include "modules/wifi/c5_companion.h"
 #include <math.h>
 
 void GpsMenu::optionsMenu() {
@@ -23,6 +24,9 @@ void GpsMenu::optionsMenu() {
 void GpsMenu::wardrivingMenu() {
     options = {
         {"Scan WiFi Networks", []() { Wardriving(true, false); }},
+#if BRUCE_HAS_C5_WARDRIVING
+        {"WiFi + C5 (5GHz)",   []() { Wardriving(true, false, true); }},
+#endif
         {"Scan BLE Devices",   []() { Wardriving(false, true); }},
         {"Scan Both",          []() { Wardriving(true, true); } },
         {"Back",               [this]() { optionsMenu(); }      },
