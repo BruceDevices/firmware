@@ -699,6 +699,11 @@ int loopOptions(
     // Compact menus and the main menu keep the plain drawOptions().
     const bool itemList = menuType == MENU_TYPE_SUBMENU || (menuType == MENU_TYPE_REGULAR && !compact);
 
+    // The serial CLI and the WebUI read the global `options` list to show the
+    // remote menu. Menus built on a local vector then left it stale, so the
+    // remote displayed (and selected by index) the previous menu's entries.
+    if (&options != &::options) ::options = options;
+
     // Tap an item to select it, tap it again to enter it (see the tap handling below).
     bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
