@@ -1037,10 +1037,12 @@ int loopOptions(
 #ifdef HAS_ENCODER
         int32_t rotarySteps = drainRotarySteps();
         if (rotarySteps != 0) {
+#ifndef BRUCE_ROTARY_POLLING
             check(PrevPress);
             check(NextPress);
             check(UpPress);
             check(DownPress);
+#endif
             devModeCounter = 0;
             while (rotarySteps > 0) {
                 int prevEnabled = findNextEnabled(index, -1);
@@ -1058,13 +1060,25 @@ int loopOptions(
                 redraw = true;
             }
             vTaskDelay(4 / portTICK_PERIOD_MS);
+#ifndef BRUCE_ROTARY_POLLING
             PrevPress = false;
             NextPress = false;
             UpPress = false;
             DownPress = false;
+#endif
         } else
 #endif
         {
+#ifdef BRUCE_ROTARY_POLLING
+            // Consume the event atomically; querying and later consuming can race
+            // with a new movement, resulting in a phantom previous step.
+            if (check(PrevPress) || check(UpPress)) {
+                devModeCounter = 0;
+                int prevEnabled = findNextEnabled(index, -1);
+                if (prevEnabled >= 0) index = prevEnabled;
+                redraw = true;
+            }
+#else
             if (PrevPress || check(UpPress)) {
                 devModeCounter = 0;
 #ifdef HAS_KEYBOARD
@@ -1106,6 +1120,7 @@ int loopOptions(
                 }
 #endif
             }
+#endif
             /* DW Btn to next item */
             if (check(NextPress) || check(DownPress)) {
                 int nextEnabled = findNextEnabled(index, +1);
@@ -1144,7 +1159,11 @@ int loopOptions(
         if (interpreter_state > 0 && !interpreter) { break; }
     }
 
+#ifdef BRUCE_ROTARY_POLLING
+    drainRotarySteps(); // clear wheel steps and their notification together
+#else
     RotaryNetSteps = 0; // reset rotary steps to avoid unexpected jumps in the next menu
+#endif
 #if defined(HAS_TOUCH)
     s_pageUpVisible = false;
     s_pageDownVisible = false;
