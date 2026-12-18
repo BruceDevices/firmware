@@ -307,7 +307,15 @@ static void uart_terminal_run() {
                 input = msg;
                 sent = true;
             }
-            area.draw(true); // modal overwrote the screen
+            // The on-screen keyboard replaces the terminal UI on devices
+            // without a physical keyboard. Restore the frame and UART info
+            // after it closes. Devices with HAS_KEYBOARD never enter this
+            // modal path and must not redraw the frame here.
+            drawMainBorderWithTitle(hexMode ? "UART Terminal [HEX]" : "UART Terminal");
+            tft.setTextSize(FP);
+            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+            tft.drawString(info, BORDER_PAD_X, tft.getCursorY());
+            area.draw(true);
             inputDirty = true;
         }
 #endif
