@@ -47,6 +47,7 @@ jobs:
           - { env: "m5stack-cores3",                  family: "ESP32-S3",}
           - { env: "m5stack-dinmeter",                family: "ESP32-S3",}
           - { env: "m5stack-tab5",                    family: "ESP32-P4",}
+          - { env: "m5stack-corep4x",                 family: "ESP32-P4",}
           - { env: "m5stack-paper-mono",              family: "ESP32-S3",}
           - { env: "m5stack-stackchan",               family: "ESP32-S3",}
           - { env: "m5stack-stopwatch",               family: "ESP32-S3",}
