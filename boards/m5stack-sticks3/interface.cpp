@@ -4,6 +4,7 @@
 #include "core/bus_HAL.h"
 #include "core/powerSave.h"
 #include "core/utils.h"
+#include "modules/ir/ir_utils.h"
 #include <M5Unified.h>
 #include <interface.h>
 
@@ -54,6 +55,7 @@ void _setup_gpio() {
 #endif
 
     M5.begin();
+    M5.Speaker.end();
     Wire1.begin(47, 48);
     setSysI2CBus(&Wire1);
 
@@ -112,8 +114,15 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 ** Description:   Delivers the battery value from 1-100
 ***************************************************************************************/
 int getBattery() {
+    static int s_cachedLevel = 0;
+    static bool s_hasCached = false;
+    if (isIrRxActive() && s_hasCached) return s_cachedLevel;
+    lockSysI2CBus();
     int level = M5.Power.getBatteryLevel();
-    return (level < 0) ? 0 : (level >= 100) ? 100 : level;
+    unlockSysI2CBus();
+    s_cachedLevel = (level < 0) ? 0 : (level >= 100) ? 100 : level;
+    s_hasCached = true;
+    return s_cachedLevel;
 }
 
 /*********************************************************************
@@ -137,16 +146,24 @@ void powerOff() { M5.Power.powerOff(); }
 void checkReboot() {}
 
 bool isCharging() {
-    // Strategy to stop buzzing
     static int lastState = -1;
+    static bool s_cachedCharging = false;
+    static bool s_hasCached = false;
+    if (isIrRxActive() && s_hasCached) return s_cachedCharging;
+    lockSysI2CBus();
     bool charging = M5.Power.isCharging();
-    if (charging && lastState != 1) {
-        lastState = 1;
-        M5.Power.setExtOutput(false);
-    } else if (!charging && lastState != 0) {
-        lastState = 0;
-        M5.Power.setExtOutput(true);
+    if (!isIrExtPowerActive()) {
+        if (charging && lastState != 1) {
+            lastState = 1;
+            M5.Power.setExtOutput(false);
+        } else if (!charging && lastState != 0) {
+            lastState = 0;
+            M5.Power.setExtOutput(true);
+        }
     }
+    unlockSysI2CBus();
+    s_cachedCharging = charging;
+    s_hasCached = true;
     return charging;
 }
 

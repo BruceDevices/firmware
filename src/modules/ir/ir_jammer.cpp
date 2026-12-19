@@ -696,6 +696,7 @@ void cleanupJammer(IRsend &irsend) {
  * Initializes hardware, runs the main loop, and handles cleanup
  */
 void startIrJammer() {
+    IrExtPowerGuard irPowerGuard;
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
     hal_pmic_enable_otg();
 #endif

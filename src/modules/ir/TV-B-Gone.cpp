@@ -236,6 +236,7 @@ void sendRawCodeBatch(const RawIrCode *const *codes, uint8_t count, IRsend &irse
 }
 
 void StartTvBGone() {
+    IrExtPowerGuard irPowerGuard;
     if (!init_ir_tx_mutex()) {
         displayRedStripe("Mutex init failed");
         delay(2000);

@@ -1,11 +1,16 @@
+#include "ir_utils.h"
 #include <IRrecv.h>
 #include <globals.h>
+#if defined(BRUCE_M5STICK_S3)
+#include <driver/rmt_rx.h>
+#endif
 
 class IrRead {
 public:
     IRrecv irrecv = IRrecv(bruceConfigPins.irRx, SAFE_STACK_BUFFER_SIZE / 2, 50);
 
     IrRead(bool headless_mode = false, bool raw_mode = false);
+    ~IrRead();
 
     void setup();
     void loop();
@@ -14,6 +19,7 @@ public:
     String loop_headless(int max_loops);
 
 private:
+    IrExtPowerGuard _powerGuard;
     bool _read_signal = false;
     bool _emulate_mode = false;
     String _captured_raw_signal = "";
@@ -25,6 +31,22 @@ private:
     String strDeviceContent = "";
     bool headless = false;
     bool raw = false;
+
+#if defined(BRUCE_M5STICK_S3)
+    rmt_channel_handle_t _rmtRx = nullptr;
+    rmt_symbol_word_t *_rmtSymbols = nullptr;
+    volatile bool _rmtDone = false;
+    volatile bool _rmtArmed = false;
+    volatile size_t _rmtCount = 0;
+    bool _isrFallback = false;
+    static bool IRAM_ATTR onRmtRxDone(
+        rmt_channel_handle_t chan, const rmt_rx_done_event_data_t *edata, void *user_ctx
+    );
+#endif
+    void rxEnable();
+    void rxDisable();
+    void rxResume();
+    bool rxDecode();
 
     void cls();
     void display_banner();
