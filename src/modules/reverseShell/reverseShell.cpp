@@ -33,7 +33,8 @@ void ReverseShell() {
 
             case WS_EVT_DATA:
                 if (shellConnected && tcpClient) {
-                    String cmd = String((char *)data);
+                    // WebSocket payloads are not NUL-terminated: copy exactly len bytes.
+                    String cmd = String((const char *)data, len);
                     cmd.trim();
                     if (cmd.length() > 0) {
                         tcpClient.println(cmd);

@@ -243,14 +243,16 @@ void handleUpload(
         if (len) {
             if (request->hasArg("password")) {
                 // encryption requested
-                static int chunck_no = 0;
-                if (chunck_no != 0) {
+                // Only single-chunk files can be encrypted. Use the chunk offset instead of a
+                // static counter, which blocked every encrypted upload after the first one.
+                if (index != 0) {
                     // TODO: handle multiple chunks
                     request->send(404, "text/html", "file is too big");
                     return;
-                } else chunck_no += 1;
+                }
                 String enc_password = request->arg("password");
-                String plaintext = String((char *)data).substring(0, len);
+                // data is not NUL-terminated: copy exactly len bytes.
+                String plaintext = String((const char *)data, len);
                 String cyphertxt = encryptString(plaintext, enc_password);
                 if (cyphertxt == "") { return; }
                 if (request->_tempFile)
