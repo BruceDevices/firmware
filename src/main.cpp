@@ -149,6 +149,7 @@ bool clock_set = false;
 #endif
 
 std::vector<Option> options;
+std::vector<Option> *menuOptions = &options;
 // Protected global variables
 tft_logger tft = tft_logger(); // Invoke custom library
 tft_sprite sprite = tft_sprite(&tft);
