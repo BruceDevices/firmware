@@ -204,12 +204,9 @@ void BleKeyboard::begin(const uint8_t *layout, uint16_t showAs) {
 }
 
 void BleKeyboard::end(void) {
-    int i = 0;
-    i = pServer->getConnectedCount();
-    if (i > 0) {
-        int j;
-        for (j = 0; j < i; j++) pServer->disconnect(pServer->getPeerInfo(i).getConnHandle());
-    }
+    // Disconnect every connected peer. The old loop always asked for getPeerInfo(i) with
+    // i == number of peers, which is out of range, so no peer was ever disconnected here.
+    for (uint16_t handle : pServer->getPeerDevices()) pServer->disconnect(handle);
     delete hid;
     hid = nullptr;
 
