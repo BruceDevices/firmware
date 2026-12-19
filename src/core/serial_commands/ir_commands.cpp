@@ -28,10 +28,10 @@ uint32_t irRxCallback(cmd *c) {
 
     serialDevice->println("Waiting for signal...");
     String r = i->loop_headless(10); // 10s timeout
+    delete i;
     if (r.length() == 0) return false;
 
     serialDevice->println(r);
-    delete i;
     return true;
 }
 
@@ -125,7 +125,7 @@ uint32_t irTxFileCallback(cmd *c) {
         return false;
     }
 
-    return txIrFile(fs, filepath, hideDefaultUI);
+    return txIrFile(fs, filepath, hideDefaultUI.equalsIgnoreCase("true"));
 }
 
 uint32_t irTxBufferCallback(cmd *c) {

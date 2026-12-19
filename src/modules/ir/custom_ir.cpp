@@ -42,6 +42,7 @@ void addToRecentCodes(IRCode *ircode) {
 }
 
 void selectRecentIrMenu() {
+    IrExtPowerGuard irPowerGuard;
     // show menu with filenames
     checkIrTxPin();
     options = {};
@@ -72,6 +73,7 @@ void selectRecentIrMenu() {
 }
 
 bool txIrFile(FS *fs, const String &filepath, bool hideDefaultUI) {
+    IrExtPowerGuard irPowerGuard;
     // SPAM all codes of the file
 
     int total_codes = 0;
@@ -219,6 +221,7 @@ bool txIrFile(FS *fs, const String &filepath, bool hideDefaultUI) {
 }
 
 void otherIRcodes() {
+    IrExtPowerGuard irPowerGuard;
     checkIrTxPin();
     resetCodesArray();
     String filepath;
@@ -286,6 +289,7 @@ void otherIRcodes() {
 // IR commands
 
 void sendIRCommand(IRCode *code, bool hideDefaultUI) {
+    IrExtPowerGuard irPowerGuard;
     setup_ir_pin(bruceConfigPins.irTx, OUTPUT);
     // https://developer.flipper.net/flipperzero/doxygen/infrared_file_format.html
     if (code->type.equalsIgnoreCase("raw")) sendRawCommand(code->frequency, code->data, hideDefaultUI);
@@ -545,6 +549,7 @@ void sendKaseikyoCommand(String address, String command, bool hideDefaultUI) {
 }
 
 bool sendDecodedCommand(String protocol, String value, uint8_t bits, bool hideDefaultUI) {
+    IrExtPowerGuard irPowerGuard;
     // https://github.com/crankyoldgit/IRremoteESP8266/blob/master/examples/SmartIRRepeater/SmartIRRepeater.ino
 #if !defined(LITE_VERSION)
     decode_type_t type = strToDecodeType(protocol.c_str());
@@ -604,6 +609,7 @@ bool sendDecodedCommand(String protocol, String value, uint8_t bits, bool hideDe
 }
 
 void sendRawCommand(uint16_t frequency, String rawData, bool hideDefaultUI) {
+    IrExtPowerGuard irPowerGuard;
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
     hal_pmic_enable_otg();
 #endif
@@ -653,6 +659,7 @@ void sendRawCommand(uint16_t frequency, String rawData, bool hideDefaultUI) {
 }
 
 bool chooseCmdIrFile(FS *fs, const String &filepath) {
+    IrExtPowerGuard irPowerGuard;
     checkIrTxPin();
     resetCodesArray();
     int total_codes = 0;

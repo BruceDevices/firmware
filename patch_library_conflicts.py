@@ -200,9 +200,99 @@ conflicts = [
         r'#define RFAL_NFCA_N_RETRANS         2U',
         '#define RFAL_NFCA_N_RETRANS         4U'
     ),
+    (
+        ".pio/libdeps/*/IRremoteESP8266/src/IRrecv.cpp",
+        r'void IRrecv::disableIRIn\(void\) \{\s*\n'
+        r'#ifndef UNIT_TEST\s*\n'
+        r'#if defined\(ESP8266\)\s*\n'
+        r'  os_timer_disarm\(&timer\);\s*\n'
+        r'#elif defined\(_ESP32_ARDUINO_CORE_V3PLUS\)\s*\n'
+        r'  if \(timer != NULL\) \{\s*\n'
+        r'    timerWrite\(timer, 0\);  // Reset the timer\s*\n'
+        r'    timerDetachInterrupt\(timer\);\s*\n'
+        r'    timerEnd\(timer\);\s*\n'
+        r'    timer = NULL;\s*\n'
+        r'  \}\s*\n'
+        r'#elif defined\(ESP32\)\s*\n'
+        r'  if \(timer != NULL\) \{\s*\n'
+        r'    timerAlarmDisable\(timer\);\s*\n'
+        r'    timerDetachInterrupt\(timer\);\s*\n'
+        r'    timerEnd\(timer\);\s*\n'
+        r'    timer = NULL;\s*\n'
+        r'  \}\s*\n'
+        r'#endif  // ESP32\s*\n'
+        r'  detachInterrupt\(params\.recvpin\);\s*\n'
+        r'#endif  // UNIT_TEST\s*\n'
+        r'\}',
+        'void IRrecv::disableIRIn(void) {\n'
+        '#ifndef UNIT_TEST\n'
+        '#if defined(ESP8266)\n'
+        '  detachInterrupt(params.recvpin);\n'
+        '  os_timer_disarm(&timer);\n'
+        '#elif defined(_ESP32_ARDUINO_CORE_V3PLUS)\n'
+        '  hw_timer_t *t = timer;\n'
+        '  timer = NULL;\n'
+        '  if (t != NULL) {\n'
+        '    detachInterrupt(params.recvpin);\n'
+        '    timerWrite(t, 0);\n'
+        '    timerDetachInterrupt(t);\n'
+        '    timerEnd(t);\n'
+        '  }\n'
+        '#elif defined(ESP32)\n'
+        '  hw_timer_t *t = timer;\n'
+        '  timer = NULL;\n'
+        '  if (t != NULL) {\n'
+        '    detachInterrupt(params.recvpin);\n'
+        '    timerAlarmDisable(t);\n'
+        '    timerDetachInterrupt(t);\n'
+        '    timerEnd(t);\n'
+        '  }\n'
+        '#endif  // ESP32\n'
+        '#endif  // UNIT_TEST\n'
+        '}'
+    ),
+    (
+        ".pio/libdeps/*/IRremoteESP8266/src/IRrecv.h",
+        r'  bool decode\(decode_results \*results, irparams_t \*save = NULL,\s*\n'
+        r'              uint8_t max_skip = 0, uint16_t noise_floor = 0\);',
+        '  bool decode(decode_results *results, irparams_t *save = NULL,\n'
+        '              uint8_t max_skip = 0, uint16_t noise_floor = 0);\n'
+        '  bool decodeFromBuffer(decode_results *results, const uint16_t *rawUs,\n'
+        '                        uint16_t count, bool overflow = false);'
+    ),
+    (
+        ".pio/libdeps/*/IRremoteESP8266/src/IRrecv.cpp",
+        r'bool IRrecv::decode\(decode_results \*results, irparams_t \*save,',
+        'bool IRrecv::decodeFromBuffer(decode_results *results, const uint16_t *rawUs,\n'
+        '                              uint16_t count, bool overflow) {\n'
+        '  if (results == NULL || rawUs == NULL || count == 0) return false;\n'
+        '  uint16_t maxEntries = (params.bufsize > 1) ? (params.bufsize - 1) : 0;\n'
+        '  if (count > maxEntries) {\n'
+        '    count = maxEntries;\n'
+        '    overflow = true;\n'
+        '  }\n'
+        '  params.rawbuf[0] = 1;\n'
+        '  for (uint16_t i = 0; i < count; i++) {\n'
+        '    uint32_t ticks =\n'
+        '        (static_cast<uint32_t>(rawUs[i]) + (kRawTick / 2U)) / kRawTick;\n'
+        '    params.rawbuf[i + 1] =\n'
+        '        (ticks > UINT16_MAX) ? UINT16_MAX : static_cast<uint16_t>(ticks);\n'
+        '  }\n'
+        '  params.rawlen = count + 1;\n'
+        '  params.overflow = overflow;\n'
+        '  params.rcvstate = kStopState;\n'
+        '  return decode(results);\n'
+        '}\n'
+        '\n'
+        'bool IRrecv::decode(decode_results *results, irparams_t *save,'
+    ),
 ]
 
+ws_dir = os.environ.get("PLATFORMIO_WORKSPACE_DIR", ".pio")
+
 for file_pattern, search, replace in conflicts:
+    if file_pattern.startswith(".pio/"):
+        file_pattern = os.path.join(ws_dir, file_pattern[5:])
     files = glob.glob(file_pattern)
     for file_path in files:
         try:
