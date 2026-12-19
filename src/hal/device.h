@@ -52,6 +52,11 @@ struct DeviceTouch {
     // boards that already know it, to skip straight to that driver. -1 (the
     // default) leaves auto-probing enabled.
     int8_t cst8xx_model = -1;
+    // TOUCH_CTRL_CST8XX only: CST816/CST820 chips fall asleep a few seconds
+    // after the last touch and NACK every I2C poll until the next one, which
+    // floods the log with i2c_master_transmit errors on boards that poll
+    // instead of using the IRQ line. Set this to keep the chip awake.
+    bool cst8xx_disable_autosleep = false;
 };
 
 struct DeviceEncoder {

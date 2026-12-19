@@ -166,8 +166,11 @@ bool hal_touch_init(const DeviceTouch &cfg, uint8_t i2c_addr, bool xpt_shared_sp
     touchResetPulse(cfg);
     touch.setPins(cfg.reset_cb ? -1 : cfg.pin_rst, cfg.pin_irq);
     if (cfg.cst8xx_model >= 0) touch.setTouchDrvModel(static_cast<TouchDrvType>(cfg.cst8xx_model));
-    if (touch.begin(wireFor(cfg), i2c_addr, cfg.pin_sda, cfg.pin_scl)) return true;
-    return touch.begin(wireFor(cfg), CST816_SLAVE_ADDRESS, cfg.pin_sda, cfg.pin_scl);
+    if (!touch.begin(wireFor(cfg), i2c_addr, cfg.pin_sda, cfg.pin_scl) &&
+        !touch.begin(wireFor(cfg), CST816_SLAVE_ADDRESS, cfg.pin_sda, cfg.pin_scl))
+        return false;
+    if (cfg.cst8xx_disable_autosleep) touch.disableAutoSleep();
+    return true;
 #elif defined(TOUCH_CTRL_FT6X36)
     (void)xpt_shared_spi;
     if (cfg.pin_sda >= 0 && cfg.pin_scl >= 0) wireFor(cfg).begin(cfg.pin_sda, cfg.pin_scl);
@@ -269,7 +272,15 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
     out.x = x;
     out.y = y;
     out.pressed = true;
+#if defined(TOUCH_CTRL_CST8XX)
+    // reset() puts the chip back to its power-on defaults, auto-sleep
+    // included; disableAutoSleep() does the same reset and then turns it
+    // back off.
+    if (cfg.cst8xx_disable_autosleep) touch.disableAutoSleep();
+    else touch.reset();
+#else
     touch.reset();
+#endif
     return true;
 #else
     (void)cfg;
