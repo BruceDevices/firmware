@@ -7,9 +7,33 @@
 #include <LittleFS.h>
 #include <SD.h>
 #include <globals.h>
-#define BORDER_OFFSET_FROM_SCREEN_EDGE 5
+// -DHIDE_BORDER: never draw the rounded border or the status bar separator line (overrides theme.border), and
+// let the UI use the space the border occupied: edge offset 5 -> 1 px, text padding LW*FP+4 -> LW*FP.
+#if defined(HIDE_BORDER)
+#define BORDER_ENABLED false
+#define BORDER_OFFSET_FROM_SCREEN_EDGE 1
+#define BORDER_PAD_X (LW * FP)
+#else
+#define BORDER_ENABLED (bruceConfig.theme.border)
+#define BORDER_OFFSET_FROM_SCREEN_EDGE 2
 #define BORDER_PAD_X (LW * FP + 4)
-#define STATUS_BAR_HEIGHT (LH * FM + 14)
+#endif
+// Gap between the main border and the bottom of the UI area (tftHeight). On touch screens the footer buttons
+// start right there, so the border keeps clear of them whatever the side offset is.
+#if defined(HAS_TOUCH) && !defined(HIDE_BORDER)
+#define BORDER_OFFSET_BOTTOM 5
+#else
+#define BORDER_OFFSET_BOTTOM BORDER_OFFSET_FROM_SCREEN_EDGE
+#endif
+// -DHIDE_STATUS_BAR: no clock/version, icons, battery or header separator; content starts just inside the
+// border.
+#if defined(HIDE_STATUS_BAR)
+#define STATUS_BAR_HEIGHT (BORDER_OFFSET_FROM_SCREEN_EDGE + 6)
+#else
+// The separator line is at STATUS_BAR_HEIGHT - 5, so the bar keeps its size and follows the border's offset.
+#define STATUS_BAR_HEIGHT (LH * FM + 9 + BORDER_OFFSET_FROM_SCREEN_EDGE)
+#endif
+#define STATUS_TEXT_Y (BORDER_OFFSET_FROM_SCREEN_EDGE + 10 - 3 * FP)
 #define BORDER_PAD_Y (STATUS_BAR_HEIGHT - 2)
 #define MENU_TYPE_MAIN 0
 #define MENU_TYPE_SUBMENU 1
@@ -193,9 +217,9 @@ Opt_Coord drawOptions(
     bool firstRender = true, bool border = true, bool compact = false
 );
 
-void drawSubmenu(int index, std::vector<Option> &options, const char *title);
+void drawSubmenu(int index, std::vector<Option> &options, const char *title, bool partial = false);
 
-void drawStatusBar();
+void drawStatusBar(bool showBattery = true);
 void drawMainBorder(bool clear = true);
 void drawMainBorderWithTitle(const String &title, bool clear = true);
 void printTitle(const String &title);

@@ -1,0 +1,28 @@
+REM_BLOCK
+============================================================
+File: 09b_while_true_abort.txt
+Feature: WHILE TRUE loops forever. Esc aborts. (MANUAL TEST)
+============================================================
+
+SETUP:
+  Clear the editor before running. This script never ends on its own.
+  Press Esc on the device to abort.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+. (one dot every 500 ms, until you press Esc)
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * The dots must stop within about one second of pressing Esc.
+  * If the dots keep coming after Esc, the abort path is broken. Report it.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+WHILE TRUE
+STRING .
+DELAY 500
+END_WHILE

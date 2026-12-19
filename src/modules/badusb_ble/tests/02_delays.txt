@@ -1,0 +1,52 @@
+REM_BLOCK
+============================================================
+File: 02_delays.txt
+Feature: DELAY clamp (1-19 becomes 20), DELAY 0 or missing = 100 ms, DEFAULT_DELAY, STRING_DELAY, DEFAULT_STRING_DELAY
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+clamp 5 ok
+delay zero ok
+delay missing ok
+delay var ok
+default delay line 1
+default delay line 2
+SLOW
+FAST
+all following strings are slow
+still slow
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Watch the PACE as well as the text: SLOW must type visibly slower than FAST.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+REM DELAY 5 is raised to 20 ms, so this is quick
+DELAY 5
+STRINGLN clamp 5 ok
+REM DELAY 0 falls back to 100 ms
+DELAY 0
+STRINGLN delay zero ok
+REM DELAY with no value falls back to 100 ms
+DELAY
+STRINGLN delay missing ok
+VAR $WAIT = 300
+DELAY $WAIT
+STRINGLN delay var ok
+REM DEFAULT_DELAY adds a pause after every following command
+DEFAULT_DELAY 200
+STRINGLN default delay line 1
+STRINGLN default delay line 2
+REM STRING_DELAY applies per character to the NEXT STRING only
+STRING_DELAY 200
+STRINGLN SLOW
+STRINGLN FAST
+REM DEFAULT_STRING_DELAY applies per character to all following STRINGs
+DEFAULT_STRING_DELAY 150
+STRINGLN all following strings are slow
+STRINGLN still slow

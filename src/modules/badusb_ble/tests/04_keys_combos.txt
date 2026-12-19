@@ -1,0 +1,68 @@
+REM_BLOCK
+============================================================
+File: 04_keys_combos.txt
+Feature: harmless editing keys, SHIFT and CTRL combos, 3-key combo, lock keys toggled twice to restore
+============================================================
+
+SETUP:
+  Start with an EMPTY editor.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+abcdghi
+>>line two
+select this REPLACED
+kept
+ABC
+keys done
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Word selection assumes a Notepad-like editor.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+REM Type abcdef, move left twice, delete the e, jump to end, backspace the f, add ghi
+STRING abcdef
+LEFT
+LEFT
+DEL
+END
+BACKSPACE
+STRING ghi
+ENTER
+REM HOME moves to the start of the line, then type >>. END returns to the line end so ENTER does not split the line
+STRING line two
+HOME
+STRING >>
+END
+ENTER
+REM CTRL-SHIFT LEFT selects the word "word", then STRING replaces it
+STRING select this word
+CTRL-SHIFT LEFT
+STRING REPLACED
+ENTER
+REM SHIFT HOME selects to line start, BACKSPACE removes the selection
+STRING delete me
+SHIFT HOME
+BACKSPACE
+STRING kept
+ENTER
+REM SHIFT a types a capital A
+SHIFT a
+STRING BC
+ENTER
+REM CTRL a selects all, RIGHT collapses the selection to the end
+CTRL a
+RIGHT
+REM Toggle each lock key twice so the host state is restored
+NUMLOCK
+NUMLOCK
+CAPSLOCK
+CAPSLOCK
+SCROLLLOCK
+SCROLLLOCK
+STRINGLN keys done

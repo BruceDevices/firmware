@@ -1,0 +1,38 @@
+REM_BLOCK
+============================================================
+File: 01_strings.txt
+Feature: STRING, STRINGLN, trailing-space trim, REM, // comment, REPEAT
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+hello world
+first line
+second line
+trailing spaces test|end
+rrrr
+after comments
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * REPEAT 3 types r three MORE times (4 in total, Hak5 spec).
+  * The trailing spaces after "trailing spaces test" are dropped, so "|end" follows directly.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+STRINGLN hello world
+STRINGLN first line
+STRINGLN second line
+REM The next line ends with 3 spaces (editor trim-on-save must be off). They are dropped, so "|end" follows directly
+STRING trailing spaces test   
+STRINGLN |end
+REM The next line is a // comment and must type nothing
+// this line must NOT be typed
+STRING r
+REPEAT 3
+ENTER
+REM REPEAT 3 runs the previous command 3 MORE times (Hak5 spec), so STRING r gives rrrr (4 total).
+STRINGLN after comments
