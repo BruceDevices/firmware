@@ -130,15 +130,15 @@ void _post_setup_gpio() {
     hal_bright_attach(TFT_BL);
     hal_bright_set(TFT_BL, 100); // Full brightness initially
 
-    pinMode(bruceConfigPins.NRF24_bus.io0, OUTPUT);
-    digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
-    ioExpander.turnPinOnOff(IO_EXP_NRF, LOW);
-    delay(100);
-    ioExpander.turnPinOnOff(IO_EXP_NRF, HIGH);
-    delay(5);
-    digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
-    digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
-    ioExpander.turnPinOnOff(IO_EXP_NRF, LOW);
+    // pinMode(bruceConfigPins.NRF24_bus.io0, OUTPUT);
+    // digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
+    // ioExpander.turnPinOnOff(IO_EXP_NRF, LOW);
+    // delay(100);
+    // ioExpander.turnPinOnOff(IO_EXP_NRF, HIGH);
+    // delay(5);
+    // digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
+    // digitalWrite(bruceConfigPins.NRF24_bus.io0, LOW);
+    // ioExpander.turnPinOnOff(IO_EXP_NRF, LOW);
 }
 
 /***************************************************************************************
