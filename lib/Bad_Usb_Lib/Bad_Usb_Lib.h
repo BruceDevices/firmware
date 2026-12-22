@@ -20,5 +20,9 @@ public:
     virtual bool isConnected() { return false; };
     virtual void setLayout(const uint8_t *layout) {};
     virtual void setDelay(uint32_t ms) {};
+    // Host keyboard LED state from the HID output report.
+    // bit0 = NumLock, bit1 = CapsLock, bit2 = ScrollLock (standard HID LED output report bits).
+    virtual bool hasLedState() { return false; };
+    virtual uint8_t getLedState() { return 0; };
 };
 #endif

@@ -9,27 +9,24 @@ MainMenu::MainMenu() {
         &bleMenu,
         &rfMenu,
         &nrf24Menu,
-#if !defined(LITE_VERSION)
-        &loraMenu,
-#endif
-#if !defined(LITE_VERSION)
-        &fmMenu,
-#endif
         &irMenu,
+        &rfidMenu,
+        &gpsMenu,
 #if !defined(LITE_VERSION)
         &ethernetMenu,
+        &fmMenu,
+        &loraMenu,
 #endif
-        &gpsMenu,
-        &rfidMenu,
         &fileMenu,
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
         &scriptsMenu,
 #endif
         &clockMenu,
-        &othersMenu,
 #if !defined(LITE_VERSION)
+        &connectMenu,
         &wireToolsMenu,
 #endif
+        &othersMenu,
         &configMenu,
     };
 
@@ -58,7 +55,11 @@ void MainMenu::begin(void) {
 
         MenuItemInterface *obj = static_cast<MenuItemInterface *>(menuItem);
         float scale = float((float)tftWidth / (float)240);
-        if (bruceConfigPins.rotation & 0b01) scale = float((float)tftHeight / (float)135);
+        // Odd rotations are landscape on most boards, but not on panels mounted portrait at an
+        // odd rotation (e-paper 800x480 turned to 480x800): there the height rule would blow the
+        // icon past the screen width, so only apply it when the screen really is landscape.
+        if ((bruceConfigPins.rotation & 0b01) && tftWidth >= tftHeight)
+            scale = float((float)tftHeight / (float)135);
         obj->draw(scale);
 #if defined(HAS_TOUCH)
         TouchFooter();
@@ -138,7 +139,7 @@ void MainMenu::buildGridLayout(int itemCount) {
     int areaX = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
     int areaY = STATUS_BAR_HEIGHT - 2; // first line free under the status bar separator
     int areaW = tftWidth - 2 * areaX - PAGE_TAP_W;
-    int areaH = tftHeight - areaY - areaX;
+    int areaH = tftHeight - areaY - BORDER_OFFSET_BOTTOM - 2;
 
     // Try every column count down to the MIN_CELL_W floor and keep the one whose resulting cells
     // are largest in their smaller dimension (min(cellW, cellH)) — that's what a lopsided grid

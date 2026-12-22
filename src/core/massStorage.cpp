@@ -133,7 +133,11 @@ void drawUSBStickIcon(bool plugged) {
     static bool first = true;
 
     float scale;
-    if (bruceConfigPins.rotation & 0b01) scale = float((float)tftHeight / (float)135);
+    // Odd rotations are landscape on most boards, but not on panels mounted portrait at an
+    // odd rotation (e-paper 800x480 turned to 480x800): there the height rule would blow the
+    // icon past the screen width, so only apply it when the screen really is landscape.
+    if ((bruceConfigPins.rotation & 0b01) && tftWidth >= tftHeight)
+        scale = float((float)tftHeight / (float)135);
     else scale = float((float)tftWidth / (float)240);
 
     int iconW = scale * 120;

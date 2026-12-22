@@ -1,0 +1,75 @@
+REM_BLOCK
+============================================================
+File: 07_variables.txt
+Feature: variables, operators, precedence, exponent, hex, modulo, unsigned 16-bit wrap, DELAY from a variable
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PASS: parenthesized precedence
+PASS: unparenthesized precedence (see caveat below)
+PASS: exponent
+PASS: hex literal
+PASS: modulo
+PASS: increment by assignment
+PASS: unsigned wrap
+PASS: DELAY from variable
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Every line must start with PASS:. Any FAIL: line is a failure.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+REM Parenthesized: 2 + (3 * 4) == 14
+VAR $A = ( 2 + ( 3 * 4 ) )
+IF ( $A == 14 ) THEN
+STRINGLN PASS: parenthesized precedence
+ELSE
+STRINGLN FAIL: parenthesized precedence
+END_IF
+REM CAVEAT: the next line is deliberately NOT parenthesized, to check firmware operator precedence.
+REM If it fails but the line above passes, report it. The firmware may evaluate left to right.
+VAR $B = 2 + 3 * 4
+IF ( $B == 14 ) THEN
+STRINGLN PASS: unparenthesized precedence
+ELSE
+STRINGLN FAIL: unparenthesized precedence
+END_IF
+VAR $E = ( 2 ^ 3 )
+IF ( $E == 8 ) THEN
+STRINGLN PASS: exponent
+ELSE
+STRINGLN FAIL: exponent
+END_IF
+IF ( 0xFF == 255 ) THEN
+STRINGLN PASS: hex literal
+ELSE
+STRINGLN FAIL: hex literal
+END_IF
+VAR $M = ( 7 % 3 )
+IF ( $M == 1 ) THEN
+STRINGLN PASS: modulo
+ELSE
+STRINGLN FAIL: modulo
+END_IF
+VAR $A = 5
+$A = ( $A + 1 )
+IF ( $A == 6 ) THEN
+STRINGLN PASS: increment by assignment
+ELSE
+STRINGLN FAIL: increment by assignment
+END_IF
+REM Unsigned 16-bit wrap: 3 - 5 == 65534
+VAR $W = ( 3 - 5 )
+IF ( $W == 65534 ) THEN
+STRINGLN PASS: unsigned wrap
+ELSE
+STRINGLN FAIL: unsigned wrap
+END_IF
+VAR $WAIT = 200
+DELAY $WAIT
+STRINGLN PASS: DELAY from variable

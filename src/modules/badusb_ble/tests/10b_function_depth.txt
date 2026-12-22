@@ -1,0 +1,28 @@
+REM_BLOCK
+============================================================
+File: 10b_function_depth.txt
+Feature: maximum call nesting depth is 8. Deeper calls stop the script with an error.
+============================================================
+
+EXPECTED ON DEVICE:
+  a depth error message
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+before recursion
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * The "FAIL: ..." line in the script must NEVER be typed.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+FUNCTION RECURSE()
+RECURSE()
+END_FUNCTION
+STRINGLN before recursion
+RECURSE()
+STRINGLN FAIL: script continued past the depth limit

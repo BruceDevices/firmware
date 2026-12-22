@@ -167,6 +167,7 @@ volatile int tftHeight = TFT_WIDTH;
 
 #include "core/bus_HAL.h"
 #include "core/display.h"
+#include "core/epaper.h"
 #include "core/led_control.h"
 #include "core/mykeyboard.h"
 #include "core/sd_functions.h"
@@ -537,6 +538,7 @@ void setup() {
     // bruceConfig is not read yet.. just to show something on screen due to long boot time
     tft.setTextColor(TFT_PURPLE, TFT_BLACK);
     tft.drawCentreString("Booting", tft.width() / 2, tft.height() / 2, 1);
+    epaperStartRefreshTask(); // e-paper only: pushes the framebuffer to the glass (core/epaper.h)
     RAM_LOG("first-display-elem"); // first element drawn on screen
 
     _pre_storage_gpio();

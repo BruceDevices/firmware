@@ -44,6 +44,7 @@ private:
     bool connected = false;
     uint32_t _delay_ms = 7;
     void delay_ms(uint64_t ms);
+    volatile uint8_t _hostLeds = 0;
 
     uint16_t vid = 0x05ac;
     uint16_t pid = 0x820a;
@@ -77,6 +78,8 @@ public:
     void setBatteryLevel(uint8_t level);
     void setName(const String &deviceName);
     void setDelay(uint32_t ms);
+    bool hasLedState() override { return true; }
+    uint8_t getLedState() override { return _hostLeds; }
     void setAppearence(uint16_t v) { appearance = v; }
     void setRandomUUID(void) { _randUUID = !_randUUID; };
     bool getRandomUUID() { return _randUUID; };

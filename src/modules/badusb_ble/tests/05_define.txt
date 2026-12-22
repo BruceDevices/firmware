@@ -1,0 +1,37 @@
+REM_BLOCK
+============================================================
+File: 05_define.txt
+Feature: DEFINE constants, replacement inside other text, longer names replaced first, constant in an expression
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+hello Bruce
+abcBruce xyz
+Bruce_Long
+value=42
+PASS: define in expression
+----------------------------------------
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+DEFINE #NAME Bruce
+DEFINE #GREETING hello
+DEFINE #NAMELONG Bruce_Long
+DEFINE #NUM 42
+REM #GREETING and #NAME are replaced in the same line
+STRINGLN #GREETING #NAME
+REM #NAME is replaced even when touching other text
+STRINGLN abc#NAME xyz
+REM #NAMELONG must win over #NAME, giving Bruce_Long and not BruceLONG
+STRINGLN #NAMELONG
+STRINGLN value=#NUM
+VAR $X = #NUM
+IF ( $X == 42 ) THEN
+STRINGLN PASS: define in expression
+ELSE
+STRINGLN FAIL: define in expression
+END_IF

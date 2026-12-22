@@ -22,23 +22,23 @@
 #include "menu_items/WireToolsMenu.h"
 class MainMenu {
 public:
-    FileMenu fileMenu;
     BleMenu bleMenu;
     ClockMenu clockMenu;
-    ConnectMenu connectMenu;
     ConfigMenu configMenu;
-    FMMenu fmMenu;
+    FileMenu fileMenu;
     GpsMenu gpsMenu;
     IRMenu irMenu;
     NRF24Menu nrf24Menu;
     OthersMenu othersMenu;
     RFIDMenu rfidMenu;
     RFMenu rfMenu;
-    ScriptsMenu scriptsMenu;
     WifiMenu wifiMenu;
 #if !defined(LITE_VERSION)
-    LoRaMenu loraMenu;
+    ConnectMenu connectMenu;
     EthernetMenu ethernetMenu;
+    FMMenu fmMenu;
+    LoRaMenu loraMenu;
+    ScriptsMenu scriptsMenu;
     WireToolsMenu wireToolsMenu;
 #endif
 

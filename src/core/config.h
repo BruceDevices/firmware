@@ -15,6 +15,12 @@
 #define DEFAULT_COLOR_INVERTED 1
 #endif
 
+// Seconds of inactivity before the screen dims; 0 disables it. E-paper boards set 0:
+// the glass stays readable with no power, and a dimmed screen swallows the next press.
+#ifndef DEFAULT_DIMMER_SET
+#define DEFAULT_DIMMER_SET 60
+#endif
+
 enum EvilPortalPasswordMode { FULL_PASSWORD = 0, FIRST_LAST_CHAR = 1, HIDE_PASSWORD = 2, SAVE_LENGTH = 3 };
 
 // How the main menu presents the modules:
@@ -46,7 +52,7 @@ public:
     const char *filepath = "/bruce.conf";
 
     //  Settings
-    int dimmerSet = 60;
+    int dimmerSet = DEFAULT_DIMMER_SET;
     int bright = 100;
     bool automaticTimeUpdateViaNTP = true;
     float tmz = 0;

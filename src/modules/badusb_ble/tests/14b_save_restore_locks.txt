@@ -1,0 +1,46 @@
+REM_BLOCK
+============================================================
+File: 14b_save_restore_locks.txt
+Feature: SAVE_HOST_KEYBOARD_LOCK_STATE, RESTORE_HOST_KEYBOARD_LOCK_STATE (MANUAL TEST)
+============================================================
+
+SETUP:
+  Start with any Num Lock / Caps Lock state on the host. Watch the host keyboard LEDs.
+  When the editor shows PRESS ... ON THE HOST NOW, press that lock key ONCE on the HOST keyboard.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PRESS CAPS LOCK ON THE HOST NOW
+PRESS NUM LOCK ON THE HOST NOW
+PASS: caps lock restored
+PASS: num lock restored
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * After the two presses the script restores the saved state itself: the device presses the lock keys, so both host LEDs return to how they started.
+  * Ignore letter case: Caps Lock inverts it while on.
+  * NOT SUPPORTED on the CH9329 serial keyboard: it prints a message and continues. Expect FAIL lines there.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+VAR $CAPS0 = $_CAPSLOCK_ON
+VAR $NUM0 = $_NUMLOCK_ON
+SAVE_HOST_KEYBOARD_LOCK_STATE
+STRINGLN PRESS CAPS LOCK ON THE HOST NOW
+WAIT_FOR_CAPS_CHANGE
+STRINGLN PRESS NUM LOCK ON THE HOST NOW
+WAIT_FOR_NUM_CHANGE
+RESTORE_HOST_KEYBOARD_LOCK_STATE
+IF ( $_CAPSLOCK_ON == $CAPS0 ) THEN
+STRINGLN PASS: caps lock restored
+ELSE
+STRINGLN FAIL: caps lock restored
+END_IF
+IF ( $_NUMLOCK_ON == $NUM0 ) THEN
+STRINGLN PASS: num lock restored
+ELSE
+STRINGLN FAIL: num lock restored
+END_IF
