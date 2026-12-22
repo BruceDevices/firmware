@@ -4,35 +4,16 @@
 #include <globals.h>
 
 MainMenu::MainMenu() {
+    // Category-first top level (Wave 0b). The per-subsystem menus remain
+    // members of MainMenu and are hosted by the category menus.
     _menuItems = {
-        &wifiMenu,
-        &bleMenu,
-        &rfMenu,
-        &nrf24Menu,
-#if !defined(LITE_VERSION) && !defined(BRUCE_NO_LORA)
-        &loraMenu,
-#endif
-#if !defined(LITE_VERSION) && !defined(BRUCE_NO_FM)
-        &fmMenu,
-#endif
-        &irMenu,
-#if !defined(LITE_VERSION) && !defined(BRUCE_NO_ETHERNET)
-        &ethernetMenu,
-#endif
-#ifndef BRUCE_NO_GPS
-        &gpsMenu,
-#endif
-        &rfidMenu,
-        &fileMenu,
-#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
-        &scriptsMenu,
-#endif
-        &clockMenu,
-        &othersMenu,
-#if !defined(LITE_VERSION)
-        &wireToolsMenu,
-#endif
-        &configMenu,
+        &remotesMenu,
+        &signalLabMenu,
+        &mediaMenu,
+        &gamesMenu,
+        &makerMenu,
+        &appsMenu,
+        &systemMenu,
     };
 
     _totalItems = _menuItems.size();

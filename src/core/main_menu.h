@@ -4,6 +4,7 @@
 #include <MenuItemInterface.h>
 
 #include "menu_items/BleMenu.h"
+#include "menu_items/CategoryMenus.h"
 #include "menu_items/ClockMenu.h"
 #include "menu_items/ConfigMenu.h"
 #include "menu_items/ConnectMenu.h"
@@ -35,6 +36,13 @@ public:
     ClockMenu clockMenu;
     ConnectMenu connectMenu;
     ConfigMenu configMenu;
+    RemotesMenu remotesMenu;
+    SignalLabMenu signalLabMenu;
+    MediaMenu mediaMenu;
+    GamesMenu gamesMenu;
+    MakerMenu makerMenu;
+    AppsMenu appsMenu;
+    SystemMenu systemMenu;
 #ifndef BRUCE_NO_FM
     FMMenu fmMenu;
 #endif
