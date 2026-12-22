@@ -172,6 +172,7 @@ volatile int tftHeight = TFT_WIDTH;
 #include "core/wifi/wifi_common.h"
 #include "modules/bjs_interpreter/interpreter.h" // for JavaScript interpreter
 #include "modules/others/audio.h"                // for playAudioFile
+#include "modules/others/bundled_apps.h"         // ensureBundledApps
 #include "modules/rf/rf_utils.h"                 // for initCC1101once
 #include <Wire.h>
 
@@ -185,6 +186,9 @@ void begin_storage() {
         setupLittleFS();
     }
     RAM_LOG("after LittleFS");
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
+    ensureBundledApps();
+#endif
     bool checkFS = setupSdCard();
     bruceConfig.fromFile(checkFS);
     bruceConfigPins.fromFile(checkFS);
