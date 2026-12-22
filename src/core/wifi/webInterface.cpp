@@ -228,7 +228,6 @@ void createDirRecursive(const String &path, FS fs) {
 void handleUpload(
     AsyncWebServerRequest *request, String filename, size_t index, uint8_t *data, size_t len, bool final
 ) {
-    static size_t chunk_no = 0;
     if (!checkUserWebAuth(request)) {
         if (request->_tempFile) request->_tempFile.close();
         return;
@@ -236,7 +235,6 @@ void handleUpload(
 
     if (uploadFolder == "/") uploadFolder = "";
     if (!index) {
-        chunk_no = 0;
         if (request->hasArg("password")) filename = filename + ".enc";
         // Serial.println("File: " + uploadFolder + "/" + filename);
         String relativePath = filename;
@@ -253,13 +251,11 @@ void handleUpload(
     if (len) {
         if (request->hasArg("password")) {
             // encryption requested
-            if (chunk_no != 0) {
-                // TODO: handle multiple chunks
+            if (index != 0) {
                 if (request->_tempFile) request->_tempFile.close();
-                request->send(404, "text/html", "file is too big");
+                request->send(413, "text/plain", "Encrypted upload is too big");
                 return;
             }
-            chunk_no += 1;
             String enc_password = request->arg("password");
             String plaintext((const char *)data, len);
             String cyphertxt = encryptString(plaintext, enc_password);
