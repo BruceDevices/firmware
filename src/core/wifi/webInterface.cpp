@@ -11,7 +11,9 @@
 #include "esp_task_wdt.h"
 #include "webFiles.h"
 #include <MD5Builder.h>
+#include <Update.h>
 #include <cstddef>
+#include <esp_ota_ops.h>
 #include <esp32-hal-psram.h>
 #include <esp_heap_caps.h>
 #include <globals.h>
@@ -267,6 +269,80 @@ void handleUpload(
 }
 
 void notFound(AsyncWebServerRequest *request) { request->send(404, "text/plain", "Nothing in here Sharky"); }
+
+// OTA upload state (single upload at a time)
+static bool otaActive = false;
+static bool otaRejected = false;
+static bool otaFailed = false;
+static bool otaDone = false;
+static String otaError = "";
+static size_t otaWritten = 0;
+
+static size_t otaFreeSpace() {
+    const esp_partition_t *next = esp_ota_get_next_update_partition(nullptr);
+    return next ? (size_t)next->size : 0;
+}
+
+/**********************************************************************
+**  Function: handleOtaUpload
+**  Streams an uploaded app binary into the inactive OTA partition.
+**********************************************************************/
+void handleOtaUpload(
+    AsyncWebServerRequest *request, String filename, size_t index, uint8_t *data, size_t len, bool final
+) {
+    if (index == 0) {
+        otaWritten = 0;
+        otaFailed = false;
+        otaDone = false;
+        otaRejected = false;
+        otaError = "";
+        if (!checkUserWebAuth(request)) { // sends 401 on failure
+            otaRejected = true;
+            return;
+        }
+        size_t freeSpace = otaFreeSpace();
+        Serial.printf("[OTA] '%s' free_space=%u\n", filename.c_str(), (unsigned)freeSpace);
+        if (freeSpace == 0 || !Update.begin(UPDATE_SIZE_UNKNOWN)) {
+            otaFailed = true;
+            otaError = Update.errorString();
+            Serial.println("[OTA] begin failed: " + otaError);
+            return;
+        }
+        Update.onProgress([](size_t done, size_t total) {
+            if (done % (256 * 1024) < 65536) Serial.printf("[OTA] %u bytes written\n", (unsigned)done);
+        });
+        otaActive = true;
+    }
+
+    if (otaRejected || otaFailed || !otaActive) {
+        if (final) otaActive = false;
+        return;
+    }
+
+    if (len) {
+        if (Update.write(data, len) != len) {
+            otaFailed = true;
+            otaError = Update.errorString();
+            otaActive = false;
+            Serial.println("[OTA] write failed: " + otaError);
+            Update.abort();
+            return;
+        }
+        otaWritten += len;
+    }
+
+    if (final) {
+        otaActive = false;
+        if (!Update.end(true)) {
+            otaFailed = true;
+            otaError = Update.errorString();
+            Serial.println("[OTA] end failed: " + otaError);
+            return;
+        }
+        otaDone = true;
+        Serial.printf("[OTA] complete, %u bytes\n", (unsigned)otaWritten);
+    }
+}
 
 /**********************************************************************
 **  Function: drawWebUiScreen
@@ -723,6 +799,48 @@ void configureWebServer() {
         [](AsyncWebServerRequest *request) { request->send(200, "text/plain", "File upload completed"); },
         handleUpload
     );
+
+    // OTA firmware update: POST the app-only firmware.bin (NOT the merged
+    // Bruce-<env>.bin) as multipart file field to /api/ota. Writes the
+    // inactive OTA partition, then reboots into it.
+    server->on(
+        "/api/ota",
+        HTTP_POST,
+        [](AsyncWebServerRequest *request) {
+            if (otaRejected) {
+                otaRejected = false;
+                return; // 401 already sent by checkUserWebAuth in the upload handler
+            }
+            if (otaFailed || Update.hasError()) {
+                String err = otaError.length() ? otaError : Update.errorString();
+                otaFailed = false;
+                request->send(500, "text/plain", "OTA failed: " + err);
+                return;
+            }
+            if (otaDone) {
+                otaDone = false;
+                request->send(200, "text/plain", "OTA update written, rebooting...");
+                vTaskDelay(pdMS_TO_TICKS(400));
+                ESP.restart();
+                return;
+            }
+            request->send(400, "text/plain", "No firmware received");
+        },
+        handleOtaUpload
+    );
+
+    // OTA partition info (JSON)
+    server->on("/api/ota/info", HTTP_GET, [](AsyncWebServerRequest *request) {
+        if (checkUserWebAuth(request)) {
+            const esp_partition_t *running = esp_ota_get_running_partition();
+            String json = "{";
+            json += "\"running\":\"" + String(running ? running->label : "?") + "\",";
+            json += "\"free_space\":" + String((unsigned long)otaFreeSpace()) + ",";
+            json += "\"ota_slots\":2";
+            json += "}";
+            request->send(200, "application/json", json);
+        }
+    });
 
     // Wi-Fi configuration
     server->on("/wifi", HTTP_GET, [](AsyncWebServerRequest *request) {
