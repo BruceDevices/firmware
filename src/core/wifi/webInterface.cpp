@@ -308,9 +308,8 @@ void handleOtaUpload(
             Serial.println("[OTA] begin failed: " + otaError);
             return;
         }
-        Update.onProgress([](size_t done, size_t total) {
-            if (done % (256 * 1024) < 65536) Serial.printf("[OTA] %u bytes written\n", (unsigned)done);
-        });
+        // No progress callback: frequent Serial prints here can block on a
+        // full USB-CDC buffer while nobody is attached to the serial monitor.
         otaActive = true;
     }
 
