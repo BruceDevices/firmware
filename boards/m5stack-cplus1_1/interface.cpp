@@ -38,16 +38,24 @@ void _setup_gpio() {
     bruceConfigPins.SDCARD_bus = {(gpio_num_t)0, (gpio_num_t)36, (gpio_num_t)26, (gpio_num_t)14
     }; // sck,miso,mosi,cs
     // Alt wiring: CC1101/NRF24 dongle sharing the SD card's SPI bus instead of the Grove module
+    BruceConfigPins::SPIPinPreset stickRf;
+    stickRf.label = "PINGEQUA Stick RF";
+    stickRf.pins = bruceConfigPins.CC1101_bus;
+    stickRf.wiringQrUrl = "https://wiki.pingequa.com/stick-rf";
+    stickRf.defaultFreq = 433.92f;
+    stickRf.defaultScanRange = 1;
     bruceConfigPins.CC1101_presets = {
         {"Shared SPI",
          {bruceConfigPins.SDCARD_bus.sck, bruceConfigPins.SDCARD_bus.miso, bruceConfigPins.SDCARD_bus.mosi,
           GPIO_NUM_33, GPIO_NUM_32, GPIO_NUM_NC},
-         "https://github.com/pr3y/Bruce/blob/main/media/connections/cc1101_stick_SDCard.jpg"}
+         "https://github.com/pr3y/Bruce/blob/main/media/connections/cc1101_stick_SDCard.jpg"},
+        stickRf,
     };
     bruceConfigPins.NRF24_presets = {
         {"Shared SPI",
          {bruceConfigPins.SDCARD_bus.sck, bruceConfigPins.SDCARD_bus.miso, bruceConfigPins.SDCARD_bus.mosi,
-          GPIO_NUM_33, GPIO_NUM_32, GPIO_NUM_NC}}
+          GPIO_NUM_33, GPIO_NUM_32, GPIO_NUM_NC}},
+        stickRf,
     };
 #if !defined(LITE_VERSION)
     bruceConfigPins.W5500_bus = {

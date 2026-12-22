@@ -44,6 +44,22 @@ void _setup_gpio() {
     }; // sck,miso,mosi,cs(ss),ce
     bruceConfigPins.SDCARD_bus = {(gpio_num_t)5, (gpio_num_t)4, (gpio_num_t)6, (gpio_num_t)7
     }; // sck,miso,mosi,cs
+    auto makeRfPack = [&](const char *label, float freq, int range) {
+        BruceConfigPins::SPIPinPreset p;
+        p.label = label;
+        p.pins = bruceConfigPins.CC1101_bus;
+        p.wiringQrUrl = "https://wiki.pingequa.com/rf-pack";
+        p.hasCompanionPins = true;
+        p.companionPins = bruceConfigPins.NRF24_bus;
+        p.defaultFreq = freq;
+        p.defaultScanRange = range;
+        return p;
+    };
+    bruceConfigPins.CC1101_presets = {
+        makeRfPack("PINGEQUA RF 424", 433.92f, 1),
+        makeRfPack("PINGEQUA RF 824", 868.35f, 2),
+        makeRfPack("PINGEQUA RF 924", 915.00f, 2),
+    };
 #if !defined(LITE_VERSION)
     bruceConfigPins.W5500_bus = {
         (gpio_num_t)5, (gpio_num_t)4, (gpio_num_t)6, GPIO_NUM_NC, GPIO_NUM_NC, GPIO_NUM_NC
@@ -79,6 +95,8 @@ void _setup_gpio() {
     digitalWrite(2, HIGH); // CC1101 CS
     pinMode(8, OUTPUT);
     digitalWrite(8, HIGH); // nRF24L01 CS
+    pinMode(1, OUTPUT);
+    digitalWrite(1, LOW); // nRF24L01 CE idle low
     pinMode(43, OUTPUT);
     digitalWrite(43, HIGH); // PN532 CS
     pinMode(9, OUTPUT);
