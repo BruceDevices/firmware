@@ -328,8 +328,6 @@ void createWireCommands(SimpleCLI *cli) {
     createWireSpiCommand(&wireCmd);
     createWireJtagCommand(&wireCmd);
     createWireContCommand(&wireCmd);
-    // TODO(logic-analyzer): held back from this release; re-enable together with the
-    // Logic Analyzer menu entry in WireToolsMenu.cpp:
-    // createWireLaCommand(&wireCmd);
+    createWireLaCommand(&wireCmd);
 }
 #endif

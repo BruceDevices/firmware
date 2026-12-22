@@ -18,8 +18,6 @@ void spi_bus_setup();
 void jtag_scan_setup();
 // Logic analyzer: RMT edge capture on 1-4 GPIOs, on-device waveform viewer, CSV export,
 // SUMP/OLS ("PulseView") slave mode on the UART pins or the USB CDC port.
-// TODO(logic-analyzer): feature-complete but held back from this release — not exposed in
-// the Wire Tools menu or the serial CLI yet (see WireToolsMenu.cpp / wire_commands.cpp)
 void logic_analyzer_setup();
 // SUMP/OLS protocol server. `usb=true` drives the device's USB CDC port (suspending
 // the serial CLI task for the duration); otherwise it runs on bruceConfigPins.uart_bus
