@@ -2,7 +2,9 @@
 
 #include "core/display.h"
 #include "core/main_menu.h"
+#include "core/sd_functions.h"
 #include "modules/ir/TV-B-Gone.h"
+#include "modules/others/audio_player.h"
 #include "modules/others/ibutton.h"
 #include "modules/others/mic.h"
 #include "modules/others/qrcode_menu.h"
@@ -88,7 +90,18 @@ void MediaMenu::optionsMenu() {
             {"Mic Spectrum",   mic_test},
             {"Voice Recorder", mic_record_app},
 #endif
-            {"Music / Audio Files", [&]() { mainMenu.fileMenu.optionsMenu(); }},
+            {"Music Player",
+             []() {
+                 FS *fs = nullptr;
+                 if (setupSdCard()) fs = &SD;
+                 else if (setupLittleFS()) fs = &LittleFS;
+                 else {
+                     displayError("No storage", true);
+                     return;
+                 }
+                 String fp = loopSD(*fs, true, "MP3|WAV|FLAC|AAC|OPUS");
+                 if (fp != "") musicPlayerUI(fs, fp);
+             }},
             {"Back",                [this]() { returnToMenu = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
