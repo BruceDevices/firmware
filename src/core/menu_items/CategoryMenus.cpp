@@ -25,7 +25,7 @@ void RemotesMenu::optionsMenu() {
             {"BLE Tools",      [&]() { mainMenu.bleMenu.optionsMenu(); }},
             {"Back",           [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -53,7 +53,7 @@ void SignalLabMenu::optionsMenu() {
             {"BLE",          [&]() { mainMenu.bleMenu.optionsMenu(); }},
             {"Back",         [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -91,7 +91,7 @@ void MediaMenu::optionsMenu() {
             {"Music / Audio Files", [&]() { mainMenu.fileMenu.optionsMenu(); }},
             {"Back",                [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -125,7 +125,7 @@ void GamesMenu::optionsMenu() {
 #endif
             {"Back", [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -158,7 +158,7 @@ void MakerMenu::optionsMenu() {
 #endif
             {"Back", [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -190,7 +190,7 @@ void AppsMenu::optionsMenu() {
             {"QRCodes",  qrcode_menu},
             {"Back",     [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
@@ -213,7 +213,7 @@ void SystemMenu::optionsMenu() {
             {"Config", [&]() { mainMenu.configMenu.optionsMenu(); }},
             {"Back",   [this]() { returnToMenu = true; }},
         };
-        loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str());
+        if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
 
