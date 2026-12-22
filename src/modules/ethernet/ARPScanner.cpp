@@ -318,8 +318,10 @@ void ARPScanner::afterScanOptions(const Host &host) {
          }},
 #if !defined(LITE_VERSION)
         {"ARP Poisoning", [this]() { ARPoisoner{gateway}; }},
+#ifndef BRUCE_NO_ETHERNET
         {"DHCP Starvation", [=]() { DHCPStarvation(); }},
         {"MAC Flooding", [=]() { MACFlooding(); }},
+#endif
 #endif
     };
     // if(sdcardMounted && bruceConfig.devMode) options.push_back({"ARP MITM (WIP)",  [&](){ opt=5;  }});
