@@ -1178,9 +1178,25 @@ void runDashboard() {
             tft.setTextSize(FM);
             tft.fillRect(BORDER_PAD_X + 2, dy - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FM + 4, bruceConfig.bgColor);
             if (ti.tm_year + 1900 >= 2025) {
-                char dateStr[24];
+                char dateStr[64];
+                static const char *weekdays[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+                time_t now = time(nullptr);
+                struct tm utcTm, istTm;
+                gmtime_r(&now, &utcTm);
+                time_t istEpoch = now + 19800; // UTC+5:30
+                gmtime_r(&istEpoch, &istTm);
                 snprintf(
-                    dateStr, sizeof(dateStr), "%04d-%02d-%02d", ti.tm_year + 1900, ti.tm_mon + 1, ti.tm_mday
+                    dateStr,
+                    sizeof(dateStr),
+                    "%s %04d-%02d-%02d  UTC %02d:%02d  IST %02d:%02d",
+                    weekdays[ti.tm_wday],
+                    ti.tm_year + 1900,
+                    ti.tm_mon + 1,
+                    ti.tm_mday,
+                    utcTm.tm_hour,
+                    utcTm.tm_min,
+                    istTm.tm_hour,
+                    istTm.tm_min
                 );
                 tft.drawCentreString(dateStr, tftWidth / 2, dy, 1);
             } else {
