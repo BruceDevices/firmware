@@ -1,7 +1,6 @@
-
 # `include/` — Project-Wide Headers
 
-This directory contains global C/C++ headers shared across `src/`, `boards/`, and `lib/`. Because `-I include` is part of the root `build_flags` in `platformio.ini`, any header placed here is visible to all translation units in the firmware.
+This directory contains global C/C++ headers shared across `src/`, `boards/`, and `lib/`. PlatformIO automatically adds the project `include/` directory to the compiler's include path, so its headers are available to all firmware translation units.
 
 ## Header Reference
 
@@ -16,4 +15,3 @@ This directory contains global C/C++ headers shared across `src/`, `boards/`, an
 | `tftLogger.h` | Declares `tft_logger`, a subclass of `tft_display` (`DisplayDrivers`) that intercepts drawing primitives and serializes binary screen diffs for the WebUI and Serial screen navigator. | Automatically included via `globals.h` (`extern tft_logger tft`). Include `<tftLogger.h>` only when working directly on display logging internals. |
 | `current_year.h` | Defines `#define CURRENT_YEAR <YYYY>`. Auto-generated before every build by `pre_build_current_year.py`. | Include `"current_year.h"` when a fallback compile-time year is needed (e.g., RTC initialization in `src/main.cpp`). **Do not edit manually.** |
 | `webFiles.h` | Contains gzipped `PROGMEM` byte arrays (`index_html`, etc.) for the embedded WebUI. Auto-generated before every build by `patch.py` from `embedded_resources/web_interface/`. | Included only by `src/core/wifi/webInterface.cpp`. **Do not edit manually** — modify files in `embedded_resources/web_interface/` instead. |
-

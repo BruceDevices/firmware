@@ -1,4 +1,3 @@
-
 # `lib/` — Vendored and Custom Libraries
 
 This directory holds PlatformIO private libraries and Git submodules compiled and linked into Bruce. Libraries live here rather than in `platformio.ini` `lib_deps` when they are custom-built for Bruce, require hardware-specific patches for Arduino-ESP32 v3.x, or are generated at build time.
@@ -9,6 +8,8 @@ This directory holds PlatformIO private libraries and Git submodules compiled an
 
 | Directory | Type | Description & Why It Is in `lib/` |
 | :--- | :--- | :--- |
+| `Adafruit-BusIO/` | Git Submodule | Bruce-specific fork of Adafruit BusIO, providing the shared I2C/SPI transport layer used by several hardware drivers. |
+| `Adafruit-PN532/` | Git Submodule | Bruce-specific PN532 fork used by the RFID/NFC module, with project-specific behavior and driver integration. |
 | `Bad_Usb_Lib/` | Vendored / Custom | Unified HID injection library combining TinyUSB (`USBHIDKeyboard`, `USBHIDMouse`), BLE HID (`BleKeyboard`), CH9329 UART-to-HID bridge, and multi-locale keyboard layouts (`KeyboardLayout*`) for BadUSB and BadBLE. |
 | `BruceWifite/` | Vendored / Custom | Native WiFite / WPS Pixie Dust engine and adapted ESP-IDF WPS SDK routines for full-featured boards (such as LilyGO T-Embed CC1101). |
 | `CYD-touch/` | Vendored | Resistive touch controller support (XPT2046) tailored for Cheap Yellow Display (`CYD-*`) boards sharing or splitting SPI buses. |
@@ -26,4 +27,3 @@ This directory holds PlatformIO private libraries and Git submodules compiled an
 | `XPowersLib/` | Git Submodule | `lewisxhe/XPowersLib` providing PMIC and charger drivers (`AXP2101`, `AXP192`, `BQ25896`, `SY6970`) consumed by `src/hal/power/pmic.cpp` and `src/hal/power/gauge.cpp`. |
 
 For full upstream license and copyright details on these libraries, see [`THIRD_PARTY.md`](../THIRD_PARTY.md).
-

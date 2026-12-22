@@ -71,7 +71,7 @@ This document describes the Bruce 2.0 repository directory structure and where e
 │   │   ├── main_menu.h / .cpp          # Main menu carousel and grid dispatcher
 │   │   ├── massStorage.h / .cpp        # USB MSC (Mass Storage Class) exposure for SD card
 │   │   ├── menu_items/                 # MenuItemInterface implementations for each top-level menu
-│   │   ├── mifare_keys_manager.h / .cpp# MIFARE Classic key dictionary manager
+│   │   ├── mifare_keys_manager.h / .cpp # MIFARE Classic key dictionary manager
 │   │   ├── mykeyboard.h / .cpp         # On-screen and physical keyboard input handling (`check()`, `inputLock()`)
 │   │   ├── net_utils.h / .cpp          # Network formatting and lookup helpers
 │   │   ├── passwords.h / .cpp          # Password prompt and credential helpers
@@ -117,7 +117,7 @@ This document describes the Bruce 2.0 repository directory structure and where e
 │   └── gen_mfcodes.py                  # Host utility for generating encrypted KeeLoq manufacturer key tables
 ├── build.py                            # Local interactive build helper script
 ├── check_submodules.py                 # PlatformIO pre-script ensuring git submodules in lib/ are initialized
-├── custom_4Mb.csv / custom_8Mb.csv / custom_16Mb.csv  # ESP32 flash partition tables
+├── custom_4Mb*.csv / custom_8Mb.csv / custom_16Mb.csv # ESP32 flash partition tables
 ├── docker-compose.yml                  # Docker Compose specification for reproducible builds
 ├── flto_prep.py                        # PlatformIO pre-script enabling whole-program LTO at link time
 ├── gen_mqjs_headers.py                 # PlatformIO pre-script compiling JS stdlib bindings into lib/mquickjs_headers/

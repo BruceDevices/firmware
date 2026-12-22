@@ -18,7 +18,7 @@ Thank you for your interest in contributing to **Bruce**! This guide covers sett
    ```sh
    git submodule update --init --recursive
    ```
-2. **Python 3.9+** (`requests` package is used by `patch.py` when minifying changed WebUI assets; set `BRUCE_OFFLINE_WEB_ASSETS=1` for offline builds).
+2. **Python 3.10-3.14** (`requests` is used by `patch.py` when minifying changed WebUI assets; set `BRUCE_OFFLINE_WEB_ASSETS=1` for offline builds).
 3. **PlatformIO Core (CLI)** or the **PlatformIO IDE** extension for VS Code.
 4. **Host C Compiler (`gcc` / `clang`)**: Required when modifying JavaScript interpreter standard library bindings (`gen_mqjs_headers.py` compiles a small host generator).
 
@@ -40,33 +40,28 @@ To build and flash over USB:
 pio run -e m5stack-cardputer -t upload
 ```
 
-You can also use the interactive build helper:
-
-```sh
-python3 build.py -e m5stack-cardputer
-```
-
 ### Batch / Reproducible Builds with Docker
 
 To build inside the standardized CI container using Docker Compose:
 
 ```sh
-# Build a specific environment (or comma/space-separated list)
-PIO_ENVS="m5stack-cardputer" docker compose run --rm platformio_build
+# Build a specific environment (or a space-separated list)
+docker compose run --rm -e PIO_ENVS="m5stack-cardputer" platformio_build
 
 # Build all environments defined across boards/*/*.ini
-PIO_ENVS="" docker compose run --rm platformio_build
+docker compose run --rm -e PIO_ENVS="" platformio_build
 ```
 
-### Pre-Build Scripts Overview
+### Build Scripts Overview
 
 When `pio run` starts, the `[env]` section in `platformio.ini` runs several `extra_scripts`:
-- `pre:check_submodules.py` — Verifies that git submodules in `lib/` (`DisplayDrivers`, `SensorLib`, `XPowersLib`, `ESP32_Button`, `RotaryEncoder`) are populated.
+- `pre:check_submodules.py` — Verifies that git submodules configured in `.gitmodules` are populated and initializes them when needed.
 - `pre:pre_build_current_year.py` — Generates `include/current_year.h` with `#define CURRENT_YEAR <YYYY>`.
 - `pre:patch.py` — Weakens `ieee80211_raw_frame_sanity_check` in the ESP32 `libnet80211.a` archive (enabling raw 802.11 frame injection) and compiles `embedded_resources/web_interface/` into `include/webFiles.h` whenever WebUI sources change.
 - `pre:patch_library_conflicts.py` — Applies targeted hotfixes to downloaded libraries in `.pio/libdeps/` (resolving symbol clashes and ST25R3916 I2C polling behavior).
 - `pre:gen_mqjs_headers.py` — Rebuilds precompiled MicroQuickJS bytecode headers in `lib/mquickjs_headers/` when `src/modules/bjs_interpreter/mqjs_stdlib.c` or JS binding files are modified.
 - `pre:flto_prep.py` — Strips `-fno-lto` from linker flags on environments that enable Link-Time Optimization (`-flto`).
+- `post:build.py` — Checks the firmware image against the configured OTA partition and can merge the bootloader, partition table, and firmware into `Bruce-<environment>.bin`.
 
 ---
 
