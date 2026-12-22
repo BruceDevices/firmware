@@ -127,7 +127,7 @@ bool brucegotchi_setup() {
 void wakeUp() {
     for (uint8_t i = 0; i < active_channels_size; i++) {
         ch = active_channels[i];
-        esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+        esp_wifi_set_channel(wifiConstrainChannel(ch), WIFI_SECOND_CHAN_NONE);
         setMood(i % 23);
         updateUi(false);
         vTaskDelay(800 / portTICK_RATE_MS);
@@ -171,7 +171,7 @@ static void reconPhase(BruceState &s) {
             s.reconIdx++;
             if (s.reconIdx < nCh) {
                 ch = active_channels[s.reconIdx];
-                esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+                esp_wifi_set_channel(wifiConstrainChannel(ch), WIFI_SECOND_CHAN_NONE);
                 s.phaseStart = millis();
             }
         }
@@ -222,7 +222,7 @@ static void interactPhase(BruceState &s) {
 
         if (elapsed < 50) {
             ch = currentChan;
-            esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+            esp_wifi_set_channel(wifiConstrainChannel(ch), WIFI_SECOND_CHAN_NONE);
             vTaskDelay(30 / portTICK_PERIOD_MS);
         }
 
@@ -309,7 +309,7 @@ static void advertisePhase(BruceState &s) {
         s.apDeauthCount.clear();
 
         ch = active_channels[0];
-        esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+        esp_wifi_set_channel(wifiConstrainChannel(ch), WIFI_SECOND_CHAN_NONE);
         setMood(14, "(@__@)", "Scanning...");
         updateUi(true);
         s.phaseStart = millis();
@@ -375,7 +375,7 @@ void brucegotchi_start() {
 
     // First iteration: set initial channel immediately
     ch = active_channels[0];
-    esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
+    esp_wifi_set_channel(wifiConstrainChannel(ch), WIFI_SECOND_CHAN_NONE);
     setMood(14, "(@__@)", "Scanning...");
     updateUi(true);
     s.phaseStart = millis();

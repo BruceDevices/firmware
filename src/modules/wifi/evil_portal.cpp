@@ -127,8 +127,7 @@ void EvilPortal::beginAP() {
         drawMainBorderWithTitle("EVIL PORTAL");
         displayTextLine("Starting...");
     }
-    if (_verifyPwd) WiFi.mode(WIFI_MODE_APSTA);
-    else WiFi.mode(WIFI_MODE_AP);
+    if (!wifiSetMode(_verifyPwd ? WIFI_MODE_APSTA : WIFI_MODE_AP)) return;
 
     if (!WiFi.softAPConfig(apGateway, apGateway, IPAddress(255, 255, 255, 0))) {
         Serial.println("[PORTAL] softAPConfig failed");
@@ -275,6 +274,7 @@ void EvilPortal::restartWiFi(bool reset) {
     _captiveHandler = nullptr;
 
     wifiDisconnect();
+    if (!wifiSetMode(_verifyPwd ? WIFI_MODE_APSTA : WIFI_MODE_AP)) return;
     WiFi.softAP(apName, emptyString, _channel);
     vTaskDelay(100 / portTICK_PERIOD_MS);
 
@@ -353,7 +353,7 @@ void EvilPortal::loop() {
                 dnsServer->stop();
                 vTaskDelay(100 / portTICK_PERIOD_MS);
 
-                WiFi.mode(_originalWifiMode);
+                wifiSetMode(_originalWifiMode);
                 vTaskDelay(100 / portTICK_PERIOD_MS);
 
                 wifiDisconnect();

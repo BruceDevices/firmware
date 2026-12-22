@@ -1,6 +1,7 @@
 #include <sdkconfig.h> // CONFIG_IDF_TARGET_ESP32P4 lives here; must precede the P4 guard below
 #if !defined(LITE_VERSION) && !defined(CONFIG_IDF_TARGET_ESP32P4)
 #include "core/display.h"
+#include "core/wifi/wifi_common.h"
 #include "esp_connection.h"
 #include <WiFi.h>
 #include <algorithm>
@@ -40,7 +41,7 @@ bool EspConnection::beginSend() {
 }
 
 bool EspConnection::beginEspnow() {
-    WiFi.mode(WIFI_STA);
+    if (!wifiSetMode(WIFI_STA)) return false;
 
     if (esp_now_init() != ESP_OK) {
         displayError("Error initializing share");
