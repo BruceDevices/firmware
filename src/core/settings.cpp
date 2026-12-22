@@ -1118,6 +1118,107 @@ void runClockLoop(bool showMenuHint) {
 }
 
 /*********************************************************************
+**  Function: runDashboard
+**  Boot home screen: clock, date, battery, WiFi and uptime.
+**  Any key press (or 20 s idle) drops through to the main menu.
+**********************************************************************/
+void runDashboard() {
+    tft.fillScreen(bruceConfig.bgColor);
+    delay(200);
+    Serial.println(String(BRUCE_VERSION) + " dashboard");
+
+    tft.drawRect(
+        BORDER_PAD_X,
+        BORDER_PAD_X,
+        tftWidth - 2 * BORDER_PAD_X,
+        tftHeight - 2 * BORDER_PAD_X,
+        bruceConfig.priColor
+    );
+
+    unsigned long start = millis();
+    unsigned long lastDraw = 0;
+    for (;;) {
+        if (millis() - lastDraw >= 1000) {
+            lastDraw = millis();
+#if defined(HAS_RTC)
+#if defined(HAS_RTC_BM8563)
+            _rtc.GetBm8563Time();
+#endif
+#if defined(HAS_RTC_PCF85063A)
+            _rtc.GetPcf85063Time();
+#endif
+            struct tm ti = _rtc.getTimeStruct();
+#else
+            struct tm ti = rtc.getTimeStruct();
+#endif
+            updateTimeStr(ti);
+            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+
+            // Title
+            int y = BORDER_PAD_Y + 6;
+            tft.setTextSize(FP);
+            tft.fillRect(BORDER_PAD_X + 2, y - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FP + 4, bruceConfig.bgColor);
+            tft.drawCentreString(String(BRUCE_VERSION), tftWidth / 2, y, 1);
+
+            // Big clock
+            uint8_t f_size = 4;
+            for (uint8_t i = 4; i > 0; i--) {
+                if (i * LW * strlen(timeStr) < (tftWidth - BORDER_PAD_X * 2)) {
+                    f_size = i;
+                    break;
+                }
+            }
+            int ty = tftHeight / 2 - 22;
+            tft.setTextSize(f_size);
+            tft.fillRect(BORDER_PAD_X + 2, ty - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * f_size + 6, bruceConfig.bgColor);
+            tft.drawCentreString(timeStr, tftWidth / 2, ty, 1);
+
+            // Date (or sync hint before NTP has set the clock)
+            int dy = ty + LH * f_size + 8;
+            tft.setTextSize(FM);
+            tft.fillRect(BORDER_PAD_X + 2, dy - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FM + 4, bruceConfig.bgColor);
+            if (ti.tm_year + 1900 >= 2025) {
+                char dateStr[24];
+                snprintf(
+                    dateStr, sizeof(dateStr), "%04d-%02d-%02d", ti.tm_year + 1900, ti.tm_mon + 1, ti.tm_mday
+                );
+                tft.drawCentreString(dateStr, tftWidth / 2, dy, 1);
+            } else {
+                tft.drawCentreString("no time sync", tftWidth / 2, dy, 1);
+            }
+
+            // Battery / WiFi / uptime
+            int by = dy + LH * FM + 10;
+            tft.fillRect(BORDER_PAD_X + 2, by - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FM + 4, bruceConfig.bgColor);
+            unsigned long up = millis() / 1000;
+            char line[64];
+            snprintf(
+                line,
+                sizeof(line),
+                "Batt %d%%  WiFi %s  %02lu:%02lu:%02lu",
+                getBattery(),
+                WiFi.isConnected() ? WiFi.localIP().toString().c_str() : "off",
+                up / 3600,
+                (up / 60) % 60,
+                up % 60
+            );
+            tft.drawCentreString(line, tftWidth / 2, by, 1);
+
+            // Hint
+            tft.setTextSize(FP);
+            tft.drawCentreString(
+                "any key: menu", tftWidth / 2, tftHeight - BORDER_PAD_Y - LH * FP - 4, 1
+            );
+        }
+
+        if (check(SelPress) || check(EscPress) || check(NextPress) || check(PrevPress)) break;
+        if (millis() - start >= 20000) break;
+        vTaskDelay(10 / portTICK_PERIOD_MS);
+    }
+    tft.fillScreen(bruceConfig.bgColor);
+}
+
+/*********************************************************************
 **  Function: gsetIrTxPin
 **  get or set IR Tx Pin
 **********************************************************************/
@@ -1346,11 +1447,11 @@ void setGpsBaudrateMenu() {
 **  Handles Menu to set the WiFi AP SSID
 **********************************************************************/
 void setWifiApSsidMenu() {
-    const bool isDefault = bruceConfig.wifiAp.ssid == "BruceNet";
+    const bool isDefault = bruceConfig.wifiAp.ssid == "bruise";
 
     options = {
-        {"Default (BruceNet)",
-         [=]() { bruceConfig.setWifiApCreds("BruceNet", bruceConfig.wifiAp.pwd); },
+        {"Default (bruise)",
+         [=]() { bruceConfig.setWifiApCreds("bruise", bruceConfig.wifiAp.pwd); },
          isDefault                                                                            },
         {"Custom",
          [=]() {

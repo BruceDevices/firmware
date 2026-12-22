@@ -75,6 +75,7 @@ void setDimmerTimeMenu();
 void setClock();
 
 void runClockLoop(bool showMenuHint = false);
+void runDashboard();
 
 int gsetIrTxPin(bool set = false);
 

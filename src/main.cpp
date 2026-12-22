@@ -594,6 +594,13 @@ void loop() {
     }
 #endif
 
+    {
+        static bool dashboardShown = false;
+        if (!dashboardShown) {
+            dashboardShown = true;
+            runDashboard();
+        }
+    }
     mainMenu.begin();
     delay(1);
 }
@@ -609,7 +616,7 @@ void loop() {
         "██   ██ ██   ██ ██    ██ ██      ██      \n"
         "██████  ██   ██  ██████   ██████ ███████ \n"
         "                                         \n"
-        "         PREDATORY FIRMWARE\n\n"
+        "         bruise pocket multi-tool\n\n"
         "Tips: Connect to the WebUI for better experience\n"
         "      Add your network by sending: wifi add ssid password\n\n"
         "At your command:"
@@ -617,6 +624,13 @@ void loop() {
 
     // Enable navigation through webUI
     tft.fillScreen(bruceConfig.bgColor);
+    {
+        static bool dashboardShown = false;
+        if (!dashboardShown) {
+            dashboardShown = true;
+            runDashboard();
+        }
+    }
     mainMenu.begin();
     vTaskDelay(10 / portTICK_PERIOD_MS);
 }
