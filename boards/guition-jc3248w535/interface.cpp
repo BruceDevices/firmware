@@ -1,5 +1,6 @@
 #include <esp_sleep.h>
 #include "core/powerSave.h"
+#include "core/display.h"
 #include <interface.h>
 #include <Wire.h>
 
@@ -83,10 +84,25 @@ void InputHandler(void) {
 
         BruceTouchPoint t{};
 
-        if (hal_touch_read(touchCfg(), t)) {
-            if (now - lastPress >= 200 || LongPress) {
-                lastPress = now;
-                hal_touch_apply(t);
+        static bool waitRelease = false;
+
+        if (!hal_touch_read(touchCfg(), t)) {
+            waitRelease = false;
+            return;
+        }
+
+        if (waitRelease) return;
+
+        if (now - lastPress >= 200 || LongPress) {
+            lastPress = now;
+
+            const bool escFooterTap =
+                guitionFourKeyFooter &&
+                t.y >= tftHeight - 1 &&
+                t.x >= 3 * (tftWidth / 4);
+
+            if (hal_touch_apply(t) && escFooterTap) {
+                waitRelease = true;
             }
         }
     }

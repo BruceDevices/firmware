@@ -122,9 +122,19 @@ static void drawGradientButton(
 ** Function name: TouchFooter
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+volatile bool guitionFourKeyFooter = false;
+#endif
+
 void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
-    const int third = tftWidth / 3;
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+    guitionFourKeyFooter = true;
+    constexpr int columns = 4;
+#else
+    constexpr int columns = 3;
+#endif
+    const int cell = tftWidth / columns;
     const int gap = 2;
     // Fixed size, ending 1 px above the bottom of the screen; the main border stays clear of them
     // (BORDER_OFFSET_BOTTOM).
@@ -132,10 +142,10 @@ void TouchFooter(uint16_t color) {
     const int height = TOUCH_FOOTER_HEIGHT;
     tft.setTextColor(color);
     tft.setTextSize(FM);
-    for (int i = 0; i < 3; i++) {
-        const int left = i == 0 ? BORDER_OFFSET_FROM_SCREEN_EDGE : i * third + gap;
-        const int right = i == 2 ? tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE : (i + 1) * third - gap;
-        String label = i == 0 ? "PREV" : (i == 1 ? "SEL" : "NEXT");
+    for (int i = 0; i < columns; i++) {
+        const int left = i == 0 ? BORDER_OFFSET_FROM_SCREEN_EDGE : i * cell + gap;
+        const int right = i == columns - 1 ? tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE : (i + 1) * cell - gap;
+        String label = i == 0 ? "PREV" : (i == 1 ? "SEL" : (i == 2 ? "NEXT" : "ESC"));
         drawGradientButton(
             left,
             top,
@@ -220,6 +230,9 @@ static void drawPageButton(int x, int y, int w, int h, bool up, bool enabled) {
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
 void MegaFooter(uint16_t color) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+    guitionFourKeyFooter = false; // Exit / Up / Down uses the original thirds.
+#endif
     tft.drawRoundRect(
         BORDER_OFFSET_FROM_SCREEN_EDGE,
         tftHeight + BORDER_OFFSET_FROM_SCREEN_EDGE - 3,
