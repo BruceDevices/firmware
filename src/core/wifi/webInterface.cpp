@@ -283,6 +283,32 @@ static size_t otaFreeSpace() {
     return next ? (size_t)next->size : 0;
 }
 
+// Persist the last OTA outcome to LittleFS so it can be read back over the
+// API after a reboot (serial may not be attached during an update).
+static void otaLogResult(const String &msg) {
+    File f = LittleFS.open("/ota-last.txt", "w");
+    if (f) {
+        f.println(msg);
+        f.close();
+    }
+    Serial.println("[OTA] " + msg);
+}
+
+static String otaLastResult() {
+    if (!LittleFS.exists("/ota-last.txt")) return "none";
+    File f = LittleFS.open("/ota-last.txt", "r");
+    if (!f) return "none";
+    String out = f.readString();
+    f.close();
+    out.trim();
+    return out.length() ? out : "none";
+}
+
+static void otaRestartTask(void * /*param*/) {
+    vTaskDelay(pdMS_TO_TICKS(1500)); // let the HTTP response flush first
+    ESP.restart();
+}
+
 /**********************************************************************
 **  Function: handleOtaUpload
 **  Streams an uploaded app binary into the inactive OTA partition.
@@ -301,11 +327,11 @@ void handleOtaUpload(
             return;
         }
         size_t freeSpace = otaFreeSpace();
-        Serial.printf("[OTA] '%s' free_space=%u\n", filename.c_str(), (unsigned)freeSpace);
+        otaLogResult("BEGIN " + filename + " free=" + String((unsigned)freeSpace));
         if (freeSpace == 0 || !Update.begin(UPDATE_SIZE_UNKNOWN)) {
             otaFailed = true;
             otaError = Update.errorString();
-            Serial.println("[OTA] begin failed: " + otaError);
+            otaLogResult("BEGIN_FAIL " + otaError);
             return;
         }
         // No progress callback: frequent Serial prints here can block on a
@@ -323,7 +349,9 @@ void handleOtaUpload(
             otaFailed = true;
             otaError = Update.errorString();
             otaActive = false;
-            Serial.println("[OTA] write failed: " + otaError);
+            otaLogResult(
+                "WRITE_FAIL at=" + String((unsigned)otaWritten) + " err=" + otaError
+            );
             Update.abort();
             return;
         }
@@ -335,11 +363,11 @@ void handleOtaUpload(
         if (!Update.end(true)) {
             otaFailed = true;
             otaError = Update.errorString();
-            Serial.println("[OTA] end failed: " + otaError);
+            otaLogResult("END_FAIL bytes=" + String((unsigned)otaWritten) + " err=" + otaError);
             return;
         }
         otaDone = true;
-        Serial.printf("[OTA] complete, %u bytes\n", (unsigned)otaWritten);
+        otaLogResult("OK bytes=" + String((unsigned)otaWritten));
     }
 }
 
@@ -819,8 +847,9 @@ void configureWebServer() {
             if (otaDone) {
                 otaDone = false;
                 request->send(200, "text/plain", "OTA update written, rebooting...");
-                vTaskDelay(pdMS_TO_TICKS(400));
-                ESP.restart();
+                // Restart from a separate task after a grace period so the
+                // AsyncTCP task can actually flush the response above.
+                xTaskCreate(otaRestartTask, "ota-rst", 2048, nullptr, 1, nullptr);
                 return;
             }
             request->send(400, "text/plain", "No firmware received");
@@ -835,6 +864,7 @@ void configureWebServer() {
             String json = "{";
             json += "\"running\":\"" + String(running ? running->label : "?") + "\",";
             json += "\"free_space\":" + String((unsigned long)otaFreeSpace()) + ",";
+            json += "\"last_result\":\"" + otaLastResult() + "\",";
             json += "\"ota_slots\":2";
             json += "}";
             request->send(200, "application/json", json);
