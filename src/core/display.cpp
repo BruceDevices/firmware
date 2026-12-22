@@ -1136,7 +1136,8 @@ int loopOptions(
             }
             if (chosen >= options.size() || !options[chosen].enabled) continue;
             Serial.println("Selected: " + String(options[chosen].label));
-            options[chosen].operation();
+            auto op = options[chosen].operation;
+            if (op) op();
             break;
         }
         // interpreter_start -> running the interpreter
@@ -1645,9 +1646,12 @@ void drawSubmenu(int index, std::vector<Option> &options, const char *title, boo
             !enabled ? TFT_DARKGREY : (selected ? background : (marked ? secondary : accent));
 #endif
         tft.setTextColor(textColor);
-        tft.setTextDatum(ML_DATUM);
-        tft.drawString(text, textX, y + h / 2 + itemTextSize / 2, SMOOTH_FONT);
+        // Compute top-left Y explicitly instead of relying on ML_DATUM, which M5GFX/LovyanGFX/Arduino_GFX
+        // HAL backends omit in drawAlignedString() (causing submenu labels to drop by half a glyph height).
         tft.setTextDatum(TL_DATUM);
+        tft.drawString(
+            text, textX, y + h / 2 + itemTextSize / 2 - tft.fontHeight(SMOOTH_FONT) / 2, SMOOTH_FONT
+        );
 
         if (marked) { // Tick at the right end of the row, scaled to the row height (designed for 34 px rows)
             const int sc = min(h, 40);
