@@ -440,6 +440,11 @@ char *readBigFile(FS *fs, const String &filepath, bool binary, size_t *fileSize)
     }
 
     size_t fileLen = file.size();
+    if (fileLen > 1024 * 1024) { // safety cap: callers treat NULL as open/read failure
+        Serial.printf("readBigFile: file too large (%u bytes): %s\n", (unsigned)fileLen, filepath.c_str());
+        file.close();
+        return NULL;
+    }
     char *buf = (char *)(psramFound() ? ps_malloc(fileLen + 1) : malloc(fileLen + 1));
     if (fileSize != NULL) { *fileSize = file.size(); }
 

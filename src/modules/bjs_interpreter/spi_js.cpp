@@ -63,7 +63,8 @@ JSValue native_spi_begin(JSContext *ctx, JSValue *this_val, int argc, JSValue *a
     JS_ToInt32(ctx, &cs, argv[3]);
     JS_ToUint32(ctx, &hz, argv[4]);
     if (argc > 5 && JS_IsNumber(ctx, argv[5])) JS_ToInt32(ctx, &mode, argv[5]);
-    if (sck < 0 || miso < 0 || mosi < 0 || cs < 0) return JS_ThrowRangeError(ctx, "spi.begin: pins must be >= 0");
+    if (sck < 0 || miso < 0 || mosi < 0 || cs < 0 || sck > 48 || miso > 48 || mosi > 48 || cs > 48)
+        return JS_ThrowRangeError(ctx, "spi.begin: pins must be 0..48");
     if (hz < 1000 || hz > 40000000) return JS_ThrowRangeError(ctx, "spi.begin: hz must be 1k..40MHz");
     if (mode < 0 || mode > 3) return JS_ThrowRangeError(ctx, "spi.begin: mode must be 0..3");
 

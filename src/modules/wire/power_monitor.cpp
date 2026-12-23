@@ -33,7 +33,8 @@ void power_monitor_setup() {
             // Percent bar
             int barW = tftWidth - 24;
             tft.drawRect(12, y, barW, 10, bruceConfig.priColor);
-            if (percent > 0) tft.fillRect(14, y + 2, barW * min(percent, 100) / 100 - 4, 6, bruceConfig.priColor);
+            int fillW = barW * min(max(percent, 0), 100) / 100 - 4;
+            if (fillW > 0) tft.fillRect(14, y + 2, fillW, 6, bruceConfig.priColor);
             y += 16;
 
             tft.setTextSize(FP);

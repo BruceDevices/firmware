@@ -314,8 +314,10 @@ JSValue native_require(JSContext *ctx, JSValue *this_val, int argc, JSValue *arg
     JSValue val = JS_GetPropertyStr(ctx, global, name);
     if (!JS_IsUndefined(val)) return val; // built-in module
 
-    // Cache lookup (sanitized global property name)
-    String cacheKey = "__require_";
+    if (reqName.indexOf("..") >= 0) return JS_ThrowReferenceError(ctx, "require: invalid module path: %s", name);
+
+    // Cache lookup (sanitized global property name, length-prefixed to avoid collisions)
+    String cacheKey = "__require_" + String(reqName.length()) + "_";
     for (size_t i = 0; i < reqName.length(); i++) {
         char c = reqName[i];
         cacheKey += (isalnum((unsigned char)c) || c == '_') ? c : '_';
