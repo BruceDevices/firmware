@@ -186,10 +186,10 @@ void begin_storage() {
         setupLittleFS();
     }
     RAM_LOG("after LittleFS");
-#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
-    ensureBundledApps();
-#endif
     bool checkFS = setupSdCard();
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
+    ensureBundledApps(checkFS);
+#endif
     bruceConfig.fromFile(checkFS);
     bruceConfigPins.fromFile(checkFS);
 }

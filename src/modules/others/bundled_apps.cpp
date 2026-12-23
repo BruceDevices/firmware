@@ -5,15 +5,17 @@
 #include <LittleFS.h>
 
 #include "bundledApps.h"
+#include "core/sd_functions.h"
 
 #define BUNDLED_APPS_VERSION "2"
 #define BUNDLED_APPS_DIR "/scripts/bruise"
 #define BUNDLED_APPS_MARKER BUNDLED_APPS_DIR "/.version"
 
-void ensureBundledApps() {
+static void installBundledAppsTo(FS &fs) {
     String installed;
-    if (LittleFS.exists(BUNDLED_APPS_MARKER)) {
-        File f = LittleFS.open(BUNDLED_APPS_MARKER, "r");
+    String markerPath = BUNDLED_APPS_MARKER;
+    if (fs.exists(markerPath)) {
+        File f = fs.open(markerPath, "r");
         if (f) {
             installed = f.readString();
             installed.trim();
@@ -22,12 +24,12 @@ void ensureBundledApps() {
     }
     if (installed == BUNDLED_APPS_VERSION) return;
 
-    // LittleFS.mkdir is not recursive: create the parent first.
-    if (!LittleFS.exists("/scripts")) LittleFS.mkdir("/scripts");
-    if (!LittleFS.exists(BUNDLED_APPS_DIR)) LittleFS.mkdir(BUNDLED_APPS_DIR);
+    // LittleFS/SD mkdir is not recursive: create the parent first.
+    if (!fs.exists("/scripts")) fs.mkdir("/scripts");
+    if (!fs.exists(BUNDLED_APPS_DIR)) fs.mkdir(BUNDLED_APPS_DIR);
     for (unsigned i = 0; i < kBundledAppsCount; i++) {
         String path = String(BUNDLED_APPS_DIR) + "/" + kBundledApps[i].filename;
-        File f = LittleFS.open(path, "w");
+        File f = fs.open(path, "w");
         if (f) {
             f.write((const uint8_t *)kBundledApps[i].content, strlen_P(kBundledApps[i].content));
             f.close();
@@ -36,11 +38,18 @@ void ensureBundledApps() {
             Serial.println("[bundled_apps] FAILED to write " + path);
         }
     }
-    File marker = LittleFS.open(BUNDLED_APPS_MARKER, "w");
+    File marker = fs.open(markerPath, "w");
     if (marker) {
         marker.println(BUNDLED_APPS_VERSION);
         marker.close();
     }
+}
+
+void ensureBundledApps(bool sdMounted) {
+    installBundledAppsTo(LittleFS);
+    // The Scripts menu prefers SD when it has a /scripts folder, so mirror
+    // the pack there too or bundled apps would vanish with a card inserted.
+    if (sdMounted) installBundledAppsTo(SD);
 }
 
 #endif
