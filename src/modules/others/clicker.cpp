@@ -8,8 +8,13 @@
 #include <USB.h>
 
 #ifdef USB_as_HID
+#if __has_include(<NimBLEHIDDevice.h>) && defined(CONFIG_BT_NIMBLE_ROLE_PERIPHERAL)
 #include <NimBLEDevice.h>
 #include <NimBLEHIDDevice.h>
+#define CLICKER_BLE_HID 1
+#else
+#define CLICKER_BLE_HID 0
+#endif
 #include <USBHIDMouse.h>
 
 #include "core/radio_mem.h"
@@ -24,9 +29,11 @@ static USBHIDMouse *Mouse = nullptr; // Lazy init to avoid global HID descriptor
 
 // Transport selection: USB (default) or BLE HID mouse
 static bool clickerUseBle = false;
+#if CLICKER_BLE_HID
 static NimBLEServer *bleMouseServer = nullptr;
 static NimBLEHIDDevice *bleMouseHid = nullptr;
 static NimBLECharacteristic *bleMouseReport = nullptr;
+#endif
 static String bleMouseName;
 
 // Boot-protocol mouse report map, report ID 1: [buttons, X, Y, wheel]
@@ -96,6 +103,7 @@ void initClickerUSB() {
  * @brief Initializes BLE HID mouse (advertising as HID_MOUSE)
  * @return false when BLE has no RAM or setup fails
  */
+#if CLICKER_BLE_HID
 static bool initClickerBLE() {
     if (!radioHasMemForBle()) {
         displayError("Low RAM: free WiFi/SD first", true);
@@ -168,11 +176,21 @@ static void cleanupClickerBLE() {
     bleMouseServer = nullptr;
 }
 
+#else
+static bool initClickerBLE() {
+    displayError("BLE HID not available on this board", true);
+    return false;
+}
+static bool waitBleHostConnected() { return false; }
+static void cleanupClickerBLE() {}
+#endif
+
 /**
  * @brief Sends one press+release click over the active transport
  * @param usbButton MOUSE_LEFT / MOUSE_RIGHT / MOUSE_MIDDLE (same bit layout in BLE reports)
  */
 static void clickMouseTransport(uint8_t usbButton) {
+#if CLICKER_BLE_HID
     if (clickerUseBle) {
         if (bleMouseReport == nullptr) return;
         uint8_t press[4] = {usbButton, 0, 0, 0};
@@ -182,6 +200,9 @@ static void clickMouseTransport(uint8_t usbButton) {
         uint8_t release[4] = {0, 0, 0, 0};
         bleMouseReport->setValue(release, sizeof(release));
         bleMouseReport->notify();
+#else
+    if (false) {
+#endif
     } else if (Mouse != nullptr) {
         Mouse->click(usbButton);
     }
@@ -1014,9 +1035,13 @@ void usbClickerSetup() {
  * clicks go out as BLE HID mouse reports after pairing with the host.
  */
 void bleClickerSetup() {
+#if CLICKER_BLE_HID
     clickerUseBle = true;
     clicker_setup();
     clickerUseBle = false;
+#else
+    displayError("BLE HID not available on this board", true);
+#endif
 }
 
 #endif // USB_as_HID

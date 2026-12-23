@@ -87,13 +87,15 @@ void ReverseShell() {
         return;
     }
 
-    // ── AP Password: bruce ─────────────────────────────────────
-    if (!WiFi.softAP("bruiseShell", "bruise123")) {
+    // ── AP Password: random per boot, shown on screen for the operator ──
+    String apPass = String(random(10000000, 99999999));
+    if (!WiFi.softAP("bruiseShell", apPass.c_str())) {
         tft.println("Failed to start AP");
         return;
     }
 
-    tft.println("Wi-Fi AP Started: bruiseShell (pass: bruise123)");
+    tft.println("Wi-Fi AP Started: bruiseShell");
+    tft.println("Password: " + apPass);
     tft.println("IP: " + apGateway.toString());
 
     tcpServer.begin();
