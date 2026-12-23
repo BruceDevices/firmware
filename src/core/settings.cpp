@@ -1128,19 +1128,30 @@ static String fetchWeatherLine() {
     if (!LittleFS.exists("/weather.txt")) return "";
     File f = LittleFS.open("/weather.txt", "r");
     if (!f) return "";
+    if (f.size() > 64) {
+        f.close();
+        return "";
+    }
     String pos = f.readString();
     f.close();
     pos.trim();
     int comma = pos.indexOf(',');
     if (comma < 0) return "";
+    float lat = pos.substring(0, comma).toFloat();
+    float lon = pos.substring(comma + 1).toFloat();
+    if (lat < -90.0f || lat > 90.0f || lon < -180.0f || lon > 180.0f) return "";
 
-    String url = "http://api.open-meteo.com/v1/forecast?latitude=" + pos.substring(0, comma) +
-                 "&longitude=" + pos.substring(comma + 1) + "&current=temperature_2m,weather_code";
+    String url = "http://api.open-meteo.com/v1/forecast?latitude=" + String(lat, 4) +
+                 "&longitude=" + String(lon, 4) + "&current=temperature_2m,weather_code";
     WiFiClient client;
     HTTPClient http;
     http.setTimeout(5000);
     if (!http.begin(client, url)) return "";
     if (http.GET() != 200) {
+        http.end();
+        return "";
+    }
+    if (http.getSize() > 4096) {
         http.end();
         return "";
     }
@@ -1183,7 +1194,7 @@ void runDashboard() {
 
     unsigned long start = millis();
     unsigned long lastDraw = 0;
-    unsigned long lastWeatherTry = 0;
+    unsigned long lastWeatherTry = millis() - 30000UL; // first fetch attempt is immediate
     String weatherLine;
     for (;;) {
         if (WiFi.isConnected() && weatherLine.isEmpty() && millis() - lastWeatherTry > 30000) {
@@ -1239,8 +1250,10 @@ void runDashboard() {
             if (synced) {
                 char dateStr[24];
                 static const char *weekdays[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+                int wd = ti.tm_wday;
+                if (wd < 0 || wd > 6) wd = 0;
                 snprintf(
-                    dateStr, sizeof(dateStr), "%s %04d-%02d-%02d", weekdays[ti.tm_wday], ti.tm_year + 1900,
+                    dateStr, sizeof(dateStr), "%s %04d-%02d-%02d", weekdays[wd], ti.tm_year + 1900,
                     ti.tm_mon + 1, ti.tm_mday
                 );
                 tft.drawCentreString(dateStr, tftWidth / 2, rowY, 1);
