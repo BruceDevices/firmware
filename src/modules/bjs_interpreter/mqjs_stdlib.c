@@ -529,6 +529,18 @@ static const JSPropDef js_i2c[] = {
 
 const JSClassDef js_i2c_obj = JS_OBJECT_DEF("I2C", js_i2c);
 
+/* SPI module */
+static const JSPropDef js_spi[] = {
+    JS_CFUNC_DEF("begin", 6, native_spi_begin),
+    JS_CFUNC_DEF("transfer", 1, native_spi_transfer),
+    JS_CFUNC_DEF("write", 1, native_spi_write),
+    JS_CFUNC_DEF("read", 1, native_spi_read),
+    JS_CFUNC_DEF("end", 0, native_spi_end),
+    JS_PROP_END,
+};
+
+const JSClassDef js_spi_obj = JS_OBJECT_DEF("SPI", js_spi);
+
 /* WiFi module */
 static const JSPropDef js_wifi[] = {
     JS_CFUNC_DEF("connected", 0, native_wifiConnected),
@@ -867,6 +879,7 @@ static const JSPropDef js_global_object[] = {
     JS_PROP_CLASS_DEF("rfid", &js_rfid_obj),
     JS_PROP_CLASS_DEF("runtime", &js_runtime_obj),
     JS_PROP_CLASS_DEF("serial", &js_serial_obj),
+    JS_PROP_CLASS_DEF("spi", &js_spi_obj),
     JS_PROP_CLASS_DEF("storage", &js_storage_obj),
     JS_PROP_CLASS_DEF("subghz", &js_subghz_obj),
     JS_PROP_CLASS_DEF("uart", &js_uart_obj),
