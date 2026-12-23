@@ -15,6 +15,7 @@
 #include "settingsColor.h"
 #include "utils.h"
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
+#include <HTTPClient.h>
 #include <globals.h>
 #include <nvs.h>
 #if defined(HAS_RESISTIVE_TOUCH)
@@ -1118,6 +1119,51 @@ void runClockLoop(bool showMenuHint) {
 }
 
 /*********************************************************************
+**  Function: fetchWeatherLine
+**  Current temperature + condition from Open-Meteo for the lat/lon in
+**  /weather.txt (format "lat,lon", editable via the WebUI file manager).
+**  Returns "" when unset/unreachable.
+**********************************************************************/
+static String fetchWeatherLine() {
+    if (!LittleFS.exists("/weather.txt")) return "";
+    File f = LittleFS.open("/weather.txt", "r");
+    if (!f) return "";
+    String pos = f.readString();
+    f.close();
+    pos.trim();
+    int comma = pos.indexOf(',');
+    if (comma < 0) return "";
+
+    String url = "http://api.open-meteo.com/v1/forecast?latitude=" + pos.substring(0, comma) +
+                 "&longitude=" + pos.substring(comma + 1) + "&current=temperature_2m,weather_code";
+    WiFiClient client;
+    HTTPClient http;
+    http.setTimeout(5000);
+    if (!http.begin(client, url)) return "";
+    if (http.GET() != 200) {
+        http.end();
+        return "";
+    }
+    String body = http.getString();
+    http.end();
+
+    int tIdx = body.indexOf("\"temperature_2m\":");
+    if (tIdx < 0) return "";
+    float temp = body.substring(tIdx + 17).toFloat();
+    int wIdx = body.indexOf("\"weather_code\":", tIdx);
+    int wcode = wIdx >= 0 ? body.substring(wIdx + 15).toInt() : -1;
+    const char *cond = wcode == 0    ? "Clear"
+                       : wcode <= 2  ? "Partly cloudy"
+                       : wcode == 3  ? "Overcast"
+                       : (wcode >= 45 && wcode <= 48) ? "Fog"
+                       : (wcode >= 51 && wcode <= 67) ? "Rain"
+                       : (wcode >= 71 && wcode <= 86) ? "Snow"
+                       : wcode >= 95 ? "Thunder"
+                                     : "?";
+    return String(temp, 1) + "C " + cond;
+}
+
+/*********************************************************************
 **  Function: runDashboard
 **  Boot home screen: clock, date, battery, WiFi and uptime.
 **  Any key press (or 20 s idle) drops through to the main menu.
@@ -1137,7 +1183,13 @@ void runDashboard() {
 
     unsigned long start = millis();
     unsigned long lastDraw = 0;
+    unsigned long lastWeatherTry = 0;
+    String weatherLine;
     for (;;) {
+        if (WiFi.isConnected() && weatherLine.isEmpty() && millis() - lastWeatherTry > 30000) {
+            lastWeatherTry = millis();
+            weatherLine = fetchWeatherLine();
+        }
         if (millis() - lastDraw >= 1000) {
             lastDraw = millis();
 #if defined(HAS_RTC)
@@ -1154,11 +1206,18 @@ void runDashboard() {
             updateTimeStr(ti);
             tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
 
+            // Rows form a single chain so nothing can overlap:
+            // title -> clock -> date -> world clock -> status -> weather -> hint.
+            int rowY = BORDER_PAD_Y + 2;
+            auto clearRow = [&](int ry, int size) {
+                tft.fillRect(BORDER_PAD_X + 2, ry - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * size + 4, bruceConfig.bgColor);
+            };
+
             // Title
-            int y = BORDER_PAD_Y + 6;
             tft.setTextSize(FP);
-            tft.fillRect(BORDER_PAD_X + 2, y - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FP + 4, bruceConfig.bgColor);
-            tft.drawCentreString(String(BRUCE_VERSION), tftWidth / 2, y, 1);
+            clearRow(rowY, FP);
+            tft.drawCentreString(String(BRUCE_VERSION), tftWidth / 2, rowY, 1);
+            rowY += LH * FP + 6;
 
             // Big clock
             uint8_t f_size = 4;
@@ -1168,63 +1227,74 @@ void runDashboard() {
                     break;
                 }
             }
-            int ty = tftHeight / 2 - 22;
             tft.setTextSize(f_size);
-            tft.fillRect(BORDER_PAD_X + 2, ty - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * f_size + 6, bruceConfig.bgColor);
-            tft.drawCentreString(timeStr, tftWidth / 2, ty, 1);
+            clearRow(rowY, f_size);
+            tft.drawCentreString(timeStr, tftWidth / 2, rowY, 1);
+            rowY += LH * f_size + 8;
 
             // Date (or sync hint before NTP has set the clock)
-            int dy = ty + LH * f_size + 8;
             tft.setTextSize(FM);
-            tft.fillRect(BORDER_PAD_X + 2, dy - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FM + 4, bruceConfig.bgColor);
-            if (ti.tm_year + 1900 >= 2025) {
-                char dateStr[64];
+            clearRow(rowY, FM);
+            bool synced = ti.tm_year + 1900 >= 2025;
+            if (synced) {
+                char dateStr[24];
                 static const char *weekdays[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+                snprintf(
+                    dateStr, sizeof(dateStr), "%s %04d-%02d-%02d", weekdays[ti.tm_wday], ti.tm_year + 1900,
+                    ti.tm_mon + 1, ti.tm_mday
+                );
+                tft.drawCentreString(dateStr, tftWidth / 2, rowY, 1);
+            } else {
+                tft.drawCentreString("no time sync", tftWidth / 2, rowY, 1);
+            }
+            rowY += LH * FM + 6;
+
+            // World clock (small row: UTC and IST)
+            if (synced) {
+                tft.setTextSize(FP);
+                clearRow(rowY, FP);
                 time_t now = time(nullptr);
                 struct tm utcTm, istTm;
                 gmtime_r(&now, &utcTm);
                 time_t istEpoch = now + 19800; // UTC+5:30
                 gmtime_r(&istEpoch, &istTm);
+                char worldStr[32];
                 snprintf(
-                    dateStr,
-                    sizeof(dateStr),
-                    "%s %04d-%02d-%02d  UTC %02d:%02d  IST %02d:%02d",
-                    weekdays[ti.tm_wday],
-                    ti.tm_year + 1900,
-                    ti.tm_mon + 1,
-                    ti.tm_mday,
-                    utcTm.tm_hour,
-                    utcTm.tm_min,
-                    istTm.tm_hour,
-                    istTm.tm_min
+                    worldStr, sizeof(worldStr), "UTC %02d:%02d | IST %02d:%02d", utcTm.tm_hour, utcTm.tm_min,
+                    istTm.tm_hour, istTm.tm_min
                 );
-                tft.drawCentreString(dateStr, tftWidth / 2, dy, 1);
-            } else {
-                tft.drawCentreString("no time sync", tftWidth / 2, dy, 1);
+                tft.drawCentreString(worldStr, tftWidth / 2, rowY, 1);
+                rowY += LH * FP + 6;
             }
 
-            // Battery / WiFi / uptime
-            int by = dy + LH * FM + 10;
-            tft.fillRect(BORDER_PAD_X + 2, by - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * FM + 4, bruceConfig.bgColor);
+            // Battery / WiFi / uptime (small row)
+            tft.setTextSize(FP);
+            clearRow(rowY, FP);
             unsigned long up = millis() / 1000;
-            char line[64];
+            char line[48];
             snprintf(
-                line,
-                sizeof(line),
-                "Batt %d%%  WiFi %s  %02lu:%02lu:%02lu",
-                getBattery(),
-                WiFi.isConnected() ? WiFi.localIP().toString().c_str() : "off",
-                up / 3600,
-                (up / 60) % 60,
+                line, sizeof(line), "Batt %d%% | %s | %02lu:%02lu:%02lu", getBattery(),
+                WiFi.isConnected() ? WiFi.localIP().toString().c_str() : "WiFi off", up / 3600, (up / 60) % 60,
                 up % 60
             );
-            tft.drawCentreString(line, tftWidth / 2, by, 1);
+            if ((int)strlen(line) * LW * FP > tftWidth - 2 * BORDER_PAD_X - 8) {
+                snprintf(line, sizeof(line), "Batt %d%% | %s", getBattery(),
+                         WiFi.isConnected() ? WiFi.localIP().toString().c_str() : "WiFi off");
+            }
+            tft.drawCentreString(line, tftWidth / 2, rowY, 1);
+            rowY += LH * FP + 6;
+
+            // Weather (only when /weather.txt is configured and fetch succeeded)
+            if (!weatherLine.isEmpty()) {
+                clearRow(rowY, FP);
+                tft.drawCentreString(weatherLine, tftWidth / 2, rowY, 1);
+                rowY += LH * FP + 6;
+            }
 
             // Hint
+            tft.setTextColor(bruceConfig.secColor, bruceConfig.bgColor);
             tft.setTextSize(FP);
-            tft.drawCentreString(
-                "any key: menu", tftWidth / 2, tftHeight - BORDER_PAD_Y - LH * FP - 4, 1
-            );
+            tft.drawCentreString("any key: menu", tftWidth / 2, rowY, 1);
         }
 
         if (check(SelPress) || check(EscPress) || check(NextPress) || check(PrevPress)) break;
