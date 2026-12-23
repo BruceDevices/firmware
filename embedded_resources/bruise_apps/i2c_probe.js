@@ -24,7 +24,9 @@ function main() {
   display.setTextColor(WHITE);
   var found = i2c.scan();
   var s = 'scan:';
-  for (var i = 0; i < found.length; i++) s += ' 0x' + found[i].toString(16);
+  for (var i = 0; i < found.length; i++) {
+    if (found[i] !== undefined) s += ' 0x' + found[i].toString(16);
+  }
   display.drawString(s, 10, 42);
 
   // BQ27220 commanded voltage: write register 0x08, read 2 little-endian bytes (mV)

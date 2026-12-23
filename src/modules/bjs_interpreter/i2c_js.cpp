@@ -50,7 +50,7 @@ JSValue native_i2c_begin(JSContext *ctx, JSValue *this_val, int argc, JSValue *a
 
 JSValue native_i2c_scan(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     I2C_REQUIRE_READY(ctx);
-    JSValue arr = JS_NewArray(ctx, 127);
+    JSValue arr = JS_NewArray(ctx, 0); // grow with results (pre-sizing left undefined holes)
     uint32_t idx = 0;
     for (uint8_t a = 1; a < 127; a++) {
         jsI2CBus->beginTransmission(a);
