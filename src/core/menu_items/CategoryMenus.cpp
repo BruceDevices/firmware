@@ -69,7 +69,11 @@ static std::vector<RemoteFavorite> loadRemotesFavorites() {
     seedRemotesFavorites();
     File f = LittleFS.open(REMOTES_FAV_FILE, "r");
     if (!f) return favs;
-    while (f.available() && favs.size() < 10) {
+    if (f.size() > 16384) {
+        f.close();
+        return favs;
+    }
+    while (f.available() && favs.size() < 32) {
         RemoteFavorite fav;
         if (parseRemoteFavorite(f.readStringUntil('\n'), fav)) favs.push_back(fav);
     }
@@ -87,7 +91,8 @@ static void deleteRemoteFavorite(const RemoteFavorite &target) {
     in.close();
 
     bool removed = false;
-    File out = LittleFS.open(REMOTES_FAV_FILE, "w");
+    const char *tmpPath = REMOTES_FAV_FILE ".tmp";
+    File out = LittleFS.open(tmpPath, "w");
     if (!out) return;
     for (auto &line : lines) {
         RemoteFavorite fav;
@@ -99,6 +104,12 @@ static void deleteRemoteFavorite(const RemoteFavorite &target) {
         out.println(line);
     }
     out.close();
+    if (removed) {
+        LittleFS.remove(REMOTES_FAV_FILE);
+        LittleFS.rename(tmpPath, REMOTES_FAV_FILE);
+    } else {
+        LittleFS.remove(tmpPath);
+    }
 }
 
 static void addFavoriteMenu() {
@@ -136,9 +147,16 @@ static void addFavoriteMenu() {
 
     String label = keyboard("Favorite name:", 24);
     if (label == "\x1B") return;
+    label.replace("|", " ");
     label.trim();
     if (label.isEmpty()) label = fp.substring(fp.lastIndexOf('/') + 1);
 
+    for (auto &fav : loadRemotesFavorites()) {
+        if (fav.type == types[chosen].type && fav.value == fp) {
+            displayInfo("Already a favorite", true);
+            return;
+        }
+    }
     seedRemotesFavorites();
     File f = LittleFS.open(REMOTES_FAV_FILE, "a");
     if (!f) {
@@ -152,7 +170,9 @@ static void addFavoriteMenu() {
 
 static void manageFavoritesMenu() {
     returnToMenu = false;
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         auto favs = loadRemotesFavorites();
         if (favs.empty()) {
             displayInfo("No favorites yet", true);
@@ -168,7 +188,7 @@ static void manageFavoritesMenu() {
                                    }
                                }});
         }
-        options.push_back({"Back", [&]() { returnToMenu = true; }});
+        options.push_back({"Back", [&]() { leave = true; }});
         if (loopOptions(options, MENU_TYPE_SUBMENU, "Delete Favorite") < 0) break; // Esc: back
     }
 }
@@ -213,7 +233,9 @@ static void runBundledApp(const char *filename) {
 }
 
 void RemotesMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {};
         for (auto &fav : loadRemotesFavorites()) {
             options.push_back({fav.label, [=]() { runRemoteFavorite(fav); }});
@@ -227,7 +249,7 @@ void RemotesMenu::optionsMenu() {
         options.push_back({"Smart Home", smart_home_panel});
         options.push_back({"BadUSB & HID", [&]() { mainMenu.othersMenu.badUsbHidMenu(); }});
         options.push_back({"BLE Tools", [&]() { mainMenu.bleMenu.optionsMenu(); }});
-        options.push_back({"Back", [this]() { returnToMenu = true; }});
+        options.push_back({"Back", [&]() { leave = true; }});
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
 }
@@ -248,15 +270,19 @@ void RemotesMenu::drawIcon(float scale) {
 // ------------------------------------------------------------- Signal Lab
 
 void SignalLabMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Decoder Studio", []() { runBundledApp("decoder_studio.js"); }},
             {"BLE Chat",       []() { runBundledApp("ble_chat.js"); }},
+#endif
             {"RF (Sub-GHz)", [&]() { mainMenu.rfMenu.optionsMenu(); }},
             {"NRF24",        [&]() { mainMenu.nrf24Menu.optionsMenu(); }},
             {"WiFi",         [&]() { mainMenu.wifiMenu.optionsMenu(); }},
             {"BLE",          [&]() { mainMenu.bleMenu.optionsMenu(); }},
-            {"Back",         [this]() { returnToMenu = true; }},
+            {"Back",         [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
@@ -311,7 +337,11 @@ static void voiceMemoManager() {
         if (loopOptions(options, MENU_TYPE_SUBMENU, "Voice Memo") < 0 || action < 0) break;
 
         if (action == 0) {
+#if defined(HAS_SPEAKER)
             musicPlayerUI(fs, fp);
+#else
+            displayError("No speaker on this board", true);
+#endif
         } else if (action == 1) {
             if (displayMessage("Delete this memo?", "NO", nullptr, "YES", bruceConfig.secColor) == 1) {
                 if (deleteFromSd(*fs, fp))
@@ -324,14 +354,19 @@ static void voiceMemoManager() {
 }
 
 void MediaMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
 #if defined(HAS_MICROPHONE)
             {"Mic Spectrum",   mic_test},
             {"Voice Recorder", mic_record_app},
             {"Voice Memos",    voiceMemoManager},
 #endif
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Tone Generator", []() { runBundledApp("tone_generator.js"); }},
+#endif
+#if defined(HAS_SPEAKER)
             {"Music Player",
              []() {
                  FS *fs = nullptr;
@@ -344,7 +379,8 @@ void MediaMenu::optionsMenu() {
                  String fp = loopSD(*fs, true, "MP3|WAV|FLAC|AAC|OPUS");
                  if (fp != "") musicPlayerUI(fs, fp);
              }},
-            {"Back",                [this]() { returnToMenu = true; }},
+#endif
+            {"Back",                [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
@@ -369,12 +405,16 @@ void MediaMenu::drawIcon(float scale) {
 // ------------------------------------------------------------------ Games
 
 void GamesMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Snake",     []() { runBundledApp("snake.js"); }},
             {"Breakout",  []() { runBundledApp("breakout.js"); }},
             {"Tetris",    []() { runBundledApp("tetris.js"); }},
             {"GIF Viewer", []() { runBundledApp("gif_viewer.js"); }},
+#endif
             {"Megalodon", shark_setup},
 #if !defined(LITE_VERSION)
             {"Brucegotchi", brucegotchi_start},
@@ -382,7 +422,7 @@ void GamesMenu::optionsMenu() {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"JS Games / Apps", [&]() { mainMenu.scriptsMenu.optionsMenu(); }},
 #endif
-            {"Back", [this]() { returnToMenu = true; }},
+            {"Back", [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
@@ -409,15 +449,19 @@ void GamesMenu::drawIcon(float scale) {
 // -------------------------------------------------------------- Maker Lab
 
 void MakerMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
 #if !defined(LITE_VERSION)
             {"Wire Tools", [&]() { mainMenu.wireToolsMenu.optionsMenu(); }},
             {"iButton",    setup_ibutton},
 #endif
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"I2C Probe",  []() { runBundledApp("i2c_probe.js"); }},
             {"SPI Probe",  []() { runBundledApp("spi_probe.js"); }},
-            {"Back", [this]() { returnToMenu = true; }},
+#endif
+            {"Back", [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
@@ -442,16 +486,20 @@ void MakerMenu::drawIcon(float scale) {
 // ------------------------------------------------------------------- Apps
 
 void AppsMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"JS Interpreter", [&]() { mainMenu.scriptsMenu.optionsMenu(); }},
 #endif
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Pomodoro Timer", []() { runBundledApp("pomodoro.js"); }},
             {"E-Reader",       []() { runBundledApp("ereader.js"); }},
+#endif
             {"Files",    [&]() { mainMenu.fileMenu.optionsMenu(); }},
             {"QRCodes",  qrcode_menu},
-            {"Back",     [this]() { returnToMenu = true; }},
+            {"Back",     [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
@@ -470,11 +518,13 @@ void AppsMenu::drawIcon(float scale) {
 // ----------------------------------------------------------------- System
 
 void SystemMenu::optionsMenu() {
-    while (!returnToMenu) {
+    bool leave = false;
+    while (!leave) {
+        returnToMenu = false; // consume flag set by sub-screens
         options = {
             {"Clock",  [&]() { mainMenu.clockMenu.optionsMenu(); }},
             {"Config", [&]() { mainMenu.configMenu.optionsMenu(); }},
-            {"Back",   [this]() { returnToMenu = true; }},
+            {"Back",   [&]() { leave = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
     }
