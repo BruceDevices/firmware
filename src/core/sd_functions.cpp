@@ -48,6 +48,12 @@ void closeLittleFS() {
 ** Function name: setupSdCard
 ** Description:   Start SD Card
 ***************************************************************************************/
+// SPI clock for the SD card. Boards whose wiring allows it can raise it in their .ini
+// (e.g. -DSDCARD_SPI_FREQ=20000000UL); if the card fails to mount at that speed it is
+// retried at the 4 MHz default.
+#ifndef SDCARD_SPI_FREQ
+#define SDCARD_SPI_FREQ 4000000UL
+#endif
 bool setupSdCard(uint8_t maxFiles) {
     if (maxFiles < 1) { maxFiles = 1; }
 #ifndef USE_SD_MMC
@@ -76,7 +82,9 @@ bool setupSdCard(uint8_t maxFiles) {
         );
         if (bus != nullptr && bus != &sdcardSPI) {
             Serial.println("SDCard in the same Bus as TFT, using TFT SPI instance");
-            if (!SD.begin(bruceConfigPins.SDCARD_bus.cs, *bus, 4000000UL, "/sd", maxFiles)) {
+            if (!SD.begin(bruceConfigPins.SDCARD_bus.cs, *bus, SDCARD_SPI_FREQ, "/sd", maxFiles) &&
+                (SDCARD_SPI_FREQ <= 4000000UL ||
+                 !SD.begin(bruceConfigPins.SDCARD_bus.cs, *bus, 4000000UL, "/sd", maxFiles))) {
                 result = false;
                 Serial.println("SDCard in the same Bus as TFT, but failed to mount");
             }
@@ -91,7 +99,9 @@ bool setupSdCard(uint8_t maxFiles) {
                 Serial.println("Failed starting SPI Bus");
             } // start SPI communications
             delay(20);
-            if (!SD.begin((int8_t)bruceConfigPins.SDCARD_bus.cs, sdcardSPI, 4000000UL, "/sd", maxFiles)) {
+            if (!SD.begin((int8_t)bruceConfigPins.SDCARD_bus.cs, sdcardSPI, SDCARD_SPI_FREQ, "/sd", maxFiles) &&
+                (SDCARD_SPI_FREQ <= 4000000UL ||
+                 !SD.begin((int8_t)bruceConfigPins.SDCARD_bus.cs, sdcardSPI, 4000000UL, "/sd", maxFiles))) {
                 result = false;
                 Serial.println("SDCard in a different Bus, sdcardSPI failed to mount");
 #if defined(ARDUINO_M5STICK_C_PLUS) || defined(ARDUINO_M5STICK_C_PLUS2)
