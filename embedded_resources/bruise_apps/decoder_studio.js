@@ -116,7 +116,7 @@ function main() {
         display.drawString(status, 12, H - 40);
       }
       if (keyboard.getNextPress()) {
-        var path = '/BruceRF/studio_capture.sub';
+        var path = '/BruceRF/studio_' + now() + '.sub';
         storage.write(path, lastSub, "w");
         display.setTextColor(GREEN);
         display.drawString('Saved: ' + path, 12, H - 40);
