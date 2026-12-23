@@ -15,7 +15,6 @@
 #include "settingsColor.h"
 #include "utils.h"
 #include <ELECHOUSE_CC1101_SRC_DRV.h>
-#include <HTTPClient.h>
 #include <globals.h>
 #include <nvs.h>
 #if defined(HAS_RESISTIVE_TOUCH)
@@ -1119,62 +1118,6 @@ void runClockLoop(bool showMenuHint) {
 }
 
 /*********************************************************************
-**  Function: fetchWeatherLine
-**  Current temperature + condition from Open-Meteo for the lat/lon in
-**  /weather.txt (format "lat,lon", editable via the WebUI file manager).
-**  Returns "" when unset/unreachable.
-**********************************************************************/
-static String fetchWeatherLine() {
-    if (!LittleFS.exists("/weather.txt")) return "";
-    File f = LittleFS.open("/weather.txt", "r");
-    if (!f) return "";
-    if (f.size() > 64) {
-        f.close();
-        return "";
-    }
-    String pos = f.readString();
-    f.close();
-    pos.trim();
-    int comma = pos.indexOf(',');
-    if (comma < 0) return "";
-    float lat = pos.substring(0, comma).toFloat();
-    float lon = pos.substring(comma + 1).toFloat();
-    if (lat < -90.0f || lat > 90.0f || lon < -180.0f || lon > 180.0f) return "";
-
-    String url = "http://api.open-meteo.com/v1/forecast?latitude=" + String(lat, 4) +
-                 "&longitude=" + String(lon, 4) + "&current=temperature_2m,weather_code";
-    WiFiClient client;
-    HTTPClient http;
-    http.setTimeout(5000);
-    if (!http.begin(client, url)) return "";
-    if (http.GET() != 200) {
-        http.end();
-        return "";
-    }
-    if (http.getSize() > 4096) {
-        http.end();
-        return "";
-    }
-    String body = http.getString();
-    http.end();
-
-    int tIdx = body.indexOf("\"temperature_2m\":");
-    if (tIdx < 0) return "";
-    float temp = body.substring(tIdx + 17).toFloat();
-    int wIdx = body.indexOf("\"weather_code\":", tIdx);
-    int wcode = wIdx >= 0 ? body.substring(wIdx + 15).toInt() : -1;
-    const char *cond = wcode == 0    ? "Clear"
-                       : wcode <= 2  ? "Partly cloudy"
-                       : wcode == 3  ? "Overcast"
-                       : (wcode >= 45 && wcode <= 48) ? "Fog"
-                       : (wcode >= 51 && wcode <= 67) ? "Rain"
-                       : (wcode >= 71 && wcode <= 86) ? "Snow"
-                       : wcode >= 95 ? "Thunder"
-                                     : "?";
-    return String(temp, 1) + "C " + cond;
-}
-
-/*********************************************************************
 **  Function: runDashboard
 **  Boot home screen: clock, date, battery, WiFi and uptime.
 **  Any key press (or 20 s idle) drops through to the main menu.
@@ -1194,13 +1137,7 @@ void runDashboard() {
 
     unsigned long start = millis();
     unsigned long lastDraw = 0;
-    unsigned long lastWeatherTry = millis() - 30000UL; // first fetch attempt is immediate
-    String weatherLine;
     for (;;) {
-        if (WiFi.isConnected() && weatherLine.isEmpty() && millis() - lastWeatherTry > 30000) {
-            lastWeatherTry = millis();
-            weatherLine = fetchWeatherLine();
-        }
         if (millis() - lastDraw >= 1000) {
             lastDraw = millis();
 #if defined(HAS_RTC)
@@ -1218,7 +1155,7 @@ void runDashboard() {
             tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
 
             // Rows form a single chain so nothing can overlap:
-            // title -> clock -> date -> world clock -> status -> weather -> hint.
+            // title -> clock -> date -> world clock -> status -> hint.
             int rowY = BORDER_PAD_Y + 2;
             auto clearRow = [&](int ry, int size) {
                 tft.fillRect(BORDER_PAD_X + 2, ry - 2, tftWidth - 2 * BORDER_PAD_X - 4, LH * size + 4, bruceConfig.bgColor);
@@ -1296,13 +1233,6 @@ void runDashboard() {
             }
             tft.drawCentreString(line, tftWidth / 2, rowY, 1);
             rowY += LH * FP + 6;
-
-            // Weather (only when /weather.txt is configured and fetch succeeded)
-            if (!weatherLine.isEmpty()) {
-                clearRow(rowY, FP);
-                tft.drawCentreString(weatherLine, tftWidth / 2, rowY, 1);
-                rowY += LH * FP + 6;
-            }
 
             // Hint
             tft.setTextColor(bruceConfig.secColor, bruceConfig.bgColor);

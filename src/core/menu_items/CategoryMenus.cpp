@@ -12,6 +12,7 @@
 #include "modules/others/mic.h"
 #include "modules/others/qrcode_menu.h"
 #include "modules/others/smart_home.h"
+#include "modules/others/clicker.h"
 #include "modules/others/tururururu.h"
 #include "modules/rf/rf_library.h"
 #include "modules/rf/rf_peerchat.h"
@@ -194,6 +195,8 @@ static void manageFavoritesMenu() {
     }
 }
 
+static void runScriptForeground(FS &fs, const String &path);
+
 static void runRemoteFavorite(const RemoteFavorite &fav) {
     FS *fs = nullptr;
     String path = fav.value;
@@ -212,12 +215,21 @@ static void runRemoteFavorite(const RemoteFavorite &fav) {
     } else if (fav.type == "ir") {
         txIrFile(fs, path);
     } else if (fav.type == "js") {
-#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
-        run_bjs_script_headless(*fs, path);
-#endif
+        runScriptForeground(*fs, path);
     } else {
         displayError("Unknown type: " + fav.type, true);
     }
+}
+
+// Runs a script in the foreground: grants interpreter_state=2 and waits for
+// it to finish/background before returning, so the menu does not redraw
+// over the running script (TFT contention). Mirrors loop()'s handshake.
+static void runScriptForeground(FS &fs, const String &path) {
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
+    run_bjs_script_headless(fs, path);
+    interpreter_state = 2;
+    while (interpreter_state > 0) vTaskDelay(pdMS_TO_TICKS(50));
+#endif
 }
 
 // Runs a firmware-bundled JS app from /scripts/bruise/ (SD preferred, matching the installer).
@@ -225,9 +237,9 @@ static void runBundledApp(const char *filename) {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
     String path = String("/scripts/bruise/") + filename;
     if (setupSdCard() && SD.exists(path))
-        run_bjs_script_headless(SD, path);
+        runScriptForeground(SD, path);
     else if (LittleFS.exists(path))
-        run_bjs_script_headless(LittleFS, path);
+        runScriptForeground(LittleFS, path);
     else
         displayError("App not installed: " + String(filename), true);
 #endif
@@ -249,6 +261,9 @@ void RemotesMenu::optionsMenu() {
         options.push_back({"Manage Favorites", manageFavoritesMenu});
         options.push_back({"Smart Home", smart_home_panel});
         options.push_back({"BadUSB & HID", [&]() { mainMenu.othersMenu.badUsbHidMenu(); }});
+#if defined(USB_as_HID)
+        options.push_back({"BLE Clicker", bleClickerSetup});
+#endif
         options.push_back({"BLE Tools", [&]() { mainMenu.bleMenu.optionsMenu(); }});
         options.push_back({"Back", [&]() { leave = true; }});
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
