@@ -26,7 +26,7 @@ void ReverseShell() {
         switch (type) {
             case WS_EVT_CONNECT:
                 wsConnected = true;
-                client->text("Connected to BruceShell!\r\n");
+                client->text("Connected to bruiseShell!\r\n");
                 break;
 
             case WS_EVT_DISCONNECT: wsConnected = false; break;
@@ -88,12 +88,12 @@ void ReverseShell() {
     }
 
     // ── AP Password: bruce ─────────────────────────────────────
-    if (!WiFi.softAP("BruceShell", "bruce")) {
+    if (!WiFi.softAP("bruiseShell", "bruise123")) {
         tft.println("Failed to start AP");
         return;
     }
 
-    tft.println("Wi-Fi AP Started: BruceShell (pass: bruce)");
+    tft.println("Wi-Fi AP Started: bruiseShell (pass: bruise123)");
     tft.println("IP: " + apGateway.toString());
 
     tcpServer.begin();
@@ -108,7 +108,7 @@ void ReverseShell() {
             <!DOCTYPE html>
             <html>
             <head>
-                <title>BruceShell</title>
+                <title>bruiseShell</title>
                 <style>
                     body { background: #0a0a1a; color: #00ff41; font-family: 'Courier New', monospace; margin: 0; padding: 20px; }
                     .container { max-width: 800px; margin: auto; }
@@ -124,14 +124,14 @@ void ReverseShell() {
             </head>
             <body>
                 <div class="container">
-                    <h1>🔴 BruceShell <span id="statusDot" class="status offline"></span> <span id="statusText">Offline</span></h1>
+                    <h1>🔴 bruiseShell <span id="statusDot" class="status offline"></span> <span id="statusText">Offline</span></h1>
                     <p>IP: 192.168.4.1 | Port: 23</p>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <input type="text" id="cmd" placeholder="Enter command..." onkeyup="if(event.keyCode==13) sendCommand();" autofocus>
                         <button onclick="sendCommand();">Execute</button>
                         <button onclick="clearOutput();">Clear</button>
                     </div>
-                    <div id="output">~ BruceShell\n~ Connected: Waiting for shell...</div>
+                    <div id="output">~ bruiseShell\n~ Connected: Waiting for shell...</div>
                     <div class="footer">Connect via WebSocket ws://192.168.4.1/ws</div>
                 </div>
                 <script>
@@ -181,7 +181,7 @@ void ReverseShell() {
             tcpClient = tcpServer.accept();
             if (tcpClient) {
                 tft.println("Client connected.");
-                tcpClient.println("~Welcome to BruceShell.");
+                tcpClient.println("~Welcome to bruiseShell.");
                 tcpClient.println("~Developed by Fourier & Ninja-jr");
                 tcpClient.println("~Type 'help' for available commands");
                 shellConnected = true;

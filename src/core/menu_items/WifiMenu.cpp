@@ -27,9 +27,10 @@
 #endif
 #include "modules/wifi/jam_detect.h"
 #include "modules/wifi/wifi_recover.h"
+#include "modules/reverseShell/reverseShell.h"
 #endif
 
-// #include "modules/reverseShell/reverseShell.h"
+// ReverseShell (below) is developed by Fourier (github.com/9dl)
 //  Developed by Fourier (github.com/9dl)
 //  Use BruceC2 to interact with the reverse shell server
 //  BruceC2: https://github.com/9dl/Bruce-C2
@@ -70,8 +71,8 @@ void WifiMenu::optionsMenu() {
                            EvilPortal();
                        }});
     options.push_back({"NetCut", [=]() { netcutMenu(); }});
-    // options.push_back({"ReverseShell", [=]()       { ReverseShell(); }});
 #ifndef LITE_VERSION
+    options.push_back({"ReverseShell", [=]() { ReverseShell(); }});
     options.push_back({"Listen TCP", listenTcpPort});
     options.push_back({"Client TCP", clientTCP});
     options.push_back({"SOCKS4 Proxy", []() { socks4Proxy(1080); }});
