@@ -294,18 +294,99 @@ JSValue js_performance_now(JSContext *ctx, JSValue *this_val, int argc, JSValue 
     return JS_NewInt64(ctx, (int64_t)millis());
 }
 
-// TODO: Implement user module
+extern char *scriptDirpath; // set by run_bjs_script_headless() in interpreter.cpp
+
+// require('display') resolves built-in modules registered as globals.
+// require('name') falls back to user modules on disk, searched (SD first,
+// then LittleFS) under "<scriptDir>/modules/", "<scriptDir>/", "/scripts/",
+// "/BruceScripts/" and "/BruceJS/" as "<name>.js". A module may set
+// module.exports, or simply return a value from its last expression.
+// Results are cached per resolved name for the life of the script.
 JSValue native_require(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     if (argc < 1) { return JS_ThrowTypeError(ctx, "require() expects 1 argument"); }
 
     JSCStringBuf name_buf;
     const char *name = JS_ToCString(ctx, argv[0], &name_buf);
     if (!name) { return JS_EXCEPTION; }
+    String reqName = String(name);
 
     JSValue global = JS_GetGlobalObject(ctx);
     JSValue val = JS_GetPropertyStr(ctx, global, name);
+    if (!JS_IsUndefined(val)) return val; // built-in module
 
-    return val;
+    // Cache lookup (sanitized global property name)
+    String cacheKey = "__require_";
+    for (size_t i = 0; i < reqName.length(); i++) {
+        char c = reqName[i];
+        cacheKey += (isalnum((unsigned char)c) || c == '_') ? c : '_';
+    }
+    JSValue cached = JS_GetPropertyStr(ctx, global, cacheKey.c_str());
+    if (!JS_IsUndefined(cached)) return cached;
+
+    // Resolve the module file
+    std::vector<String> bases;
+    if (scriptDirpath) bases.push_back(String(scriptDirpath));
+    bases.push_back("/scripts");
+    bases.push_back("/BruceScripts");
+    bases.push_back("/BruceJS");
+
+    std::vector<String> rels;
+    if (reqName.endsWith(".js") || reqName.indexOf('/') >= 0) {
+        rels.push_back(reqName);
+    } else {
+        rels.push_back("modules/" + reqName + ".js");
+        rels.push_back(reqName + ".js");
+    }
+
+    FS *foundFs = nullptr;
+    String foundPath;
+    for (auto &base : bases) {
+        if (!foundFs) {
+            for (auto &rel : rels) {
+                String path = base;
+                if (!path.endsWith("/")) path += "/";
+                path += rel;
+                if (SD.exists(path)) {
+                    foundFs = &SD;
+                    foundPath = path;
+                    break;
+                }
+                if (LittleFS.exists(path)) {
+                    foundFs = &LittleFS;
+                    foundPath = path;
+                    break;
+                }
+            }
+        }
+    }
+    if (!foundFs) return JS_ThrowReferenceError(ctx, "require: module not found: %s", name);
+
+    size_t scriptLen = 0;
+    char *script = readBigFile(foundFs, foundPath, false, &scriptLen);
+    if (!script) return JS_ThrowReferenceError(ctx, "require: cannot read module: %s", foundPath.c_str());
+
+    // Provide a CommonJS-style `module` global for the evaluated file.
+    JSValue prevModule = JS_GetPropertyStr(ctx, global, "module");
+    JSValue exportsObj = JS_NewObject(ctx);
+    JSValue moduleObj = JS_NewObject(ctx);
+    JS_SetPropertyStr(ctx, moduleObj, "exports", exportsObj);
+    JS_SetPropertyStr(ctx, global, "module", moduleObj);
+
+    JSValue ret = JS_Eval(ctx, script, scriptLen, foundPath.c_str(), 0);
+    free(script);
+
+    if (!JS_IsException(ret)) {
+        JSValue modAfter = JS_GetPropertyStr(ctx, global, "module");
+        JSValue expAfter = JS_GetPropertyStr(ctx, modAfter, "exports");
+        if (!JS_IsUndefined(expAfter) && expAfter != exportsObj)
+            ret = expAfter; // module.exports was reassigned
+        else if (JS_IsUndefined(ret))
+            ret = expAfter; // module mutated the provided exports object
+    }
+
+    JS_SetPropertyStr(ctx, global, "module", prevModule); // restore previous global
+    if (!JS_IsException(ret)) JS_SetPropertyStr(ctx, global, cacheKey.c_str(), ret);
+    return ret;
 }
 
 JSValue native_assert(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {

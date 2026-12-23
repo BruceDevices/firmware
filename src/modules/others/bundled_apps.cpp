@@ -7,7 +7,7 @@
 #include "bundledApps.h"
 #include "core/sd_functions.h"
 
-#define BUNDLED_APPS_VERSION "3"
+#define BUNDLED_APPS_VERSION "4"
 #define BUNDLED_APPS_DIR "/scripts/bruise"
 #define BUNDLED_APPS_MARKER BUNDLED_APPS_DIR "/.version"
 
@@ -29,6 +29,11 @@ static void installBundledAppsTo(FS &fs) {
     if (!fs.exists(BUNDLED_APPS_DIR)) fs.mkdir(BUNDLED_APPS_DIR);
     for (unsigned i = 0; i < kBundledAppsCount; i++) {
         String path = String(BUNDLED_APPS_DIR) + "/" + kBundledApps[i].filename;
+        int slash = path.lastIndexOf('/');
+        if (slash > 0) {
+            String parent = path.substring(0, slash);
+            if (!fs.exists(parent)) fs.mkdir(parent); // single level below the pack dir
+        }
         File f = fs.open(path, "w");
         if (f) {
             f.write((const uint8_t *)kBundledApps[i].content, strlen_P(kBundledApps[i].content));
