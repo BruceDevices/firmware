@@ -33,7 +33,11 @@ static const uint32_t laDepths[] = {1024, 2048, 4096}; // symbols per channel bu
 
 struct LaSession {
     uint8_t nch = 2;
+#if defined(T_EMBED_1101)
+    int8_t pins[LA_MAX_CHANNELS] = {44, 43, -1, -1}; // UART expansion pins on the Plus
+#else
     int8_t pins[LA_MAX_CHANNELS] = {-1, -1, -1, -1};
+#endif
     uint32_t resolution = 1000000; // RMT tick
     uint32_t depth = 2048;         // symbols per channel
     uint8_t pull = 1;              // 0 none, 1 up, 2 down
@@ -114,7 +118,12 @@ static bool la_run_capture(LaSession &s) {
             if (s.pins[c] == s.pins[k]) return false;
 
     size_t bufBytes = (size_t)s.depth * sizeof(rmt_symbol_word_t);
-    if (heap_caps_get_largest_free_block(MALLOC_CAP_8BIT) < bufBytes * s.nch + 16 * 1024) return false;
+    size_t largestFree = heap_caps_get_largest_free_block(MALLOC_CAP_8BIT);
+    if (largestFree < bufBytes * s.nch + 16 * 1024) {
+        Serial.printf("[LA] heap fail largest=%u need=%u\n", (unsigned)largestFree,
+                      (unsigned)(bufBytes * s.nch + 16 * 1024));
+        return false;
+    }
 
     la_clear_results(s);
 
@@ -141,41 +150,60 @@ static bool la_run_capture(LaSession &s) {
         ccfg.resolution_hz = s.resolution;
         ccfg.mem_block_symbols = 48;
         ccfg.intr_priority = 0;
-        if (rmt_new_rx_channel(&ccfg, &chans[c]) != ESP_OK) { ok = false; break; }
+        esp_err_t err = rmt_new_rx_channel(&ccfg, &chans[c]);
+        if (err != ESP_OK) { Serial.printf("[LA] rmt_new_rx_channel ch%u pin%u err=%d\n", c, pin, err); ok = false; break; }
 
         rmt_rx_event_callbacks_t cbs = {};
         cbs.on_recv_done = la_rx_done_cb;
-        if (rmt_rx_register_event_callbacks(chans[c], &cbs, (void *)&rx[c]) != ESP_OK) { ok = false; break; }
+        err = rmt_rx_register_event_callbacks(chans[c], &cbs, (void *)&rx[c]);
+        if (err != ESP_OK) { Serial.printf("[LA] register_callbacks ch%u err=%d\n", c, err); ok = false; break; }
 
         s.bufs[c] = (uint8_t *)heap_caps_malloc(bufBytes, MALLOC_CAP_8BIT);
-        if (s.bufs[c] == nullptr) { ok = false; break; }
+        if (s.bufs[c] == nullptr) { Serial.printf("[LA] buffer malloc ch%u fail\n", c); ok = false; break; }
+        memset(s.bufs[c], 0, bufBytes); // zero-fill so harvested counts can scan for the end
 
         s.initLevel[c] = digitalRead(pin) == HIGH ? 1 : 0;
         rmt_enable(chans[c]);
         // Arm immediately after reading the idle level so the first symbol
         // still measures time-to-first-edge for this channel
-        if (rmt_receive(chans[c], s.bufs[c], bufBytes, &rcfg) != ESP_OK) { ok = false; break; }
+        err = rmt_receive(chans[c], s.bufs[c], bufBytes, &rcfg);
+        if (err != ESP_OK) { Serial.printf("[LA] rmt_receive ch%u err=%d\n", c, err); ok = false; break; }
     }
 
-    uint32_t idleMs = rcfg.signal_range_max_ns / 1000000 + 2;
-    uint32_t deadline = millis() + idleMs + 5000;
+    // Capture window: up to 5 s, ending early when every channel's buffer
+    // fills. RMT idle completion is unreliable for flat lines, so at the
+    // deadline we harvest whatever symbols reached the (zero-filled)
+    // buffers instead of discarding the capture.
+    uint32_t deadline = millis() + 5000;
     if (ok) {
         displayRedStripe("Capturing...");
+        bool escAbort = false;
         while (millis() < deadline) {
             uint8_t finished = 0;
             for (uint8_t c = 0; c < s.nch; c++) finished += rx[c].done;
             if (finished >= s.nch) break;
-            if (check(EscPress)) { ok = false; break; }
+            if (check(EscPress)) {
+                Serial.println("[LA] aborted by Esc");
+                escAbort = true;
+                break;
+            }
             wakeUpScreen();
             vTaskDelay(pdMS_TO_TICKS(20));
         }
-        if (ok) {
+        if (escAbort) {
+            ok = false;
+        } else {
             for (uint8_t c = 0; c < s.nch; c++) {
-                if (!rx[c].done) { ok = false; break; } // deadline hit: incomplete frame, discard
+                if (!rx[c].done && s.bufs[c]) {
+                    // Channel still running: symbols written so far are in
+                    // the buffer ahead of the zero-filled tail.
+                    auto *syms = (rmt_symbol_word_t *)s.bufs[c];
+                    uint32_t n = 0;
+                    while (n < s.depth && (syms[n].duration0 || syms[n].duration1)) n++;
+                    rx[c].count = n;
+                }
+                s.symbols[c] = rx[c].count;
             }
-        }
-        if (ok) {
-            for (uint8_t c = 0; c < s.nch; c++) s.symbols[c] = rx[c].count;
         }
     }
 
@@ -205,12 +233,18 @@ static void la_extract(LaSession &s, uint8_t c) {
     uint64_t t = 0;
     uint8_t lvl = s.initLevel[c];
     for (uint32_t i = 0; i < n; i++) {
+        // Read the hardware level bits: a long level split across symbols
+        // by signal_range_max repeats the same level instead of toggling.
         t += syms[i].duration0;
-        s.edges[c].push_back((uint32_t)((t << 1) | (uint32_t)(lvl ^ 1)));
-        lvl ^= 1;
+        if (syms[i].level0 != lvl) {
+            lvl = syms[i].level0;
+            s.edges[c].push_back((uint32_t)((t << 1) | lvl));
+        }
         t += syms[i].duration1;
-        s.edges[c].push_back((uint32_t)((t << 1) | (uint32_t)(lvl ^ 1)));
-        lvl ^= 1;
+        if (syms[i].level1 != lvl) {
+            lvl = syms[i].level1;
+            s.edges[c].push_back((uint32_t)((t << 1) | lvl));
+        }
         if (t > 0x7FFFFFFE) break; // saturated ticks; further edges would wrap
     }
     heap_caps_free(s.bufs[c]);
