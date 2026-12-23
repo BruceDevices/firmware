@@ -45,7 +45,8 @@ void OthersMenu::badUsbHidMenu() {
 #endif
 
 #ifdef USB_as_HID
-        {"USB Clicker",  clicker_setup                            },
+        {"USB Clicker",  usbClickerSetup                          },
+        {"BLE Clicker",  bleClickerSetup                          },
         {"USB U2F",      u2f_setup                                },
 #endif
 

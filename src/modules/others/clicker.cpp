@@ -8,7 +8,11 @@
 #include <USB.h>
 
 #ifdef USB_as_HID
+#include <NimBLEDevice.h>
+#include <NimBLEHIDDevice.h>
 #include <USBHIDMouse.h>
+
+#include "core/radio_mem.h"
 
 // ===== STATIC GLOBALS =====
 // These variables persist across function calls and are safe from stack corruption
@@ -17,6 +21,21 @@
 static LayoutConfig layout;          // Screen layout configuration
 static ClickerConfig config;         // User configuration (delay, button, clicks)
 static USBHIDMouse *Mouse = nullptr; // Lazy init to avoid global HID descriptor registration
+
+// Transport selection: USB (default) or BLE HID mouse
+static bool clickerUseBle = false;
+static NimBLEServer *bleMouseServer = nullptr;
+static NimBLEHIDDevice *bleMouseHid = nullptr;
+static NimBLECharacteristic *bleMouseReport = nullptr;
+static String bleMouseName;
+
+// Boot-protocol mouse report map, report ID 1: [buttons, X, Y, wheel]
+static const uint8_t bleMouseReportMap[] = {
+    0x05, 0x01, 0x09, 0x02, 0xA1, 0x01, 0x09, 0x01, 0xA1, 0x00, 0x85, 0x01, 0x05, 0x09, 0x19, 0x01, 0x29,
+    0x03, 0x15, 0x00, 0x25, 0x01, 0x95, 0x03, 0x75, 0x01, 0x81, 0x02, 0x95, 0x01, 0x75, 0x05, 0x81,
+    0x01, 0x05, 0x01, 0x09, 0x30, 0x09, 0x31, 0x15, 0x81, 0x25, 0x7F, 0x75, 0x08, 0x95, 0x02, 0x81,
+    0x06, 0xC0, 0xC0,
+};
 
 // Runtime tracking for CPS calculation
 static unsigned long prevMillisec = 0; // Last second timestamp
@@ -73,6 +92,101 @@ void initClickerUSB() {
  * Properly releases USB resources and re-enables DFU/Serial for flashing.
  * Must be called before exiting or restarting the app.
  */
+/**
+ * @brief Initializes BLE HID mouse (advertising as HID_MOUSE)
+ * @return false when BLE has no RAM or setup fails
+ */
+static bool initClickerBLE() {
+    if (!radioHasMemForBle()) {
+        displayError("Low RAM: free WiFi/SD first", true);
+        return false;
+    }
+    bleMouseName = bruceConfigPins.bleName.isEmpty() ? "bruiseMouse" : bruceConfigPins.bleName;
+    if (!NimBLEDevice::isInitialized()) {
+        NimBLEDevice::init(std::string(bleMouseName.c_str()));
+    } else if (NimBLEDevice::getAdvertising()) {
+        NimBLEDevice::getAdvertising()->stop();
+    }
+    bleMouseServer = NimBLEDevice::createServer();
+    bleMouseHid = new NimBLEHIDDevice(bleMouseServer);
+    bleMouseHid->setManufacturer("bruise");
+    bleMouseHid->setPnp(0x02, 0xe502, 0xa111, 0x0210);
+    bleMouseHid->setHidInfo(0x00, 0x01);
+    NimBLEDevice::setSecurityAuth(true, true, true);
+    bleMouseHid->setReportMap((uint8_t *)bleMouseReportMap, sizeof(bleMouseReportMap));
+    bleMouseReport = bleMouseHid->getInputReport(1);
+    bleMouseHid->startServices();
+    bleMouseHid->setBatteryLevel(100);
+
+    NimBLEAdvertising *adv = bleMouseServer->getAdvertising();
+    adv->setAppearance(HID_MOUSE);
+    NimBLEAdvertisementData advData = NimBLEAdvertisementData();
+    advData.setFlags(BLE_HS_ADV_F_DISC_GEN);
+    advData.setName(bleMouseName.c_str());
+    advData.setAppearance(HID_MOUSE);
+    advData.setCompleteServices(bleMouseHid->getHidService()->getUUID());
+    adv->setAdvertisementData(advData);
+    adv->enableScanResponse(false);
+    adv->start();
+    return bleMouseReport != nullptr;
+}
+
+/**
+ * @brief Waits (up to 60 s) for a BLE host to connect. Esc cancels.
+ */
+static bool waitBleHostConnected() {
+    tft.fillScreen(bruceConfig.bgColor);
+    tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+    tft.setTextSize(FM);
+    tft.setCursor(BORDER_PAD_X, 12);
+    tft.print("BLE Clicker");
+    tft.setTextSize(FP);
+    tft.setCursor(BORDER_PAD_X, 40);
+    tft.print("Pair with: " + bleMouseName);
+    tft.setCursor(BORDER_PAD_X, 58);
+    tft.print("Waiting for host... [ESC] cancel");
+
+    unsigned long start = millis();
+    while (millis() - start < 60000) {
+        InputHandler();
+        wakeUpScreen();
+        if (check(EscPress)) return false;
+        if (bleMouseServer && bleMouseServer->getConnectedCount() > 0) return true;
+        delay(50);
+    }
+    return false;
+}
+
+/**
+ * @brief Tears down BLE HID mouse (disconnects and deinitializes the stack)
+ */
+static void cleanupClickerBLE() {
+    if (NimBLEDevice::getAdvertising()) NimBLEDevice::getAdvertising()->stop();
+    NimBLEDevice::deinit(true);
+    bleMouseReport = nullptr;
+    bleMouseHid = nullptr;
+    bleMouseServer = nullptr;
+}
+
+/**
+ * @brief Sends one press+release click over the active transport
+ * @param usbButton MOUSE_LEFT / MOUSE_RIGHT / MOUSE_MIDDLE (same bit layout in BLE reports)
+ */
+static void clickMouseTransport(uint8_t usbButton) {
+    if (clickerUseBle) {
+        if (bleMouseReport == nullptr) return;
+        uint8_t press[4] = {usbButton, 0, 0, 0};
+        bleMouseReport->setValue(press, sizeof(press));
+        bleMouseReport->notify();
+        delay(10);
+        uint8_t release[4] = {0, 0, 0, 0};
+        bleMouseReport->setValue(release, sizeof(release));
+        bleMouseReport->notify();
+    } else if (Mouse != nullptr) {
+        Mouse->click(usbButton);
+    }
+}
+
 void cleanupClickerUSB() {
     // Serial.println("[USB] Starting cleanup...");
     if (Mouse != nullptr) {
@@ -647,7 +761,7 @@ unsigned long performClicking(const char *btnNameStr) {
     // Main clicking loop
     while (!shouldStop) {
         // Step 1: Perform click
-        if (Mouse != nullptr) Mouse->click(mouseButton);
+        clickMouseTransport(mouseButton);
         cpsClickCount++;
         totalClicks++;
 
@@ -804,11 +918,17 @@ void clicker_setup() {
     //     btnNameStr
     //);
 
-    // Initialize USB HID
-    initClickerUSB();
-
-    // Show USB initialization screen with countdown
-    drawUSBInitScreen(layout);
+    // Initialize transport (USB HID or BLE HID mouse)
+    if (clickerUseBle) {
+        if (!initClickerBLE() || !waitBleHostConnected()) {
+            cleanupClickerBLE();
+            return;
+        }
+    } else {
+        initClickerUSB();
+        // Show USB initialization screen with countdown
+        drawUSBInitScreen(layout);
+    }
 
     // Draw clicking screen
     drawClickingScreen(layout, btnNameStr);
@@ -850,9 +970,11 @@ void clicker_setup() {
         }
         if (check(EscPress)) {
             delay(600);
-            displayWarning(
-                "Turn-off to restore USB", true
-            ); // BUG (?) - Need to restore Usb without Power-Off (reboot seems uneffective)
+            if (!clickerUseBle) {
+                displayWarning(
+                    "Turn-off to restore USB", true
+                ); // BUG (?) - Need to restore Usb without Power-Off (reboot seems uneffective)
+            }
             restart = false;
             userChoice = true;
         }
@@ -862,8 +984,11 @@ void clicker_setup() {
 
     // ===== CLEANUP PHASE =====
 
-    // Always cleanup USB before exiting or restarting
-    cleanupClickerUSB();
+    // Always cleanup transport before exiting or restarting
+    if (clickerUseBle)
+        cleanupClickerBLE();
+    else
+        cleanupClickerUSB();
 
     // Handle user choice
     if (restart) {
@@ -879,27 +1004,19 @@ void clicker_setup() {
 /**
  * @brief Alias for USB clicker mode
  */
-void usbClickerSetup() { clicker_setup(); }
+void usbClickerSetup() {
+    clickerUseBle = false;
+    clicker_setup();
+}
 
 /**
- * @brief Placeholder for BLE clicker mode
- *
- * TODO: Implement Bluetooth HID functionality
- * Will require BLE HID library and pairing logic
+ * @brief BLE clicker mode: same config GUI and clicking loop as USB,
+ * clicks go out as BLE HID mouse reports after pairing with the host.
  */
 void bleClickerSetup() {
-    tft.fillScreen(bruceConfig.bgColor);
-    tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-    tft.setTextSize(FM);
-    tft.setCursor(BORDER_PAD_X, tftHeight / 2 - LH * FM / 2);
-    tft.print("BLE Mode");
-
-    tft.setTextSize(FP);
-    tft.setCursor(BORDER_PAD_X, tftHeight / 2 + LH * FM + 4);
-    tft.print("Not yet implemented");
-
-    delay(2000);
-    // Serial.println("[CLICKER] BLE mode requested but not implemented");
+    clickerUseBle = true;
+    clicker_setup();
+    clickerUseBle = false;
 }
 
 #endif // USB_as_HID
