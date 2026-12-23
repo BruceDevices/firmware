@@ -12,6 +12,7 @@
 #include "modules/others/mic.h"
 #include "modules/others/qrcode_menu.h"
 #include "modules/others/smart_home.h"
+#include "modules/others/ble_chat.h"
 #include "modules/others/clicker.h"
 #include "modules/others/tururururu.h"
 #include "modules/rf/rf_library.h"
@@ -292,7 +293,7 @@ void SignalLabMenu::optionsMenu() {
         options = {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Decoder Studio", []() { runBundledApp("decoder_studio.js"); }},
-            {"BLE Chat",       []() { runBundledApp("ble_chat.js"); }},
+            {"BLE Chat",       ble_chat_app},
             {"Peer Chat",      rf_peer_chat},
 #endif
             {"RF (Sub-GHz)", [&]() { mainMenu.rfMenu.optionsMenu(); }},
