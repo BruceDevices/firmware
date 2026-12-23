@@ -26,6 +26,8 @@ void sump_server_run(uint32_t baud, bool usb = false);
 void sump_menu();
 // Multimeter: continuity tests only (pin-to-pin and pin-to-GND) with beeper feedback
 void continuity_tester_setup();
+// Power monitor: live fuel-gauge + PMIC telemetry (voltage/current/capacity)
+void power_monitor_setup();
 
 // Non-UI primitives used by the serial commands (core/serial_commands/wire_commands.cpp)
 

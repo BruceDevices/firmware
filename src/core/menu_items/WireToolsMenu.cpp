@@ -12,6 +12,7 @@ void WireToolsMenu::optionsMenu() {
         {"SPI Bus",         []() { spi_bus_setup(); }        },
         {"JTAG Scanner",    []() { jtag_scan_setup(); }      },
         {"Multimeter",      []() { continuity_tester_setup();}},
+        {"Power Monitor",   []() { power_monitor_setup(); }},
         {"Logic Analyzer",  logic_analyzer_setup},
     };
     addOptionToMainMenu();
