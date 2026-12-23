@@ -1,5 +1,21 @@
 ![Bruce Main Menu](./media/pictures/bruce_banner.jpg)
 
+# bruise
+
+**bruise** is a hard fork of [BruceDevices/firmware](https://github.com/BruceDevices/firmware)
+(built on the 1.17 release) turning the LilyGo T-Embed CC1101 Plus into an everyday
+pocket multi-tool: a Flipper-style signal/RF/IR/NFC lab plus daily-carry utilities
+(clock dashboard, universal remotes, smart-home panel, media/maker tools, games),
+with a bundled JS app platform. Only the T-Embed CC1101 env is repartitioned and
+trimmed (no LoRa/FM/Ethernet/GPS hardware on this board; NRF24 is onboard and kept).
+
+- Merged binary from a build: `bruise-lilygo-t-embed-cc1101.bin` (flash at `0x0`)
+- Build: `pio run -e lilygo-t-embed-cc1101` · Flash: `pio run -e lilygo-t-embed-cc1101 -t upload`
+  (or the esptool command in `FLASHING.md` of the `bruise-stable` folder for the preserved PR build)
+- See `CHANGELOG.md` for what changed in each wave.
+
+---
+
 # :shark: Bruce
 
 Bruce is a versatile ESP32 firmware packed with offensive-security tools, built to make Red Team operations fast and portable.
