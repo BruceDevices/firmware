@@ -744,7 +744,10 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
             if (filepath.endsWith(".jpg") || filepath.endsWith(".gif") || filepath.endsWith(".bmp") ||
                 filepath.endsWith(".png"))
                 options.insert(options.begin(), {"View Image", [&]() {
-                                                     drawImg(fs, filepath, 0, 0, true, -1);
+                                                     if (!drawImg(fs, filepath, 0, 0, true, -1)) {
+                                                         displayError("Can't open image", true);
+                                                         return;
+                                                     }
                                                      delay(750);
                                                      while (!check(AnyKeyPress))
                                                          vTaskDelay(10 / portTICK_PERIOD_MS);
