@@ -20,8 +20,12 @@ void rf_peer_chat() {
         return;
     }
 
+    static const float FREQS[] = {315.0f, 390.0f, 433.92f, 868.3f, 915.0f};
     float freq = bruceConfigPins.rfFreq;
     if (freq < 280 || freq > 928) freq = 433.92f;
+    int freqIdx = 2;
+    for (int i = 0; i < 5; i++)
+        if (fabsf(FREQS[i] - freq) < 0.01f) freqIdx = i;
 
     if (!initRfModule("rx", freq)) {
         displayError("CC1101 init failed", true);
@@ -61,7 +65,7 @@ void rf_peer_chat() {
         tft.setTextColor(bruceConfig.secColor, bruceConfig.bgColor);
         tft.setTextSize(FP);
         tft.setCursor(12, tftHeight - BORDER_PAD_Y - LH * FP - 2);
-        tft.print("OK: send   Esc: exit");
+        tft.print("rotate: freq   OK: send   Esc: exit");
     };
 
     drawScreen();
@@ -69,12 +73,21 @@ void rf_peer_chat() {
     while (true) {
         if (check(EscPress)) break;
 
+        if (check(NextPress) || check(PrevPress)) {
+            freqIdx = (freqIdx + 1) % 5;
+            freq = FREQS[freqIdx];
+            setMHZ(freq);
+            ELECHOUSE_cc1101.SetRx();
+            drawScreen();
+        }
+
         if (ELECHOUSE_cc1101.CheckRxFifo(0)) {
             byte buf[64];
             byte len = ELECHOUSE_cc1101.ReceiveData(buf);
             if (len >= 3 && buf[0] == PEER_MAGIC0 && buf[1] == PEER_MAGIC1 && ELECHOUSE_cc1101.CheckCRC()) {
                 String text;
                 for (byte i = 3; i < len; i++) text += (char)buf[i];
+                text += " (" + String(ELECHOUSE_cc1101.getRssi()) + "dBm)";
                 messages.push_back("< " + text);
                 if ((int)messages.size() > PEER_MAX_MSGS) messages.erase(messages.begin());
                 drawScreen();

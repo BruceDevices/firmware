@@ -49,6 +49,10 @@ void power_monitor_setup() {
                 row(line);
                 snprintf(line, sizeof(line), "Current: %d mA (avg)", (int)info.curr_average_ma);
                 row(line);
+                if (charging) {
+                    snprintf(line, sizeof(line), "Charging at: %d mA", (int)info.charging_ma);
+                    row(line);
+                }
                 snprintf(line, sizeof(line), "Capacity: %u / %u mAh", (unsigned)info.remain_cap_mah,
                          (unsigned)info.design_cap_mah);
                 row(line);
