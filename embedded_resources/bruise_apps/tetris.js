@@ -101,6 +101,15 @@ function main() {
       }
     }
     if (!over) {
+      // Ghost piece: landing column preview
+      var gy = py;
+      while (!collides(px, gy + 1, piece)) gy++;
+      if (gy > py) {
+        for (var g = 0; g < piece.length; g++) {
+          var gx = px + piece[g][0], gyy = gy + piece[g][1];
+          if (gyy >= 0) display.drawRect(ox + gx * cell + 1, oy + gyy * cell + 1, cell - 2, cell - 2, GRAY);
+        }
+      }
       for (var i = 0; i < piece.length; i++) {
         var x = px + piece[i][0], y = py + piece[i][1];
         if (y >= 0) display.drawFillRect(ox + x * cell + 1, oy + y * cell + 1, cell - 2, cell - 2, COLORS[ptype]);

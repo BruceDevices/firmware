@@ -56,11 +56,21 @@ function main() {
     }
   }
 
+  var cw = 0, ch = 0;
+  function measure() {
+    cw = 0; ch = 0;
+    if (gif) {
+      var d = gif.dimensions();
+      if (d) { cw = d.width; ch = d.height; }
+    }
+  }
+
   gif = tryOpen(idx);
   while (!gif && files.length > 1) {
     idx = (idx + 1) % files.length;
     gif = tryOpen(idx);
   }
+  measure();
 
   function showCurrent() {
     display.drawFillRect(0, 0, W, H, BLACK);
@@ -69,7 +79,7 @@ function main() {
     display.drawString(files[idx].substring(0, 40), 8, 4);
     display.setTextColor(GRAY);
     display.drawString((idx + 1) + '/' + files.length + '  rotate: switch  OK: play/pause', 8, H - 14);
-    if (gif) gif.playFrame(0, 14);
+    if (gif) gif.playFrame(((W - cw) / 2) | 0, (14 + ((H - 28 - ch) / 2)) | 0);
   }
 
   showCurrent();
@@ -84,6 +94,7 @@ function main() {
       if (gif) gif.close();
       idx = nxt ? (idx + 1) % files.length : (idx + files.length - 1) % files.length;
       gif = tryOpen(idx);
+      measure();
       showCurrent();
       continue;
     }
@@ -95,7 +106,7 @@ function main() {
         gif.reset();
       }
     }
-    if (playing && gif) gif.playFrame(0, 14);
+    if (playing && gif) gif.playFrame(((W - cw) / 2) | 0, (14 + ((H - 28 - ch) / 2)) | 0);
     delay(30);
   }
 }

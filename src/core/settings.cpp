@@ -1234,6 +1234,30 @@ void runDashboard() {
             tft.drawCentreString(line, tftWidth / 2, rowY, 1);
             rowY += LH * FP + 6;
 
+            // First favorite (if any) as a homescreen shortcut reminder
+            {
+                File fav = LittleFS.open("/bruise/remotes.txt", "r");
+                if (fav && fav.size() <= 16384) {
+                    while (fav.available()) {
+                        String line = fav.readStringUntil('\n');
+                        line.trim();
+                        if (line.isEmpty() || line.startsWith("#")) continue;
+                        int sep = line.indexOf('|');
+                        String label = (sep > 0 ? line.substring(0, sep) : line);
+                        label.trim();
+                        if (!label.isEmpty()) {
+                            tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+                            tft.setTextSize(FP);
+                            clearRow(rowY, FP);
+                            tft.drawCentreString("* " + label, tftWidth / 2, rowY, 1);
+                            rowY += LH * FP + 6;
+                        }
+                        break;
+                    }
+                }
+                if (fav) fav.close();
+            }
+
             // Hint
             tft.setTextColor(bruceConfig.secColor, bruceConfig.bgColor);
             tft.setTextSize(FP);
