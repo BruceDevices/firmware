@@ -7,7 +7,7 @@
 #include "bundledApps.h"
 #include "core/sd_functions.h"
 
-#define BUNDLED_APPS_VERSION "5"
+#define BUNDLED_APPS_VERSION "6"
 #define BUNDLED_APPS_DIR "/scripts/bruise"
 #define BUNDLED_APPS_MARKER BUNDLED_APPS_DIR "/.version"
 

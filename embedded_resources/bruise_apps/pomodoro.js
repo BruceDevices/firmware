@@ -3,6 +3,7 @@
 var display = require('display');
 var keyboard = require('keyboard');
 var audio = require('audio');
+var led = require('led');
 
 function main() {
   var W = display.width(), H = display.height();
@@ -66,10 +67,13 @@ function main() {
         running = false;
         done = true;
         audio.tone(880, 300);
-        delay(350);
+        led.blink(200);
+        delay(150);
         audio.tone(880, 300);
-        delay(350);
+        led.blink(200);
+        delay(150);
         audio.tone(1320, 600);
+        led.blink(250);
       }
       draw();
     }
