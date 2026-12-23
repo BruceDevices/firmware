@@ -62,8 +62,13 @@ function main() {
       if (text && text.length > 0) {
         draw('Sending...');
         ble.advertise(PREFIX + text.substring(0, 16));
-        delay(4000);
+        var aborted = false;
+        for (var w = 0; w < 20; w++) {
+          delay(200);
+          if (keyboard.getEscPress()) { aborted = true; break; }
+        }
         ble.stopAdvertise();
+        if (aborted) return;
         heard.unshift('> ' + text.substring(0, 16));
         if (heard.length > 8) heard.pop();
         draw('Sent');

@@ -128,10 +128,9 @@ function main() {
     for (var rr = 0; rr < ROWS; rr++) for (var cc = 0; cc < COLS; cc++) if (bricks[rr][cc]) left++;
     if (left === 0 && !over) {
       level++;
-      vx = vx > 0 ? 2 + level : -(2 + level);
-      vy = -(3 + level);
       resetLevel();
-      ballX = W / 2;
+      vx = 2 + level;
+      vy = -(3 + level);
       serving = false;
     }
   }

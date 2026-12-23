@@ -46,7 +46,21 @@ function main() {
 
   var idx = 0;
   var playing = true;
-  var gif = display.gifOpen(fsName, '/gifs/' + files[idx]);
+  var gif = null;
+
+  function tryOpen(i) {
+    try {
+      return display.gifOpen(fsName, '/gifs/' + files[i]);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  gif = tryOpen(idx);
+  while (!gif && files.length > 1) {
+    idx = (idx + 1) % files.length;
+    gif = tryOpen(idx);
+  }
 
   function showCurrent() {
     display.drawFillRect(0, 0, W, H, BLACK);
@@ -69,7 +83,7 @@ function main() {
     if (nxt || prv) {
       if (gif) gif.close();
       idx = nxt ? (idx + 1) % files.length : (idx + files.length - 1) % files.length;
-      gif = display.gifOpen(fsName, '/gifs/' + files[idx]);
+      gif = tryOpen(idx);
       showCurrent();
       continue;
     }

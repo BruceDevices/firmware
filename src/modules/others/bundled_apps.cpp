@@ -7,22 +7,15 @@
 #include "bundledApps.h"
 #include "core/sd_functions.h"
 
-#define BUNDLED_APPS_VERSION "8"
+#define BUNDLED_APPS_VERSION "9"
 #define BUNDLED_APPS_DIR "/scripts/bruise"
 #define BUNDLED_APPS_MARKER BUNDLED_APPS_DIR "/.version"
 
 static void installBundledAppsTo(FS &fs) {
-    String installed;
+    // Always rewrite from the embedded copies: a marker/version file on a
+    // (possibly foreign) SD card must never be trusted to skip installation.
     String markerPath = BUNDLED_APPS_MARKER;
-    if (fs.exists(markerPath)) {
-        File f = fs.open(markerPath, "r");
-        if (f) {
-            installed = f.readString();
-            installed.trim();
-            f.close();
-        }
-    }
-    if (installed == BUNDLED_APPS_VERSION) return;
+    bool allOk = true;
 
     // LittleFS/SD mkdir is not recursive: create the parent first.
     if (!fs.exists("/scripts")) fs.mkdir("/scripts");
@@ -41,12 +34,15 @@ static void installBundledAppsTo(FS &fs) {
             Serial.println("[bundled_apps] installed " + path);
         } else {
             Serial.println("[bundled_apps] FAILED to write " + path);
+            allOk = false;
         }
     }
-    File marker = fs.open(markerPath, "w");
-    if (marker) {
-        marker.println(BUNDLED_APPS_VERSION);
-        marker.close();
+    if (allOk) {
+        File marker = fs.open(markerPath, "w");
+        if (marker) {
+            marker.println(BUNDLED_APPS_VERSION);
+            marker.close();
+        }
     }
 }
 

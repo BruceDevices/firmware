@@ -19,13 +19,23 @@ function main() {
   var snake, dir, food, score, speed, paused, over;
 
   function placeFood() {
-    while (true) {
+    for (var attempt = 0; attempt < 200; attempt++) {
       var f = [random(cols), random(rows)];
       var bad = false;
       for (var i = 0; i < snake.length; i++) {
         if (snake[i][0] === f[0] && snake[i][1] === f[1]) { bad = true; break; }
       }
       if (!bad) { food = f; return; }
+    }
+    food = [0, 0]; // board nearly full: first free cell fallback
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        var taken = false;
+        for (var j = 0; j < snake.length; j++) {
+          if (snake[j][0] === x && snake[j][1] === y) { taken = true; break; }
+        }
+        if (!taken) { food = [x, y]; return; }
+      }
     }
   }
 
