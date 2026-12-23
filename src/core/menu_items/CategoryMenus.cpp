@@ -98,6 +98,19 @@ static void runRemoteFavorite(const RemoteFavorite &fav) {
     }
 }
 
+// Runs a firmware-bundled JS app from /scripts/bruise/ (SD preferred, matching the installer).
+static void runBundledApp(const char *filename) {
+#if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
+    String path = String("/scripts/bruise/") + filename;
+    if (setupSdCard() && SD.exists(path))
+        run_bjs_script_headless(SD, path);
+    else if (LittleFS.exists(path))
+        run_bjs_script_headless(LittleFS, path);
+    else
+        displayError("App not installed: " + String(filename), true);
+#endif
+}
+
 void RemotesMenu::optionsMenu() {
     while (!returnToMenu) {
         options = {};
@@ -109,6 +122,7 @@ void RemotesMenu::optionsMenu() {
         options.push_back({"Signal Library", rf_signal_library});
         options.push_back({"Custom SubGhz", sendCustomRF});
         options.push_back({"Smart Home", smart_home_panel});
+        options.push_back({"BadUSB & HID", [&]() { mainMenu.othersMenu.badUsbHidMenu(); }});
         options.push_back({"BLE Tools", [&]() { mainMenu.bleMenu.optionsMenu(); }});
         options.push_back({"Back", [this]() { returnToMenu = true; }});
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
@@ -133,6 +147,7 @@ void RemotesMenu::drawIcon(float scale) {
 void SignalLabMenu::optionsMenu() {
     while (!returnToMenu) {
         options = {
+            {"Decoder Studio", []() { runBundledApp("decoder_studio.js"); }},
             {"RF (Sub-GHz)", [&]() { mainMenu.rfMenu.optionsMenu(); }},
             {"NRF24",        [&]() { mainMenu.nrf24Menu.optionsMenu(); }},
             {"WiFi",         [&]() { mainMenu.wifiMenu.optionsMenu(); }},
@@ -174,6 +189,7 @@ void MediaMenu::optionsMenu() {
             {"Mic Spectrum",   mic_test},
             {"Voice Recorder", mic_record_app},
 #endif
+            {"Tone Generator", []() { runBundledApp("tone_generator.js"); }},
             {"Music Player",
              []() {
                  FS *fs = nullptr;
@@ -213,6 +229,8 @@ void MediaMenu::drawIcon(float scale) {
 void GamesMenu::optionsMenu() {
     while (!returnToMenu) {
         options = {
+            {"Snake",     []() { runBundledApp("snake.js"); }},
+            {"Breakout",  []() { runBundledApp("breakout.js"); }},
             {"Megalodon", shark_setup},
 #if !defined(LITE_VERSION)
             {"Brucegotchi", brucegotchi_start},
@@ -253,6 +271,8 @@ void MakerMenu::optionsMenu() {
             {"Wire Tools", [&]() { mainMenu.wireToolsMenu.optionsMenu(); }},
             {"iButton",    setup_ibutton},
 #endif
+            {"I2C Probe",  []() { runBundledApp("i2c_probe.js"); }},
+            {"SPI Probe",  []() { runBundledApp("spi_probe.js"); }},
             {"Back", [this]() { returnToMenu = true; }},
         };
         if (loopOptions(options, MENU_TYPE_SUBMENU, getName().c_str()) < 0) break; // Esc: back to main menu
@@ -283,6 +303,7 @@ void AppsMenu::optionsMenu() {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"JS Interpreter", [&]() { mainMenu.scriptsMenu.optionsMenu(); }},
 #endif
+            {"Pomodoro Timer", []() { runBundledApp("pomodoro.js"); }},
             {"Files",    [&]() { mainMenu.fileMenu.optionsMenu(); }},
             {"QRCodes",  qrcode_menu},
             {"Back",     [this]() { returnToMenu = true; }},
