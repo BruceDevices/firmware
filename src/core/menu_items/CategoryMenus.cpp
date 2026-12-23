@@ -2,6 +2,7 @@
 
 #include "core/display.h"
 #include "core/main_menu.h"
+#include "core/mykeyboard.h"
 #include "core/sd_functions.h"
 #include "modules/bjs_interpreter/interpreter.h"
 #include "modules/ir/TV-B-Gone.h"
@@ -32,6 +33,23 @@ struct RemoteFavorite {
     String value;
 };
 
+static bool parseRemoteFavorite(const String &rawLine, RemoteFavorite &out) {
+    String line = rawLine;
+    line.trim();
+    if (line.isEmpty() || line.startsWith("#")) return false;
+    int p1 = line.indexOf('|');
+    int p2 = p1 >= 0 ? line.indexOf('|', p1 + 1) : -1;
+    if (p1 < 0 || p2 < 0) return false;
+    out.label = line.substring(0, p1);
+    out.type = line.substring(p1 + 1, p2);
+    out.value = line.substring(p2 + 1);
+    out.label.trim();
+    out.type.trim();
+    out.type.toLowerCase();
+    out.value.trim();
+    return !out.label.isEmpty() && !out.value.isEmpty();
+}
+
 static void seedRemotesFavorites() {
     if (LittleFS.exists(REMOTES_FAV_FILE)) return;
     if (!LittleFS.exists("/bruise")) LittleFS.mkdir("/bruise");
@@ -52,24 +70,107 @@ static std::vector<RemoteFavorite> loadRemotesFavorites() {
     File f = LittleFS.open(REMOTES_FAV_FILE, "r");
     if (!f) return favs;
     while (f.available() && favs.size() < 10) {
-        String line = f.readStringUntil('\n');
-        line.trim();
-        if (line.isEmpty() || line.startsWith("#")) continue;
-        int p1 = line.indexOf('|');
-        int p2 = p1 >= 0 ? line.indexOf('|', p1 + 1) : -1;
-        if (p1 < 0 || p2 < 0) continue;
         RemoteFavorite fav;
-        fav.label = line.substring(0, p1);
-        fav.type = line.substring(p1 + 1, p2);
-        fav.value = line.substring(p2 + 1);
-        fav.label.trim();
-        fav.type.trim();
-        fav.type.toLowerCase();
-        fav.value.trim();
-        if (!fav.label.isEmpty() && !fav.value.isEmpty()) favs.push_back(fav);
+        if (parseRemoteFavorite(f.readStringUntil('\n'), fav)) favs.push_back(fav);
     }
     f.close();
     return favs;
+}
+
+// Removes the first favorites-file line matching `target`, preserving all
+// other lines (including comments).
+static void deleteRemoteFavorite(const RemoteFavorite &target) {
+    File in = LittleFS.open(REMOTES_FAV_FILE, "r");
+    if (!in) return;
+    std::vector<String> lines;
+    while (in.available()) lines.push_back(in.readStringUntil('\n'));
+    in.close();
+
+    bool removed = false;
+    File out = LittleFS.open(REMOTES_FAV_FILE, "w");
+    if (!out) return;
+    for (auto &line : lines) {
+        RemoteFavorite fav;
+        if (!removed && parseRemoteFavorite(line, fav) && fav.label == target.label &&
+            fav.type == target.type && fav.value == target.value) {
+            removed = true;
+            continue;
+        }
+        out.println(line);
+    }
+    out.close();
+}
+
+static void addFavoriteMenu() {
+    struct FavType {
+        const char *label;
+        const char *type;
+        const char *ext;
+    };
+    const FavType types[] = {
+        {"SubGhz signal (.sub)", "sub", "SUB"},
+        {"IR file (.ir)", "ir", "IR"},
+        {"JS script (.js)", "js", "JS|BJS"},
+    };
+    int chosen = -1;
+    options = {
+        {types[0].label, [&]() { chosen = 0; }},
+        {types[1].label, [&]() { chosen = 1; }},
+        {types[2].label, [&]() { chosen = 2; }},
+        {"Back", [&]() { chosen = -2; }},
+    };
+    if (loopOptions(options, MENU_TYPE_SUBMENU, "Favorite type") < 0 || chosen < 0) return;
+
+    FS *fs = nullptr;
+    if (setupSdCard())
+        fs = &SD;
+    else if (setupLittleFS())
+        fs = &LittleFS;
+    else {
+        displayError("No storage", true);
+        return;
+    }
+
+    String fp = loopSD(*fs, true, types[chosen].ext, "/");
+    if (fp.isEmpty()) return;
+
+    String label = keyboard("Favorite name:", 24);
+    if (label == "\x1B") return;
+    label.trim();
+    if (label.isEmpty()) label = fp.substring(fp.lastIndexOf('/') + 1);
+
+    seedRemotesFavorites();
+    File f = LittleFS.open(REMOTES_FAV_FILE, "a");
+    if (!f) {
+        displayError("Cannot write favorites", true);
+        return;
+    }
+    f.println(label + "|" + types[chosen].type + "|" + fp);
+    f.close();
+    displaySuccess("Favorite added", true);
+}
+
+static void manageFavoritesMenu() {
+    returnToMenu = false;
+    while (!returnToMenu) {
+        auto favs = loadRemotesFavorites();
+        if (favs.empty()) {
+            displayInfo("No favorites yet", true);
+            return;
+        }
+        options = {};
+        for (auto &fav : favs) {
+            options.push_back({fav.label + " (" + fav.type + ")",
+                               [=]() {
+                                   if (displayMessage("Delete this favorite?", "NO", nullptr, "YES", bruceConfig.secColor) == 1) {
+                                       deleteRemoteFavorite(fav);
+                                       displaySuccess("Deleted", true);
+                                   }
+                               }});
+        }
+        options.push_back({"Back", [&]() { returnToMenu = true; }});
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "Delete Favorite") < 0) break; // Esc: back
+    }
 }
 
 static void runRemoteFavorite(const RemoteFavorite &fav) {
@@ -121,6 +222,8 @@ void RemotesMenu::optionsMenu() {
         options.push_back({"TV-B-Gone", StartTvBGone});
         options.push_back({"Signal Library", rf_signal_library});
         options.push_back({"Custom SubGhz", sendCustomRF});
+        options.push_back({"Add Favorite...", addFavoriteMenu});
+        options.push_back({"Manage Favorites", manageFavoritesMenu});
         options.push_back({"Smart Home", smart_home_panel});
         options.push_back({"BadUSB & HID", [&]() { mainMenu.othersMenu.badUsbHidMenu(); }});
         options.push_back({"BLE Tools", [&]() { mainMenu.bleMenu.optionsMenu(); }});
@@ -148,6 +251,7 @@ void SignalLabMenu::optionsMenu() {
     while (!returnToMenu) {
         options = {
             {"Decoder Studio", []() { runBundledApp("decoder_studio.js"); }},
+            {"BLE Chat",       []() { runBundledApp("ble_chat.js"); }},
             {"RF (Sub-GHz)", [&]() { mainMenu.rfMenu.optionsMenu(); }},
             {"NRF24",        [&]() { mainMenu.nrf24Menu.optionsMenu(); }},
             {"WiFi",         [&]() { mainMenu.wifiMenu.optionsMenu(); }},
@@ -182,12 +286,50 @@ void SignalLabMenu::drawIcon(float scale) {
 
 // ------------------------------------------------------------------ Media
 
+// Voice memo manager: browse /BruceMIC recordings, play or delete them.
+static void voiceMemoManager() {
+    FS *fs = nullptr;
+    if (setupSdCard() && SD.exists("/BruceMIC"))
+        fs = &SD;
+    else if (LittleFS.exists("/BruceMIC"))
+        fs = &LittleFS;
+    else {
+        displayError("No recordings folder (/BruceMIC)", true);
+        return;
+    }
+
+    while (true) {
+        String fp = loopSD(*fs, true, "WAV", "/BruceMIC");
+        if (fp.isEmpty()) break;
+
+        int action = -1;
+        options = {
+            {"Play", [&]() { action = 0; }},
+            {"Delete", [&]() { action = 1; }},
+            {"Back", [&]() { action = -2; }},
+        };
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "Voice Memo") < 0 || action < 0) break;
+
+        if (action == 0) {
+            musicPlayerUI(fs, fp);
+        } else if (action == 1) {
+            if (displayMessage("Delete this memo?", "NO", nullptr, "YES", bruceConfig.secColor) == 1) {
+                if (deleteFromSd(*fs, fp))
+                    displaySuccess("Deleted", true);
+                else
+                    displayError("Delete failed", true);
+            }
+        }
+    }
+}
+
 void MediaMenu::optionsMenu() {
     while (!returnToMenu) {
         options = {
 #if defined(HAS_MICROPHONE)
             {"Mic Spectrum",   mic_test},
             {"Voice Recorder", mic_record_app},
+            {"Voice Memos",    voiceMemoManager},
 #endif
             {"Tone Generator", []() { runBundledApp("tone_generator.js"); }},
             {"Music Player",
@@ -231,6 +373,8 @@ void GamesMenu::optionsMenu() {
         options = {
             {"Snake",     []() { runBundledApp("snake.js"); }},
             {"Breakout",  []() { runBundledApp("breakout.js"); }},
+            {"Tetris",    []() { runBundledApp("tetris.js"); }},
+            {"GIF Viewer", []() { runBundledApp("gif_viewer.js"); }},
             {"Megalodon", shark_setup},
 #if !defined(LITE_VERSION)
             {"Brucegotchi", brucegotchi_start},
@@ -304,6 +448,7 @@ void AppsMenu::optionsMenu() {
             {"JS Interpreter", [&]() { mainMenu.scriptsMenu.optionsMenu(); }},
 #endif
             {"Pomodoro Timer", []() { runBundledApp("pomodoro.js"); }},
+            {"E-Reader",       []() { runBundledApp("ereader.js"); }},
             {"Files",    [&]() { mainMenu.fileMenu.optionsMenu(); }},
             {"QRCodes",  qrcode_menu},
             {"Back",     [this]() { returnToMenu = true; }},
