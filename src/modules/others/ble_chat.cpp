@@ -128,7 +128,11 @@ void ble_chat_app() {
         }
     }
 
+    // Stop advertising/scanning only. Deliberately no NimBLEDevice::deinit():
+    // tearing the stack down from the menu task races the NimBLE host task
+    // (InstrFetchProhibited panic on exit). Leaving it initialized lets
+    // other BLE features reuse it.
     adv->stop();
-    NimBLEDevice::deinit(true);
+    scan->stop();
     tft.fillScreen(bruceConfig.bgColor);
 }
