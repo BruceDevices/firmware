@@ -66,8 +66,10 @@ void ble_chat_app() {
 
     bool leave = false;
     while (!leave) {
-        // Listen window (blocking scan, then results collected)
-        BLEScanResults results = scan->getResults(3000, false);
+        // Listen window (blocking scan, then results collected).
+        // Kept short (1.5 s) so Esc stays responsive: holding Esc >=3 s in
+        // menus triggers the board's deep-sleep gesture, >=5 s a restart.
+        BLEScanResults results = scan->getResults(1500, false);
         int count = results.getCount();
         for (int i = 0; i < count; i++) {
             const NimBLEAdvertisedDevice *dev = results.getDevice(i);
@@ -90,7 +92,7 @@ void ble_chat_app() {
 
         // Idle window: poll keys so Esc/Send stay responsive between scans
         unsigned long idleStart = millis();
-        while (millis() - idleStart < 2500 && !leave) {
+        while (millis() - idleStart < 1500 && !leave) {
             if (check(EscPress)) {
                 leave = true;
                 break;
