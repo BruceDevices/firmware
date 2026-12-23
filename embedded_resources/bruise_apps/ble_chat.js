@@ -39,7 +39,7 @@ function main() {
     var results = ble.scan(4);
     for (var i = 0; i < results.length; i++) {
       var name = results[i].name || '';
-      if (name.startsWith(PREFIX)) {
+      if (name.indexOf(PREFIX) === 0) { // MicroQuickJS has no String.startsWith
         var msg = '<' + results[i].address + '> ' + name.substring(PREFIX.length) + ' (' + results[i].rssi + 'dBm)';
         var dup = false;
         for (var j = 0; j < heard.length; j++) if (heard[j] === msg) dup = true;

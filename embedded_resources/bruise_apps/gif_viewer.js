@@ -11,7 +11,7 @@ function listGifs(fsName) {
     var out = [];
     for (var i = 0; i < names.length; i++) {
       var n = names[i].toLowerCase();
-      if (n.endsWith('.gif')) out.push(names[i]);
+      if (n.indexOf('.gif') === n.length - 4) out.push(names[i]); // no endsWith in MicroQuickJS
     }
     return out;
   } catch (e) {
