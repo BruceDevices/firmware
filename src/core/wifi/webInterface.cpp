@@ -405,6 +405,13 @@ void configureWebServer() {
         }
     });
 
+    // Phone-friendly big-button remote (same /cm nav commands as the full UI)
+    server->on("/remote", HTTP_GET, [](AsyncWebServerRequest *request) {
+        if (checkUserWebAuth(request, true)) {
+            serveWebUIFile(request, "remote.html", "text/html", true, remote_html, remote_html_size);
+        }
+    });
+
     // Login
     server->on("/login", HTTP_POST, [](AsyncWebServerRequest *request) {
         if (request->hasParam("username", true) && request->hasParam("password", true)) {

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>bruise remote</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: system-ui, sans-serif; background: #0b0e17; color: #e8ecf6; text-align: center; touch-action: manipulation; }
+  h1 { font-size: 1.1rem; margin: 14px 0 4px; }
+  .sub { color: #8a93a8; font-size: .85rem; margin-bottom: 10px; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 420px; margin: 16px auto; padding: 0 12px; }
+  .pad button { min-height: 64px; font-size: 1.2rem; border-radius: 14px; border: 1px solid #2a3550; background: #16203a; color: #e8ecf6; }
+  .pad button:active { background: #2b4a8f; }
+  .ok { background: #1d5c38 !important; }
+  .esc { background: #5c1d24 !important; }
+  .links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0 20px; }
+  .links a { color: #7fb0ff; border: 1px solid #2a3550; border-radius: 8px; padding: 8px 12px; text-decoration: none; font-size: .9rem; }
+  #status { min-height: 1.2em; color: #8a93a8; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>bruise remote</h1>
+<div class="sub">Big-button controller for the device UI</div>
+<div class="pad">
+  <button data-nav="prevpage">&#9650;&#9650;</button>
+  <button data-nav="up">&#9650;</button>
+  <button data-nav="nextpage">&#9660;&#9660;</button>
+  <button data-nav="prev">&#9664;</button>
+  <button class="ok" data-nav="select">OK</button>
+  <button data-nav="next">&#9654;</button>
+  <span></span>
+  <button data-nav="down">&#9660;</button>
+  <span></span>
+  <button class="esc" data-nav="esc">ESC</button>
+</div>
+<div id="status"></div>
+<div class="links">
+  <a href="/">Full UI (screen + files)</a>
+  <a href="/reboot">Reboot device</a>
+  <a href="/logout">Logout</a>
+</div>
+<script>
+  var statusEl = document.getElementById('status');
+  var busy = false;
+  async function nav(dir) {
+    if (busy) return;
+    busy = true;
+    statusEl.textContent = dir + '...';
+    try {
+      var r = await fetch('/cm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cmnd: 'nav ' + dir })
+      });
+      statusEl.textContent = r.ok ? dir : ('error ' + r.status);
+    } catch (e) {
+      statusEl.textContent = 'failed: ' + e.message;
+    } finally {
+      busy = false;
+    }
+  }
+  document.querySelectorAll('[data-nav]').forEach(function (b) {
+    b.addEventListener('click', function () { nav(b.getAttribute('data-nav')); });
+  });
+</script>
+</body>
+</html>

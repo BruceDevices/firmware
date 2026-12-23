@@ -14,6 +14,7 @@
 #include "modules/others/smart_home.h"
 #include "modules/others/tururururu.h"
 #include "modules/rf/rf_library.h"
+#include "modules/rf/rf_peerchat.h"
 #include "modules/rf/rf_send.h"
 #if !defined(LITE_VERSION)
 #include "modules/pwnagotchi/pwnagotchi.h"
@@ -277,6 +278,7 @@ void SignalLabMenu::optionsMenu() {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
             {"Decoder Studio", []() { runBundledApp("decoder_studio.js"); }},
             {"BLE Chat",       []() { runBundledApp("ble_chat.js"); }},
+            {"Peer Chat",      rf_peer_chat},
 #endif
             {"RF (Sub-GHz)", [&]() { mainMenu.rfMenu.optionsMenu(); }},
             {"NRF24",        [&]() { mainMenu.nrf24Menu.optionsMenu(); }},
