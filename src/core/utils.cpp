@@ -148,6 +148,8 @@ void showDeviceInfo() {
     area.addLine("");
     area.addLine("[NETWORK]");
     area.addLine("MAC addr: " + String(WiFi.macAddress()));
+    const char *hostname = WiFi.getHostname();
+    area.addLine("Hostname: " + String(hostname != nullptr ? hostname : "Unavailable"));
     String localIP = WiFi.localIP().toString();
     String softAPIP = WiFi.softAPIP().toString();
     String ipStatus = (WiFi.isConnected()) ? (localIP != "0.0.0.0"    ? localIP

@@ -45,6 +45,9 @@ JsonDocument BruceConfig::toJson() const {
     JsonObject _wifiAp = setting["wifiAp"].to<JsonObject>();
     _wifiAp["ssid"] = wifiAp.ssid;
     _wifiAp["pwd"] = wifiAp.pwd;
+    setting["wifiHostname"] = wifiHostname;
+    setting["wifiHostnameEnabled"] = wifiHostnameEnabled;
+    setting["wifiHostnameRandom"] = wifiHostnameRandom;
     setting["wifiMAC"] = wifiMAC; //@IncursioHack
     setting["TerminalLog"] = TerminalLog;
 
@@ -296,6 +299,20 @@ void BruceConfig::fromFile(bool checkFS) {
     } else {
         count++;
         log_e("Fail");
+    }
+
+    if (!setting["wifiHostname"].isNull()) {
+        wifiHostname = setting["wifiHostname"].as<String>();
+        if (!isValidWifiHostname(wifiHostname)) {
+            log_w("Invalid WiFi hostname in config; using default");
+            wifiHostname = "Bruce-Firmware";
+        }
+    }
+    if (!setting["wifiHostnameEnabled"].isNull()) {
+        wifiHostnameEnabled = setting["wifiHostnameEnabled"].as<bool>();
+    }
+    if (!setting["wifiHostnameRandom"].isNull()) {
+        wifiHostnameRandom = setting["wifiHostnameRandom"].as<bool>();
     }
 
     //@IncursioHack
@@ -678,6 +695,27 @@ void BruceConfig::setWifiApCreds(const String &ssid, const String &pwd) {
     wifiAp.ssid = ssid;
     wifiAp.pwd = pwd;
     saveFile();
+}
+
+bool BruceConfig::setWifiHostname(const String &hostname) {
+    if (!isValidWifiHostname(hostname)) return false;
+    wifiHostname = hostname;
+    saveFile();
+    return true;
+}
+
+bool BruceConfig::isValidWifiHostname(const String &hostname) {
+    if (hostname.isEmpty() || hostname.length() > 32 || hostname[0] == '-' || hostname[hostname.length() - 1] == '-') {
+        return false;
+    }
+
+    for (size_t i = 0; i < hostname.length(); i++) {
+        const char c = hostname[i];
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-')) {
+            return false;
+        }
+    }
+    return true;
 }
 
 void BruceConfig::setTerminalLog(bool value) {
