@@ -270,7 +270,7 @@ void uart_terminal_setup() {
             {"Start Terminal", uart_terminal_run                          },
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "UART Terminal");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "UART Terminal") < 0) return;
     }
 }
 #endif

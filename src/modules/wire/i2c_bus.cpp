@@ -231,7 +231,7 @@ void i2c_bus_setup() {
             {String("Scan Devices"), i2c_scan_menu},
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "I2C Bus");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "I2C Bus") < 0) return;
     }
 }
 #endif

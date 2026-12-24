@@ -206,7 +206,7 @@ void spi_bus_setup() {
              }},
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "SPI Bus");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "SPI Bus") < 0) return;
     }
 }
 #endif
