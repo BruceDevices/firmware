@@ -722,20 +722,13 @@ void setEvilGatewayIp() {
 **  Handles Menu to set the RF module in use
 **********************************************************************/
 void setRFModuleMenu() {
-    int result = 0;
+    int result = -1;
     int idx = 0;
     int presetIdx = -1; // -1 = plain "CC1101" (board's default CC1101_bus wiring, set in _setup_gpio())
     if (bruceConfigPins.rfModule == M5_RF_MODULE) idx = 0;
     else if (bruceConfigPins.rfModule == CC1101_SPI_MODULE) {
-        idx = 1;
-        for (size_t i = 0; i < bruceConfigPins.CC1101_presets.size(); i++) {
-            const BruceConfigPins::SPIPins &p = bruceConfigPins.CC1101_presets[i].pins;
-            if (bruceConfigPins.CC1101_bus.sck == p.sck && bruceConfigPins.CC1101_bus.mosi == p.mosi &&
-                bruceConfigPins.CC1101_bus.cs == p.cs) {
-                idx = 2 + (int)i;
-                break;
-            }
-        }
+        const int activeIdx = bruceConfigPins.findActiveCC1101PresetIndex();
+        idx = (activeIdx >= 0) ? (2 + activeIdx) : 1;
     }
 
     options = {
@@ -749,24 +742,55 @@ void setRFModuleMenu() {
                            }});
     }
     loopOptions(options, idx);
+    if (result < 0) return;
+
     if (result == CC1101_SPI_MODULE) {
         if (presetIdx >= 0) {
-            const BruceConfigPins::SPIPinPreset &preset = bruceConfigPins.CC1101_presets[presetIdx];
-            bruceConfigPins.setCC1101Pins(preset.pins);
-            bruceConfigPins.setNrf24Pins(preset.pins);
+            const BruceConfigPins prevConfig = bruceConfigPins;
+            const BruceConfigPins::SPIPinPreset preset = bruceConfigPins.CC1101_presets[presetIdx];
+            bruceConfigPins.applyCC1101Preset(preset, false);
+            bruceConfigPins.rfModule = CC1101_SPI_MODULE;
+            if (initRfModule()) {
+                bruceConfigPins.saveFile();
+                deinitRfModule();
+                return;
+            }
+            if (preset.onDeselect) preset.onDeselect();
+            bruceConfigPins = prevConfig;
+            if (const auto *restored = bruceConfigPins.findActiveCC1101Preset();
+                restored && restored->onSelect) {
+                restored->onSelect();
+            }
+            displayError("CC1101 not found", true);
+            if (preset.wiringQrUrl) qrcode_display(preset.wiringQrUrl);
+            while (!check(AnyKeyPress)) vTaskDelay(50 / portTICK_PERIOD_MS);
+            return;
         }
+        const BruceConfigPins prevConfig = bruceConfigPins;
+        if (const auto *oldPreset = bruceConfigPins.findActiveCC1101Preset();
+            oldPreset && oldPreset->onDeselect) {
+            oldPreset->onDeselect();
+        }
+        bruceConfigPins.rfModule = CC1101_SPI_MODULE;
         if (initRfModule()) {
-            bruceConfigPins.setRfModule(CC1101_SPI_MODULE);
+            bruceConfigPins.saveFile();
             deinitRfModule();
             return;
         }
-        // else display an error
+        bruceConfigPins = prevConfig;
+        if (const auto *restored = bruceConfigPins.findActiveCC1101Preset();
+            restored && restored->onSelect) {
+            restored->onSelect();
+        }
         displayError("CC1101 not found", true);
-        if (presetIdx >= 0 && bruceConfigPins.CC1101_presets[presetIdx].wiringQrUrl)
-            qrcode_display(bruceConfigPins.CC1101_presets[presetIdx].wiringQrUrl);
         while (!check(AnyKeyPress)) vTaskDelay(50 / portTICK_PERIOD_MS);
+        if (prevConfig.rfModule == CC1101_SPI_MODULE) return;
     }
-    // fallback to "M5 RF433T/R" on errors
+    if (const auto *oldPreset = bruceConfigPins.findActiveCC1101Preset();
+        oldPreset && oldPreset->onDeselect) {
+        oldPreset->onDeselect();
+    }
+    // fallback to "M5 RF433T/R" on explicit selection or unconfigured probe errors
     bruceConfigPins.setRfModule(M5_RF_MODULE);
 }
 
