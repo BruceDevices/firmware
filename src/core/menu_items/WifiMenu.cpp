@@ -15,6 +15,7 @@
 #include "modules/wifi/sdr.h"
 #include "modules/wifi/karma_attack.h"
 #include "modules/wifi/netcut.h"
+#include "modules/wifi/wake_on_lan.h"
 #include "modules/wifi/responder.h"
 #include "modules/wifi/scan_hosts.h"
 #include "modules/wifi/sniffer.h"
@@ -101,6 +102,7 @@ void WifiMenu::optionsMenu() {
                                ARPScanner{esp_netinterface};
                            }
                        }});
+    options.push_back({"Wake-on-LAN", wake_on_lan_setup});
     options.push_back({"Wireguard", wg_setup});
     options.push_back({"Responder", responder});
     options.push_back({"Brucegotchi", brucegotchi_start});
