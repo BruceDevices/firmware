@@ -925,7 +925,7 @@ static void mj_targetListMenu() {
         options.push_back({"Back", [&]() { inList = false; }});
 
         loopOptions(options, MENU_TYPE_SUBMENU, "Targets");
-        if (returnToMenu) return;
+        if (returnToMenu || inList == false) return;
     }
 }
 
