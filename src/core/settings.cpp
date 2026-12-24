@@ -281,63 +281,127 @@ void setDimmerTimeMenu() {
 **  Set and store main UI color
 **********************************************************************/
 void setUIColor() {
+    auto currentSelection = []() {
+        UiThemeMode mode = UI_THEME_DARK;
+        UiThemeContrast contrast = UI_THEME_STANDARD;
+        int accent = 0;
+        parseComposedUiThemeName(bruceConfig.uiThemeName, mode, contrast, accent);
+        return std::make_tuple(mode, contrast, accent);
+    };
 
-    while (1) {
+    auto chooseMode = [&]() {
+        auto [unusedMode, contrast, accent] = currentSelection();
+        options = {
+            {"Dark", [&]() { bruceConfig.setUiTheme(makeUiThemeName(UI_THEME_DARK, contrast, accent)); },
+             unusedMode == UI_THEME_DARK},
+            {"Light", [&]() { bruceConfig.setUiTheme(makeUiThemeName(UI_THEME_LIGHT, contrast, accent)); },
+             unusedMode == UI_THEME_LIGHT},
+            {"Back", []() {}}
+        };
+        loopOptions(options, unusedMode);
+    };
+
+    auto chooseContrast = [&]() {
+        auto [mode, unusedContrast, accent] = currentSelection();
+        options = {
+            {"Standard",
+             [&]() { bruceConfig.setUiTheme(makeUiThemeName(mode, UI_THEME_STANDARD, accent)); },
+             unusedContrast == UI_THEME_STANDARD},
+            {"High Contrast",
+             [&]() { bruceConfig.setUiTheme(makeUiThemeName(mode, UI_THEME_HIGH_CONTRAST, accent)); },
+             unusedContrast == UI_THEME_HIGH_CONTRAST},
+            {"Back", []() {}}
+        };
+        loopOptions(options, unusedContrast);
+    };
+
+    auto chooseAccent = [&]() {
+        auto [mode, contrast, selectedAccent] = currentSelection();
         options.clear();
-        int idx = UI_COLOR_COUNT;
-        int i = 0;
-        for (const auto &mapping : UI_COLORS) {
-            if (bruceConfig.priColor == mapping.priColor && bruceConfig.secColor == mapping.secColor &&
-                bruceConfig.bgColor == mapping.bgColor) {
-                idx = i;
+        for (int accent = 0; accent < UI_ACCENT_COUNT; ++accent) {
+            options.emplace_back(
+                UI_ACCENTS[accent].name,
+                [=]() { bruceConfig.setUiTheme(makeUiThemeName(mode, contrast, accent)); },
+                accent == selectedAccent
+            );
+        }
+        options.emplace_back("Back", []() {});
+        loopOptions(options, selectedAccent);
+    };
+
+    auto chooseLegacyTheme = [&]() {
+        while (1) {
+            options.clear();
+            int selected = -1;
+            for (int i = 0; i < UI_COLOR_COUNT; ++i) {
+                const ColorEntry &mapping = UI_COLORS[i];
+                if (bruceConfig.uiThemeName == mapping.name) selected = i;
+                options.emplace_back(
+                    mapping.name,
+                    [&, mapping]() { bruceConfig.setUiTheme(mapping.name); },
+                    selected == i
+                );
             }
 
+            bool customSelected = bruceConfig.uiThemeName.startsWith("Custom/");
             options.emplace_back(
-                mapping.name,
-                [=, &mapping]() {
-                    uint16_t secColor = mapping.secColor;
-                    uint16_t bgColor = mapping.bgColor;
-                    bruceConfig.setUiColor(mapping.priColor, &secColor, &bgColor);
+                "Custom Color",
+                [&]() {
+                    uint16_t oldPriColor = bruceConfig.priColor;
+                    uint16_t oldSecColor = bruceConfig.secColor;
+                    uint16_t oldBgColor = bruceConfig.bgColor;
+
+                    if (setCustomUIColorMenu()) {
+                        bruceConfig.setUiColor(
+                            bruceConfig.priColor, &bruceConfig.secColor, &bruceConfig.bgColor
+                        );
+                    } else {
+                        bruceConfig.priColor = oldPriColor;
+                        bruceConfig.secColor = oldSecColor;
+                        bruceConfig.bgColor = oldBgColor;
+                    }
+                    tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
                 },
-                idx == i
+                customSelected
             );
-            ++i;
+            options.emplace_back("Back", []() {});
+
+            int choice = loopOptions(options, selected >= 0 ? selected : (customSelected ? UI_COLOR_COUNT : 0));
+            if (choice == -1 || choice == static_cast<int>(options.size()) - 1) return;
         }
+    };
 
-        options.push_back(
-            {"Custom Color",
-             [=]() {
-                 uint16_t oldPriColor = bruceConfig.priColor;
-                 uint16_t oldSecColor = bruceConfig.secColor;
-                 uint16_t oldBgColor = bruceConfig.bgColor;
+    while (1) {
+        auto [mode, contrast, accent] = currentSelection();
+        bool composedTheme =
+            parseComposedUiThemeName(bruceConfig.uiThemeName, mode, contrast, accent);
+        String legacyLabel =
+            composedTheme ? "Legacy / Custom" : "Legacy / Custom: " + bruceConfig.uiThemeName;
+        String modeLabel =
+            composedTheme ? String(mode == UI_THEME_DARK ? "Dark" : "Light") : String("(choose)");
+        String contrastLabel = composedTheme
+                                   ? String(contrast == UI_THEME_HIGH_CONTRAST ? "High" : "Standard")
+                                   : String("(choose)");
+        String accentLabel = composedTheme ? String(UI_ACCENTS[accent].name) : String("(choose)");
+        options = {
+            {"Mode: " + modeLabel, chooseMode},
+            {"Contrast: " + contrastLabel, chooseContrast},
+            {"Accent: " + accentLabel, chooseAccent},
+            {legacyLabel, chooseLegacyTheme},
+        };
+        if (!composedTheme) {
+            options.emplace_back(
+                String("Invert: ") + (bruceConfig.colorInverted > 0 ? "On" : "Off"),
+                [&]() {
+                    bruceConfig.setColorInverted(!bruceConfig.colorInverted);
+                    tft.invertDisplay(bruceConfig.colorInverted);
+                }
+            );
+        }
+        options.emplace_back("Back", []() {});
 
-                 if (setCustomUIColorMenu()) {
-                     bruceConfig.setUiColor(
-                         bruceConfig.priColor, &bruceConfig.secColor, &bruceConfig.bgColor
-                     );
-                 } else {
-                     bruceConfig.priColor = oldPriColor;
-                     bruceConfig.secColor = oldSecColor;
-                     bruceConfig.bgColor = oldBgColor;
-                 }
-                 tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
-             },
-             idx == UI_COLOR_COUNT}
-        );
-
-        options.push_back(
-            {"Invert Color",
-             [=]() {
-                 bruceConfig.setColorInverted(!bruceConfig.colorInverted);
-                 tft.invertDisplay(bruceConfig.colorInverted);
-             },
-             bruceConfig.colorInverted > 0}
-        );
-
-        addOptionToMainMenu();
-
-        int selectedOption = loopOptions(options, idx);
-        if (selectedOption == -1 || selectedOption == options.size() - 1) return;
+        int selectedOption = loopOptions(options);
+        if (selectedOption == -1 || selectedOption == static_cast<int>(options.size()) - 1) return;
     }
 }
 
@@ -1844,9 +1908,7 @@ void setTheme() {
              bruceConfig.removeTheme();
              bruceConfig.themePath = "";
              bruceConfig.theme.fs = 0;
-             uint16_t secColor = DEFAULT_BOOT_SECCOLOR;
-             uint16_t bgColor = DEFAULT_BGCOLOR;
-             bruceConfig.setUiColor(DEFAULT_PRICOLOR, &secColor, &bgColor);
+             bruceConfig.setUiTheme(DEFAULT_UI_THEME);
 #ifdef HAS_RGB_LED
              bruceConfig.ledBright = 50;
              bruceConfig.ledColor = 0x960064;
@@ -1874,7 +1936,7 @@ void setTheme() {
         else if (fs == &SD) bruceConfig.theme.fs = 2;
         else bruceConfig.theme.fs = 0;
 
-        bruceConfig.saveFile();
+        bruceConfig.setUiColor(bruceConfig.priColor, &bruceConfig.secColor, &bruceConfig.bgColor);
     }
 }
 #if !defined(LITE_VERSION)
@@ -2117,11 +2179,19 @@ void calibrateTouch() {
         const int16_t sx = right ? -1 : 1;
         const int16_t sy = bottom ? -1 : 1;
 
-        tft.drawLine(x0 + sx * len, y0 + sy * len, x0, y0, bruceConfig.priColor);
-        tft.drawLine(x0, y0, x0 + sx * head, y0, bruceConfig.priColor);
-        tft.drawLine(x0, y0, x0, y0 + sy * head, bruceConfig.priColor);
-        tft.drawLine(x0 + 1, y0 + sy, x0 + sx * (head + 1), y0 + sy, bruceConfig.priColor);
-        tft.drawLine(x0 + sx, y0 + 1, x0 + sx, y0 + sy * (head + 1), bruceConfig.priColor);
+        drawThemeLine(
+            x0 + sx * len, y0 + sy * len, x0 + sx * head / 2, y0 + sy * head / 2,
+            bruceConfig.priColor
+        );
+        tft.fillTriangle(
+            x0,
+            y0,
+            x0 + sx * head,
+            y0 + sy * 2,
+            x0 + sx * 2,
+            y0 + sy * head,
+            bruceConfig.priColor
+        );
     };
 
     auto logRaw = [&](const char *phase) {

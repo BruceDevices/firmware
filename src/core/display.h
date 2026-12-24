@@ -143,6 +143,14 @@ uint16_t getColorVariation(uint16_t color, int delta = 10, int direction = 0);
 // Linear RGB565 mix: t = 0 returns a, t = 255 returns b. Use it to derive dim
 // or highlighted shades from the theme instead of hardcoding TFT_* constants.
 uint16_t blendColors(uint16_t a, uint16_t b, uint8_t t);
+void drawThemeLine(
+    int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color,
+    uint8_t width = bruceConfig.uiStrokeWidth
+);
+void drawThemeRoundRect(
+    int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius, uint16_t color,
+    uint8_t width = bruceConfig.uiStrokeWidth
+);
 // Fills lut[0..n-1] with a theme ramp going from the background up to a
 // brightened primary, for waterfalls and other intensity plots.
 void buildHeatPalette(uint16_t *lut, uint8_t n);

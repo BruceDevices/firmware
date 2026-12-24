@@ -59,7 +59,7 @@ uint32_t settingsCallback(cmd *c) {
     }
 
     // TODO: improve this logic and move to BruceConfig
-    if (setting_name == "priColor") bruceConfig.setUiColor(setting_value.toInt());
+    if (setting_name == "themeName") bruceConfig.setUiTheme(setting_value);
     if (setting_name == "rot") bruceConfigPins.setRotation(setting_value.toInt());
     if (setting_name == "dimmerSet") bruceConfig.setDimmer(setting_value.toInt());
     if (setting_name == "bright") bruceConfig.setBright(setting_value.toInt());
