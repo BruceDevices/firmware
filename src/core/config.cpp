@@ -46,6 +46,10 @@ JsonDocument BruceConfig::toJson() const {
     _wifiAp["ssid"] = wifiAp.ssid;
     _wifiAp["pwd"] = wifiAp.pwd;
     setting["wifiMAC"] = wifiMAC; //@IncursioHack
+    setting["wifiCountryCode"] = wifiCountryCode;
+    setting["wifiChannelStart"] = wifiChannelStart;
+    setting["wifiChannelCount"] = wifiChannelCount;
+    setting["wifiTxPowerDbm"] = wifiTxPowerDbm;
     setting["TerminalLog"] = TerminalLog;
 
     JsonArray _evilWifiNames = setting["evilWifiNames"].to<JsonArray>();
@@ -306,6 +310,30 @@ void BruceConfig::fromFile(bool checkFS) {
         count++;
         log_e("wifiMAC not found, using default");
     }
+    if (!setting["wifiCountryCode"].isNull()) {
+        wifiCountryCode = setting["wifiCountryCode"].as<String>();
+    } else {
+        wifiCountryCode = "US";
+        count++;
+    }
+    if (!setting["wifiChannelStart"].isNull()) {
+        wifiChannelStart = setting["wifiChannelStart"].as<uint8_t>();
+    } else {
+        wifiChannelStart = 1;
+        count++;
+    }
+    if (!setting["wifiChannelCount"].isNull()) {
+        wifiChannelCount = setting["wifiChannelCount"].as<uint8_t>();
+    } else {
+        wifiChannelCount = 14;
+        count++;
+    }
+    if (!setting["wifiTxPowerDbm"].isNull()) {
+        wifiTxPowerDbm = setting["wifiTxPowerDbm"].as<uint8_t>();
+    } else {
+        wifiTxPowerDbm = 20;
+        count++;
+    }
     if (!setting["TerminalLog"].isNull()) {
         TerminalLog = setting["TerminalLog"].as<bool>();
     } else {
@@ -449,6 +477,15 @@ void BruceConfig::fromFile(bool checkFS) {
         log_e("Fail to load qrCodes");
     }
 
+    String savedCountryCode = wifiCountryCode;
+    uint8_t savedChannelStart = wifiChannelStart;
+    uint8_t savedChannelCount = wifiChannelCount;
+    uint8_t savedTxPowerDbm = wifiTxPowerDbm;
+    bool wifiRadioChanged =
+        !validateWifiCountryCode() || !validateWifiChannelRange() || !validateWifiTxPower();
+    wifiRadioChanged |= savedCountryCode != wifiCountryCode || savedChannelStart != wifiChannelStart ||
+                        savedChannelCount != wifiChannelCount || savedTxPowerDbm != wifiTxPowerDbm;
+    if (wifiRadioChanged) count++;
     validateConfig();
     if (count > 0) saveFile();
 
@@ -490,6 +527,9 @@ void BruceConfig::validateConfig() {
     validateSoundEnabledValue();
     validateSoundVolumeValue();
     validateWifiAtStartupValue();
+    validateWifiCountryCode();
+    validateWifiChannelRange();
+    validateWifiTxPower();
 #ifdef HAS_RGB_LED
     validateLedBrightValue();
     validateLedColorValue();
@@ -678,6 +718,71 @@ void BruceConfig::setWifiApCreds(const String &ssid, const String &pwd) {
     wifiAp.ssid = ssid;
     wifiAp.pwd = pwd;
     saveFile();
+}
+
+static bool isSupportedWifiCountryCode(const String &countryCode) {
+    static const char *supportedCodes[] = {
+        "01", "AT", "AU", "BE", "BG", "BR", "CA", "CH", "CN", "CY", "CZ", "DE", "DK", "EE",
+        "ES", "FI", "FR", "GB", "GR", "HK", "HR", "HU", "IE", "IN", "IS", "IT", "JP", "KR",
+        "LI", "LT", "LU", "LV", "MT", "MX", "NL", "NO", "NZ", "PL", "PT", "RO", "SE", "SI",
+        "SK", "TW", "US"
+    };
+    for (const char *supported : supportedCodes) {
+        if (countryCode == supported) return true;
+    }
+    return false;
+}
+
+bool BruceConfig::setWifiCountryCode(const String &countryCode) {
+    String normalized = countryCode;
+    normalized.trim();
+    normalized.toUpperCase();
+    if (!isSupportedWifiCountryCode(normalized)) return false;
+    wifiCountryCode = normalized;
+    saveFile();
+    return true;
+}
+
+bool BruceConfig::validateWifiCountryCode() {
+    wifiCountryCode.trim();
+    wifiCountryCode.toUpperCase();
+    if (isSupportedWifiCountryCode(wifiCountryCode)) return true;
+    wifiCountryCode = "US";
+    return false;
+}
+
+bool BruceConfig::setWifiChannelRange(uint8_t startChannel, uint8_t channelCount) {
+    if (startChannel < 1 || startChannel > 14 || channelCount < 1 ||
+        startChannel + channelCount - 1 > 14) {
+        return false;
+    }
+    wifiChannelStart = startChannel;
+    wifiChannelCount = channelCount;
+    saveFile();
+    return true;
+}
+
+bool BruceConfig::validateWifiChannelRange() {
+    if (wifiChannelStart >= 1 && wifiChannelStart <= 14 && wifiChannelCount >= 1 &&
+        static_cast<uint16_t>(wifiChannelStart) + wifiChannelCount - 1 <= 14) {
+        return true;
+    }
+    wifiChannelStart = 1;
+    wifiChannelCount = 14;
+    return false;
+}
+
+bool BruceConfig::setWifiTxPowerDbm(uint8_t powerDbm) {
+    if (powerDbm < 2 || powerDbm > 20) return false;
+    wifiTxPowerDbm = powerDbm;
+    saveFile();
+    return true;
+}
+
+bool BruceConfig::validateWifiTxPower() {
+    if (wifiTxPowerDbm >= 2 && wifiTxPowerDbm <= 20) return true;
+    wifiTxPowerDbm = 20;
+    return false;
 }
 
 void BruceConfig::setTerminalLog(bool value) {

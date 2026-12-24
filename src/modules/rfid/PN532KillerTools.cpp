@@ -6,6 +6,7 @@
 #include "core/mykeyboard.h"
 #include "core/scrollableTextArea.h"
 #include "core/sd_functions.h"
+#include "core/wifi/wifi_common.h"
 #include "driver/uart.h"
 #include "globals.h"
 #include "hal/gpio_hal.h"
@@ -924,8 +925,8 @@ void PN532KillerTools::udpWifiSelectMenu() {
                           }});
     selOptions.push_back({"AP Mode", [&]() {
                               displayInfo("Starting AP...");
-                              WiFi.mode(WIFI_AP);
-                              WiFi.softAP("BRUCE-UDP", "", 6);
+                              wifiSetMode(WIFI_AP);
+                              WiFi.softAP("BRUCE-UDP", "", wifiPreferredApChannel());
                               delay(200);
                               enableUdpDataTransfer();
                           }});

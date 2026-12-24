@@ -1,5 +1,6 @@
 #if !defined(LITE_VERSION)
 #include "core/display.h"
+#include "core/wifi/wifi_common.h"
 #include <AsyncTCP.h>
 #include <DNSServer.h>
 #include <ESPAsyncWebServer.h>
@@ -81,14 +82,14 @@ void ReverseShell() {
     tft.println("Developed by Fourier & Ninja-jr");
     tft.println("Starting reverse shell server...");
 
-    WiFi.mode(WIFI_AP);
+    if (!wifiSetMode(WIFI_AP)) return;
     if (!WiFi.softAPConfig(apGateway, apGateway, IPAddress(255, 255, 255, 0))) {
         tft.println("Failed to configure AP");
         return;
     }
 
     // ── AP Password: bruce ─────────────────────────────────────
-    if (!WiFi.softAP("BruceShell", "bruce")) {
+    if (!WiFi.softAP("BruceShell", "bruce", wifiPreferredApChannel())) {
         tft.println("Failed to start AP");
         return;
     }

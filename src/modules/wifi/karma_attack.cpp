@@ -40,10 +40,10 @@ static bool isApModeActive() {
 }
 
 static bool ensureKarmaApInterface(uint8_t channel) {
-    if (channel < 1 || channel > 14) channel = 1;
+    channel = wifiConstrainChannel(channel);
 
     if (!isApModeActive()) {
-        if (!WiFi.mode(WIFI_MODE_AP)) {
+        if (!wifiSetMode(WIFI_MODE_AP)) {
             Serial.println("[KARMA] Failed to switch WiFi to AP mode");
             return false;
         }
@@ -1596,7 +1596,7 @@ void smartChannelHop() {
     if (activePortalChannel > 0) {
         if (channl != activePortalChannel - 1) {
             channl = activePortalChannel - 1;
-            esp_wifi_set_channel(activePortalChannel, WIFI_SECOND_CHAN_NONE);
+            setChannelWithSecond(activePortalChannel);
         }
         return;
     }
@@ -1606,7 +1606,7 @@ void smartChannelHop() {
     currentPriorityChannel = (currentPriorityChannel + 1) % NUM_PRIORITY_CHANNELS;
     uint8_t channel = pgm_read_byte(&priorityChannels[currentPriorityChannel]);
     channl = channel - 1;
-    esp_wifi_set_channel(channel, WIFI_SECOND_CHAN_NONE);
+    setChannelWithSecond(channel);
     last_ChannelChange = now;
 }
 
@@ -2258,6 +2258,7 @@ void saveHandshakeToFile(const HandshakeCapture &hs) {
 }
 
 void setChannelWithSecond(uint8_t channel) {
+    channel = wifiConstrainChannel(channel);
     wifi_second_chan_t secondCh = WIFI_SECOND_CHAN_NONE;
     esp_wifi_set_channel(channel, secondCh);
 }
@@ -2548,7 +2549,7 @@ void karma_setup() {
         displayTextLine("Starting WiFi...");
         delay(500);
 
-        WiFi.mode(WIFI_MODE_APSTA);
+        wifiSetMode(WIFI_MODE_APSTA);
         delay(100);
 
         displayTextLine("WiFi started!");
@@ -2680,8 +2681,7 @@ void karma_setup() {
     esp_wifi_set_promiscuous_filter(&filter);
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_promiscuous_rx_cb(probe_sniffer);
-    wifi_second_chan_t secondCh = WIFI_SECOND_CHAN_NONE;
-    esp_wifi_set_channel(pgm_read_byte(&karma_channels[channl % 14]), secondCh);
+    setChannelWithSecond(pgm_read_byte(&karma_channels[channl % 14]));
     isInitialized = true;
     vTaskDelay(1000 / portTICK_RATE_MS);
     screenNeedsRedraw = true;
@@ -2693,7 +2693,7 @@ void karma_setup() {
             esp_wifi_set_promiscuous(true);
             esp_wifi_set_promiscuous_rx_cb(probe_sniffer);
             auto_hopping = true;
-            esp_wifi_set_channel(pgm_read_byte(&karma_channels[channl % 14]), secondCh);
+            setChannelWithSecond(pgm_read_byte(&karma_channels[channl % 14]));
             screenNeedsRedraw = true;
         }
         if (returnToMenu) {

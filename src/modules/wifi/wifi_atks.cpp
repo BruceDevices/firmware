@@ -101,12 +101,21 @@ uint8_t wifi_channel = 1;
 void nextChannel() {
     const size_t nChannels = sizeof(channels) / sizeof(channels[0]);
     if (nChannels == 0) return;
-    channelIndex = (channelIndex + 1) % nChannels;
-    uint8_t ch = channels[channelIndex];
-    if (ch >= 1 && ch <= 14) {
-        wifi_channel = ch;
-        esp_wifi_set_channel(wifi_channel, WIFI_SECOND_CHAN_NONE);
+    bool found = false;
+    for (size_t attempt = 0; attempt < nChannels; attempt++) {
+        channelIndex = (channelIndex + 1) % nChannels;
+        uint8_t ch = channels[channelIndex];
+        if (wifiChannelAllowed(ch)) {
+            wifi_channel = ch;
+            found = true;
+            break;
+        }
     }
+    if (!found) {
+        channelIndex = 0;
+        wifi_channel = wifiConstrainChannel(wifi_channel);
+    }
+    esp_wifi_set_channel(wifi_channel, WIFI_SECOND_CHAN_NONE);
 }
 
 void wifi_complete_cleanup(bool wait = true) {
@@ -116,7 +125,7 @@ void wifi_complete_cleanup(bool wait = true) {
     esp_wifi_stop();
     WiFi.disconnect(true);
 #ifndef CONFIG_IDF_TARGET_ESP32P4
-    WiFi.mode(WIFI_OFF);
+    wifiSetMode(WIFI_OFF);
 #endif
     if (wait) delay(300);
 }
@@ -203,7 +212,7 @@ bool wifi_atk_setWifi() {
     wifi_complete_cleanup();
 
     if (WiFi.getMode() != WIFI_MODE_APSTA) {
-        if (!WiFi.mode(WIFI_MODE_APSTA)) {
+        if (!wifiSetMode(WIFI_MODE_APSTA)) {
             displayError("Failed starting WIFI", true);
             return false;
         }
@@ -211,7 +220,7 @@ bool wifi_atk_setWifi() {
     }
 
     if (WiFi.softAPSSID() != bruceConfig.wifiAp.ssid && WiFi.softAPSSID() != WIFI_ATK_NAME) {
-        uint8_t randomChannel = random(1, 12);
+        uint8_t randomChannel = wifiConstrainChannel(random(1, 12));
 
         int attempts = 0;
         bool apStarted = false;
@@ -489,7 +498,7 @@ void capture_handshake(const String &tssid, const String &mac, uint8_t channel) 
 
     wifi_complete_cleanup();
 
-    if (!WiFi.mode(WIFI_MODE_APSTA)) {
+    if (!wifiSetMode(WIFI_MODE_APSTA)) {
         displayError("Failed starting WIFI", true);
         return;
     }

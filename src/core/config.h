@@ -83,6 +83,10 @@ public:
     std::map<String, String> wifi = {};
     std::set<String> evilWifiNames = {};
     String wifiMAC = ""; //@IncursioHack
+    String wifiCountryCode = "US";
+    uint8_t wifiChannelStart = 1;
+    uint8_t wifiChannelCount = 14;
+    uint8_t wifiTxPowerDbm = 20;
     bool TerminalLog = true;
 
     // EvilPortal
@@ -181,12 +185,18 @@ public:
     // Wifi
     void setWebUICreds(const String &usr, const String &pwd);
     void setWifiApCreds(const String &ssid, const String &pwd);
+    bool setWifiCountryCode(const String &countryCode);
+    bool setWifiChannelRange(uint8_t startChannel, uint8_t channelCount);
+    bool setWifiTxPowerDbm(uint8_t powerDbm);
     void setTerminalLog(bool value);
     void addWifiCredential(const String &ssid, const String &pwd);
     void addQrCodeEntry(const String &menuName, const String &content);
     void removeQrCodeEntry(const String &menuName);
     String getWifiPassword(const String &ssid) const;
     bool hasWifiCredential(const String &ssid) const;
+    bool validateWifiCountryCode();
+    bool validateWifiChannelRange();
+    bool validateWifiTxPower();
     void addEvilWifiName(String value);
     void removeEvilWifiName(String value);
     void setEvilEndpointCreds(String value);

@@ -55,6 +55,10 @@ Also, [read our FAQ](https://wiki.bruce.computer/faq/)
 - [x] Connect to WiFi
 - [x] WiFi AP
 - [x] Disconnect WiFi
+- [x] Reboot-applied WiFi radio configuration (`wifiCountryCode`, 2.4 GHz channel
+      range, and maximum TX power; defaults remain `US`, channels 1-14, and 20 dBm).
+      Manual channel and TX-power values must comply with local regulations and may
+      be limited by the chip, radio firmware, or board.
 - [x] [WiFi Atks](https://wiki.bruce.computer/features/wifi/#wifi-atks)
   - [x] [Beacon Spam](https://wiki.bruce.computer/features/wifi/#beacon-spam)
   - [x] [Target Atk](https://wiki.bruce.computer/features/wifi/#target-atks)

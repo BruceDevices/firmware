@@ -1423,11 +1423,130 @@ void setWifiApCredsMenu() {
 **********************************************************************/
 void setNetworkCredsMenu() {
     options = {
-        {"WiFi AP Creds", setWifiApCredsMenu}
+        {"WiFi AP Creds", setWifiApCredsMenu},
+        {"WiFi Radio",    setWifiRadioMenu  }
     };
     addOptionToMainMenu();
 
     loopOptions(options);
+}
+
+/*********************************************************************
+**  Function: setWifiCountryMenu
+**  Selects a WiFi regulatory country; the value is applied after reboot.
+**********************************************************************/
+void setWifiCountryMenu() {
+    options = {
+        {"Default (US)",
+         []() {
+             bruceConfig.setWifiCountryCode("US");
+             displayInfo("Country saved: US. Reboot required.", true);
+         }},
+        {"World safe (01)",
+         []() {
+             bruceConfig.setWifiCountryCode("01");
+             displayInfo("Country saved: 01. Reboot required.", true);
+         }},
+        {"Custom code",
+         []() {
+             String countryCode = keyboard(bruceConfig.wifiCountryCode, 2, "WiFi country code:");
+             if (countryCode == "\x1B") return;
+             if (bruceConfig.setWifiCountryCode(countryCode)) {
+                 displayInfo("Country saved: " + bruceConfig.wifiCountryCode + ". Reboot required.", true);
+             } else {
+                 displayError("Unsupported country code", true);
+             }
+         }}
+    };
+    addOptionToMainMenu();
+    loopOptions(options, MENU_TYPE_REGULAR, ("Current: " + bruceConfig.wifiCountryCode).c_str());
+}
+
+/*********************************************************************
+**  Function: setWifiChannelRangeMenu
+**  Selects the enabled 2.4 GHz channel range for the next boot.
+**********************************************************************/
+void setWifiChannelRangeMenu() {
+    options = {
+        {"Default (1-14)",
+         []() {
+             bruceConfig.setWifiChannelRange(1, 14);
+             displayInfo("Channels saved: 1-14. Reboot required.", true);
+         }},
+        {"Custom range",
+         []() {
+             String startText =
+                 num_keyboard(String(bruceConfig.wifiChannelStart), 2, "First 2.4GHz channel:");
+             if (startText == "\x1B" || startText.length() == 0) return;
+             String countText =
+                 num_keyboard(String(bruceConfig.wifiChannelCount), 2, "Number of channels:");
+             if (countText == "\x1B" || countText.length() == 0) return;
+             uint8_t start = static_cast<uint8_t>(startText.toInt());
+             uint8_t count = static_cast<uint8_t>(countText.toInt());
+             if (bruceConfig.setWifiChannelRange(start, count)) {
+                 displayWarning("Only use channels allowed in your location.", true);
+                 displayInfo(
+                     "Channels saved: " + String(start) + "-" + String(start + count - 1) +
+                         ". Reboot required.",
+                     true
+                 );
+             } else {
+                 displayError("Range must stay within channels 1-14", true);
+             }
+         }}
+    };
+    addOptionToMainMenu();
+    String current =
+        String(bruceConfig.wifiChannelStart) + "-" +
+        String(bruceConfig.wifiChannelStart + bruceConfig.wifiChannelCount - 1);
+    loopOptions(options, MENU_TYPE_REGULAR, ("Current: " + current).c_str());
+}
+
+/*********************************************************************
+**  Function: setWifiTxPowerMenu
+**  Selects the requested maximum TX power for the next boot.
+**********************************************************************/
+void setWifiTxPowerMenu() {
+    options = {
+        {"Default (20 dBm)",
+         []() {
+             bruceConfig.setWifiTxPowerDbm(20);
+             displayInfo("TX power saved: 20 dBm. Reboot required.", true);
+         }},
+        {"Custom",
+         []() {
+             String powerText =
+                 num_keyboard(String(bruceConfig.wifiTxPowerDbm), 2, "Max TX power (2-20 dBm):");
+             if (powerText == "\x1B" || powerText.length() == 0) return;
+             uint8_t power = static_cast<uint8_t>(powerText.toInt());
+             if (bruceConfig.setWifiTxPowerDbm(power)) {
+                 displayWarning("Actual power may be lower due to regulations or hardware.", true);
+                 displayInfo("TX power saved: " + String(power) + " dBm. Reboot required.", true);
+             } else {
+                 displayError("TX power must be 2-20 dBm", true);
+             }
+         }}
+    };
+    addOptionToMainMenu();
+    loopOptions(
+        options, MENU_TYPE_REGULAR, ("Current: " + String(bruceConfig.wifiTxPowerDbm) + " dBm").c_str()
+    );
+}
+
+/*********************************************************************
+**  Function: setWifiRadioMenu
+**  Groups reboot-applied WiFi radio regulatory settings.
+**********************************************************************/
+void setWifiRadioMenu() {
+    options = {
+        {"Country (" + bruceConfig.wifiCountryCode + ")", setWifiCountryMenu},
+        {"Channels (" + String(bruceConfig.wifiChannelStart) + "-" +
+             String(bruceConfig.wifiChannelStart + bruceConfig.wifiChannelCount - 1) + ")",
+         setWifiChannelRangeMenu},
+        {"TX power (" + String(bruceConfig.wifiTxPowerDbm) + " dBm)", setWifiTxPowerMenu}
+    };
+    addOptionToMainMenu();
+    loopOptions(options, MENU_TYPE_SUBMENU, "WiFi Radio (reboot)");
 }
 
 /*********************************************************************
