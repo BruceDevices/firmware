@@ -9,6 +9,7 @@
 #ifndef __GPS_TRACKER_H__
 #define __GPS_TRACKER_H__
 
+#include "core/bus_HAL.h"
 #include <TinyGPS++.h>
 #include <globals.h>
 
@@ -36,7 +37,7 @@ private:
     TinyGPSPlus gps;
     HardwareSerial GPSserial = HardwareSerial(2);
     int gpsCoordCount = 0;
-    bool rxPinReleased = false;
+    UartSpiPinState gpsPinState;
 
     /////////////////////////////////////////////////////////////////////////////////////
     // Setup
