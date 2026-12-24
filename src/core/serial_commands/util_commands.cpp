@@ -347,7 +347,15 @@ uint32_t displayCallback(cmd *c) {
         if (tft.getLogging()) serialDevice->println("Display: Logging tft is ACTIVATED");
         else serialDevice->println("Display: Logging tft is DEACTIVATED");
     } else if (opt == "dump") {
-        uint8_t binData[MAX_LOG_ENTRIES * MAX_LOG_SIZE];
+        // Heap, not stack: on PSRAM boards MAX_LOG_ENTRIES * MAX_LOG_SIZE is larger than the
+        // whole "serialcmds" task stack. As a local array it was reserved on entry to this
+        // function for every "display" option, so "display start" overflowed the stack.
+        const size_t binCap = MAX_LOG_ENTRIES * MAX_LOG_SIZE;
+        uint8_t *binData = static_cast<uint8_t *>(psramFound() ? ps_malloc(binCap) : malloc(binCap));
+        if (!binData) {
+            serialDevice->println("Display: not enough memory for dump");
+            return false;
+        }
         size_t binSize = 0;
         tft.getBinLog(binData, binSize);
 
@@ -358,6 +366,7 @@ uint32_t displayCallback(cmd *c) {
             serialDevice->printf("%02X ", binData[i]);
         }
         serialDevice->println("\n[End of Dump]");
+        free(binData);
     } else if (opt == "info") {
         serialDevice->println(
             TFT_WIDTH + String("x") + TFT_HEIGHT + String("x") + bruceConfigPins.rotation
