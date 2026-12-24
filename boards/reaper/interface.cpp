@@ -36,14 +36,14 @@ void _setup_gpio() {
     bruceConfigPins.buzzer = 10;
     bruceConfigPins.sys_i2c = {(gpio_num_t)47, (gpio_num_t)48}; // sda, scl
     bruceConfigPins.i2c_bus = {(gpio_num_t)47, (gpio_num_t)48}; // sda, scl (Grove)
-    bruceConfigPins.rfTx = 47;
-    bruceConfigPins.rfRx = 48;
-    bruceConfigPins.irTx = 47;
+    bruceConfigPins.rfTx = -1;
+    bruceConfigPins.rfRx = -1;
+    bruceConfigPins.irTx = 2;
     bruceConfigPins.irRx = 1;
     bruceConfigPins.rotation = 1;
     bruceConfigPins.uart_bus = {(gpio_num_t)44, (gpio_num_t)43};   // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)44, (gpio_num_t)43};    // rx, tx
-    bruceConfigPins.badusb_bus = {(gpio_num_t)48, (gpio_num_t)47}; // rx, tx (CH9329)
+    bruceConfigPins.badusb_bus = {(gpio_num_t)44, (gpio_num_t)43}; // rx, tx (CH9329)
     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
     bruceConfigPins.outer_bus = {(gpio_num_t)17, (gpio_num_t)8, (gpio_num_t)18, (gpio_num_t)11};
     bruceConfigPins.PN532_bus = {(gpio_num_t)17, (gpio_num_t)8, (gpio_num_t)18, (gpio_num_t)11};
