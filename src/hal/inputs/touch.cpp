@@ -6,6 +6,48 @@
 #include "core/powerSave.h"
 #include "core/utils.h"
 
+#if defined(TOUCH_CTRL_AXS15231B)
+#include <Wire.h>
+
+static TwoWire *axsWire = nullptr;
+static uint8_t axsAddress = 0x3B;
+
+static bool axsReadPoint(BruceTouchPoint &out) {
+    out.pressed = false;
+    if (!axsWire) return false;
+
+    const uint8_t command[11] = {
+        0xB5, 0xAB, 0xA5, 0x5A,
+        0, 0, 0, 8, 0, 0, 0
+    };
+
+    axsWire->beginTransmission(axsAddress);
+    axsWire->write(command, sizeof(command));
+    if (axsWire->endTransmission() != 0) return false;
+
+    delayMicroseconds(50);
+
+    uint8_t data[8];
+    if (axsWire->requestFrom(axsAddress, (uint8_t)8) != 8)
+        return false;
+
+    for (uint8_t i = 0; i < 8; i++)
+        data[i] = axsWire->read();
+
+    if (data[0] != 0 || data[1] == 0) return false;
+
+    out.x = ((data[2] & 0x0F) << 8) | data[3];
+    out.y = ((data[4] & 0x0F) << 8) | data[5];
+
+    if (out.x >= displayConfig.width ||
+        out.y >= displayConfig.height)
+        return false;
+
+    out.pressed = true;
+    return true;
+}
+#endif
+
 // The touch controller's coordinate range is the physical panel, full stop
 // -- it has no notion of the footer bar main.cpp/settings.cpp carve out of
 // tftHeight for the nav-hint strip (HAS_TOUCH && !HAS_TOUCH_NO_BORDER).
@@ -126,7 +168,32 @@ static void touchResetPulse(const DeviceTouch &cfg) {
 #endif
 
 bool hal_touch_init(const DeviceTouch &cfg, uint8_t i2c_addr, bool xpt_shared_spi) {
-#if defined(TOUCH_CTRL_XPT2046)
+#if defined(TOUCH_CTRL_AXS15231B)
+    (void)xpt_shared_spi;
+    if (cfg.pin_sda < 0 || cfg.pin_scl < 0) return false;
+
+    axsWire = cfg.i2c_bus
+        ? static_cast<TwoWire *>(cfg.i2c_bus)
+        : &Wire;
+
+    axsAddress = i2c_addr;
+
+    if (!axsWire->begin(cfg.pin_sda, cfg.pin_scl, 400000)) {
+        axsWire = nullptr;
+        return false;
+    }
+
+    if (cfg.pin_irq >= 0) pinMode(cfg.pin_irq, INPUT);
+
+    axsWire->beginTransmission(axsAddress);
+    if (axsWire->endTransmission() != 0) {
+        axsWire = nullptr;
+        return false;
+    }
+
+    return true;
+
+#elif defined(TOUCH_CTRL_XPT2046)
     (void)i2c_addr;
     // Shared with the display: reuse its SPI instance (both sides take the SPI transaction lock)
 #if !defined(TFT_PARALLEL_8_BIT) // parallel displays have no SPI instance to share
@@ -212,6 +279,30 @@ bool hal_touch_init(const DeviceTouch &cfg, uint8_t i2c_addr, bool xpt_shared_sp
 }
 
 bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
+#if defined(TOUCH_CTRL_AXS15231B)
+    if (!axsReadPoint(out)) return false;
+
+    uint8_t rotation = bruceConfigPins.rotation & 3;
+    int16_t w, h;
+    panelSize(w, h);
+
+    int16_t x = out.x;
+    int16_t y = out.y;
+
+    if (cfg.SwapXY[rotation]) {
+        int16_t tmp = x;
+        x = y;
+        y = tmp;
+    }
+
+    if (cfg.MirrorX[rotation]) x = w - 1 - x;
+    if (cfg.MirrorY[rotation]) y = h - 1 - y;
+
+    out.x = constrain(x, 0, w - 1);
+    out.y = constrain(y, 0, h - 1);
+    return true;
+#endif
+
 #if defined(TOUCH_CTRL_XPT2046) || defined(TOUCH_CTRL_GT911) || defined(TOUCH_CTRL_CST8XX) ||                \
     defined(TOUCH_CTRL_FT6X36) || defined(TOUCH_CTRL_GT9895) || defined(TOUCH_CTRL_HI8561)
     uint8_t r = bruceConfigPins.rotation & 0x03;
@@ -279,7 +370,9 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
 }
 
 bool hal_touch_read_raw(BruceTouchPoint &out) {
-#if defined(TOUCH_CTRL_XPT2046)
+#if defined(TOUCH_CTRL_AXS15231B)
+    return axsReadPoint(out);
+#elif defined(TOUCH_CTRL_XPT2046)
     if (!touch.touched()) return false;
     auto p = touch.getPointScaled();
     out.x = p.x;
@@ -302,6 +395,12 @@ bool hal_touch_read_raw(BruceTouchPoint &out) {
 }
 
 bool hal_touch_get_resolution(uint16_t &width, uint16_t &height) {
+#if defined(TOUCH_CTRL_AXS15231B)
+    width = displayConfig.width;
+    height = displayConfig.height;
+    return width != 0 && height != 0;
+#endif
+
 #if defined(TOUCH_CTRL_GT911) || defined(TOUCH_CTRL_CST8XX) || defined(TOUCH_CTRL_GT9895) ||                 \
     defined(TOUCH_CTRL_HI8561)
     width = touch.getResolutionX();
