@@ -1881,18 +1881,21 @@ void setTheme() {
 BLE_API bleApi;
 static bool ble_api_enabled = false;
 
+bool isBLEAPIEnabled() { return ble_api_enabled; }
+
 void enableBLEAPI() {
     if (!ble_api_enabled) {
         // displayWarning("BLE API require huge amount of RAM.");
         // displayWarning("Some features may stop working.");
-        Serial.println(ESP.getFreeHeap());
+        Serial.printf("[BLE_API] toggle: enabled=1 heap=%u\n", ESP.getFreeHeap());
         bleApi.setup();
-        Serial.println(ESP.getFreeHeap());
+        ble_api_enabled = bleApi.isRunning();
+        Serial.printf("[BLE_API] toggle: enabled=%d heap=%u\n", ble_api_enabled, ESP.getFreeHeap());
     } else {
         bleApi.end();
+        ble_api_enabled = false;
+        Serial.printf("[BLE_API] toggle: enabled=0 heap=%u\n", ESP.getFreeHeap());
     }
-
-    ble_api_enabled = !ble_api_enabled;
 
     // Give the user visual feedback about the new state, otherwise the toggle
     // looks like it does nothing and gets pressed repeatedly (which cycles the
