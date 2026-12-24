@@ -47,9 +47,11 @@ void tft_logger::setLogging(bool _log) {
     if (_log) {
         size_t logBytes = sizeof(tftLog) * MAX_LOG_ENTRIES;
         size_t imageBytes = MAX_LOG_IMAGES * MAX_LOG_IMG_PATH;
+        // setLogging(true) is called again while already logging (the headless loop() does it
+        // every time the main menu returns): keep the buffers, only allocate missing ones.
         if (psramFound()) {
-            log = static_cast<tftLog *>(ps_malloc(logBytes));
-            images = static_cast<char (*)[MAX_LOG_IMG_PATH]>(ps_malloc(imageBytes));
+            if (!log) log = static_cast<tftLog *>(ps_malloc(logBytes));
+            if (!images) images = static_cast<char (*)[MAX_LOG_IMG_PATH]>(ps_malloc(imageBytes));
         }
         if (!log) log = static_cast<tftLog *>(malloc(logBytes));
         if (!images) images = static_cast<char (*)[MAX_LOG_IMG_PATH]>(malloc(imageBytes));
@@ -292,6 +294,13 @@ void tft_logger::imageToBin(uint8_t fs, String file, int x, int y, bool center, 
                 break;
             }
         }
+    }
+    // Every slot holds another path: recycle the first one instead of using slot 0xFF,
+    // which would read far past the end of images[].
+    if (imageSlot == 0xFF) {
+        strncpy(images[0], file.c_str(), sizeof(images[0]) - 1);
+        images[0][sizeof(images[0]) - 1] = 0;
+        imageSlot = 0;
     }
 
     // Use image path as identifier in log.data
