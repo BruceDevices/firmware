@@ -1023,7 +1023,7 @@ void wifi_crack_handshake(const String &wordlist_path, const String &pcap_path) 
     );
 
     padprintln("Recovering...");
-    padprintln("(Press SEL to abort)");
+    padprintln("(Press SEL or ESC to abort)");
     padprintln("");
 
     uint64_t start_time = now_us();
@@ -1034,7 +1034,7 @@ void wifi_crack_handshake(const String &wordlist_path, const String &pcap_path) 
 
     while (!shared.found && !shared.abort) {
 
-        if (check(SelPress)) {
+        if (check(SelPress) || check(EscPress)) {
             shared.abort = true;
             g_abortRequested = true;
             padprintln("");

@@ -113,7 +113,15 @@ void drawAnalyzer(
     tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
     tft.drawString("< BACK", left, 2, 1);
     tft.drawString("5G WiFi Analyzer", left + 42, 2, 1);
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+    TouchFooter();
+    tft.setTextSize(FP);
+    tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
+    tft.drawRightString("Scan " + String(scanNumber), tftWidth - 76, 2, 1);
+#else
     tft.drawRightString("Scan " + String(scanNumber), tftWidth - left, 2, 1);
+#endif
 
     tft.drawFastHLine(left, baseline, tftWidth - left * 2, bruceConfig.priColor);
 
@@ -207,7 +215,7 @@ void dual_band_analyzer_setup() {
     tft.fillScreen(bruceConfig.bgColor);
 
     while (!returnToMenu) {
-        if (check(EscPress)) {
+        if (check(EscPress) || check(PrevPress)) {
             returnToMenu = true;
             break;
         }
@@ -239,7 +247,7 @@ void dual_band_analyzer_setup() {
 
         uint32_t pauseStarted = millis();
         while (millis() - pauseStarted < 250) {
-            if (check(EscPress)) {
+            if (check(EscPress) || check(PrevPress)) {
                 returnToMenu = true;
                 break;
             }

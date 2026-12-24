@@ -69,7 +69,9 @@ void _setup_gpio() {
     digitalWrite(TFT_MOSI, HIGH);
     pinMode(TFT_SCLK, OUTPUT);
 
+#if defined(TFT_RST) && TFT_RST >= 0
     pinMode(TFT_RST, OUTPUT);
+#endif
     pinMode(TFT_DC, OUTPUT);
     digitalWrite(TFT_DC, HIGH);
 
@@ -79,12 +81,10 @@ void _setup_gpio() {
     pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.CC1101_bus.cs, OUTPUT);
     pinMode(bruceConfigPins.SDCARD_bus.cs, OUTPUT);
-    pinMode(TFT_CS, OUTPUT);
 
     digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
     digitalWrite(bruceConfigPins.CC1101_bus.cs, HIGH);
     digitalWrite(bruceConfigPins.SDCARD_bus.cs, HIGH);
-    digitalWrite(TFT_CS, HIGH);
 #if !defined(LITE_VERSION)
     pinMode(bruceConfigPins.W5500_bus.cs, OUTPUT);
     digitalWrite(bruceConfigPins.W5500_bus.cs, HIGH);

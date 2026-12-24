@@ -25,7 +25,11 @@ static const float AUDIO_VOLUME_MAX = 100.0f;
 // Task configuration
 static const uint32_t AUDIO_TASK_STACK_SIZE = 16384; // 16KB - increased for complex MP3 files
 static const UBaseType_t AUDIO_TASK_PRIORITY = 1;
+#if SOC_CPU_CORES_NUM > 1
 static const BaseType_t AUDIO_TASK_CORE = 1; // Core 1
+#else
+static const BaseType_t AUDIO_TASK_CORE = 0; // Single-core SoC (e.g. ESP32-C5)
+#endif
 
 // playTone() output: 8 kHz tone, DMA of 3 x 80 frames = 30 ms (see playTone())
 static const uint32_t TONE_SAMPLE_RATE = 8000;
