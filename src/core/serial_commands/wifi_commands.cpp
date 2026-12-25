@@ -11,6 +11,7 @@
 #include "core/iq_record_gate.h"
 #if !defined(BRUCE_IQ_RECORD_UNAVAILABLE)
 #include "modules/wifi/sdr_hal.h"
+#include "modules/wifi/sdr_lora24_app.h"
 #include "modules/wifi/sdr_nr_app.h"
 #endif
 // #include "modules/wifi/responder.h"
@@ -144,6 +145,28 @@ uint32_t nrXtalCallback(cmd *c) {
     serialDevice->println("[NR] xtal_ppb=" + String(sdr_hal_get_xtal_ppb()));
     return true;
 }
+
+uint32_t lora24ScanCallback(cmd *c) {
+    Command cmd(c);
+    Argument arg = cmd.getArgument("target");
+    String s = arg.getValue();
+    s.trim();
+    int mode = 2;
+    int32_t target_khz = 0;
+    if (s.length() > 0) {
+        if (s.equalsIgnoreCase("elrs")) {
+            mode = 0;
+        } else if (s.equalsIgnoreCase("lora")) {
+            mode = 1;
+        } else if (s.equalsIgnoreCase("all")) {
+            mode = 2;
+        } else if (s.toFloat() >= 2350.0f) {
+            target_khz = (int32_t)lroundf(s.toFloat() * 1000.0f);
+        }
+    }
+    sdr_lora24_scan_run(mode, target_khz, false);
+    return true;
+}
 #endif
 
 void createWifiCommands(SimpleCLI *cli) {
@@ -171,6 +194,9 @@ void createWifiCommands(SimpleCLI *cli) {
 
     Command nrXtalCmd = cli->addCommand("nr_xtal", nrXtalCallback);
     nrXtalCmd.addPosArg("ppb", "");
+
+    Command lora24ScanCmd = cli->addCommand("lora24_scan", lora24ScanCallback);
+    lora24ScanCmd.addPosArg("target", "");
 #endif
 
 #endif
