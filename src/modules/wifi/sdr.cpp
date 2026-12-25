@@ -43,7 +43,10 @@
 // only exists there.
 
 #include "sdr.h"
+#include "sdr_hal.h"
+#include "sdr_nr_app.h"
 
+#include <esp_cpu.h>
 #include <esp_heap_caps.h>
 #include <esp_heap_caps_init.h> // heap_caps_add_region: SDR bank <-> heap hand-off
 #include <esp_private/regi2c_ctrl.h>
@@ -51,6 +54,7 @@
 #include <esp_wifi.h>
 #include <globals.h>
 #include <heap_memory_layout.h>
+#include <nvs.h>
 #include <nvs_flash.h>
 #include <soc/soc.h>
 #if defined(CONFIG_IDF_TARGET_ESP32S3)
@@ -775,6 +779,7 @@ void sdr_menu() {
     std::vector<Option> opts;
     for (;;) {
         opts.clear();
+        opts.push_back({"5G NR Scan", sdr_nr_scan_menu});
         opts.push_back({"Record IQ", [&]() {
                             if (!setupSdCard()) {
                                 displayError("No SD card", true);
@@ -792,6 +797,194 @@ void sdr_menu() {
         if (returnToMenu) break;
     }
     opts.clear();
+}
+
+// ---------------------------------------------------------------------------
+// Reusable SDR HAL (sdr_hal.h) for receive-only Bruce SDR apps
+// ---------------------------------------------------------------------------
+static portMUX_TYPE s_hal_mux = portMUX_INITIALIZER_UNLOCKED;
+static uint32_t s_hal_cyc_last = 0;
+static uint64_t s_hal_cyc_hi = 0;
+static int s_hal_lpf_code = -1;
+static unsigned int s_hal_lpf_saved[2] = {0, 0};
+static bool s_hal_lpf_have_saved = false;
+
+static void hal_lpf_apply(void) {
+    if (s_hal_lpf_code < 0) return;
+    regi2c_enter_critical();
+    if (!s_hal_lpf_have_saved) {
+        s_hal_lpf_saved[0] = rom_chip_i2c_readReg(0x67, 0, 4);
+        s_hal_lpf_saved[1] = rom_chip_i2c_readReg(0x67, 0, 5);
+        s_hal_lpf_have_saved = true;
+    }
+    for (unsigned int j = 0; j < 2; j++) {
+        rom_chip_i2c_writeReg(0x67, 0, 4 + j, (s_hal_lpf_saved[j] & ~63U) | (unsigned int)s_hal_lpf_code);
+    }
+    regi2c_exit_critical();
+}
+
+static void hal_lpf_restore(void) {
+    if (!s_hal_lpf_have_saved) return;
+    regi2c_enter_critical();
+    for (unsigned int j = 0; j < 2; j++) {
+        rom_chip_i2c_writeReg(0x67, 0, 4 + j, s_hal_lpf_saved[j]);
+    }
+    regi2c_exit_critical();
+    s_hal_lpf_have_saved = false;
+}
+
+bool sdr_hal_begin(void) {
+    s_freq_mhz = J_CAL_CHANNEL_MHZ;
+    s_rx_gain = -1;
+    return sdr_start();
+}
+
+void sdr_hal_end(void) {
+    hal_lpf_restore();
+    s_hal_lpf_code = -1;
+    sdr_stop();
+}
+
+void sdr_hal_set_lpf(int code) {
+    if (code < 0) {
+        s_hal_lpf_code = -1;
+        hal_lpf_restore();
+        return;
+    }
+    if (code > 63) code = 63;
+    s_hal_lpf_code = code;
+    hal_lpf_apply();
+}
+
+bool sdr_hal_tune_khz(int32_t khz, int32_t ppb) {
+    if (!s_ready || khz < 1800000 || khz > 2780000) return false;
+    if (ppb > 50000) ppb = 50000;
+    if (ppb < -50000) ppb = -50000;
+    /* Match esp_sdr_pll.h: positive ppb means crystal runs fast, so request f / (1 + ppb). */
+    const int64_t num = (int64_t)khz * (int64_t)ppb;
+    const int64_t den = 1000000000LL + (int64_t)ppb;
+    const int64_t adj_khz = (int64_t)khz - (num + (num < 0 ? -den / 2 : den / 2)) / den;
+    if (adj_khz < 1800000LL || adj_khz > 2780000LL) return false;
+    /* Scale the FULL kHz target by 6/5 before splitting so fractional GSCNs avoid a 1/5 offset error. */
+    const bool alternate = (adj_khz >= 1842000LL && adj_khz < (int64_t)J_LO_DIVIDED_BELOW_MHZ * 1000LL);
+    const int64_t pll_khz = alternate ? ((adj_khz * 6LL + 2LL) / 5LL) : adj_khz;
+    const uint32_t pll_mhz = (uint32_t)((pll_khz + 500LL) / 1000LL);
+    const int32_t total_off = (int32_t)(pll_khz - (int64_t)pll_mhz * 1000LL);
+    s_freq_mhz = (uint32_t)((adj_khz + 500LL) / 1000LL);
+
+    hal_lpf_restore();
+    regi2c_enter_critical();
+    rx_lo_select(false);
+    regi2c_exit_critical();
+    set_chanfreq(J_CAL_CHANNEL_MHZ, 0);
+    set_rf_freq_offset(0, pll_mhz, total_off);
+    stop_tx_tone(1);
+    rom_pbus_workmode();
+    rom_pbus_xpd_tx_off();
+    rom_pbus_xpd_rx_on(1);
+    rom_set_rxclk_en(1);
+    rx_gain_apply();
+    regi2c_enter_critical();
+    rx_lo_select(alternate);
+    regi2c_exit_critical();
+    delayMicroseconds(2000);
+    return pll_in_window();
+}
+
+uint64_t sdr_hal_cycles64(void) {
+    uint32_t c = esp_cpu_get_cycle_count();
+    if (c < s_hal_cyc_last) s_hal_cyc_hi += (1ULL << 32);
+    s_hal_cyc_last = c;
+    return s_hal_cyc_hi | (uint64_t)c;
+}
+
+bool sdr_hal_capture_at(uint32_t rate_hz_req, uint32_t count, uint64_t at_cyc, uint32_t max_wait_us,
+                        const uint32_t **words_out, uint64_t *t0_out) {
+    if (!s_ready || !words_out || count < J_SAMPLES_MIN || count > J_SAMPLES_MAX) return false;
+    enum CaptureRate r =
+        (rate_hz_req <= 20000000U) ? RATE_16M : (rate_hz_req <= 50000000U ? RATE_40M : RATE_80M);
+
+    hal_lpf_apply();
+    rx_gain_apply();
+    REG_WRITE(J_DUMP_CTRL_REG, 0);
+    REG_WRITE(J_DUMP_CFG_REG, J_DUMP_CFG_IQ);
+    s_bank[0] = 0xa5a0055aU;
+    s_bank[count - 1] = 0xa5a0055aU;
+
+    uint32_t ctrl = J_DUMP_CTRL_RUN | rate_ctrl_bits(r) | (count & J_DUMP_CTRL_COUNT);
+    bool ok = false;
+    uint64_t t0 = 0;
+
+    if (at_cyc != 0) {
+        int64_t rem_us = (int64_t)(at_cyc - sdr_hal_cycles64()) / 240;
+        if (rem_us > 5000) delay((uint32_t)((rem_us - 3000) / 1000));
+        rem_us = (int64_t)(at_cyc - sdr_hal_cycles64()) / 240;
+        if (rem_us > 600) delayMicroseconds((uint32_t)(rem_us - 400));
+    }
+
+    portENTER_CRITICAL(&s_hal_mux);
+    if (at_cyc != 0) {
+        uint32_t target32 = (uint32_t)(at_cyc & 0xFFFFFFFFULL);
+        uint32_t start32 = esp_cpu_get_cycle_count();
+        uint32_t max_wait_cyc = max_wait_us * 240U;
+        while ((int32_t)(esp_cpu_get_cycle_count() - target32) < 0) {
+            if ((uint32_t)(esp_cpu_get_cycle_count() - start32) > max_wait_cyc) {
+                portEXIT_CRITICAL(&s_hal_mux);
+                return false;
+            }
+        }
+    }
+    bank_to_engine();
+    uint32_t trig32 = esp_cpu_get_cycle_count();
+    REG_WRITE(J_DUMP_CTRL_REG, ctrl);
+    REG_WRITE(J_DUMP_CTRL_REG, ctrl | J_DUMP_CTRL_TRIG);
+    REG_WRITE(J_DUMP_CTRL_REG, ctrl);
+    uint32_t tmo_cyc = J_DUMP_TIMEOUT_US * 240U;
+    bool done = false;
+    while (!done && (uint32_t)(esp_cpu_get_cycle_count() - trig32) < tmo_cyc) {
+        done = (REG_READ(J_DUMP_CTRL_REG) & J_DUMP_CTRL_DONE) != 0U;
+    }
+    REG_WRITE(J_DUMP_CTRL_REG, 0);
+    bank_to_cpu();
+    portEXIT_CRITICAL(&s_hal_mux);
+
+    uint64_t now64 = sdr_hal_cycles64();
+    t0 = now64 - (uint64_t)(uint32_t)((uint32_t)(now64 & 0xFFFFFFFFULL) - trig32);
+    ok = done && s_bank[0] != 0xa5a0055aU && s_bank[count - 1] != 0xa5a0055aU;
+    if (!ok) return false;
+    *words_out = (const uint32_t *)s_bank;
+    if (t0_out) *t0_out = t0;
+    return true;
+}
+
+bool sdr_hal_capture_copy_at(uint32_t rate_hz_req, uint32_t count, uint64_t at_cyc, uint32_t max_wait_us,
+                             uint32_t *dst, uint64_t *t0_out) {
+    const uint32_t *ptr = nullptr;
+    if (!dst || !sdr_hal_capture_at(rate_hz_req, count, at_cyc, max_wait_us, &ptr, t0_out)) return false;
+    memcpy(dst, ptr, (size_t)count * sizeof(uint32_t));
+    return true;
+}
+
+int32_t sdr_hal_get_xtal_ppb(void) {
+    nvs_handle_t h;
+    int32_t ppb = 0;
+    if (nvs_open("nr_xtal", NVS_READONLY, &h) == ESP_OK) {
+        (void)nvs_get_i32(h, "ppb", &ppb);
+        nvs_close(h);
+    }
+    if (ppb > 50000 || ppb < -50000) ppb = 0;
+    return ppb;
+}
+
+void sdr_hal_set_xtal_ppb(int32_t ppb) {
+    nvs_handle_t h;
+    if (ppb > 50000) ppb = 50000;
+    if (ppb < -50000) ppb = -50000;
+    if (nvs_open("nr_xtal", NVS_READWRITE, &h) == ESP_OK) {
+        (void)nvs_set_i32(h, "ppb", ppb);
+        (void)nvs_commit(h);
+        nvs_close(h);
+    }
 }
 
 #endif // CONFIG_IDF_TARGET_ESP32S3
