@@ -13,6 +13,7 @@
 #include "modules/wifi/clients.h"
 #include "modules/wifi/evil_portal.h"
 #include "modules/wifi/sdr.h"
+#include "modules/wifi/sdr_nr_app.h"
 #include "modules/wifi/karma_attack.h"
 #include "modules/wifi/netcut.h"
 #include "modules/wifi/responder.h"
@@ -85,6 +86,7 @@ void WifiMenu::optionsMenu() {
 #endif
     options.push_back({"Jam Detect", jam_detect_setup});
 #if !defined(BRUCE_IQ_RECORD_UNAVAILABLE)
+    options.push_back({"5G NR Scan", sdr_nr_scan_menu});
     options.push_back({"IQ Record", sdr_menu});
 #endif
     options.push_back({"Scan Hosts", [=]() {
