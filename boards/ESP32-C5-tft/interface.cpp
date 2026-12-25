@@ -126,7 +126,7 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 **********************************************************************/
 void InputHandler(void) {
     static unsigned long tm = 0;
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
 #ifdef HAS_TOUCH
     checkPowerSaveTime();
     {

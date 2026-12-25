@@ -6,6 +6,30 @@
 #include "core/powerSave.h"
 #include "core/utils.h"
 
+static bool touchDown = false;
+static bool touchWakeConsumed = false;
+static bool touchReleasePending = false;
+static uint32_t lastTouchSampleMs = 0;
+static uint32_t touchMissingSinceMs = 0;
+static constexpr uint32_t TOUCH_MISSING_RELEASE_MS = 40;
+
+static void hal_touch_mark_seen() { touchReleasePending = false; }
+
+static void hal_touch_mark_missing(const BruceTouchPoint &point) {
+    if (!touchDown) {
+        touchReleasePending = false;
+        return;
+    }
+    const uint32_t now = millis();
+    if (!touchReleasePending) {
+        touchReleasePending = true;
+        touchMissingSinceMs = now;
+        return;
+    }
+    if (static_cast<uint32_t>(now - touchMissingSinceMs) >= TOUCH_MISSING_RELEASE_MS)
+        hal_touch_update(false, point);
+}
+
 // The touch controller's coordinate range is the physical panel, full stop
 // -- it has no notion of the footer bar main.cpp/settings.cpp carve out of
 // tftHeight for the nav-hint strip (HAS_TOUCH && !HAS_TOUCH_NO_BORDER).
@@ -224,12 +248,18 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
     // driver itself instead (setSwapXY/setMirrorXY), see the other half of
     // this function.
 #if defined(TOUCH_CTRL_XPT2046)
-    if (!touch.touched()) return false;
+    if (!touch.touched()) {
+        hal_touch_mark_missing(out);
+        return false;
+    }
     auto p = touch.getPointScaled();
     int16_t x = p.x, y = p.y;
 #elif defined(TOUCH_CTRL_FT6X36)
     int16_t x = 0, y = 0;
-    if (!touch.getPoint(&x, &y, 1)) return false;
+    if (!touch.getPoint(&x, &y, 1)) {
+        hal_touch_mark_missing(out);
+        return false;
+    }
 #endif
 #if defined(TOUCH_CTRL_XPT2046) || defined(TOUCH_CTRL_FT6X36)
     if (cfg.SwapXY[r]) {
@@ -242,6 +272,7 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
     out.x = x;
     out.y = y;
     out.pressed = true;
+    hal_touch_mark_seen();
     // Do NOT touch.reset() here: for FT6X36 it toggles the hardware RST pin
     // (30 ms low + 160 ms release) on every read. That makes dragging ~190 ms
     // per sample and, under sustained polling, can leave the controller wedged
@@ -265,10 +296,14 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
         touchLastRot = r;
     }
     int16_t x = 0, y = 0;
-    if (!touch.getPoint(&x, &y, 1)) return false;
+    if (!touch.getPoint(&x, &y, 1)) {
+        hal_touch_mark_missing(out);
+        return false;
+    }
     out.x = x;
     out.y = y;
     out.pressed = true;
+    hal_touch_mark_seen();
     touch.reset();
     return true;
 #else
@@ -280,19 +315,27 @@ bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out) {
 
 bool hal_touch_read_raw(BruceTouchPoint &out) {
 #if defined(TOUCH_CTRL_XPT2046)
-    if (!touch.touched()) return false;
+    if (!touch.touched()) {
+        hal_touch_mark_missing(out);
+        return false;
+    }
     auto p = touch.getPointScaled();
     out.x = p.x;
     out.y = p.y;
     out.pressed = true;
+    hal_touch_mark_seen();
     return true;
 #elif defined(TOUCH_CTRL_GT911) || defined(TOUCH_CTRL_CST8XX) || defined(TOUCH_CTRL_FT6X36) ||               \
     defined(TOUCH_CTRL_GT9895) || defined(TOUCH_CTRL_HI8561)
     int16_t x = 0, y = 0;
-    if (!touch.getPoint(&x, &y, 1)) return false;
+    if (!touch.getPoint(&x, &y, 1)) {
+        hal_touch_mark_missing(out);
+        return false;
+    }
     out.x = x;
     out.y = y;
     out.pressed = true;
+    hal_touch_mark_seen();
     touch.reset();
     return true;
 #else
@@ -314,19 +357,70 @@ bool hal_touch_get_resolution(uint16_t &width, uint16_t &height) {
 #endif
 }
 
-bool hal_touch_apply(const BruceTouchPoint &t, bool wakeUp) {
-    if (wakeUp) {
-        if (!wakeUpScreen()) AnyKeyPress = true;
-        else return false;
-    } else {
-        AnyKeyPress = true;
+bool hal_touch_sample_due() {
+    const uint32_t now = millis();
+    if (static_cast<uint32_t>(now - lastTouchSampleMs) < 20) return false;
+    lastTouchSampleMs = now;
+    return true;
+}
+
+bool hal_touch_update(bool touched, const BruceTouchPoint &point, bool wakeUp) {
+    if (touched) {
+        hal_touch_mark_seen();
+        const bool pressEdge = !touchDown;
+        if (pressEdge) {
+            touchWakeConsumed = wakeUp && wakeUpScreen();
+            touchDown = true;
+            touchPoint.down = true;
+            touchPoint.released = false;
+            if (touchWakeConsumed) return false;
+            touchPoint.pressed = true;
+            AnyKeyPress = true;
+        } else if (!touchWakeConsumed) {
+            touchPoint.moved = touchPoint.x != point.x || touchPoint.y != point.y;
+            if (touchPoint.moved) AnyKeyPress = true;
+        }
+        if (!touchWakeConsumed) {
+            touchPoint.x = point.x;
+            touchPoint.y = point.y;
+        }
+        return pressEdge && !touchWakeConsumed;
     }
 
-    touchPoint.x = t.x;
-    touchPoint.y = t.y;
-    touchPoint.pressed = true;
-    touchHeatMap(touchPoint);
-    return true;
+    if (touchDown) {
+        touchDown = false;
+        touchReleasePending = false;
+        touchPoint.down = false;
+        if (!touchWakeConsumed) {
+            touchPoint.pressed = false;
+            touchPoint.released = true;
+            touchPoint.moved = false;
+            AnyKeyPress = true;
+            if (!touchActionOwnedByUI) touchHeatMap(touchPoint);
+        }
+        touchWakeConsumed = false;
+        return true;
+    }
+    return false;
+}
+
+bool hal_touch_consume_event(BruceTouchPoint &out) {
+    inputLock();
+    out = touchPoint;
+    touchPoint.ClearEvents();
+    inputUnlock();
+    return out.pressed || out.released || out.moved;
+}
+
+bool hal_touch_poll(const DeviceTouch &cfg, bool wakeUp) {
+    if (!hal_touch_sample_due()) return false;
+    BruceTouchPoint point;
+    const bool touched = hal_touch_read(cfg, point);
+    return touched && hal_touch_update(true, point, wakeUp);
+}
+
+bool hal_touch_apply(const BruceTouchPoint &t, bool wakeUp) {
+    return hal_touch_update(true, t, wakeUp);
 }
 
 void hal_touch_set_home_button(int16_t x, int16_t y, void (*cb)(void *user_data), void *user_data) {

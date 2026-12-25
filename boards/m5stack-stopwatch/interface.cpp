@@ -506,7 +506,7 @@ void InputHandler(void) {
     static unsigned long tm = 0;
     hal_buttons_poll_2();
 
-    if (touchReady && (millis() - tm > 200 || LongPress)) {
+    if (touchReady && (millis() - tm > 20 || LongPress)) {
         BruceTouchPoint raw;
         bool touched = false;
         if (lockSysI2c(pdMS_TO_TICKS(20))) {

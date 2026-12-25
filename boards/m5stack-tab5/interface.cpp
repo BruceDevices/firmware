@@ -1,5 +1,6 @@
 #include "core/powerSave.h"
 #include "core/utils.h"
+#include "hal/inputs/touch.h"
 #include "esp32-hal-hosted.h"
 #include <M5Unified.h>
 #include <M5UnitUnified.h>
@@ -222,22 +223,19 @@ void InputHandler(void) {
     tab5KbPoll();
 
     static long tm = millis();
-    if (millis() - tm > 200 || LongPress) {
+    if (millis() - tm > 20 || LongPress) {
         M5.update();
         auto t = M5.Touch.getDetail();
-        if (t.isPressed() || t.isHolding()) {
+        const bool touched = t.isPressed() || t.isHolding();
+        if (touched) {
             // Serial.printf("x1=%d, y1=%d, ", t.x, t.y);
             tm = millis();
-            if (!wakeUpScreen()) AnyKeyPress = true;
-            else return;
             // Serial.printf("x2=%d, y2=%d, rot=%d\n", t.x, t.y, rotation);
-
-            // Touch point global variable
-            touchPoint.x = t.x;
-            touchPoint.y = t.y;
-            touchPoint.pressed = true;
-            touchHeatMap(touchPoint);
-        } else touchPoint.pressed = false;
+        }
+        BruceTouchPoint point{};
+        point.x = t.x;
+        point.y = t.y;
+        hal_touch_update(touched, point);
     }
 }
 

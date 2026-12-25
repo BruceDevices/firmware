@@ -2,6 +2,7 @@
 #include "core/epaper.h"
 #include "core/utils.h"
 #include "core/wifi/webInterface.h"
+#include "hal/inputs/touch.h"
 #include "modules/ir/TV-B-Gone.h"
 #include "modules/ir/custom_ir.h"
 #include "modules/rf/rf_send.h"
@@ -586,6 +587,46 @@ String generalKeyboard(
     }
 
     k = 0;
+    int pressedTouchIndex = -1;
+
+    auto drawPressedTouchBox = [&]() {
+        if (pressedTouchIndex < 0 || pressedTouchIndex >= box_count) return;
+        const box_t &box = box_list[pressedTouchIndex];
+        const uint16_t pressedBg = blendColors(bruceConfig.bgColor, TFT_BLACK, 38);
+#if defined(E_PAPER_DISPLAY)
+        tft.fillRect(box.x, box.y, box.w, box.h, bruceConfig.bgColor);
+        tft.drawRect(box.x + 1, box.y + 1, box.w - 2, box.h - 2, ~bruceConfig.bgColor);
+        tft.drawRect(box.x + 2, box.y + 2, box.w - 4, box.h - 4, ~bruceConfig.bgColor);
+#else
+        tft.fillRect(box.x, box.y, box.w, box.h, pressedBg);
+#endif
+
+        String label;
+        if (pressedTouchIndex < keyboard_boxes) {
+            const int column = pressedTouchIndex / KeyboardHeight;
+            const int row = pressedTouchIndex % KeyboardHeight;
+            label = String(keys[row][column][caps ? 1 : 0]);
+            tft.setTextSize(FM);
+            tft.setTextColor(~bruceConfig.bgColor, pressedBg);
+            tft.drawString(label, box.x + text_offset_x, box.y + text_offset_y);
+            return;
+        }
+
+        const int button = pressedTouchIndex - buttons_start_index;
+        if (button == 0) label = "Ok";
+        else if (button == 1) label = caps ? "ab" : "A@";
+        else if (button == 2) label = "<-";
+        else if (button == 3) label = "_";
+        else if (button == 4) label = "Ex";
+#if HAS_1_BUTTON
+        else if (button == 5) label = direction ? "R/D" : "L/U";
+#endif
+        else label = show_password ? "Hide" : "Show";
+        const int textSize = button == password_button ? FP : FM;
+        tft.setTextSize(textSize);
+        tft.setTextColor(~bruceConfig.bgColor, pressedBg);
+        tft.drawCentreString(label, box.x + box.w / 2, box.y + (box.h - LH * textSize) / 2, 1);
+    };
 #endif
 
     tft.fillScreen(bruceConfig.bgColor); // reset the screen
@@ -843,6 +884,9 @@ String generalKeyboard(
             // backup key coordinates
             old_x = x;
             old_y = y;
+#if defined(HAS_TOUCH)
+            drawPressedTouchBox();
+#endif
             redraw = false;
         }
 
@@ -895,13 +939,19 @@ String generalKeyboard(
             last_input_time = millis() + 100;
         }
 
-        if (millis() - last_input_time > 250) { // INPUT DEBOUCING
-            // waits at least 250ms before accepting another input, to prevent rapid involuntary repeats
-
-#if defined(HAS_TOUCH) // CYD, Core2, CoreS3
-            if (touchPoint.pressed) {
-                // If using touchscreen and buttons_strings, reset the navigation states to avoid inconsistent
-                // behavior, and reset the navigation coords to the OK button.
+#if defined(HAS_TOUCH)
+        BruceTouchPoint touchEvent;
+        hal_touch_consume_event(touchEvent);
+        if (touchEvent.pressed) {
+            pressedTouchIndex = -1;
+            for (int i = 0; i < box_count; i++) {
+                if (box_list[i].contain(touchEvent.x, touchEvent.y)) {
+                    pressedTouchIndex = i;
+                    break;
+                }
+            }
+            touchActionOwnedByUI = true;
+            if (pressedTouchIndex >= 0) {
                 SelPress = false;
                 EscPress = false;
                 NextPress = false;
@@ -910,78 +960,82 @@ String generalKeyboard(
                 DownPress = false;
                 x = 0;
                 y = -1;
+                redraw = true;
+            }
+        }
 
+        if (touchEvent.released) {
+            const int releasedIndex = pressedTouchIndex;
+            const bool activate =
+                releasedIndex >= 0 && box_list[releasedIndex].contain(touchEvent.x, touchEvent.y);
+            touchActionOwnedByUI = false;
+            pressedTouchIndex = -1;
+            redraw = true;
+
+            if (activate && millis() - last_input_time > 250) {
                 bool touchHandled = false;
-                if (password_toggle &&
-                    box_list[buttons_start_index + password_button].contain(touchPoint.x, touchPoint.y)) {
-                    show_password = !show_password;
-                    touchHandled = true;
-                }
-
-                if (box_list[buttons_start_index].contain(touchPoint.x, touchPoint.y)) { // OK btn
+                if (releasedIndex == buttons_start_index) {
                     break;
                 }
-                if (box_list[buttons_start_index + 1].contain(touchPoint.x, touchPoint.y)) { // CAPS btn
+                if (releasedIndex == buttons_start_index + 1) {
                     caps = !caps;
-                    tft.fillRect(
-                        0, keyboard_start_y, tftWidth, tftHeight - keyboard_start_y, bruceConfig.bgColor
-                    );
                     touchHandled = true;
-                }
-                if (box_list[buttons_start_index + 2].contain(touchPoint.x, touchPoint.y)) { // DEL btn
+                } else if (releasedIndex == buttons_start_index + 2) {
                     if (current_text.length() > 0) {
                         handleDelete(current_text, cursor_x, cursor_y);
                         touchHandled = true;
                     }
-                }
-                if (box_list[buttons_start_index + 3].contain(touchPoint.x, touchPoint.y)) { // SPACE btn
+                } else if (releasedIndex == buttons_start_index + 3) {
                     if (current_text.length() < max_size) {
                         handleSpaceAdd(current_text, max_size);
                         touchHandled = true;
                     }
-                }
-                if (box_list[buttons_start_index + 4].contain(touchPoint.x, touchPoint.y)) { // BACK btn
-                    current_text = "\x1B"; // ASCII ESC CHARACTER
+                } else if (releasedIndex == buttons_start_index + 4) {
+                    current_text = "\x1B";
                     break;
                 }
 #if HAS_1_BUTTON
-                if (box_list[buttons_start_index + 5].contain(touchPoint.x, touchPoint.y)) { // DIRECTION btn
+                else if (releasedIndex == buttons_start_index + 5) {
                     direction = !direction;
                     touchHandled = true;
                 }
 #endif
-                for (k = 0; k < keyboard_boxes; k++) {
-                    if (box_list[k].contain(touchPoint.x, touchPoint.y)) {
-                        if (caps)
-                            handleCharacterAdd(
-                                current_text,
-                                box_list[k].key_sh,
-                                cursor_x,
-                                cursor_y,
-                                max_size,
-                                mask_input && !show_password
-                            );
-                        else
-                            handleCharacterAdd(
-                                current_text,
-                                box_list[k].key,
-                                cursor_x,
-                                cursor_y,
-                                max_size,
-                                mask_input && !show_password
-                            );
-                        touchHandled = true;
-                        break;
-                    }
+                else if (password_toggle && releasedIndex == buttons_start_index + password_button) {
+                    show_password = !show_password;
+                    touchHandled = true;
+                } else if (releasedIndex < keyboard_boxes) {
+                    const box_t &box = box_list[releasedIndex];
+                    if (caps)
+                        handleCharacterAdd(
+                            current_text,
+                            box.key_sh,
+                            cursor_x,
+                            cursor_y,
+                            max_size,
+                            mask_input && !show_password
+                        );
+                    else
+                        handleCharacterAdd(
+                            current_text,
+                            box.key,
+                            cursor_x,
+                            cursor_y,
+                            max_size,
+                            mask_input && !show_password
+                        );
+                    touchHandled = true;
                 }
 
                 if (touchHandled) {
                     wakeUpScreen();
-                    touchPoint.Clear();
-                    redraw = true;
+                    last_input_time = millis();
                 }
             }
+        }
 #endif
+
+        if (millis() - last_input_time > 250) { // INPUT DEBOUCING
+            // waits at least 250ms before accepting another input, to prevent rapid involuntary repeats
 
 #if HAS_1_BUTTON
             auto moveKeyboardCursorNext = [&]() {
@@ -1275,12 +1329,12 @@ String generalKeyboard(
 #if !defined(HAS_TOUCH)
             LongPress = true;
 #endif
-            if ((check(SelPress) || selection_made) && touchPoint.pressed == false) {
+            if ((check(SelPress) || selection_made) && !touchEvent.down) {
                 LongPress = false;
                 selection_made = true;
             } else {
                 int32_t rotarySteps = drainRotarySteps();
-                if (rotarySteps != 0 && touchPoint.pressed == false) {
+                if (rotarySteps != 0 && !touchEvent.down) {
                     check(NextPress);
                     check(PrevPress);
                     while (rotarySteps < 0) {
@@ -1403,6 +1457,7 @@ String generalKeyboard(
     }
 
     // Resets screen when finished writing
+    touchActionOwnedByUI = false;
     tft.fillScreen(bruceConfig.bgColor);
     resetTftDisplay();
 

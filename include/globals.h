@@ -149,12 +149,22 @@ struct keyStroke { // DO NOT CHANGE IT!!!!!
 
 struct BruceTouchPoint {
     bool pressed = false;
+    bool released = false;
+    bool down = false;
+    bool moved = false;
     uint16_t x;
     uint16_t y;
 
-    // clear touch to better handle tasks
-    void Clear(void) {
+    void ClearEvents(void) {
         pressed = false;
+        released = false;
+        moved = false;
+    }
+
+    // Clear touch state completely, for screen initialization only.
+    void Clear(void) {
+        ClearEvents();
+        down = false;
         x = 0;
         y = 0;
     }
@@ -165,6 +175,9 @@ extern BruceTouchPoint touchPoint;
 // same as physical buttons. A screen that wants to hit-test raw taps itself (e.g. tap-to-select in
 // loopOptions) sets this false while it runs; the TouchFooter band keeps working either way.
 extern volatile bool touchZoneOutsideFooterEnabled;
+// A screen set this while it owns a pressed hit rectangle, so the generic zone mapper does not
+// translate the release after a finger moved to a different control.
+extern volatile bool touchActionOwnedByUI;
 extern keyStroke KeyStroke;
 extern std::vector<Option> options;
 
@@ -253,6 +266,7 @@ extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
             btn = false;
             AnyKeyPress = false;
             SerialCmdPress = false;
+            touchPoint.ClearEvents();
         }
         return true;
     }
@@ -262,6 +276,7 @@ extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
         btn = false;
         AnyKeyPress = false;
         SerialCmdPress = false;
+        touchPoint.ClearEvents();
     }
     inputUnlock();
     return true;

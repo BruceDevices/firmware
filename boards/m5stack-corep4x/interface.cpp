@@ -27,6 +27,7 @@
 #include "core/bus_HAL.h"
 #include "core/powerSave.h"
 #include "core/utils.h"
+#include "hal/inputs/touch.h"
 #include <M5Unified.h>
 #include <interface.h>
 
@@ -99,9 +100,6 @@ void _setBrightness(uint8_t brightval) { M5.Display.setBrightness(brightval); }
 **   - while the UI is timing a hold (LongPress), which needs the real-time state, or
 **   - when the finger drags (sliders follow it), and then without a zone press.
 **********************************************************************/
-// M5Unified only starts tracking a moving finger beyond this distance from where it landed.
-static constexpr int16_t TOUCH_DRAG_PX = 8;
-
 void InputHandler(void) {
     if (!trylockSysI2CBus()) return; // RFID driver mid-transaction - retry next tick
     M5.update();
@@ -109,29 +107,11 @@ void InputHandler(void) {
 
     auto t = M5.Touch.getDetail();
     const bool down = t.isPressed();
-    static bool wasDown = false; // finger was down at the previous poll
-    const bool landed = down && !wasDown;
-    wasDown = down;
-    if (!down) return;
-
-    static int16_t lastX = 0, lastY = 0; // last touch reported
-    bool drag = false;
-    if (!landed && !LongPress) {
-        if (abs(t.x - lastX) < TOUCH_DRAG_PX && abs(t.y - lastY) < TOUCH_DRAG_PX) return;
-        drag = true;
-    }
-    lastX = t.x;
-    lastY = t.y;
-
     // M5GFX reports touch coordinates in the current display rotation already.
-    if (!wakeUpScreen()) AnyKeyPress = true;
-    else return;
-
-    // Touch point global variable
-    touchPoint.x = t.x;
-    touchPoint.y = t.y;
-    touchPoint.pressed = true;
-    if (!drag) touchHeatMap(touchPoint);
+    BruceTouchPoint point{};
+    point.x = t.x;
+    point.y = t.y;
+    hal_touch_update(down, point);
 }
 
 /*********************************************************************

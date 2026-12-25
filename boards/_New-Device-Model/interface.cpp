@@ -412,20 +412,11 @@ void InputHandler(void) {
     // (B) Encoder -- rotation feeds Next/Prev, pin_sel/pin_esc feed Sel/Esc:
     // hal_encoder_poll(encoderCfg());
 
-    // (C) Touch. Reading a touch panel over I2C/SPI is slow compared to a digitalRead,
-    // so rate-limit it to ~5Hz; LongPress bypasses the limit so drag/hold stays smooth.
-    // hal_touch_apply() publishes the point to touchPoint/touchHeatMap() and wakes the
-    // screen, swallowing the press that did the waking (the same convention every other
-    // input source follows); it returns false when there is nothing more to do.
+    // (C) Touch. hal_touch_poll() keeps the press/release lifecycle shared across boards,
+    // rate-limits controller reads, wakes the screen, and publishes discrete transitions.
+    // The first touch that only wakes the screen is still swallowed.
     //
-    // static unsigned long tm = 0;
-    // if (millis() - tm > 200 || LongPress) {
-    //     BruceTouchPoint t;
-    //     if (hal_touch_read(touchCfg(), t)) {
-    //         tm = millis();
-    //         hal_touch_apply(t);
-    //     }
-    // }
+    // hal_touch_poll(touchCfg());
 
     // (D) Anything read by hand (a keyboard matrix, an IO expander, a trackball) sets
     // the globals itself. wakeUpScreen() returns true when the press was consumed to

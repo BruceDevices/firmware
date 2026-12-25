@@ -3,6 +3,7 @@
 #include "core/wifi/wifi_common.h"
 #include "current_year.h"
 #include "display.h"
+#include "hal/inputs/touch.h"
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
 #include "modules/bjs_interpreter/interpreter.h"
 #endif
@@ -153,6 +154,8 @@ void setBrightnessMenu() {
 
     bool redraw = true;
     bool first_draw = true;
+    bool sliderTouchDown = false;
+    int footerPress = -1;
     while (1) {
         if (redraw) {
             if (first_draw) {
@@ -181,7 +184,9 @@ void setBrightnessMenu() {
                 trackX + fillW, trackY + 1, trackW - fillW, sliderH - 2, radius, bruceConfig.bgColor
             );
 
-            tft.fillCircle(indicatorX, trackY + sliderH / 2, radius + 2, bruceConfig.priColor);
+            const uint16_t indicatorColor =
+                sliderTouchDown ? blendColors(bruceConfig.priColor, TFT_BLACK, 38) : bruceConfig.priColor;
+            tft.fillCircle(indicatorX, trackY + sliderH / 2, radius + 2, indicatorColor);
 
             tft.setTextSize(FP);
             tft.setTextColor(bruceConfig.priColor, bruceConfig.bgColor);
@@ -192,14 +197,23 @@ void setBrightnessMenu() {
         }
 
 #if defined(HAS_TOUCH)
-        if (touchPoint.pressed) {
-            const int touchX = touchPoint.x;
-            const int touchY = touchPoint.y;
-            touchPoint.Clear();
+        BruceTouchPoint touchEvent;
+        hal_touch_consume_event(touchEvent);
+        if (touchEvent.pressed || (touchEvent.down && touchEvent.moved)) {
+            if (touchEvent.pressed) {
+                touchActionOwnedByUI = true;
+                footerPress = touchEvent.y > tftHeight ? touchEvent.x / (tftWidth / 3) : -1;
+            }
+            const int touchX = touchEvent.x;
+            const int touchY = touchEvent.y;
 
             const int touchPadding = 10;
             if (touchX >= boxX && touchX <= boxX + contentWidth && touchY >= trackY - touchPadding &&
                 touchY <= trackY + sliderH + touchPadding) {
+                if (!sliderTouchDown) {
+                    sliderTouchDown = true;
+                    redraw = true;
+                }
                 int clampedX = touchX;
                 if (clampedX < trackX) clampedX = trackX;
                 if (clampedX > trackX + trackW) clampedX = trackX + trackW;
@@ -211,6 +225,17 @@ void setBrightnessMenu() {
                     val = newVal;
                     redraw = true;
                 }
+            }
+        }
+        if (touchEvent.released) {
+            if (footerPress >= 0 && touchEvent.y > tftHeight &&
+                touchEvent.x / (tftWidth / 3) == footerPress)
+                touchHeatMap(touchEvent);
+            touchActionOwnedByUI = false;
+            footerPress = -1;
+            if (sliderTouchDown) {
+                sliderTouchDown = false;
+                redraw = true;
             }
         }
 #endif
@@ -236,6 +261,7 @@ void setBrightnessMenu() {
         vTaskDelay(pdMS_TO_TICKS(1));
     }
     touchZoneOutsideFooterEnabled = prevTouchZoneOutsideFooterEnabled;
+    touchActionOwnedByUI = false;
     tft.fillScreen(bruceConfig.bgColor);
 }
 
