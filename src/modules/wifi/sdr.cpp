@@ -44,6 +44,7 @@
 
 #include "sdr.h"
 #include "sdr_hal.h"
+#include "sdr_droneid_app.h"
 #include "sdr_lora24_app.h"
 #include "sdr_nr_app.h"
 
@@ -780,6 +781,7 @@ void sdr_menu() {
     std::vector<Option> opts;
     for (;;) {
         opts.clear();
+        opts.push_back({"DJI DroneID", sdr_droneid_scan_menu});
         opts.push_back({"2.4G LoRa Scan", sdr_lora24_scan_menu});
         opts.push_back({"5G NR Scan", sdr_nr_scan_menu});
         opts.push_back({"Record IQ", [&]() {

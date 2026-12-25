@@ -13,6 +13,7 @@
 #include "modules/wifi/clients.h"
 #include "modules/wifi/evil_portal.h"
 #include "modules/wifi/sdr.h"
+#include "modules/wifi/sdr_droneid_app.h"
 #include "modules/wifi/sdr_lora24_app.h"
 #include "modules/wifi/sdr_nr_app.h"
 #include "modules/wifi/karma_attack.h"
@@ -87,6 +88,7 @@ void WifiMenu::optionsMenu() {
 #endif
     options.push_back({"Jam Detect", jam_detect_setup});
 #if !defined(BRUCE_IQ_RECORD_UNAVAILABLE)
+    options.push_back({"DJI DroneID", sdr_droneid_scan_menu});
     options.push_back({"2.4G LoRa Scan", sdr_lora24_scan_menu});
     options.push_back({"5G NR Scan", sdr_nr_scan_menu});
     options.push_back({"IQ Record", sdr_menu});

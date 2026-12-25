@@ -11,6 +11,7 @@
 #include "core/iq_record_gate.h"
 #if !defined(BRUCE_IQ_RECORD_UNAVAILABLE)
 #include "modules/wifi/sdr_hal.h"
+#include "modules/wifi/sdr_droneid_app.h"
 #include "modules/wifi/sdr_lora24_app.h"
 #include "modules/wifi/sdr_nr_app.h"
 #endif
@@ -167,6 +168,19 @@ uint32_t lora24ScanCallback(cmd *c) {
     sdr_lora24_scan_run(mode, target_khz, false);
     return true;
 }
+
+uint32_t droneidScanCallback(cmd *c) {
+    Command cmd(c);
+    Argument arg = cmd.getArgument("target");
+    String s = arg.getValue();
+    s.trim();
+    int32_t target_khz = 0;
+    if (s.length() > 0 && s.toFloat() >= 2350.0f) {
+        target_khz = (int32_t)lroundf(s.toFloat() * 1000.0f);
+    }
+    sdr_droneid_scan_run(target_khz, false);
+    return true;
+}
 #endif
 
 void createWifiCommands(SimpleCLI *cli) {
@@ -197,6 +211,9 @@ void createWifiCommands(SimpleCLI *cli) {
 
     Command lora24ScanCmd = cli->addCommand("lora24_scan", lora24ScanCallback);
     lora24ScanCmd.addPosArg("target", "");
+
+    Command droneidScanCmd = cli->addCommand("droneid_scan", droneidScanCallback);
+    droneidScanCmd.addPosArg("target", "");
 #endif
 
 #endif
