@@ -206,7 +206,7 @@ void _setBrightness(uint8_t brightval) {
 **********************************************************************/
 void InputHandler(void) {
     static unsigned long tm = 0;
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
 
     // BOOT button = Back
     static bool btnWasDown = false;

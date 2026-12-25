@@ -1,6 +1,7 @@
 #include "core/bus_HAL.h"
 #include "core/powerSave.h"
 #include "core/utils.h"
+#include "hal/inputs/touch.h"
 #include <M5Unified.h>
 #include <interface.h>
 
@@ -88,8 +89,7 @@ void InputHandler(void) {
     static uint32_t btnBFirstReleaseMs = 0;
     static bool btnBWaitingSecondClick = false;
     static bool btnBLongPressFired = false;
-    static bool touchWasPressed = false;
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
     if (!trylockSysI2CBus()) return; // RFID driver mid-transaction - retry next tick
     M5.update();
     unlockSysI2CBus();
@@ -103,19 +103,14 @@ void InputHandler(void) {
 
     auto t = M5.Touch.getDetail();
     bool touchPressed = t.isPressed() || t.isHolding();
-    if (touchPressed && !touchWasPressed) {
+    BruceTouchPoint point{};
+    point.x = t.x;
+    point.y = t.y;
+    if (hal_touch_update(touchPressed, point) && touchPoint.pressed) {
         tm = millis();
-        touchWasPressed = true;
-        if (wakeUpScreen()) return;
-
-        touchPoint.x = t.x;
-        touchPoint.y = t.y;
-        touchPoint.pressed = true;
-        touchHeatMap(touchPoint);
-        AnyKeyPress = true;
         return;
     }
-    touchWasPressed = touchPressed;
+    if (touchPoint.released) return;
 
     bool btnAActive = M5.BtnA.isPressed() || M5.BtnA.isHolding();
     bool btnBActive = M5.BtnB.isPressed() || M5.BtnB.isHolding();

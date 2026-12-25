@@ -75,6 +75,7 @@ volatile int EncoderLedChange = 0;
 
 BruceTouchPoint touchPoint;
 volatile bool touchZoneOutsideFooterEnabled = true;
+volatile bool touchActionOwnedByUI = false;
 
 keyStroke KeyStroke;
 
@@ -92,18 +93,19 @@ void __attribute__((weak)) taskInputHandler(void *parameter) {
         if (!AnyKeyPress || millis() - timer > 75) {
             // Held across the whole update so consumers never observe a half-written state
             inputLock();
-            NextPress = false;
-            PrevPress = false;
-            UpPress = false;
-            DownPress = false;
-            SelPress = false;
-            EscPress = false;
-            AnyKeyPress = false;
-            SerialCmdPress = false;
-            NextPagePress = false;
-            PrevPagePress = false;
-            touchPoint.pressed = false;
-            touchPoint.Clear();
+            const bool retainTouchRelease = touchPoint.released && !touchActionOwnedByUI;
+            if (!retainTouchRelease) {
+                NextPress = false;
+                PrevPress = false;
+                UpPress = false;
+                DownPress = false;
+                SelPress = false;
+                EscPress = false;
+                AnyKeyPress = false;
+                SerialCmdPress = false;
+                NextPagePress = false;
+                PrevPagePress = false;
+            }
             checkAndRecoverSysI2CBus();
             InputHandler();
             inputUnlock();

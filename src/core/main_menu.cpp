@@ -235,11 +235,34 @@ void MainMenu::drawGrid(int index) {
     _gridRedrawAll = false;
 }
 
+void MainMenu::drawGridPressed(int index, bool pressed) {
+    if (index >= 0 && index < static_cast<int>(options.size()))
+        drawGridCell(index, index == _gridLastIndex, pressed);
+}
+
+void MainMenu::drawGridPagePressed(int y, bool pressed) {
+    const int zoneX = _grid.x + _grid.cols * _grid.cellW;
+    const int zoneY = _grid.y;
+    const int zoneW = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - zoneX;
+    const int halfH = _grid.visibleRows * _grid.cellH / 2;
+    const int targetY = y < zoneY + halfH ? zoneY : zoneY + halfH;
+    const int targetH = y < zoneY + halfH ? halfH : _grid.visibleRows * _grid.cellH - halfH;
+    tft.fillRoundRect(
+        zoneX,
+        targetY,
+        max(1, zoneW),
+        max(1, targetH),
+        2,
+        pressed ? blendColors(bruceConfig.bgColor, bruceConfig.priColor, 35) : bruceConfig.bgColor
+    );
+    drawGridScrollBar();
+}
+
 /*********************************************************************
 **  Function: drawGridCell
 **  Paints a single module cell, inverted when it is the selected one
 **********************************************************************/
-void MainMenu::drawGridCell(int index, bool selected) {
+void MainMenu::drawGridCell(int index, bool selected, bool pressed) {
     int row = index / _grid.cols - _gridScroll;
     int col = index % _grid.cols;
     if (row < 0 || row >= _grid.visibleRows) return;
@@ -254,9 +277,11 @@ void MainMenu::drawGridCell(int index, bool selected) {
 
     uint16_t bgColor = selected ? bruceConfig.priColor : bruceConfig.bgColor;
     uint16_t fgColor = selected ? bruceConfig.bgColor : bruceConfig.priColor;
+    if (pressed) bgColor = blendColors(bgColor, TFT_BLACK, 38);
 
-    tft.fillRect(x, y, _grid.cellW, _grid.cellH, bruceConfig.bgColor);
-    if (selected) tft.fillRoundRect(x + 1, y + 1, _grid.cellW - 2, _grid.cellH - 2, 3, bgColor);
+    tft.fillRect(x, y, _grid.cellW, _grid.cellH, pressed ? bgColor : bruceConfig.bgColor);
+    if (selected || pressed)
+        tft.fillRoundRect(x + 1, y + 1, _grid.cellW - 2, _grid.cellH - 2, 3, bgColor);
 
     MenuItemInterface *item = static_cast<MenuItemInterface *>(options[index].hoverPointer);
     if (item)

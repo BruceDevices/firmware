@@ -183,7 +183,7 @@ void InputHandler(void) {
         keyValue = Wire1.read();
         delay(1);
     }
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
 
     // 0 - UP
     // 1 - Down
@@ -240,7 +240,7 @@ void InputHandler(void) {
         SelPress = true;
     }
 
-    if ((millis() - tm) > 190 || LongPress) { // one reading each 190ms
+    if ((millis() - tm) > 20 || LongPress) { // responsive touch polling
         if (touched) {
             tm = millis();
             hal_touch_apply(t);

@@ -112,12 +112,12 @@ void _setBrightness(uint8_t brightval) {
 **********************************************************************/
 void InputHandler(void) {
     static unsigned long tm = millis();
-    if (millis() - tm > 300 || LongPress) { // don´t allow multiple readings in less than 200ms
+    if (millis() - tm > 20 || LongPress) { // rate-limit touch reads while preserving release detection
         BruceTouchPoint t;
         if (hal_touch_read(touchCfg(), t)) {
             tm = millis();
             hal_touch_apply(t);
-        } else touchPoint.pressed = false;
+        }
     }
 
 #ifdef WAVESENTRY

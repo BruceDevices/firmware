@@ -214,10 +214,14 @@ inline int loopOptions(std::vector<Option> &options) {
 
 Opt_Coord drawOptions(
     int index, std::vector<Option> &options, uint16_t fgcolor, uint16_t selcolor, uint16_t bgcolor,
-    bool firstRender = true, bool border = true, bool compact = false
+    bool firstRender = true, bool border = true, bool compact = false, int pressedIndex = -1,
+    int repaintIndex = -1
 );
 
-void drawSubmenu(int index, std::vector<Option> &options, const char *title, bool partial = false);
+void drawSubmenu(
+    int index, std::vector<Option> &options, const char *title, bool partial = false, int repaintIndex = -1,
+    bool pressed = false
+);
 
 void drawStatusBar(bool showBattery = true);
 void drawMainBorder(bool clear = true);
@@ -255,7 +259,7 @@ void drawMfkey32Icon(int x, int y);
 
 void drawMfkey64Icon(int x, int y);
 
-void TouchFooter(uint16_t color = bruceConfig.priColor);
+void TouchFooter(uint16_t color = bruceConfig.priColor, int pressedIndex = -1);
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
 
