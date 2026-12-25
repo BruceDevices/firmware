@@ -79,6 +79,9 @@ volatile bool touchZoneOutsideFooterEnabled = true;
 keyStroke KeyStroke;
 
 volatile int32_t RotaryNetSteps = 0;
+#ifdef BRUCE_ROTARY_POLLING
+int8_t RotaryPublishedDirection = 0; // protected by inputLock()
+#endif
 
 TaskHandle_t xHandle;
 void __attribute__((weak)) taskInputHandler(void *parameter) {
