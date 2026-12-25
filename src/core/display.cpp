@@ -39,6 +39,32 @@ void panelSleep(bool on) {
 
 // Boards without their own isCharging() fall back to the HAL (gauge IC or analog divider heuristic)
 bool __attribute__((weak)) isCharging() { return hal_gauge_is_charging(); }
+
+void drawThemeLine(int16_t x0, int16_t y0, int16_t x1, int16_t y1, uint16_t color, uint8_t width) {
+    if (width <= 1) {
+        tft.drawLine(x0, y0, x1, y1, color);
+        return;
+    }
+    tft.drawWideLine(x0, y0, x1, y1, width, color, bruceConfig.bgColor);
+}
+
+void drawThemeRoundRect(
+    int16_t x, int16_t y, int16_t w, int16_t h, int16_t radius, uint16_t color, uint8_t width
+) {
+    const uint8_t stroke = width > 0 ? width : 1;
+    for (uint8_t inset = 0; inset < stroke; ++inset) {
+        if (w - 2 * inset <= 0 || h - 2 * inset <= 0) break;
+        tft.drawRoundRect(
+            x + inset,
+            y + inset,
+            w - 2 * inset,
+            h - 2 * inset,
+            max(0, radius - inset),
+            color
+        );
+    }
+}
+
 /***************************************************************************************
 ** Function name: displayScrollingText
 ** Description:   Scroll large texts into screen
@@ -115,7 +141,7 @@ static void drawGradientButton(
         }
     }
 #endif
-    tft.drawRoundRect(x, y, w, h, r, borderColor);
+    drawThemeRoundRect(x, y, w, h, r, borderColor, 1);
 }
 
 /***************************************************************************************
@@ -175,16 +201,14 @@ static void drawCloseButton() {
     const int y = CLOSE_BTN_Y;
 
     tft.fillRoundRect(x, y, w, h, 5, bruceConfig.bgColor);
-    tft.drawRoundRect(x, y, w, h, 5, bruceConfig.priColor);
+    drawThemeRoundRect(x, y, w, h, 5, bruceConfig.priColor, 1);
 
     // X centred in the button
     const int cx = x + w / 2;
     const int cy = y + h / 2;
     const int r = max(3, h / 4);
-    for (int o = 0; o < 2; o++) {
-        tft.drawLine(cx - r, cy - r + o, cx + r, cy + r + o, bruceConfig.priColor);
-        tft.drawLine(cx - r, cy + r + o, cx + r, cy - r + o, bruceConfig.priColor);
-    }
+    drawThemeLine(cx - r, cy - r, cx + r, cy + r, bruceConfig.priColor);
+    drawThemeLine(cx - r, cy + r, cx + r, cy - r, bruceConfig.priColor);
 }
 
 // Page up/down buttons gradient fill like the sub menu items with a triangle and drawn faded when not usable.
@@ -342,7 +366,7 @@ void displayRedStripe(const String &text, uint16_t fgcolor, uint16_t bgcolor) {
     int lineHeight = LH * size + 2;
     int boxHeight = wrappedLines.size() * lineHeight + 8;
 
-    tft.drawPixel(0, 0, 0);
+    tft.drawPixel(0, 0, bgcolor);
     tft.fillRoundRect(
         BORDER_PAD_X, tftHeight / 2 - boxHeight / 2, tftWidth - 2 * BORDER_PAD_X, boxHeight, 7, bgcolor
     );
@@ -362,10 +386,10 @@ void drawButton(
     if (inverted) {
         tft.fillRoundRect(x, y, w, h, 5, color);
     } else {
-        tft.fillRoundRect(x, y, w, h, 5, TFT_BLACK);
-        tft.drawRoundRect(x, y, w, h, 5, color);
+        tft.fillRoundRect(x, y, w, h, 5, bruceConfig.bgColor);
+        drawThemeRoundRect(x, y, w, h, 5, color, 1);
     }
-    tft.setTextColor(inverted ? TFT_BLACK : color);
+    tft.setTextColor(inverted ? bruceConfig.bgColor : color);
     tft.drawString(text, x + w / 2, y + h);
 }
 
@@ -2124,7 +2148,7 @@ void jpegRender(int xpos, int ypos) {
     max_y += ypos;
 
     // Fetch data from the file, decode and display
-    tft.fillRect(xpos, ypos, JpegDec.width, JpegDec.height, TFT_BLACK);
+    tft.fillRect(xpos, ypos, JpegDec.width, JpegDec.height, bruceConfig.bgColor);
     while (JpegDec.read()) {   // While there is more data in the file
         pImg = JpegDec.pImage; // Decode a MCU (Minimum Coding Unit, typically a 8x8 or 16x16 pixel block)
 

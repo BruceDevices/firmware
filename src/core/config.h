@@ -142,6 +142,8 @@ public:
 
     // UI Color
     void setUiColor(uint16_t primary, uint16_t *secondary = nullptr, uint16_t *background = nullptr);
+    void setUiTheme(const String &name);
+    bool applyUiTheme(const String &name);
 
     // Settings
     void setDimmer(int value);

@@ -1,15 +1,14 @@
 #include "config.h"
 #include "mifare_keys_manager.h"
 #include "sd_functions.h"
+#include "settingsColor.h"
 #include <algorithm>
 
 JsonDocument BruceConfig::toJson() const {
     JsonDocument jsonDoc;
     JsonObject setting = jsonDoc.to<JsonObject>();
 
-    setting["priColor"] = String(priColor, HEX);
-    setting["secColor"] = String(secColor, HEX);
-    setting["bgColor"] = String(bgColor, HEX);
+    setting["themeName"] = uiThemeName;
     setting["themeFile"] = themePath;
     setting["themeOnSd"] = theme.fs;
 
@@ -103,6 +102,7 @@ void BruceConfig::fromFile(bool checkFS) {
 
     if (!fs->exists(filepath)) {
         log_i("Config file not found. Creating default config");
+        applyUiTheme(DEFAULT_UI_THEME);
         return saveFile();
     }
 
@@ -123,24 +123,34 @@ void BruceConfig::fromFile(bool checkFS) {
 
     JsonObject setting = jsonDoc.as<JsonObject>();
     int count = 0;
+    bool hasThemeName = false;
+    String storedThemeName;
+    bool hasStoredColors = true;
 
     if (!setting["priColor"].isNull()) {
         priColor = strtoul(setting["priColor"], nullptr, 16);
     } else {
-        count++;
-        log_e("Fail");
+        hasStoredColors = false;
     }
     if (!setting["secColor"].isNull()) {
         secColor = strtoul(setting["secColor"], nullptr, 16);
     } else {
-        count++;
-        log_e("Fail");
+        hasStoredColors = false;
     }
     if (!setting["bgColor"].isNull()) {
         bgColor = strtoul(setting["bgColor"], nullptr, 16);
     } else {
+        hasStoredColors = false;
+    }
+    if (!setting["themeName"].isNull()) {
+        hasThemeName = true;
+        storedThemeName = setting["themeName"].as<String>();
+        if (storedThemeName.isEmpty()) {
+            hasThemeName = false;
+            count++;
+        }
+    } else {
         count++;
-        log_e("Fail");
     }
 
     if (!setting["themeFile"].isNull()) {
@@ -450,6 +460,17 @@ void BruceConfig::fromFile(bool checkFS) {
     }
 
     validateConfig();
+    if (hasThemeName) {
+        if (!applyUiTheme(storedThemeName)) {
+            log_e("Unknown UI theme '%s'; using %s", storedThemeName.c_str(), DEFAULT_UI_THEME);
+            applyUiTheme(DEFAULT_UI_THEME);
+            count++;
+        }
+    } else if (hasStoredColors) {
+        uiThemeName = uiThemeNameForColors(priColor, secColor, bgColor);
+    } else {
+        applyUiTheme(DEFAULT_UI_THEME);
+    }
     if (count > 0) saveFile();
 
     log_i("Using config from file");
@@ -512,6 +533,29 @@ void BruceConfig::validateConfig() {
 
 void BruceConfig::setUiColor(uint16_t primary, uint16_t *secondary, uint16_t *background) {
     BruceTheme::_setUiColor(primary, secondary, background);
+    uiThemeName = makeCustomUiThemeName(priColor, secColor, bgColor);
+    saveFile();
+}
+
+bool BruceConfig::applyUiTheme(const String &name) {
+    UiThemeColors colors;
+    if (!resolveUiThemeName(name, colorInverted, colors)) return false;
+
+    uiThemeName = name;
+    priColor = colors.primary;
+    secColor = colors.secondary;
+    bgColor = colors.background;
+    uiStrokeWidth = colors.strokeWidth;
+    return true;
+}
+
+void BruceConfig::setUiTheme(const String &name) {
+    String resolvedName = name;
+    if (!applyUiTheme(resolvedName)) {
+        log_e("Unknown UI theme '%s'; using %s", name.c_str(), DEFAULT_UI_THEME);
+        resolvedName = DEFAULT_UI_THEME;
+        applyUiTheme(resolvedName);
+    }
     saveFile();
 }
 

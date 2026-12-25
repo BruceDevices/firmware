@@ -18,6 +18,9 @@
 #ifndef DEFAULT_BGCOLOR
 #define DEFAULT_BGCOLOR 0x0000
 #endif
+#ifndef DEFAULT_UI_THEME
+#define DEFAULT_UI_THEME "Dark Standard - Default"
+#endif
 
 struct themeFiles {
     String wifi = "";
@@ -81,6 +84,8 @@ public:
     uint16_t priColor = DEFAULT_PRICOLOR;
     uint16_t secColor = DEFAULT_BOOT_SECCOLOR;
     uint16_t bgColor = DEFAULT_BGCOLOR;
+    String uiThemeName = DEFAULT_UI_THEME;
+    uint8_t uiStrokeWidth = 3;
 
     // UI Color
     void _setUiColor(uint16_t primary, uint16_t *secondary = nullptr, uint16_t *background = nullptr);

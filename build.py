@@ -68,6 +68,8 @@ def _merge_bins_callback(target, source, env):
     part_csv = proj_dir / part_csv_name if part_csv_name else proj_dir / "partitions.csv"
     ota_size = None
     ota0_offset = None
+    app_size = None
+    app_partition_name = None
     if part_csv.exists():
         with open(part_csv, newline="") as f:
             reader = csv.reader(f)
@@ -85,19 +87,29 @@ def _merge_bins_callback(target, source, env):
                         ota0_offset = int(offset, 0)
                     except ValueError:
                         pass
+                if subtype == "factory" and app_size is None:
+                    try:
+                        app_size = int(size, 0)
+                        app_partition_name = name
+                    except ValueError:
+                        pass
 
-    # ---- Firmware size check against test partition ----
+    # ---- Firmware size check against the app partition ----
     if ota_size:
+        app_size = ota_size
+        app_partition_name = "ota_0"
+    if app_size:
         fw_size = app_bin.stat().st_size
-        percent = (fw_size / ota_size) * 100 if ota_size else 0
+        percent = (fw_size / app_size) * 100
         bar_len = 20
-        filled = int(bar_len * fw_size / ota_size)
+        filled = min(bar_len, int(bar_len * fw_size / app_size))
         bar = "=" * filled + " " * (bar_len - filled)
         print(
-            f"BRUCE: [{bar}] {percent:.1f}% (used 0x{fw_size:X} bytes of 0x{ota_size:X} of OTA partition)"
+            f"BRUCE: [{bar}] {percent:.1f}% "
+            f"(used 0x{fw_size:X} bytes of 0x{app_size:X} of {app_partition_name} partition)"
         )
-        if fw_size > ota_size:
-            print("[merge_bin] Error: firmware.bin exceeds OTA partition size")
+        if fw_size > app_size:
+            print(f"[merge_bin] Error: firmware.bin exceeds {app_partition_name} partition size")
             env.Exit(1)
 
     cmd = " ".join([
