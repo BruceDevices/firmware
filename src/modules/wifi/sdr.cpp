@@ -860,20 +860,24 @@ bool sdr_hal_tune_khz(int32_t khz, int32_t ppb) {
     if (!s_ready || khz < 1800000 || khz > 2780000) return false;
     if (ppb > 50000) ppb = 50000;
     if (ppb < -50000) ppb = -50000;
-    int64_t adj_khz = (int64_t)khz + ((int64_t)khz * (int64_t)ppb) / 1000000000LL;
-    if (adj_khz < 1800000 || adj_khz > 2780000) return false;
-    uint32_t mhz = (uint32_t)((adj_khz + 500) / 1000);
-    int32_t rem_khz = (int32_t)(adj_khz - (int64_t)mhz * 1000LL);
-    s_freq_mhz = mhz;
+    /* Match esp_sdr_pll.h: positive ppb means crystal runs fast, so request f / (1 + ppb). */
+    const int64_t num = (int64_t)khz * (int64_t)ppb;
+    const int64_t den = 1000000000LL + (int64_t)ppb;
+    const int64_t adj_khz = (int64_t)khz - (num + (num < 0 ? -den / 2 : den / 2)) / den;
+    if (adj_khz < 1800000LL || adj_khz > 2780000LL) return false;
+    /* Scale the FULL kHz target by 6/5 before splitting so fractional GSCNs avoid a 1/5 offset error. */
+    const bool alternate = (adj_khz >= 1842000LL && adj_khz < (int64_t)J_LO_DIVIDED_BELOW_MHZ * 1000LL);
+    const int64_t pll_khz = alternate ? ((adj_khz * 6LL + 2LL) / 5LL) : adj_khz;
+    const uint32_t pll_mhz = (uint32_t)((pll_khz + 500LL) / 1000LL);
+    const int32_t total_off = (int32_t)(pll_khz - (int64_t)pll_mhz * 1000LL);
+    s_freq_mhz = (uint32_t)((adj_khz + 500LL) / 1000LL);
 
-    struct LoPlan plan = rx_lo_plan(mhz);
-    int32_t total_off = (int32_t)plan.offset_khz + rem_khz;
     hal_lpf_restore();
     regi2c_enter_critical();
     rx_lo_select(false);
     regi2c_exit_critical();
     set_chanfreq(J_CAL_CHANNEL_MHZ, 0);
-    set_rf_freq_offset(0, plan.mhz, total_off);
+    set_rf_freq_offset(0, pll_mhz, total_off);
     stop_tx_tone(1);
     rom_pbus_workmode();
     rom_pbus_xpd_tx_off();
@@ -881,7 +885,7 @@ bool sdr_hal_tune_khz(int32_t khz, int32_t ppb) {
     rom_set_rxclk_en(1);
     rx_gain_apply();
     regi2c_enter_critical();
-    rx_lo_select(plan.alternate);
+    rx_lo_select(alternate);
     regi2c_exit_critical();
     delayMicroseconds(2000);
     return pll_in_window();

@@ -64,6 +64,9 @@ int32_t nr_coreset0_center_khz(int32_t ssb_khz, int scs_ssb, int scs_common, int
 int nr_ssb_start_sym(int band, int u_ssb, int ssb_idx);
 double nr_slot_delta_us(int half_ssb, int l_ssb, int u_ssb, int target_sfn_delta,
 			int target_slot, int scs_common);
+void nr_align_slot_cycles(uint64_t t_pss, double dt_us, double lead_us,
+			  int32_t ppb, uint64_t now_cyc,
+			  uint64_t *target_cyc_out, double *slot_start_cyc_out);
 int nr_tdra_lookup(int tdra_idx, int dmrs_pos, nr_tdra_t *out);
 int nr_mcs_qpsk_lookup(int mcs, int *qm_out, int *rate_x1024_out);
 int nr_calc_tbs(int n_prb, int n_sym_data, int n_dmrs_re_per_prb, int qm, int rate_x1024);

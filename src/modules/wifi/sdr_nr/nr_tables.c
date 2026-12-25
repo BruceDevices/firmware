@@ -494,6 +494,21 @@ double nr_slot_delta_us(int half_ssb, int l_ssb, int u_ssb, int target_sfn_delta
 	return t_tgt_us - t_pss_us;
 }
 
+void nr_align_slot_cycles(uint64_t t_pss, double dt_us, double lead_us,
+			  int32_t ppb, uint64_t now_cyc,
+			  uint64_t *target_cyc_out, double *slot_start_cyc_out)
+{
+	const double scale = 1.0 + (double)ppb * 1e-9;
+	const double period_cyc = 20.0 * 240000.0 * scale;
+	double slot_cyc = (double)t_pss + dt_us * 240.0 * scale;
+	const double lead_cyc = lead_us * 240.0 * scale;
+	for (int k = 0; k < 256 && slot_cyc - lead_cyc < (double)(now_cyc + 480000ULL); k++) {
+		slot_cyc += period_cyc;
+	}
+	if (target_cyc_out) *target_cyc_out = (uint64_t)llround(slot_cyc - lead_cyc);
+	if (slot_start_cyc_out) *slot_start_cyc_out = slot_cyc;
+}
+
 int nr_tdra_lookup(int tdra_idx, int dmrs_pos, nr_tdra_t *out)
 {
 	if (!out || tdra_idx < 0 || tdra_idx > 15) return -1;

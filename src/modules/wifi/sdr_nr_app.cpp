@@ -199,8 +199,8 @@ static void show_results_ui(const NrFoundCell *cells, int n_cells) {
     }
 }
 
-static bool attempt_sib1(NrFoundCell &f, uint64_t t_pss, int32_t ppb, uint32_t *iq_buf, void *arena,
-                         size_t arena_bytes) {
+static bool attempt_sib1(NrFoundCell &f, uint64_t t_pss, int32_t xtal_ppb, int32_t cell_ppb,
+                         uint32_t *iq_buf, void *arena, size_t arena_bytes) {
     nr_coreset0_cfg_t c0;
     nr_ss0_occasion_t occ;
     if (!f.ssb.mib || f.ssb.kssb > 23) return false;
@@ -214,7 +214,7 @@ static bool attempt_sib1(NrFoundCell &f, uint64_t t_pss, int32_t ppb, uint32_t *
     /* Single Bank 1 capture: 16 MS/s (1.024 ms) covers 15/30 kHz slots <=11 MHz; 40 MS/s (409 us) covers 30 kHz wide C0. */
     const uint32_t rate_hz = (bw_khz <= 11000) ? 16000000U : 40000000U;
     if (rate_hz == 40000000U) sdr_hal_set_lpf(0);
-    if (!sdr_hal_tune_khz(f_c0_khz, ppb)) {
+    if (!sdr_hal_tune_khz(f_c0_khz, xtal_ppb)) {
         if (rate_hz == 40000000U) sdr_hal_set_lpf(-1);
         return false;
     }
@@ -222,18 +222,23 @@ static bool attempt_sib1(NrFoundCell &f, uint64_t t_pss, int32_t ppb, uint32_t *
     const int sfn_delta = ((int)occ.sfn_mod2 - (f.ssb.sfn & 1) + 2) & 1;
     const int slots_per_frame = (f.ssb.scs == 30) ? 20 : 10;
     const float lead_us = 25.0f;
+    const double period_cyc = 20.0 * (double)NR_CYC_MS * (1.0 + (double)cell_ppb * 1e-9);
 
     for (int attempt = 0; attempt < 4 && !f.sib1; attempt++) {
         const int target_slot = occ.slot_n0 + (attempt & 1);
         if (target_slot >= slots_per_frame) continue;
         const int frame_step = sfn_delta + 2 * (attempt >> 1);
         const double dt_us = nr_slot_delta_us(f.ssb.half, l_ssb, f.u, frame_step, target_slot, f.ssb.scs);
-        const int64_t period = (int64_t)(20ULL * NR_CYC_MS) * (1000000000LL + ppb) / 1000000000LL;
-        int64_t target_cyc = (int64_t)t_pss + (int64_t)llround((dt_us - lead_us) * 240.0);
-        while (target_cyc < (int64_t)(sdr_hal_cycles64() + 2ULL * NR_CYC_MS)) target_cyc += period;
+        uint64_t target_cyc = 0;
+        double slot_start_cyc = 0.0;
+        nr_align_slot_cycles(t_pss, dt_us, (double)lead_us, cell_ppb, sdr_hal_cycles64(),
+                             &target_cyc, &slot_start_cyc);
         uint64_t t0 = 0;
-        if (!sdr_hal_capture_copy_at(rate_hz, NR_BURST_N, (uint64_t)target_cyc, 3000, iq_buf, &t0)) {
+        if (!sdr_hal_capture_copy_at(rate_hz, NR_BURST_N, target_cyc, 3000, iq_buf, &t0)) {
             continue;
+        }
+        for (int w = 0; w < 16 && slot_start_cyc < (double)t0; w++) {
+            slot_start_cyc += period_cyc;
         }
         nr_iq_view_t view = {};
         view.words[0] = iq_buf;
@@ -242,7 +247,6 @@ static bool attempt_sib1(NrFoundCell &f, uint64_t t_pss, int32_t ppb, uint32_t *
         view.total = NR_BURST_N;
         view.fs_hz = (float)rate_hz;
 
-        const double slot_start_cyc = (double)t_pss + dt_us * 240.0;
         nr_slot_params_t sp = {};
         sp.pci = f.ssb.pci;
         sp.scs_common = f.ssb.scs;
@@ -272,11 +276,11 @@ static bool decode_hit(int32_t khz, int band, int u, int nid2, float hz, uint64_
     out.khz = khz;
     out.band = band;
     out.u = u;
-    const int32_t ppb = xtal_ppb - (int32_t)lroundf(hz * 1e6f / (float)khz);
-    if (!sdr_hal_tune_khz(khz, ppb)) return false;
+    const int32_t cell_ppb = xtal_ppb - (int32_t)lroundf(hz * 1e6f / (float)khz);
+    if (!sdr_hal_tune_khz(khz, xtal_ppb)) return false;
 
     uint64_t t_pss = 0;
-    const int64_t period = (int64_t)(20ULL * NR_CYC_MS) * (1000000000LL + ppb) / 1000000000LL;
+    const int64_t period = (int64_t)(20ULL * NR_CYC_MS) * (1000000000LL + cell_ppb) / 1000000000LL;
     for (int k = 0; k < 4 && !out.ssb.mib; k++) {
         int64_t at_cyc = (int64_t)t_hit - (int64_t)(5600ULL * NR_CYC_PER_RAW);
         while (at_cyc < (int64_t)(sdr_hal_cycles64() + 2ULL * NR_CYC_MS)) at_cyc += period;
@@ -290,9 +294,8 @@ static bool decode_hit(int32_t khz, int band, int u, int nid2, float hz, uint64_
         }
     }
     if (!out.ssb.mib && out.ssb.sss_metric < NR_SSS_MIN_ONLY) return false;
-    out.ssb.cfo_hz += hz;
     if (out.ssb.mib && out.ssb.kssb <= 23 && t_pss != 0) {
-        (void)attempt_sib1(out, t_pss, ppb, iq_buf, arena, arena_bytes);
+        (void)attempt_sib1(out, t_pss, xtal_ppb, cell_ppb, iq_buf, arena, arena_bytes);
     }
     return true;
 }
@@ -373,6 +376,7 @@ void sdr_nr_scan_run(int band, int32_t target_khz, bool interactive_ui) {
 
         for (int g = b.first_gscn; g <= b.last_gscn && !aborted; g += b.step) {
             const int32_t f_khz = gscn_to_khz(g);
+            if (f_khz > 2655000) continue;
             if (target_khz > 0 && labs(f_khz - target_khz) > 100) continue;
             if (!sdr_hal_tune_khz(f_khz, xtal_ppb)) continue;
             n_points++;
