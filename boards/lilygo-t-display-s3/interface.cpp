@@ -29,6 +29,7 @@ static DeviceTouch touchCfg() {
     cfg.pin_scl = 17;
     cfg.pin_rst = 21;
     cfg.cst8xx_model = 1; // CST816/CST820/CST716
+    cfg.cst8xx_disable_autosleep = true; // polled, no IRQ: keep it answering on I2C
     // rotation:        0      1      2      3
     const bool swapXY[4] = {false, true, false, true};
     const bool mirrorX[4] = {true, false, false, true};
