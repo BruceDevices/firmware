@@ -17,6 +17,8 @@
 static TaskHandle_t timezoneTaskHandle = NULL;
 static bool wifiTransitioning = false;
 
+static constexpr unsigned long TIMEZONE_START_DELAY_MS = 30000UL;
+
 esp_err_t wifiRawTx(wifi_interface_t ifx, const void *frame, int len, uint8_t retries) {
     esp_err_t err = esp_wifi_80211_tx(ifx, frame, len, false);
     for (uint8_t i = 0; err == ESP_ERR_NO_MEM && i < retries; i++) {
@@ -410,10 +412,10 @@ bool wifiConnecttoKnownNet(void) {
 }
 
 void updateTimezoneTask(void *pvParameters) {
-    // Wait a bit for connection to stabilize before updating timezone
-    vTaskDelay(5000 / portTICK_PERIOD_MS);
+    // Wait for post-connection allocations and radio activity to settle before syncing
+    vTaskDelay(TIMEZONE_START_DELAY_MS / portTICK_PERIOD_MS);
 
-    // Only update timezone if WiFi is still connected
+    // Only update timezone if Wi-Fi is still connected
     if (WiFi.isConnected() && wifiConnected) { updateClockTimezone(); }
 
     // Clear the task handle before deleting
