@@ -4,7 +4,9 @@
 #include <globals.h>
 String getMacAddress() {
     uint8_t mac[6] = {0};
-    esp_read_mac(mac, ESP_MAC_BASE);
+    // Factory MAC from eFuse: BLE features may change the base MAC at runtime (setBleMac), and this
+    // string is the key of the per-device pin and rotation settings.
+    esp_efuse_mac_get_default(mac);
 
     char macStr[18];
     snprintf(
