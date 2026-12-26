@@ -348,7 +348,9 @@ void serveWebUIFile(
 ) {
     AsyncWebServerResponse *response = nullptr;
     FS *fs = NULL;
-    if (setupSdCard()) {
+    // Don't probe for an SD card from the web server task: on boards where it shares the display
+    // bus, every failed mount blocks the server while the UI task may be using the same bus.
+    if (sdcardMounted) {
         if (SD.exists("/BruceWebUI/" + filename)) fs = &SD;
     } else if (LittleFS.exists("/BruceWebUI/" + filename)) {
         fs = &LittleFS;

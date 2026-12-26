@@ -1,5 +1,6 @@
 #include "configPins.h"
 #include "esp_mac.h"
+#include "safe_write.h"
 #include "sd_functions.h"
 #include <globals.h>
 String getMacAddress() {
@@ -392,20 +393,12 @@ void BruceConfigPins::saveFile() {
     jsonDoc.remove(getMacAddress());
     toJson(jsonDoc.as<JsonObject>());
 
-    // Open file for writing
-    FS *fs = &LittleFS;
-    File file = fs->open(filepath, FILE_WRITE);
-    if (!file) {
-        log_e("Failed to open config file");
-        return;
-    };
-
-    // Serialize JSON to file
-    if (serializeJsonPretty(jsonDoc, file) < 5) log_e("Failed to write config file");
-    else log_i("config file written successfully");
-
-    file.close();
+    const bool saved = writeJsonFileSafely(LittleFS, filepath, jsonDoc);
     jsonDoc.clear();
+    if (!saved) {
+        Serial.println("Failed to write pins config file, keeping the previous one");
+        return;
+    }
     // don't try to mount SD Card if not previously mounted
     if (sdcardMounted) copyToFs(LittleFS, SD, filepath, false);
 }
