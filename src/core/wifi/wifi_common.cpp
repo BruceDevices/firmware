@@ -345,6 +345,8 @@ void wifiConnectTask(void *pvParameters) {
             }
             vTaskDelay(100 / portTICK_RATE_MS);
         }
+        // Results are sorted by signal: keep this link instead of hopping to weaker APs
+        if (WiFi.isConnected()) break;
     }
     WiFi.scanDelete();
 
