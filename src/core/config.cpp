@@ -1,6 +1,8 @@
 #include "config.h"
 #include "mifare_keys_manager.h"
+#include "safe_write.h"
 #include "sd_functions.h"
+#include <globals.h>
 #include <algorithm>
 
 JsonDocument BruceConfig::toJson() const {
@@ -456,24 +458,14 @@ void BruceConfig::fromFile(bool checkFS) {
 }
 
 void BruceConfig::saveFile() {
-    FS *fs = &LittleFS;
     JsonDocument jsonDoc = toJson();
-
-    // Open file for writing
-    File file = fs->open(filepath, FILE_WRITE);
-    if (!file) {
-        log_e("Failed to open config file");
-        file.close();
+    if (!writeJsonFileSafely(LittleFS, filepath, jsonDoc)) {
+        Serial.println("Failed to write config file, keeping the previous one");
         return;
-    };
-
-    // Serialize JSON to file
-    if (serializeJsonPretty(jsonDoc, file) < 5) log_e("Failed to write config file");
-    else log_i("config file written successfully");
-
-    file.close();
-
-    if (setupSdCard()) copyToFs(LittleFS, SD, filepath, false);
+    }
+    // Don't probe for an SD card here: it shares the display bus on some boards, and saves
+    // also come from the web server task.
+    if (sdcardMounted) copyToFs(LittleFS, SD, filepath, false);
 }
 
 void BruceConfig::factoryReset() {
