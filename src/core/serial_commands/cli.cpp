@@ -18,6 +18,8 @@
 #include "wire_commands.h"
 #include <globals.h>
 
+void __attribute__((weak)) createBoardSerialCommands(SimpleCLI *cli) { (void)cli; }
+
 void cliErrorCallback(cmd_error *e) {
     CommandError cmdError(e); // Create wrapper object
 
@@ -64,4 +66,5 @@ void SerialCli::setup() {
     createLedCommands(&_cli);
 #endif
     createSoundCommands(&_cli);
+    createBoardSerialCommands(&_cli);
 }

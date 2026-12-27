@@ -25,37 +25,42 @@ patchflag_path = join(FRAMEWORK_DIR,mcu, "lib", ".patched")
 if mcu != "esp32p4" and not isfile(patchflag_path):
     original_file = join(FRAMEWORK_DIR, mcu, "lib", "libnet80211.a")
     patched_file = original_file + ".patched"
-    if mcu in ("esp32c5", "esp32c6"):
-        candidates = [("toolchain-riscv32-esp", "riscv32-esp-elf-objcopy"),
-                      ("toolchain-riscv32-esp-elf", "riscv32-esp-elf-objcopy")]
+    if not isfile(original_file):
+        print(f"[patch.py] Skipping libnet80211.a patch for {mcu} (not present)")
+        with open(patchflag_path, "w"):
+            pass
     else:
-        candidates = [("toolchain-xtensa-esp-elf", "xtensa-esp-elf-objcopy"),
-                      ("toolchain-xtensa-" + mcu, "xtensa-" + mcu + "-elf-objcopy")]
-    objcopy = None
-    for package, binary in candidates:
-        try:
-            package_dir = env.PioPlatform().get_package_dir(package)
-        except (KeyError, ValueError):
-            continue
-        if not package_dir:
-            continue
-        candidate = join(package_dir, "bin", binary + (".exe" if os.name == "nt" else ""))
-        if isfile(candidate):
-            objcopy = candidate
-            break
-    if not objcopy:
-        raise RuntimeError("Cannot find the installed ESP32 objcopy tool")
-    subprocess.run([objcopy, "--weaken-symbol=ieee80211_raw_frame_sanity_check",
-                    original_file, patched_file], check=True)
-    # Do not move the original archive until objcopy has succeeded.
-    if not isfile(patched_file):
-        raise RuntimeError("objcopy did not produce the patched WiFi archive")
-    if isfile(original_file + ".old"):
-        remove(original_file + ".old")
-    rename(original_file, original_file + ".old")
-    rename(patched_file, original_file)
-    with open(patchflag_path, "w"):
-        pass
+        if mcu in ("esp32c3", "esp32c5", "esp32c6", "esp32s31"):
+            candidates = [("toolchain-riscv32-esp", "riscv32-esp-elf-objcopy"),
+                          ("toolchain-riscv32-esp-elf", "riscv32-esp-elf-objcopy")]
+        else:
+            candidates = [("toolchain-xtensa-esp-elf", "xtensa-esp-elf-objcopy"),
+                          ("toolchain-xtensa-" + mcu, "xtensa-" + mcu + "-elf-objcopy")]
+        objcopy = None
+        for package, binary in candidates:
+            try:
+                package_dir = env.PioPlatform().get_package_dir(package)
+            except (KeyError, ValueError):
+                continue
+            if not package_dir:
+                continue
+            candidate = join(package_dir, "bin", binary + (".exe" if os.name == "nt" else ""))
+            if isfile(candidate):
+                objcopy = candidate
+                break
+        if not objcopy:
+            raise RuntimeError("Cannot find the installed ESP32 objcopy tool")
+        subprocess.run([objcopy, "--weaken-symbol=ieee80211_raw_frame_sanity_check",
+                        original_file, patched_file], check=True)
+        # Do not move the original archive until objcopy has succeeded.
+        if not isfile(patched_file):
+            raise RuntimeError("objcopy did not produce the patched WiFi archive")
+        if isfile(original_file + ".old"):
+            remove(original_file + ".old")
+        rename(original_file, original_file + ".old")
+        rename(patched_file, original_file)
+        with open(patchflag_path, "w"):
+            pass
 
 
 def hash_file(file_path):

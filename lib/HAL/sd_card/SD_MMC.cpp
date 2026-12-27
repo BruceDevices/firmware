@@ -20,6 +20,18 @@
 #include "sd_pwr_ctrl_by_on_chip_ldo.h"
 #endif
 
+#if defined(CONFIG_IDF_TARGET_ESP32S31)
+#include "esp_heap_caps.h"
+#include "esp_memory_utils.h"
+#include "esp_private/esp_cache_private.h"
+
+static void *s_s31_sdmmc_dma_buf = nullptr;
+
+static bool s31SdmmcCheckDmaBuffer(int slot, const void *buffer, size_t size) {
+    return esp_ptr_internal(buffer) && sdmmc_host_check_buffer_alignment(slot, buffer, size);
+}
+#endif
+
 using namespace fs;
 
 SDFS::SDFS(FSImplPtr impl) : FS(impl), _card(nullptr) {
@@ -64,6 +76,15 @@ SDFS::SDFS(FSImplPtr impl) : FS(impl), _card(nullptr) {
     _pin_d3 = SDMMC_D3;
 #endif // BOARD_HAS_1BIT_SDMMC
 #endif // BOARD_SDMMC_SLOT_NO
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+    _pin_clk = SDMMC_SLOT0_IOMUX_PIN_NUM_CLK;
+    _pin_cmd = SDMMC_SLOT0_IOMUX_PIN_NUM_CMD;
+    _pin_d0 = SDMMC_SLOT0_IOMUX_PIN_NUM_D0;
+#ifndef BOARD_HAS_1BIT_SDMMC
+    _pin_d1 = SDMMC_SLOT0_IOMUX_PIN_NUM_D1;
+    _pin_d2 = SDMMC_SLOT0_IOMUX_PIN_NUM_D2;
+    _pin_d3 = SDMMC_SLOT0_IOMUX_PIN_NUM_D3;
+#endif // BOARD_HAS_1BIT_SDMMC
 #endif
 #if defined(SOC_SDMMC_IO_POWER_EXTERNAL) && defined(BOARD_SDMMC_POWER_CHANNEL)
     _power_channel = BOARD_SDMMC_POWER_CHANNEL;
@@ -139,6 +160,14 @@ bool SDFS::setPins(int clk, int cmd, int d0, int d1, int d2, int d3) {
     _pin_d3 = (int8_t)d3;
     return true;
 #endif
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+    _pin_clk = (int8_t)clk;
+    _pin_cmd = (int8_t)cmd;
+    _pin_d0 = (int8_t)d0;
+    _pin_d1 = (int8_t)d1;
+    _pin_d2 = (int8_t)d2;
+    _pin_d3 = (int8_t)d3;
+    return true;
 #else
 #error SoC not supported
 #endif
@@ -231,6 +260,31 @@ bool SDFS::begin(
         .width = 4,
         .flags = 0,
     };
+#elif defined(CONFIG_IDF_TARGET_ESP32S31)
+    host.slot = SDMMC_HOST_SLOT_0;
+    host.flags = (mode1bit ? SDMMC_HOST_FLAG_1BIT : SDMMC_HOST_FLAG_4BIT) | SDMMC_HOST_FLAG_DEINIT_ARG;
+    slot_config.clk = (gpio_num_t)_pin_clk;
+    slot_config.cmd = (gpio_num_t)_pin_cmd;
+    slot_config.d0 = (gpio_num_t)_pin_d0;
+    slot_config.d1 = mode1bit ? GPIO_NUM_NC : (gpio_num_t)_pin_d1;
+    slot_config.d2 = mode1bit ? GPIO_NUM_NC : (gpio_num_t)_pin_d2;
+    slot_config.d3 = mode1bit ? GPIO_NUM_NC : (gpio_num_t)_pin_d3;
+    slot_config.width = mode1bit ? 1 : 4;
+    slot_config.flags |= SDMMC_SLOT_FLAG_INTERNAL_PULLUP;
+    {
+        // On ESP32-S31, PSRAM buffers must bounce through an internal DMA-aligned buffer
+        size_t alignment = 0;
+        const uint32_t dma_caps = MALLOC_CAP_DMA | MALLOC_CAP_INTERNAL;
+        if (esp_cache_get_alignment(dma_caps, &alignment) != ESP_OK || alignment < 4) { alignment = 64; }
+        if (s_s31_sdmmc_dma_buf == nullptr) {
+            s_s31_sdmmc_dma_buf = heap_caps_aligned_alloc(alignment, 4096, dma_caps);
+        }
+        if (s_s31_sdmmc_dma_buf != nullptr) {
+            host.dma_aligned_buffer = s_s31_sdmmc_dma_buf;
+            host.unaligned_multi_block_rw_max_chunk_size = 4096 / 512;
+            host.check_buffer_alignment = s31SdmmcCheckDmaBuffer;
+        }
+    }
 #else
     host.slot = SDMMC_HOST_SLOT_1;
 #endif

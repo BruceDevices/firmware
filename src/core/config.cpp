@@ -87,6 +87,36 @@ JsonDocument BruceConfig::toJson() const {
     return jsonDoc;
 }
 
+#ifdef BRUCE_SD_DATA_DIR
+static String bruceSdConfigPath(const char *path) {
+    return String(BRUCE_SD_DATA_DIR) + String(path);
+}
+
+static bool copyConfigToSdDir(const char *path) {
+    if (!setupSdCard()) return false;
+    if (!SD.exists(BRUCE_SD_DATA_DIR)) SD.mkdir(BRUCE_SD_DATA_DIR);
+    File src = LittleFS.open(path, FILE_READ);
+    if (!src) return false;
+    File dst = SD.open(bruceSdConfigPath(path), FILE_WRITE);
+    if (!dst) {
+        src.close();
+        return false;
+    }
+    uint8_t buf[512];
+    size_t n = 0;
+    while ((n = src.read(buf, sizeof(buf))) > 0) {
+        if (dst.write(buf, n) != n) {
+            src.close();
+            dst.close();
+            return false;
+        }
+    }
+    src.close();
+    dst.close();
+    return true;
+}
+#endif
+
 void BruceConfig::fromFile(bool checkFS) {
     FS *fs;
     if (checkFS) {
@@ -99,6 +129,24 @@ void BruceConfig::fromFile(bool checkFS) {
         else return;
     }
 
+#ifdef BRUCE_SD_DATA_DIR
+    String resolvedPath = (fs == &SD) ? bruceSdConfigPath(filepath) : String(filepath);
+    if (fs == &SD && !fs->exists(resolvedPath)) {
+        if (checkLittleFsSize() && LittleFS.exists(filepath)) {
+            fs = &LittleFS;
+            resolvedPath = String(filepath);
+        } else {
+            log_i("Config file not found. Creating default config");
+            return saveFile();
+        }
+    } else if (!fs->exists(resolvedPath)) {
+        log_i("Config file not found. Creating default config");
+        return saveFile();
+    }
+
+    File file;
+    file = fs->open(resolvedPath, FILE_READ);
+#else
     if (!fs->exists(filepath)) {
         log_i("Config file not found. Creating default config");
         return saveFile();
@@ -106,6 +154,7 @@ void BruceConfig::fromFile(bool checkFS) {
 
     File file;
     file = fs->open(filepath, FILE_READ);
+#endif
     if (!file) {
         log_i("Config file not found. Using default values");
         return;
@@ -462,13 +511,23 @@ void BruceConfig::saveFile() {
 
     file.close();
 
+#ifdef BRUCE_SD_DATA_DIR
+    copyConfigToSdDir(filepath);
+#else
     if (setupSdCard()) copyToFs(LittleFS, SD, filepath, false);
+#endif
 }
 
 void BruceConfig::factoryReset() {
     FS *fs = &LittleFS;
     fs->rename(String(filepath), "/bak." + String(filepath).substring(1));
+#ifdef BRUCE_SD_DATA_DIR
+    if (setupSdCard()) {
+        SD.rename(bruceSdConfigPath(filepath), String(BRUCE_SD_DATA_DIR) + "/bak." + String(filepath).substring(1));
+    }
+#else
     if (setupSdCard()) SD.rename(String(filepath), "/bak." + String(filepath).substring(1));
+#endif
     ESP.restart();
 }
 

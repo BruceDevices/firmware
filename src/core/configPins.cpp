@@ -326,6 +326,34 @@ void BruceConfigPins::toJson(JsonObject obj) const {
     root["buzzer"] = buzzer;
 }
 
+#ifdef BRUCE_SD_DATA_DIR
+static String pinsSdPath(const char *path) { return String(BRUCE_SD_DATA_DIR) + String(path); }
+
+static bool copyPinsToSdDir(const char *path) {
+    if (!sdcardMounted) return false;
+    if (!SD.exists(BRUCE_SD_DATA_DIR)) SD.mkdir(BRUCE_SD_DATA_DIR);
+    File src = LittleFS.open(path, FILE_READ);
+    if (!src) return false;
+    File dst = SD.open(pinsSdPath(path), FILE_WRITE);
+    if (!dst) {
+        src.close();
+        return false;
+    }
+    uint8_t buf[512];
+    size_t n = 0;
+    while ((n = src.read(buf, sizeof(buf))) > 0) {
+        if (dst.write(buf, n) != n) {
+            src.close();
+            dst.close();
+            return false;
+        }
+    }
+    src.close();
+    dst.close();
+    return true;
+}
+#endif
+
 void BruceConfigPins::loadFile(JsonDocument &jsonDoc, bool checkFS) {
     FS *fs;
     if (checkFS) {
@@ -335,10 +363,27 @@ void BruceConfigPins::loadFile(JsonDocument &jsonDoc, bool checkFS) {
         else return;
     }
 
+#ifdef BRUCE_SD_DATA_DIR
+    String resolvedPath = (fs == &SD) ? pinsSdPath(filepath) : String(filepath);
+    if (fs == &SD && !fs->exists(resolvedPath)) {
+        if (checkLittleFsSize() && LittleFS.exists(filepath)) {
+            fs = &LittleFS;
+            resolvedPath = String(filepath);
+        } else {
+            return createFile();
+        }
+    } else if (!fs->exists(resolvedPath)) {
+        return createFile();
+    }
+
+    File file;
+    file = fs->open(resolvedPath, FILE_READ);
+#else
     if (!fs->exists(filepath)) return createFile();
 
     File file;
     file = fs->open(filepath, FILE_READ);
+#endif
     if (!file) {
         log_e("Config pins file not found. Using default values");
         return;
@@ -383,7 +428,11 @@ void BruceConfigPins::createFile() {
     jsonDoc.clear();
 
     // don't try to mount SD Card if not previously mounted
+#ifdef BRUCE_SD_DATA_DIR
+    if (sdcardMounted) copyPinsToSdDir(filepath);
+#else
     if (sdcardMounted) copyToFs(LittleFS, SD, filepath, false);
+#endif
 }
 
 void BruceConfigPins::saveFile() {
@@ -410,14 +459,24 @@ void BruceConfigPins::saveFile() {
     file.close();
     jsonDoc.clear();
     // don't try to mount SD Card if not previously mounted
+#ifdef BRUCE_SD_DATA_DIR
+    if (sdcardMounted) copyPinsToSdDir(filepath);
+#else
     if (sdcardMounted) copyToFs(LittleFS, SD, filepath, false);
+#endif
 }
 
 void BruceConfigPins::factoryReset() {
     FS *fs = &LittleFS;
     fs->rename(String(filepath), "/bak." + String(filepath).substring(1));
     // don't try to mount SD Card if not previously mounted
+#ifdef BRUCE_SD_DATA_DIR
+    if (sdcardMounted) {
+        SD.rename(pinsSdPath(filepath), String(BRUCE_SD_DATA_DIR) + "/bak." + String(filepath).substring(1));
+    }
+#else
     if (sdcardMounted) SD.rename(String(filepath), "/bak." + String(filepath).substring(1));
+#endif
 }
 
 void BruceConfigPins::validateConfig() {

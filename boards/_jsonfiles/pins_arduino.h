@@ -13,6 +13,8 @@
 #include "esp32s3.h"
 #elif CONFIG_IDF_TARGET_ESP32P4
 #include "esp32p4.h"
+#elif CONFIG_IDF_TARGET_ESP32S31
+#include "esp32s31.h"
 #else
 #error "Unsupported ESP32 target, need to add a new espxx.h file for this target"
 #endif
