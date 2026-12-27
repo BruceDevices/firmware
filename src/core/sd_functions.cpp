@@ -60,7 +60,11 @@ bool setupSdCard(uint8_t maxFiles) {
     if (sdcardMounted) return true;
     bool result = true;
 #ifdef USE_SD_MMC
+#ifdef SD_MMC_4BIT
+    if (!SD.begin("/sdcard", false, false, BOARD_MAX_SDMMC_FREQ, maxFiles)) {
+#else
     if (!SD.begin("/sdcard", true, false, BOARD_MAX_SDMMC_FREQ, maxFiles)) {
+#endif
         sdcardMounted = false;
         result = false;
     }

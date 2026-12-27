@@ -200,6 +200,36 @@ conflicts = [
         r'#define RFAL_NFCA_N_RETRANS         2U',
         '#define RFAL_NFCA_N_RETRANS         4U'
     ),
+    # ESP-IDF v6.x changed esp_netif_netstack_config_t::lwip::input_fn return type from void to esp_err_t.
+    (
+        ".pio/libdeps/*/WireGuard-ESP32/src/WireGuard.cpp",
+        r'static void wg_lwip_input\(void \*h, void \*buffer, size_t len, void \*eb\)\r?\n\{\r?\n\tif \(buffer\)\r?\n\t\{\r?\n\t\tpbuf_free\(\(struct pbuf \*\)buffer\);\r?\n\t\}\r?\n\}',
+        '#include <esp_idf_version.h>\n'
+        '#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)\n'
+        'static esp_err_t wg_lwip_input(void *h, void *buffer, size_t len, void *eb)\n'
+        '{\n'
+        '\tif (buffer)\n'
+        '\t{\n'
+        '\t\tpbuf_free((struct pbuf *)buffer);\n'
+        '\t}\n'
+        '\treturn ESP_OK;\n'
+        '}\n'
+        '#else\n'
+        'static void wg_lwip_input(void *h, void *buffer, size_t len, void *eb)\n'
+        '{\n'
+        '\tif (buffer)\n'
+        '\t{\n'
+        '\t\tpbuf_free((struct pbuf *)buffer);\n'
+        '\t}\n'
+        '}\n'
+        '#endif'
+    ),
+    # ESP32-S31 uses gpio_in_reg_t/gpio_out_w1tc_reg_t structs (.val), like C3/C5/C6/P4.
+    (
+        ".pio/libdeps/*/OneWire/util/OneWire_direct_gpio.h",
+        r'defined\(CONFIG_IDF_TARGET_ESP32P4\)\n',
+        'defined(CONFIG_IDF_TARGET_ESP32P4) || defined(CONFIG_IDF_TARGET_ESP32S31)\n'
+    ),
 ]
 
 for file_pattern, search, replace in conflicts:

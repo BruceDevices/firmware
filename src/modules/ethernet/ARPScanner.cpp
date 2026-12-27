@@ -82,7 +82,9 @@ void ARPScanner::readArpTableETH(netif *iface) {
 #include "ARPSpoofer.h"
 #include "esp_err.h"
 #include "esp_netif.h"
+#if __has_include("esp_ping.h")
 #include "esp_ping.h"
+#endif
 #include "lwip/inet.h"
 #include "lwip/ip_addr.h"
 #include "lwip/tcpip.h"

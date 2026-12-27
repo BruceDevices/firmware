@@ -564,7 +564,9 @@ rmt_channel_handle_t setup_rf_rx(bool radioReady) {
     rx_channel_cfg.flags.invert_in = false;         // do not invert input signal
     rx_channel_cfg.flags.with_dma = false;          // do not need DMA backend
     rx_channel_cfg.flags.allow_pd = false;     // do not allow power domain to be powered off in sleep mode
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0)
     rx_channel_cfg.flags.io_loop_back = false; // do not loop back output to input
+#endif
 
     rmt_channel_handle_t rx_channel = NULL;
     if (rmt_new_rx_channel(&rx_channel_cfg, &rx_channel) != ESP_OK) return nullptr;

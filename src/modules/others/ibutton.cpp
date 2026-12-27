@@ -349,6 +349,12 @@ void setup_ibutton() {
     keyLoaded = false;
 
 Restart:
+    if (bruceConfigPins.iButton < 0 || bruceConfigPins.iButton >= GPIO_NUM_MAX ||
+        bruceConfigPins.sys_i2c.checkConflict(bruceConfigPins.iButton)) {
+        displayError("iButton pin not set", true);
+        returnToMenu = true;
+        return;
+    }
     if (oneWire) delete oneWire;
     oneWire = new OneWire(bruceConfigPins.iButton);
 

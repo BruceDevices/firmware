@@ -3,9 +3,13 @@
 
 #include "clients.h"
 
+#include <esp_idf_version.h>
+#if !defined(DISABLE_SSH) && (ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(6, 0, 0))
+#define BRUCE_HAS_LIBSSH 1
 // SSH libs
 #include "libssh_esp32.h"
 #include <libssh/libssh.h>
+#endif
 
 #include "core/display.h"
 #include "core/mykeyboard.h"
@@ -759,6 +763,7 @@ void finishSessionUi(const String &title) {
     returnToMenu = true;
 }
 
+#if defined(BRUCE_HAS_LIBSSH)
 void sshWorkerTask(void *pvParameters) {
     std::unique_ptr<char[]> buffer(new char[CLIENT_IO_BUFFER_SIZE]);
     int strictHostKeyChecking = 0;
@@ -982,6 +987,7 @@ SSH_EXIT:
     setClientTaskHandle(nullptr);
     vTaskDelete(nullptr);
 }
+#endif // BRUCE_HAS_LIBSSH
 
 void telnetWorkerTask(void *pvParameters) {
     std::unique_ptr<char[]> buffer(new char[CLIENT_IO_BUFFER_SIZE]);
@@ -1198,6 +1204,12 @@ char *stringTochar(const String &s) {
 }
 
 void ssh_setup(String host) {
+#if !defined(BRUCE_HAS_LIBSSH)
+    (void)host;
+    displayWarning("SSH unavailable on ESP-IDF 6.x", true);
+    returnToMenu = true;
+    return;
+#else
     if (!wifiConnected) wifiConnectMenu();
     if (!initClientMutex()) {
         displayError("SSH mutex creation failed.", true);
@@ -1249,9 +1261,16 @@ void ssh_setup(String host) {
 
     startSessionLog(ClientProtocol::SSH);
     runSessionUiLoop("SSH");
+#endif
 }
 
-void ssh_loop(void *pvParameters) { sshWorkerTask(pvParameters); }
+void ssh_loop(void *pvParameters) {
+#if defined(BRUCE_HAS_LIBSSH)
+    sshWorkerTask(pvParameters);
+#else
+    (void)pvParameters;
+#endif
+}
 
 void telnet_loop() { telnetWorkerTask(nullptr); }
 
