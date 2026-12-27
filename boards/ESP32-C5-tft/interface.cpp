@@ -17,23 +17,7 @@
 static DeviceButtons buttonsCfg() { return DeviceButtons{UP_BTN, DW_BTN, SEL_BTN}; }
 #endif
 
-#ifdef HAS_TOUCH
-extern CYD28_TouchR touch; // defined by hal/inputs/touch.cpp
-static DeviceTouch touchCfg() {
-    DeviceTouch cfg;
-    // The XPT2046 reports landscape (rotation 1) coordinates
-    // rotation:        0      1      2      3
-    const bool swapXY[4] = {true, false, true, false};
-    const bool mirrorX[4] = {true, false, false, true};
-    const bool mirrorY[4] = {false, false, true, true};
-    for (int i = 0; i < 4; i++) {
-        cfg.SwapXY[i] = swapXY[i];
-        cfg.MirrorX[i] = mirrorX[i];
-        cfg.MirrorY[i] = mirrorY[i];
-    }
-    return cfg;
-}
-#endif
+CYD28_TouchR touch; // Keeps linker happy without freezing screen
 
 /***************************************************************************************
 ** Function name: _setup_gpio()
@@ -46,27 +30,26 @@ void _setup_gpio() {
     bruceConfigPins.rfRx = 5;
     bruceConfigPins.irTx = 3;
     bruceConfigPins.irRx = 26;
-    bruceConfigPins.rotation = 1;
+    bruceConfigPins.rotation = 3;
     bruceConfigPins.uart_bus = {(gpio_num_t)12, (gpio_num_t)11}; // rx, tx
     bruceConfigPins.gps_bus = {(gpio_num_t)4, (gpio_num_t)5};    // rx, tx
     bruceConfigPins.badusb_bus = {(gpio_num_t)4, (gpio_num_t)5}; // rx, tx (CH9329)
-    // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
-    bruceConfigPins.outer_bus = {(gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
-    bruceConfigPins.PN532_bus = {(gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
-    // CC1101/NRF24/SDCARD/W5500 share the same SPI bus (sck=6, miso=2, mosi=7)
+
+    bruceConfigPins.outer_bus = {(gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
+    bruceConfigPins.PN532_bus = {(gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9};
     bruceConfigPins.CC1101_bus = {
-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
-    }; // sck,miso,mosi,cs,gdo0,gdo2
+        (gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
+    };
     bruceConfigPins.NRF24_bus = {
-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8
-    }; // sck,miso,mosi,cs(ss),ce
+        (gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8
+    };
     bruceConfigPins.SDCARD_bus = {
-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)10
-    }; // sck,miso,mosi,cs
+        (gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, GPIO_NUM_NC
+    };
 #if !defined(LITE_VERSION)
     bruceConfigPins.W5500_bus = {
-        (gpio_num_t)6, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
-    }; // sck,miso,mosi,cs,int,rst
+        (gpio_num_t)10, (gpio_num_t)2, (gpio_num_t)7, (gpio_num_t)9, (gpio_num_t)8, GPIO_NUM_NC
+    };
 #endif
 
     pinMode(TFT_CS, OUTPUT);
@@ -75,30 +58,18 @@ void _setup_gpio() {
     digitalWrite(TFT_MOSI, HIGH);
     pinMode(TFT_SCLK, OUTPUT);
 
-    pinMode(TFT_RST, OUTPUT);
     pinMode(TFT_DC, OUTPUT);
     digitalWrite(TFT_DC, HIGH);
 
 #ifdef HAS_3_BUTTONS
     hal_buttons_init(buttonsCfg(), 3);
 #endif
-    pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
-    pinMode(bruceConfigPins.CC1101_bus.cs, OUTPUT);
-    pinMode(bruceConfigPins.SDCARD_bus.cs, OUTPUT);
-#if !defined(LITE_VERSION)
-    pinMode(bruceConfigPins.W5500_bus.cs, OUTPUT);
-    digitalWrite(bruceConfigPins.W5500_bus.cs, HIGH);
-#endif
-    pinMode(TFT_CS, OUTPUT);
 
-    digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
-    digitalWrite(bruceConfigPins.CC1101_bus.cs, HIGH);
-    digitalWrite(bruceConfigPins.SDCARD_bus.cs, HIGH);
-    digitalWrite(TFT_CS, HIGH);
 #ifdef ILI9341_DRIVER
     bruceConfig.colorInverted = 0;
 #endif
 }
+
 /***************************************************************************************
 ** Function name: _post_setup_gpio()
 ** Location: main.cpp
@@ -107,10 +78,6 @@ void _setup_gpio() {
 void _post_setup_gpio() {
     hal_bright_attach(TFT_BL);
     hal_bright_set(TFT_BL, 100);
-#ifdef HAS_TOUCH
-    hal_touch_init(touchCfg(), 0, true); // shares the display SPI bus
-    // calibration: loadTouchCalibration()/calibrateTouch() in main.cpp (NVS "touch_cal")
-#endif
 }
 
 /*********************************************************************
@@ -127,16 +94,6 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 void InputHandler(void) {
     static unsigned long tm = 0;
     if (millis() - tm < 200 && !LongPress) return;
-#ifdef HAS_TOUCH
-    checkPowerSaveTime();
-    {
-        BruceTouchPoint t;
-        if (hal_touch_read(touchCfg(), t)) {
-            tm = millis();
-            if (!hal_touch_apply(t)) return;
-        }
-    }
-#endif
 #ifdef HAS_3_BUTTONS
     hal_buttons_poll_3(buttonsCfg());
 #endif
