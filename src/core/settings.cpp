@@ -185,7 +185,7 @@ void setBrightnessMenu() {
             );
 
             const uint16_t indicatorColor =
-                sliderTouchDown ? blendColors(bruceConfig.priColor, TFT_BLACK, 38) : bruceConfig.priColor;
+                sliderTouchDown ? pressedButtonColor(bruceConfig.priColor) : bruceConfig.priColor;
             tft.fillCircle(indicatorX, trackY + sliderH / 2, radius + 2, indicatorColor);
 
             tft.setTextSize(FP);
@@ -203,6 +203,7 @@ void setBrightnessMenu() {
             if (touchEvent.pressed) {
                 touchActionOwnedByUI = true;
                 footerPress = touchEvent.y > tftHeight ? touchEvent.x / (tftWidth / 3) : -1;
+                if (footerPress >= 0 && footerPress < 3) TouchFooter(bruceConfig.priColor, footerPress);
             }
             const int touchX = touchEvent.x;
             const int touchY = touchEvent.y;
@@ -228,6 +229,7 @@ void setBrightnessMenu() {
             }
         }
         if (touchEvent.released) {
+            if (footerPress >= 0 && footerPress < 3) TouchFooter();
             if (footerPress >= 0 && touchEvent.y > tftHeight &&
                 touchEvent.x / (tftWidth / 3) == footerPress)
                 touchHeatMap(touchEvent);

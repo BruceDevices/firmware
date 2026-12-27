@@ -592,13 +592,13 @@ String generalKeyboard(
     auto drawPressedTouchBox = [&]() {
         if (pressedTouchIndex < 0 || pressedTouchIndex >= box_count) return;
         const box_t &box = box_list[pressedTouchIndex];
-        const uint16_t pressedBg = blendColors(bruceConfig.bgColor, TFT_BLACK, 38);
-#if defined(E_PAPER_DISPLAY)
-        tft.fillRect(box.x, box.y, box.w, box.h, bruceConfig.bgColor);
-        tft.drawRect(box.x + 1, box.y + 1, box.w - 2, box.h - 2, ~bruceConfig.bgColor);
-        tft.drawRect(box.x + 2, box.y + 2, box.w - 4, box.h - 4, ~bruceConfig.bgColor);
-#else
+        const uint16_t pressedBg = pressedButtonColor(bruceConfig.bgColor);
         tft.fillRect(box.x, box.y, box.w, box.h, pressedBg);
+        const uint16_t pressedFg =
+#if defined(E_PAPER_DISPLAY)
+            bruceConfig.bgColor;
+#else
+            ~bruceConfig.bgColor;
 #endif
 
         String label;
@@ -607,7 +607,7 @@ String generalKeyboard(
             const int row = pressedTouchIndex % KeyboardHeight;
             label = String(keys[row][column][caps ? 1 : 0]);
             tft.setTextSize(FM);
-            tft.setTextColor(~bruceConfig.bgColor, pressedBg);
+            tft.setTextColor(pressedFg, pressedBg);
             tft.drawString(label, box.x + text_offset_x, box.y + text_offset_y);
             return;
         }
@@ -624,7 +624,7 @@ String generalKeyboard(
         else label = show_password ? "Hide" : "Show";
         const int textSize = button == password_button ? FP : FM;
         tft.setTextSize(textSize);
-        tft.setTextColor(~bruceConfig.bgColor, pressedBg);
+        tft.setTextColor(pressedFg, pressedBg);
         tft.drawCentreString(label, box.x + box.w / 2, box.y + (box.h - LH * textSize) / 2, 1);
     };
 #endif
@@ -970,6 +970,10 @@ String generalKeyboard(
                 releasedIndex >= 0 && box_list[releasedIndex].contain(touchEvent.x, touchEvent.y);
             touchActionOwnedByUI = false;
             pressedTouchIndex = -1;
+            if (releasedIndex >= 0 && releasedIndex < keyboard_boxes) {
+                const box_t &box = box_list[releasedIndex];
+                tft.fillRect(box.x, box.y, box.w, box.h, bruceConfig.bgColor);
+            }
             redraw = true;
 
             if (activate && millis() - last_input_time > 250) {

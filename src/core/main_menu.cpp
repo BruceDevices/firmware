@@ -247,13 +247,21 @@ void MainMenu::drawGridPagePressed(int y, bool pressed) {
     const int halfH = _grid.visibleRows * _grid.cellH / 2;
     const int targetY = y < zoneY + halfH ? zoneY : zoneY + halfH;
     const int targetH = y < zoneY + halfH ? halfH : _grid.visibleRows * _grid.cellH - halfH;
+    uint16_t fill = bruceConfig.bgColor;
+    if (pressed) {
+#if defined(E_PAPER_DISPLAY)
+        fill = bruceConfig.priColor;
+#else
+        fill = pressedButtonColor(bruceConfig.bgColor);
+#endif
+    }
     tft.fillRoundRect(
         zoneX,
         targetY,
         max(1, zoneW),
         max(1, targetH),
         2,
-        pressed ? blendColors(bruceConfig.bgColor, bruceConfig.priColor, 35) : bruceConfig.bgColor
+        fill
     );
     drawGridScrollBar();
 }
@@ -277,7 +285,14 @@ void MainMenu::drawGridCell(int index, bool selected, bool pressed) {
 
     uint16_t bgColor = selected ? bruceConfig.priColor : bruceConfig.bgColor;
     uint16_t fgColor = selected ? bruceConfig.bgColor : bruceConfig.priColor;
-    if (pressed) bgColor = blendColors(bgColor, TFT_BLACK, 38);
+    if (pressed) {
+#if defined(E_PAPER_DISPLAY)
+        bgColor = selected ? bruceConfig.bgColor : bruceConfig.priColor;
+        fgColor = selected ? bruceConfig.priColor : bruceConfig.bgColor;
+#else
+        bgColor = pressedButtonColor(bgColor);
+#endif
+    }
 
     tft.fillRect(x, y, _grid.cellW, _grid.cellH, pressed ? bgColor : bruceConfig.bgColor);
     if (selected || pressed)

@@ -92,7 +92,17 @@ void displayScrollingText(const String &text, Opt_Coord &coord, bool highlight) 
 **                rounded caps plus plain bands between them), so no gradient is ever painted outside the
 * corners.
 ***************************************************************************************/
-static uint16_t pressedButtonColor(uint16_t color) { return blendColors(color, TFT_BLACK, 38); }
+uint16_t pressedButtonColor(uint16_t color) {
+    const unsigned int r = ((color >> 11) & 0x1f) * 255 / 31;
+    const unsigned int g = ((color >> 5) & 0x3f) * 255 / 63;
+    const unsigned int b = (color & 0x1f) * 255 / 31;
+    const uint16_t contrast = (299 * r + 587 * g + 114 * b >= 128000) ? TFT_BLACK : TFT_WHITE;
+#if defined(E_PAPER_DISPLAY)
+    return contrast;
+#else
+    return blendColors(color, contrast, 100);
+#endif
+}
 
 static void drawGradientButton(
     int x, int y, int w, int h, uint16_t topColor, uint16_t bottomColor, uint16_t borderColor, int maxRadius,
@@ -100,12 +110,7 @@ static void drawGradientButton(
 ) {
     const int r = min(maxRadius, h / 2);
 #if defined(E_PAPER_DISPLAY)
-    // E-paper is 1-bit: blended colours get thresholded into specks, so plain background instead.
-    tft.fillRoundRect(x, y, w, h, r, bruceConfig.bgColor);
-    if (pressed) {
-        tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, max(1, r - 1), borderColor);
-        tft.drawRoundRect(x + 2, y + 2, w - 4, h - 4, max(1, r - 2), borderColor);
-    }
+    tft.fillRoundRect(x, y, w, h, r, pressed ? borderColor : bruceConfig.bgColor);
 #else
     if (pressed) {
         topColor = pressedButtonColor(topColor);
@@ -160,6 +165,9 @@ void TouchFooter(uint16_t color, int pressedIndex) {
             FP + 4,
             i == pressedIndex
         );
+#if defined(E_PAPER_DISPLAY)
+        tft.setTextColor(i == pressedIndex ? bruceConfig.bgColor : color);
+#endif
         tft.drawCentreString(label, (left + right) / 2, top + (height - (LH - 1) * FM) / 2, 1);
     }
 #endif
@@ -197,9 +205,13 @@ static void drawCloseButton(bool pressed = false) {
     const int cx = x + w / 2;
     const int cy = y + h / 2;
     const int r = max(3, h / 4);
+    uint16_t iconColor = bruceConfig.priColor;
+#if defined(E_PAPER_DISPLAY)
+    if (pressed) iconColor = bruceConfig.bgColor;
+#endif
     for (int o = 0; o < 2; o++) {
-        tft.drawLine(cx - r, cy - r + o, cx + r, cy + r + o, bruceConfig.priColor);
-        tft.drawLine(cx - r, cy + r + o, cx + r, cy - r + o, bruceConfig.priColor);
+        tft.drawLine(cx - r, cy - r + o, cx + r, cy + r + o, iconColor);
+        tft.drawLine(cx - r, cy + r + o, cx + r, cy - r + o, iconColor);
     }
     if (pressed) tft.drawRoundRect(x + 1, y + 1, w - 2, h - 2, 4, bruceConfig.priColor);
 }
@@ -228,8 +240,12 @@ static void drawPageButton(int x, int y, int w, int h, bool up, bool enabled, bo
         return;
     }
 #endif
-    if (up) tft.fillTriangle(cx, cy - tri, cx - tri, cy + tri - 2, cx + tri, cy + tri - 2, color);
-    else tft.fillTriangle(cx, cy + tri, cx - tri, cy - tri + 2, cx + tri, cy - tri + 2, color);
+    uint16_t arrowColor = color;
+#if defined(E_PAPER_DISPLAY)
+    if (pressed) arrowColor = bg;
+#endif
+    if (up) tft.fillTriangle(cx, cy - tri, cx - tri, cy + tri - 2, cx + tri, cy + tri - 2, arrowColor);
+    else tft.fillTriangle(cx, cy + tri, cx - tri, cy - tri + 2, cx + tri, cy - tri + 2, arrowColor);
 }
 #endif
 /***************************************************************************************
@@ -719,6 +735,7 @@ int loopOptions(
     // Tap an item to select it, tap it again to enter it (see the tap handling below).
     bool useTapToSelect = menuType == MENU_TYPE_REGULAR || menuType == MENU_TYPE_SUBMENU ||
                           (bruceConfig.mainMenuStyle == MAIN_MENU_GRID && menuType == MENU_TYPE_MAIN);
+    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     if (itemList) {
         useTapToSelect = false;
 #if defined(HAS_TOUCH)
@@ -726,6 +743,8 @@ int loopOptions(
 #else
         touchZoneOutsideFooterEnabled = true;
 #endif
+    } else if (menuType == MENU_TYPE_MAIN && !useTapToSelect) {
+        touchZoneOutsideFooterEnabled = true;
     }
 
     // E-paper: partial refreshes leave ghosts of the previous screen behind. Entering (or
@@ -733,7 +752,6 @@ int loopOptions(
     // the screen itself is cleared by drawMainBorder() below. No-op on other displays.
     if (menuType == MENU_TYPE_MAIN || menuType == MENU_TYPE_SUBMENU) epaperRequestFullRefresh();
 
-    bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     if (useTapToSelect) touchZoneOutsideFooterEnabled = false;
 
     auto findFirstEnabled = [&]() -> int {
@@ -757,7 +775,10 @@ int loopOptions(
     if (index < 0 || index >= static_cast<int>(options.size())) index = 0;
     if (!options[index].enabled) {
         int firstEnabled = findFirstEnabled();
-        if (firstEnabled < 0) return -1;
+        if (firstEnabled < 0) {
+            touchZoneOutsideFooterEnabled = prevTouchZoneOutsideFooterEnabled;
+            return -1;
+        }
         index = firstEnabled;
     }
 
@@ -808,6 +829,7 @@ int loopOptions(
         PageUp,
         PageDown,
         GridPage,
+        CarouselZone,
         Option
     };
     struct TouchTarget {
@@ -876,9 +898,12 @@ int loopOptions(
                         h,
                         pressed ? pressedButtonColor(bruceConfig.bgColor) : bruceConfig.bgColor
                     );
+                    uint16_t textColor = getColorVariation(bruceConfig.priColor);
+#if defined(E_PAPER_DISPLAY)
+                    if (pressed) textColor = bruceConfig.bgColor;
+#endif
                     tft.setTextColor(
-                        pressed ? bruceConfig.bgColor : getColorVariation(bruceConfig.priColor),
-                        pressed ? pressedButtonColor(bruceConfig.bgColor) : bruceConfig.bgColor
+                        textColor, pressed ? pressedButtonColor(bruceConfig.bgColor) : bruceConfig.bgColor
                     );
                     tft.drawCentreString(up ? "-- Page Up --" : "-- Page Down --", x + w / 2, y + 4, 1);
                 }
@@ -887,8 +912,24 @@ int loopOptions(
             case TouchTargetKind::GridPage:
                 mainMenu.drawGridPagePressed(target.y, pressed);
                 break;
+            case TouchTargetKind::CarouselZone: {
+                const int height = min(target.h, tftHeight - 1 - target.y);
+                if (height > 0) {
+                    tft.fillRect(
+                        target.x,
+                        target.y,
+                        target.w,
+                        height,
+                        pressed ? pressedButtonColor(bruceConfig.bgColor) : bruceConfig.bgColor
+                    );
+                }
+                if (!pressed) {
+                    if (options[index].hover) options[index].hover(options[index].hoverPointer, true);
+                }
+                break;
+            }
             case TouchTargetKind::Option:
-                if (menuType == MENU_TYPE_MAIN && mainMenuGridColumns > 1)
+                if (menuType == MENU_TYPE_MAIN && mainMenuGridColumns > 0)
                     mainMenu.drawGridPressed(target.index, pressed);
                 else if (itemList)
                     drawSubmenu(index, options, subText, true, target.index, pressed);
@@ -927,6 +968,28 @@ int loopOptions(
             return target;
         }
 
+        if (menuType == MENU_TYPE_MAIN && mainMenuGridColumns == 0 && ty <= tftHeight) {
+            const int zone = touchZoneAt(tx, ty);
+            if (zone < 0) return target;
+            const int thirdX = tftWidth / 3;
+            const int thirdY = tftHeight / 3;
+            target.kind = TouchTargetKind::CarouselZone;
+            target.index = zone;
+            target.x = tx < thirdX ? 1 : (tx < 2 * thirdX ? thirdX + 1 : 2 * thirdX + 1);
+            target.w = thirdX - 1;
+            target.y = 0;
+            target.h = tftHeight + 1;
+            if (tx > thirdX && tx < 2 * thirdX) {
+                target.y = zone == 4 ? 0 : (zone == 1 ? thirdY + 1 : 2 * thirdY + 1);
+                target.h = thirdY - (zone == 4 ? 0 : 1);
+            } else if (tx > 2 * thirdX) {
+                target.y = zone == 6 ? 0 : thirdY + 1;
+                target.h = zone == 6 ? thirdY : tftHeight - thirdY;
+            }
+            target.valid = true;
+            return target;
+        }
+
         if ((itemList || showEscButton) &&
             inRect(tx, ty, CLOSE_BTN_X, CLOSE_BTN_Y, CLOSE_BTN_W, CLOSE_BTN_H)) {
             target.kind = TouchTargetKind::Close;
@@ -960,7 +1023,7 @@ int loopOptions(
             return target;
         }
 
-        if (useTapToSelect && menuType == MENU_TYPE_MAIN && mainMenuGridColumns > 1 && gridPageTapHandler) {
+        if (useTapToSelect && menuType == MENU_TYPE_MAIN && mainMenuGridColumns > 0 && gridPageTapHandler) {
             int newIndex;
             if (gridPageTapHandler(tx, ty, index, newIndex)) {
                 target.kind = TouchTargetKind::GridPage;
@@ -1060,11 +1123,17 @@ int loopOptions(
             if (firstRender) menuOpenTs = millis();
             firstRender = false;
             redraw = false;
+#if defined(HAS_TOUCH)
+            if (touchTarget.valid) drawTouchTarget(touchTarget, true);
+#endif
         }
 
         // Submenu marquee: the selected label scrolls over time, so repaint just that item
         // each time the scroll offset is due to change (no full-screen redraw / flicker).
         if (itemList && !redraw && s_submenuMarqueeActive &&
+#if defined(HAS_TOUCH)
+            !touchTarget.valid &&
+#endif
             static_cast<int32_t>(millis() - s_submenuMarqueeNextMs) >= 0) {
             drawSubmenu(index, options, subText, true);
         }
@@ -1110,6 +1179,7 @@ int loopOptions(
                         index = releasedTarget.index;
                         redraw = true;
                         break;
+                    case TouchTargetKind::CarouselZone: touchHeatMap(touchEvent); break;
                     case TouchTargetKind::Option:
                         if (itemList) {
                             index = releasedTarget.index;
@@ -1525,7 +1595,11 @@ Opt_Coord drawOptions(
             }
             if (i == index || i == pressedIndex) {
                 uint16_t highlightColor = options[i].hasColor ? options[i].color : bruceConfig.priColor;
+#if defined(E_PAPER_DISPLAY)
+                if (i == pressedIndex) highlightColor = i == index ? bgcolor : fgcolor;
+#else
                 if (i == pressedIndex) highlightColor = pressedButtonColor(highlightColor);
+#endif
                 tft.fillRoundRect(boxX + 2, cursorY + 2, boxW - 4, FM * LH + 2, 3, highlightColor);
             }
 
@@ -1549,8 +1623,13 @@ Opt_Coord drawOptions(
             // Draw text with appropriate colors for selection
             if (i == index || i == pressedIndex) {
                 uint16_t highlightColor = options[i].hasColor ? options[i].color : bruceConfig.priColor;
+#if defined(E_PAPER_DISPLAY)
+                if (i == pressedIndex) highlightColor = i == index ? bgcolor : fgcolor;
+                tft.setTextColor(i == pressedIndex && i == index ? fgcolor : bgcolor, highlightColor);
+#else
                 if (i == pressedIndex) highlightColor = pressedButtonColor(highlightColor);
                 tft.setTextColor(bgcolor, highlightColor);
+#endif
             }
             tft.println(text.substring(0, (boxW - 10) / (LW * FM) - 1));
 
@@ -1761,11 +1840,6 @@ void drawSubmenu(
             enabled ? selected ? blendColors(background, primary, 250) : blendColors(background, primary, 60)
                     : blendColors(background, TFT_DARKGREY, 80);
         const bool rowPressed = pressed && idx == repaintIndex;
-        if (rowPressed) {
-            gradientStart = pressedButtonColor(gradientStart);
-            gradientEnd = pressedButtonColor(gradientEnd);
-        }
-
         // Two different things are shown on a row
         //  - The cursor ("selected" here): the item the user is moving with up/down/scroll: brighter
         //  gradient, secondary-colour border, dark text;
@@ -1833,7 +1907,9 @@ void drawSubmenu(
 
 #if defined(E_PAPER_DISPLAY)
         // no filled highlight there, so the selected text cannot be drawn in the background colour
-        uint16_t textColor = !enabled ? TFT_DARKGREY : (selected ? accent : (marked ? secondary : accent));
+        uint16_t textColor = rowPressed ? background
+                                       : (!enabled ? TFT_DARKGREY
+                                                   : (selected ? accent : (marked ? secondary : accent)));
 #else
         uint16_t textColor =
             !enabled ? TFT_DARKGREY : (selected ? background : (marked ? secondary : accent));
