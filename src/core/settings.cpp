@@ -93,18 +93,10 @@ int gsetRotation(bool set) {
 
     if (result & 0b01) { // if 1 or 3
         tftWidth = TFT_HEIGHT;
-#if defined(HAS_TOUCH)
-        tftHeight = TFT_WIDTH - TOUCH_FOOTER_HEIGHT;
-#else
-        tftHeight = TFT_WIDTH;
-#endif
+        tftHeight = TFT_WIDTH - touchFooterHeight();
     } else { // if 2 or 0
         tftWidth = TFT_WIDTH;
-#if defined(HAS_TOUCH)
-        tftHeight = TFT_HEIGHT - TOUCH_FOOTER_HEIGHT;
-#else
-        tftHeight = TFT_HEIGHT;
-#endif
+        tftHeight = TFT_HEIGHT - touchFooterHeight();
     }
     return result;
 }
@@ -358,6 +350,28 @@ void setMainMenuStyleMenu() {
 
     loopOptions(options, bruceConfig.mainMenuStyle);
 }
+
+#if defined(HAS_TOUCH)
+/*********************************************************************
+**  Function: setTouchFooterMenu
+**  Touch boards: show or hide the PREV/SEL/NEXT footer. Hiding it also
+**  returns its band to the screen content (tftHeight), right away.
+**********************************************************************/
+static void applyTouchFooter(int value) {
+    bruceConfig.setTouchFooter(value);
+    tftHeight = tft.height() - touchFooterHeight();
+}
+
+void setTouchFooterMenu() {
+    options = {
+        {"Show", []() { applyTouchFooter(1); }, bruceConfig.touchFooter == 1},
+        {"Hide", []() { applyTouchFooter(0); }, bruceConfig.touchFooter == 0},
+    };
+    addOptionToMainMenu();
+
+    loopOptions(options, bruceConfig.touchFooter ? 0 : 1);
+}
+#endif
 
 uint16_t alterOneColorChannel565(uint16_t color, int newR, int newG, int newB) {
     uint8_t r = (color >> 11) & 0x1F;

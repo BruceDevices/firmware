@@ -258,11 +258,7 @@ void begin_tft() {
     tft.invertDisplay(bruceConfig.colorInverted);
     tft.setRotation(bruceConfigPins.rotation);
     tftWidth = tft.width();
-#ifdef HAS_TOUCH
-    tftHeight = tft.height() - TOUCH_FOOTER_HEIGHT;
-#else
-    tftHeight = tft.height();
-#endif
+    tftHeight = tft.height() - touchFooterHeight();
     resetTftDisplay();
     setBrightness(bruceConfig.bright, false);
 }
