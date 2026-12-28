@@ -359,6 +359,20 @@ void setMainMenuStyleMenu() {
     loopOptions(options, bruceConfig.mainMenuStyle);
 }
 
+/*********************************************************************
+**  Function: setMenuArrowsMenu
+**  Carousel main menu: arrows left/right or above/below the icon
+**********************************************************************/
+void setMenuArrowsMenu() {
+    options = {
+        {"Horizontal", []() { bruceConfig.setMenuArrowsVertical(0); }, bruceConfig.menuArrowsVertical == 0},
+        {"Vertical",   []() { bruceConfig.setMenuArrowsVertical(1); }, bruceConfig.menuArrowsVertical == 1},
+    };
+    addOptionToMainMenu();
+
+    loopOptions(options, bruceConfig.menuArrowsVertical);
+}
+
 uint16_t alterOneColorChannel565(uint16_t color, int newR, int newG, int newB) {
     uint8_t r = (color >> 11) & 0x1F;
     uint8_t g = (color >> 5) & 0x3F;

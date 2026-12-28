@@ -81,6 +81,50 @@ public:
     }
 
     void drawArrows(float scale = 1) {
+        // Config > Display & UI > Menu Arrows = Vertical: "^" above the icon,
+        // "v" below its title (for boards whose buttons step through the
+        // carousel like a vertical list). Default: left/right arrows.
+        if (bruceConfig.menuArrowsVertical) {
+            int lineWidth = scale * 3;
+            if (lineWidth < 2) lineWidth = 2;
+            // The drawn icon spans about ICON_SCALE_REFERENCE * scale px (the
+            // reserved iconArea is much taller in portrait), and the title sits
+            // below iconArea: the arrows go in the free bands around the icon.
+            int iconHalf = (int)(ICON_SCALE_REFERENCE * scale / 2) + 4;
+            int titleY = iconCenterY + iconAreaH / 2 + FG;
+            if (titleY + LH * FM > tftHeight) titleY = tftHeight - LH * FM;
+            int upTop = STATUS_BAR_HEIGHT, upBottom = iconCenterY - iconHalf;
+            int downTop = iconCenterY + iconHalf, downBottom = titleY;
+            int gap = min(upBottom - upTop, downBottom - downTop);
+            int arrowSize = scale * 10;
+            if (arrowSize > gap / 2 - 2) arrowSize = gap / 2 - 2;
+            if (arrowSize < 4) arrowSize = 4; // always show them, even if tight
+            int upY = (upTop + upBottom) / 2;
+            int downY = (downTop + downBottom) / 2;
+            int cx = iconCenterX;
+            tft.fillRect(
+                cx - 2 * arrowSize, upY - arrowSize, 4 * arrowSize, 2 * arrowSize, bruceConfig.bgColor
+            );
+            tft.fillRect(
+                cx - 2 * arrowSize, downY - arrowSize, 4 * arrowSize, 2 * arrowSize, bruceConfig.bgColor
+            );
+            int h = arrowSize / 2;
+            // Up arrow
+            tft.drawWideLine(
+                cx - arrowSize, upY + h, cx, upY - h, lineWidth, bruceConfig.priColor, bruceConfig.bgColor
+            );
+            tft.drawWideLine(
+                cx + arrowSize, upY + h, cx, upY - h, lineWidth, bruceConfig.priColor, bruceConfig.bgColor
+            );
+            // Down arrow
+            tft.drawWideLine(
+                cx - arrowSize, downY - h, cx, downY + h, lineWidth, bruceConfig.priColor, bruceConfig.bgColor
+            );
+            tft.drawWideLine(
+                cx + arrowSize, downY - h, cx, downY + h, lineWidth, bruceConfig.priColor, bruceConfig.bgColor
+            );
+            return;
+        }
         tft.fillRect(arrowAreaX, iconAreaY, arrowAreaW, iconAreaH, bruceConfig.bgColor);
         tft.fillRect(
             tftWidth - arrowAreaX - arrowAreaW, iconAreaY, arrowAreaW, iconAreaH, bruceConfig.bgColor
