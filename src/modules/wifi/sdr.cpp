@@ -47,6 +47,7 @@
 #include "sdr_droneid_app.h"
 #include "sdr_lora24_app.h"
 #include "sdr_nr_app.h"
+#include "sdr_otdoa_app.h"
 
 #include <esp_cpu.h>
 #include <esp_heap_caps.h>
@@ -378,7 +379,7 @@ static bool sdr_init_radio(void) {
     // If a radio session released the bank fence, heap allocations may live in
     // the bank now; capturing would corrupt the heap. Refuse cleanly instead.
     if (s_region_in_heap && s_fence == nullptr) {
-        displayError("IQ Record needs reboot", true);
+        Serial.println("[SDR] Capture bank unavailable until reboot");
         return false;
     }
     // esp_wifi must be running: the PHY brings the radio up and calibrates it.
@@ -784,6 +785,7 @@ void sdr_menu() {
         opts.push_back({"DJI DroneID", sdr_droneid_scan_menu});
         opts.push_back({"2.4G LoRa Scan", sdr_lora24_scan_menu});
         opts.push_back({"5G NR Scan", sdr_nr_scan_menu});
+        opts.push_back({"LTE Timing", sdr_otdoa_scan_menu});
         opts.push_back({"Record IQ", [&]() {
                             if (!setupSdCard()) {
                                 displayError("No SD card", true);
@@ -812,6 +814,7 @@ static uint64_t s_hal_cyc_hi = 0;
 static int s_hal_lpf_code = -1;
 static unsigned int s_hal_lpf_saved[2] = {0, 0};
 static bool s_hal_lpf_have_saved = false;
+static wifi_config_t *s_hal_station = nullptr;
 
 static void hal_lpf_apply(void) {
     if (s_hal_lpf_code < 0) return;
@@ -837,16 +840,46 @@ static void hal_lpf_restore(void) {
     s_hal_lpf_have_saved = false;
 }
 
+static void hal_restore_station() {
+    if (!s_hal_station) return;
+    const bool restoring = WiFi.mode(WIFI_STA) && esp_wifi_set_storage(WIFI_STORAGE_RAM) == ESP_OK &&
+                           esp_wifi_set_config(WIFI_IF_STA, s_hal_station) == ESP_OK &&
+                           esp_wifi_connect() == ESP_OK;
+    free(s_hal_station);
+    s_hal_station = nullptr;
+    if (restoring) {
+        for (unsigned i = 0; i < 100 && !WiFi.isConnected(); i++) delay(50);
+        wifiConnected = WiFi.isConnected();
+        if (wifiConnected) wifiIP = WiFi.localIP().toString();
+    }
+    Serial.println(wifiConnected ? "[SDR] Wi-Fi reconnected" : "[SDR] Wi-Fi reconnect pending");
+    drawStatusBar();
+}
+
 bool sdr_hal_begin(void) {
+    if (s_ready) return false;
+    if (WiFi.isConnected()) {
+        s_hal_station = (wifi_config_t *)heap_caps_malloc(sizeof(wifi_config_t), MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+        if (!s_hal_station) return false;
+        if (esp_wifi_get_config(WIFI_IF_STA, s_hal_station) != ESP_OK) {
+            free(s_hal_station);
+            s_hal_station = nullptr;
+            return false;
+        }
+    }
     s_freq_mhz = J_CAL_CHANNEL_MHZ;
     s_rx_gain = -1;
-    return sdr_start();
+    if (sdr_start()) return true;
+    sdr_stop();
+    hal_restore_station();
+    return false;
 }
 
 void sdr_hal_end(void) {
     hal_lpf_restore();
     s_hal_lpf_code = -1;
     sdr_stop();
+    hal_restore_station();
 }
 
 void sdr_hal_set_lpf(int code) {

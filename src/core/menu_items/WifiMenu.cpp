@@ -16,6 +16,7 @@
 #include "modules/wifi/sdr_droneid_app.h"
 #include "modules/wifi/sdr_lora24_app.h"
 #include "modules/wifi/sdr_nr_app.h"
+#include "modules/wifi/sdr_otdoa_app.h"
 #include "modules/wifi/karma_attack.h"
 #include "modules/wifi/netcut.h"
 #include "modules/wifi/responder.h"
@@ -91,6 +92,7 @@ void WifiMenu::optionsMenu() {
     options.push_back({"DJI DroneID", sdr_droneid_scan_menu});
     options.push_back({"2.4G LoRa Scan", sdr_lora24_scan_menu});
     options.push_back({"5G NR Scan", sdr_nr_scan_menu});
+    options.push_back({"LTE Timing", sdr_otdoa_scan_menu});
     options.push_back({"IQ Record", sdr_menu});
 #endif
     options.push_back({"Scan Hosts", [=]() {
