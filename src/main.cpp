@@ -259,7 +259,7 @@ void begin_tft() {
     tft.setRotation(bruceConfigPins.rotation);
     tftWidth = tft.width();
 #ifdef HAS_TOUCH
-    tftHeight = tft.height() - TOUCH_FOOTER_HEIGHT;
+    tftHeight = tft.height() - TOUCH_FOOTER_HEIGHT - TOUCH_FOOTER_LIFT;
 #else
     tftHeight = tft.height();
 #endif
