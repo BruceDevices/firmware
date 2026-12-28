@@ -546,8 +546,20 @@ String generalKeyboard(
         {password_button_x,      password_button_width, 0                                    }, // Show/Hide, when enabled
     };
 
-    const int key_width = tftWidth / KeyboardWidth;
-    const int key_height = (tftHeight - keyboard_start_y) / KeyboardHeight;
+    // Config > Display & UI > Keyboard = Wide Keys: each logical row is drawn as two screen rows (left
+    // half above right half), so keys are twice as wide. Only the drawing and the touch boxes change:
+    // the layout arrays and button navigation keep their logical KeyboardHeight x KeyboardWidth grid.
+    const bool kb_wide = bruceConfig.keyboardWide && KeyboardWidth > 6;
+    const int kb_cols = kb_wide ? (KeyboardWidth + 1) / 2 : KeyboardWidth;
+    const int kb_rows = kb_wide ? KeyboardHeight * 2 : KeyboardHeight;
+    const int key_width = tftWidth / kb_cols;
+    const int key_height = (tftHeight - keyboard_start_y) / kb_rows;
+    auto keyPos = [&](int row, int col, int &kx, int &ky) {
+        const int dc = kb_wide ? col % kb_cols : col;
+        const int dr = kb_wide ? row * 2 + col / kb_cols : row;
+        kx = dc * key_width;
+        ky = dr * key_height + keyboard_start_y;
+    };
     const int text_offset_x = key_width / 2 - LW * FM / 2;
     const int text_offset_y = key_height / 2 - LH * FM / 2;
 
@@ -565,8 +577,7 @@ String generalKeyboard(
             box_list[k].key = keys[j][i][0];
             box_list[k].key_sh = keys[j][i][1];
             box_list[k].color = ~bruceConfig.bgColor;
-            box_list[k].x = i * key_width;
-            box_list[k].y = j * key_height + keyboard_start_y;
+            keyPos(j, i, box_list[k].x, box_list[k].y);
             box_list[k].w = key_width;
             box_list[k].h = key_height;
             k++;
@@ -810,15 +821,13 @@ String generalKeyboard(
 
             // Draw the actual keyboard
             if (capsChanged) {
-                tft.fillRect(
-                    0, keyboard_start_y, tftWidth, KeyboardHeight * key_height, bruceConfig.bgColor
-                );
+                tft.fillRect(0, keyboard_start_y, tftWidth, kb_rows * key_height, bruceConfig.bgColor);
             }
             for (int i = 0; i < KeyboardHeight; i++) {
                 for (int j = 0; j < KeyboardWidth; j++) {
                     // key coordinates
-                    int key_x = j * key_width;
-                    int key_y = i * key_height + keyboard_start_y;
+                    int key_x, key_y;
+                    keyPos(i, j, key_x, key_y);
 
                     // Use the previous coordinates to redraw only the previous letter
                     if (old_x == j && old_y == i) {
