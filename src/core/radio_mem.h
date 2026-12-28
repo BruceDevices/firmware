@@ -33,7 +33,7 @@ constexpr size_t RADIO_WIFI_MIN_DMA_BLOCK = 15 * 1024;
 // ~15.8 kB contiguous and the controller still fails ("Malloc failed"), so the
 // threshold must sit comfortably above that; the SDR bank hand-off below gives
 // the heap ~64 kB more when the check fails.
-constexpr size_t RADIO_BLE_MIN_DMA_BLOCK = 48 * 1024;
+constexpr size_t RADIO_BLE_MIN_DMA_BLOCK = 24 * 1024;
 
 // SDR bank hand-off (implemented in modules/wifi/sdr.cpp): the SDR engine's
 // 64 KiB SRAM bank is kept out of the heap behind a fence allocation so the IQ
