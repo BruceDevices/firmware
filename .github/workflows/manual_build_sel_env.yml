@@ -113,6 +113,7 @@ on:
           - "WaveSentry-R1"
           - "waveshare-c5-tft"
           - "waveshare-c5-35"
+          - "waveshare-s3-amoled-206"
           - "xk404"
 
 jobs:
