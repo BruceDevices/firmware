@@ -1078,7 +1078,7 @@ bool rfSaveSignal(float frequency, RfCodes codes, bool raw, char *key, bool auto
     return true;
 }
 
-String rf_scan(float start_freq, float stop_freq, int max_loops) {
+String rf_scan(float start_freq, float stop_freq, int timeout_ms) {
     // derived from https://github.com/mcore1976/cc1101-tool/blob/main/cc1101-tool-esp32.ino#L480
 
     if (bruceConfigPins.rfModule != CC1101_SPI_MODULE) {
@@ -1091,16 +1091,17 @@ String rf_scan(float start_freq, float stop_freq, int max_loops) {
 
     float settingf1 = start_freq;
     float settingf2 = stop_freq;
-    float freq = 0;
+    float freq = start_freq;
+    const unsigned long started = millis();
     long compare_freq = 0;
     float mark_freq;
     int rssi;
     int mark_rssi = -100;
     String out = "";
 
-    while (max_loops || !check(EscPress)) {
+    while (timeout_ms < 0 || millis() - started < (unsigned long)timeout_ms) {
+        if (check(EscPress)) break;
         vTaskDelay(1 / portTICK_PERIOD_MS);
-        max_loops -= 1;
 
         setMHZ(freq);
 
