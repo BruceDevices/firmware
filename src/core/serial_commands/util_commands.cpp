@@ -1,5 +1,6 @@
 #include "util_commands.h"
 #include "core/main_menu.h"
+#include "core/mykeyboard.h"
 #include "core/sd_functions.h"
 #include "core/utils.h" // to return optionsJSON
 #include "core/wifi/webInterface.h"
@@ -241,6 +242,25 @@ uint32_t navCallback(cmd *c) {
     String nav = arg.getValue();
     nav.trim();
 
+    // "nav key <hex bytes>": type text into the open on-screen keyboard
+    if (nav == "key") {
+        if (_dur.length() == 0 || _dur.length() % 2 != 0) {
+            serialDevice->println("Usage: nav key <hex bytes>, e.g. \"nav key 6869\" types \"hi\"");
+            return false;
+        }
+        if (!remoteKeyboardActive()) {
+            serialDevice->println("No keyboard open");
+            return false;
+        }
+        for (size_t i = 0; i < _dur.length(); i += 2) {
+            char *end = nullptr;
+            String byteStr = _dur.substring(i, i + 2);
+            long value = strtol(byteStr.c_str(), &end, 16);
+            if (*end != '\0' || !remoteKeyPush((uint8_t)value)) return false;
+        }
+        return true;
+    }
+
     // Here send press response only to USB serial to avoid problems with BLE app
     if (nav == "next") {
         Serial.println("Next Pressed");
@@ -269,7 +289,8 @@ uint32_t navCallback(cmd *c) {
     } else {
         serialDevice->println(
             "Unknown command, use: \n\"nav Next\" or \n\"nav Prev\" or \n\"nav Esc\" or \n\"nav Select\" or "
-            "\n\"nav Up\" or \n\"nav Down\" or \n\"nav NextPage\" or \n\"nav PrevPage\""
+            "\n\"nav Up\" or \n\"nav Down\" or \n\"nav NextPage\" or \n\"nav PrevPage\" or "
+            "\n\"nav key <hex bytes>\""
         );
         return false;
     }

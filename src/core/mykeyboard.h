@@ -12,6 +12,10 @@ String num_keyboard(
     const String &mytext, int maxSize = 76, const String &msg = "Insert your number:", bool mask_input = false
 );
 
+// Remote typing ("nav key <hex>"): feeds the on-screen keyboard while one is open
+bool remoteKeyboardActive();
+bool remoteKeyPush(uint8_t c);
+
 // Opens a menu to pick the keyboard language and saves the choice to bruceConfig
 void setKeyboardLanguage();
 
