@@ -590,7 +590,8 @@ void loop() {
 #if !defined(LITE_VERSION) && !defined(DISABLE_INTERPRETER)
     if (interpreter_state > 0) {
         vTaskDelay(pdMS_TO_TICKS(10));
-        interpreter_state = 2;
+        // A short script may already have ended and set -1: don't overwrite that
+        if (interpreter_state > 0) interpreter_state = 2;
         Serial.println("Entering interpreter...");
         while (interpreter_state > 0) { vTaskDelay(pdMS_TO_TICKS(500)); }
         if (interpreter_state == 0) {

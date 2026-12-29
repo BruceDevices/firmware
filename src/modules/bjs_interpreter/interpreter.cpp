@@ -3,7 +3,10 @@
 #include "core/display.h"
 #include "core/utils.h"
 
-static void js_log_func(void *opaque, const void *buf, size_t buf_len) { fwrite(buf, 1, buf_len, stdout); }
+// Not stdout: on USB-CDC boards that bypasses Serial's buffer, and output from the two gets lost
+static void js_log_func(void *opaque, const void *buf, size_t buf_len) {
+    Serial.write((const uint8_t *)buf, buf_len);
+}
 
 extern "C" {
 #include "mqjs_stdlib.h"

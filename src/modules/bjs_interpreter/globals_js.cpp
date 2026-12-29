@@ -268,19 +268,19 @@ JSValue js_print(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     JSValue v;
 
     for (i = 0; i < argc; i++) {
-        if (i != 0) putchar(' ');
+        if (i != 0) Serial.write(' ');
         v = argv[i];
         if (JS_IsString(ctx, v)) {
             JSCStringBuf buf;
             const char *str;
             size_t len;
             str = JS_ToCStringLen(ctx, &len, v, &buf);
-            fwrite(str, 1, (size_t)len, stdout);
+            Serial.write((const uint8_t *)str, len);
         } else {
             JS_PrintValueF(ctx, argv[i], JS_DUMP_LONG);
         }
     }
-    putchar('\n');
+    Serial.write('\n');
     return JS_UNDEFINED;
 }
 
