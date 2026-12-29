@@ -158,6 +158,7 @@ void _setup_gpio() {
     pmicCfg.pin_sda = bruceConfigPins.sys_i2c.sda;
     pmicCfg.pin_scl = bruceConfigPins.sys_i2c.scl;
     pmicCfg.address = 0x6B; // BQ25896
+    pmicCfg.charge_current_ma = 576; // LilyGO: must not exceed 600 mA (1300 mAh cell)
     hal_pmic_init(pmicCfg);
     DeviceGauge gaugeCfg;
     gaugeCfg.design_capacity_mah = BATTERY_DESIGN_CAPACITY;
