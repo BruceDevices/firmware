@@ -80,6 +80,10 @@ function showCoinsPrice() {
 				name: "litecoin",
 				symbol: "LTC",
 			},
+			{
+				name: "nano",
+				symbol: "XNO",
+			},
 		];
 		var prices = {};
 		for (var _i = 0, COINS_1 = COINS; _i < COINS_1.length; _i++) {
@@ -112,8 +116,11 @@ function showCoinsPrice() {
 		for (var _b = 0, COINS_3 = COINS; _b < COINS_3.length; _b++) {
 			var coin = COINS_3[_b];
 			var price = prices[coin.name];
+			if (typeof price === "number" && price < 1) {
+				price = price.toFixed(4);
+			}
 			display_1.default.drawText("".concat(coin.symbol, ": ").concat(price, " $"), 15, y);
-			y += 35;
+			y += 27;
 		}
 		printCoingeckoLogo();
 		var waited = 0;
