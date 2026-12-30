@@ -294,7 +294,10 @@ bool wifiConnectMenu(wifi_mode_t mode) {
 }
 
 void wifiConnectTask(void *pvParameters) {
-    if (WiFi.isConnected()) return;
+    if (WiFi.isConnected()) {
+        vTaskDelete(NULL);
+        return;
+    }
 
     if (FORCE_RADIO_TEARDOWN_ON_SWITCH) {
         stopBLEStack();
