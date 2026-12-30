@@ -39,11 +39,7 @@ void sleepModeOn() {
 
     panelSleep(true); //  power down screen
 
-    disableCore0WDT();
-#if SOC_CPU_CORES_NUM > 1
-    disableCore1WDT();
-#endif
-    disableLoopWDT();
+    // Preserve existing watchdog subscriptions to avoid reboots on wake
     delay(200);
 }
 
@@ -54,11 +50,5 @@ void sleepModeOff() {
     panelSleep(false); // wake the screen back up
 
     getBrightness();
-    enableCore0WDT();
-#if SOC_CPU_CORES_NUM > 1
-    enableCore1WDT();
-#endif
-    enableLoopWDT();
-    feedLoopWDT();
     delay(200);
 }
