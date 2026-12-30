@@ -256,6 +256,21 @@ void drawMfkey32Icon(int x, int y);
 void drawMfkey64Icon(int x, int y);
 
 void TouchFooter(uint16_t color = bruceConfig.priColor);
+// Boards with rounded glass can lift the footer this many px off the bottom edge so its
+// buttons clear the corners (added to the reserved height). 0 (default) = flush, nothing changes.
+#ifndef TOUCH_FOOTER_LIFT
+#define TOUCH_FOOTER_LIFT 0
+#endif
+// Horizontal span [left, right) of the TouchFooter buttons; touchHeatMap() splits taps on it.
+void touchFooterSpan(int &left, int &right);
+// Rounded display corners: a board whose glass hides the panel corners defines
+// DISPLAY_CORNER_RADIUS (px). 0 (default) = square corners, nothing changes.
+#ifndef DISPLAY_CORNER_RADIUS
+#define DISPLAY_CORNER_RADIUS 0
+#endif
+// Pixels hidden at each side of a row `depth` px away from the top or bottom edge of the panel.
+// Symmetric: cornerInset(x) is also the depth at which `x` px are hidden.
+int cornerInset(int depth);
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
 

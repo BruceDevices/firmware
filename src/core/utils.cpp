@@ -1,5 +1,6 @@
 #include "utils.h"
 #include "core/wifi/wifi_common.h" //to return MAC addr
+#include "display.h"
 #include "scrollableTextArea.h"
 #include <Preferences.h>
 #include <globals.h>
@@ -247,6 +248,19 @@ void touchHeatMap(struct BruceTouchPoint t) {
     // Everything above it is opt-out via touchZoneOutsideFooterEnabled, so a screen that wants to
     // hit-test raw taps itself (see loopOptions()) can turn zone-reading off without losing the footer.
     if (t.y <= tftHeight && !touchZoneOutsideFooterEnabled) return;
+
+#if DISPLAY_CORNER_RADIUS > 0
+    // Rounded glass: the footer buttons are narrowed to the visible span, so split taps on it.
+    if (t.y > tftHeight) {
+        int spanL, spanR;
+        touchFooterSpan(spanL, spanR);
+        const int third = (spanR - spanL) / 3;
+        if (t.x < spanL + third) PrevPress = true;
+        else if (t.x < spanL + 2 * third) SelPress = true;
+        else NextPress = true;
+        return;
+    }
+#endif
 
     if (t.x > third_x * 0 && t.x < third_x * 1) PrevPress = true;
     if (t.x > third_x * 1 && t.x < third_x * 2 && ((t.y > third_y && t.y < third_y * 2) || t.y > tftHeight))

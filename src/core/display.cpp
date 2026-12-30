@@ -118,23 +118,48 @@ static void drawGradientButton(
     tft.drawRoundRect(x, y, w, h, r, borderColor);
 }
 
+int cornerInset(int depth) {
+#if DISPLAY_CORNER_RADIUS > 0
+    const int r = DISPLAY_CORNER_RADIUS;
+    if (depth >= r) return 0;
+    if (depth < 0) depth = 0;
+    const float dy = r - depth;
+    return (int)ceilf(r - sqrtf((float)r * r - dy * dy)) + 1; // +1: keep 1 px clear of the edge
+#else
+    (void)depth;
+    return 0;
+#endif
+}
+
+void touchFooterSpan(int &left, int &right) {
+    // Narrowed to what the rounded corners leave visible at the bottom row of the buttons.
+    // Square corners: cornerInset() is 0, so this is the full width as before.
+    const int bottomDepth = tft.height() - (tftHeight - 1 + TOUCH_FOOTER_HEIGHT);
+    const int inset = max((int)BORDER_OFFSET_FROM_SCREEN_EDGE, cornerInset(bottomDepth));
+    left = DISPLAY_CORNER_RADIUS > 0 ? inset : 0;
+    right = DISPLAY_CORNER_RADIUS > 0 ? tftWidth - inset : tftWidth;
+}
+
 /***************************************************************************************
 ** Function name: TouchFooter
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
 void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
-    const int third = tftWidth / 3;
+    int spanL, spanR;
+    touchFooterSpan(spanL, spanR);
+    const int third = (spanR - spanL) / 3;
     const int gap = 2;
-    // Fixed size, ending 1 px above the bottom of the screen; the main border stays clear of them
-    // (BORDER_OFFSET_BOTTOM).
+    // Fixed size, ending TOUCH_FOOTER_LIFT + 1 px above the bottom of the screen; the main border
+    // stays clear of them (BORDER_OFFSET_BOTTOM).
     const int top = tftHeight - 1;
     const int height = TOUCH_FOOTER_HEIGHT;
     tft.setTextColor(color);
     tft.setTextSize(FM);
     for (int i = 0; i < 3; i++) {
-        const int left = i == 0 ? BORDER_OFFSET_FROM_SCREEN_EDGE : i * third + gap;
-        const int right = i == 2 ? tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE : (i + 1) * third - gap;
+        const int left = i == 0 ? max(spanL, (int)BORDER_OFFSET_FROM_SCREEN_EDGE) : spanL + i * third + gap;
+        const int right =
+            i == 2 ? min(spanR, tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE) : spanL + (i + 1) * third - gap;
         String label = i == 0 ? "PREV" : (i == 1 ? "SEL" : "NEXT");
         drawGradientButton(
             left,
@@ -157,10 +182,20 @@ static inline bool inRect(int px, int py, int x, int y, int w, int h) {
 }
 
 // Close button rectangle
+#if DISPLAY_CORNER_RADIUS > 0
+// Rounded glass: the button takes exactly the battery icon's rectangle (see drawBatteryStatus()), past the
+// corner, so the battery percentage next to it stays readable.
+#define CLOSE_BTN_H (STATUS_BAR_HEIGHT - (5 + BORDER_OFFSET_FROM_SCREEN_EDGE + FP * 2))
+#define CLOSE_BTN_W (2 * CLOSE_BTN_H)
+#define CLOSE_BTN_Y (BORDER_OFFSET_FROM_SCREEN_EDGE + FP)
+#define CLOSE_BTN_X                                                                                          \
+    (tftWidth - max((int)(BORDER_OFFSET_FROM_SCREEN_EDGE + FP), cornerInset(CLOSE_BTN_Y)) - CLOSE_BTN_W)
+#else
 #define CLOSE_BTN_W (5 * LW * FM + 4)
 #define CLOSE_BTN_H (LH * FM + 4)
 #define CLOSE_BTN_X (tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - CLOSE_BTN_W)
 #define CLOSE_BTN_Y BORDER_OFFSET_FROM_SCREEN_EDGE
+#endif
 
 /***************************************************************************************
 ** Function name: drawCloseButton
@@ -170,7 +205,7 @@ static inline bool inRect(int px, int py, int x, int y, int w, int h) {
 static void drawCloseButton() {
     const int w = CLOSE_BTN_W;
     const int h = CLOSE_BTN_H;
-    // Flush with the main border
+    // Flush with the main border (or past the rounded corner)
     const int x = CLOSE_BTN_X;
     const int y = CLOSE_BTN_Y;
 
@@ -1758,18 +1793,23 @@ void drawStatusBar(bool showBattery) {
         );
     }
 
+    // Left text starts past the rounded corner, if any (DISPLAY_CORNER_RADIUS)
+    const int statusTextX = max((int)BORDER_PAD_X, cornerInset(STATUS_TEXT_Y));
+    int clockEndX = statusTextX; // right edge of the clock / version text, set below
     if (clock_set) {
-        setTftDisplay(BORDER_PAD_X, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
-        tft.fillRect(BORDER_PAD_X, STATUS_TEXT_Y, LW * FP * 10, LH * FP, bruceConfig.bgColor);
+        setTftDisplay(statusTextX, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
+        tft.fillRect(statusTextX, STATUS_TEXT_Y, LW * FP * 10, LH * FP, bruceConfig.bgColor);
 #if defined(HAS_RTC)
         updateTimeStr(_rtc.getTimeStruct());
 #else
         updateTimeStr(rtc.getTimeStruct());
 #endif
         tft.print(timeStr);
+        clockEndX = tft.getCursorX();
     } else {
-        setTftDisplay(BORDER_PAD_X, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
+        setTftDisplay(statusTextX, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
         tft.print("BRUCE " + String(BRUCE_VERSION));
+        clockEndX = tft.getCursorX();
     }
 
     int iconCount = 0;
@@ -1796,43 +1836,61 @@ void drawStatusBar(bool showBattery) {
         const int IW = 16;
         const int IH = 16;
         const int GAP = 6;
-        int totalW = iconCount * IW + (iconCount - 1) * GAP;
+        int gap = GAP;
+        int totalW = iconCount * IW + (iconCount - 1) * gap;
+#if DISPLAY_CORNER_RADIUS > 0
+        // Rounded glass: the battery moves left to clear the corner, so screen-centred icons can
+        // cover its "100%". Centre them in the free space between the clock and the battery text
+        // (same geometry as drawBatteryStatus), tightening the gap down to 2 px for many icons.
+        const int battH = STATUS_BAR_HEIGHT - (5 + BORDER_OFFSET_FROM_SCREEN_EDGE + FP * 2);
+        const int battY = BORDER_OFFSET_FROM_SCREEN_EDGE + FP;
+        const int battX = tftWidth - max(BORDER_OFFSET_FROM_SCREEN_EDGE + FP, cornerInset(battY)) - 2 * battH;
+        const int freeL = clockEndX + GAP;
+        const int freeR = battX - (FP + 3) - (4 * LW * FP + 4) - GAP;
+        const int freeW = freeR - freeL;
+        while (gap > 2 && totalW > freeW) {
+            gap--;
+            totalW = iconCount * IW + (iconCount - 1) * gap;
+        }
+        int sx = freeL + (freeW - totalW) / 2;
+#else
         int sx = (tftWidth - totalW) / 2;
+#endif
         int iy = BORDER_OFFSET_FROM_SCREEN_EDGE + 2;
         int idx = 0;
 
         if (showSD) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawSdSmall(x, iy);
             idx++;
         }
         if (showGPS) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawGpsSmall(x, iy);
             idx++;
         }
         if (showWifi) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawWifiSmall(x, iy);
             idx++;
         }
         if (showWeb) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawWebUISmall(x, iy);
             idx++;
         }
         if (showBLE) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawBLESmall(x, iy);
             idx++;
         }
         if (showWG) {
-            int x = sx + idx * (IW + GAP);
+            int x = sx + idx * (IW + gap);
             tft.fillRect(x, iy, IW, IH, bruceConfig.bgColor);
             drawWireguardStatus(x, iy);
             idx++;
@@ -1926,7 +1984,8 @@ void drawBatteryStatus(uint8_t bat) {
     const int battH = STATUS_BAR_HEIGHT - (5 + BORDER_OFFSET_FROM_SCREEN_EDGE + FP * 2);
     const int battW = 2 * battH;
     const int battY = BORDER_OFFSET_FROM_SCREEN_EDGE + FP;
-    const int battX = tftWidth - BORDER_OFFSET_FROM_SCREEN_EDGE - battW - FP;
+    // Right side clear of the rounded corner, if any (DISPLAY_CORNER_RADIUS)
+    const int battX = tftWidth - max(BORDER_OFFSET_FROM_SCREEN_EDGE + FP, cornerInset(battY)) - battW;
     const int insetX = FP;
     const int insetY = FP;
     const int barW = battW - 2 * insetX;
