@@ -2453,7 +2453,14 @@ bool showGif(
         result = gif.playFrame(x, y);
         if (result == -1) log_e("GIF playFrame error: %d\n", gif.getLastError());
 
-        if (check(AnyKeyPress, resetButtonStatus)) break;
+        // Menu icons (resetButtonStatus == false) must only stop for a new key press.
+        // AnyKeyPress is also raised when a key is released (Cardputer ADV keyboard),
+        // which froze the animation right after selecting an item.
+        bool stop = resetButtonStatus
+                        ? check(AnyKeyPress)
+                        : (NextPress || PrevPress || UpPress || DownPress || SelPress || EscPress ||
+                           NextPagePress || PrevPagePress || KeyStroke.pressed || touchPoint.pressed);
+        if (stop) break;
 
         if (playDurationMs > 0 && (millis() - timeStart) > playDurationMs) break;
         if (playDurationMs == 0 && result == 0) break;
