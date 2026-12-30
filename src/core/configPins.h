@@ -189,14 +189,25 @@ public:
     };
 
     // An alternate wiring a board can offer for CC1101_bus/NRF24_bus (e.g. a legacy Grove module
-    // vs. sharing the SD card's SPI bus, or an M5Stack Cap module). Populated per-board in
-    // _setup_gpio(); the generic menus in settings.cpp/NRF24.cpp just list whatever is here, so a
-    // new board declares its own alt wiring without editing shared code.
+    // vs. sharing the SD card's SPI bus, or an expansion cap/pack). Populated per-board in
+    // _setup_gpio()/_post_setup_gpio(); the generic menus in settings.cpp/NRF24.cpp list whatever
+    // is here so boards declare their own wiring without adding board #ifdefs to shared code.
     struct SPIPinPreset {
-        const char *label;
-        SPIPins pins;
+        const char *label = nullptr;
+        SPIPins pins = {};
         // Optional wiring-diagram URL shown as a QR code if the module isn't found with this preset.
         const char *wiringQrUrl = nullptr;
+        // Optional companion SPI bus applied together (e.g. NRF24 pins on a dual-radio module).
+        bool hasCompanionPins = false;
+        SPIPins companionPins = {};
+        // Optional default RF frequency (> 0) and scan range (>= 0) applied when selected.
+        float defaultFreq = 0.0f;
+        int defaultScanRange = -1;
+        // Optional GPIO paired with CC1101 GDO2 for 3-band (<360 / 360..600 / >600 MHz) RF switching.
+        int bandSwitchPin = -1;
+        // Optional board-local hooks for pin arbitration on select / deselect.
+        void (*onSelect)() = nullptr;
+        void (*onDeselect)() = nullptr;
     };
 
     const char *filepath = "/brucePins.conf";
@@ -287,6 +298,9 @@ public:
 
     void setCC1101Pins(SPIPins value);
     void setNrf24Pins(SPIPins value);
+    int findActiveCC1101PresetIndex() const;
+    const SPIPinPreset *findActiveCC1101Preset() const;
+    void applyCC1101Preset(const SPIPinPreset &preset, bool save = true);
     void setPn532Pins(SPIPins value);
     void setSDCardPins(SPIPins value);
 #if !defined(LITE_VERSION)

@@ -146,9 +146,45 @@ void _setup_gpio() {
 
     //    Keyboard.begin();
     pinMode(0, INPUT);
-    pinMode(5, OUTPUT);
-    // Set GPIO5 HIGH for SD card compatibility (thx for the tip @bmorcelli & 7h30th3r0n3)
-    digitalWrite(5, HIGH);
+    // Keep shared-SPI Cap CS lines passively pulled up so SD card init stays clean without
+    // driving push-pull HIGH against Hydra GDO0 (G5) or Scout Cap UART (G5/G6).
+    pinMode(5, INPUT_PULLUP);
+    pinMode(13, INPUT_PULLUP);
+}
+
+static void pingequaHydraOnSelect() {
+    if (!UseTCA8418) return;
+#if !defined(LITE_VERSION)
+    if (bruceConfigPins.ST25R_bus.cs == GPIO_NUM_6) {
+        if (bruceConfigPins.rfidModule == ST25R3916_SPI_MODULE) {
+            bruceConfigPins.rfidModule = M5_RFID2_MODULE;
+        }
+        bruceConfigPins.ST25R_bus.cs = GPIO_NUM_NC;
+    }
+#endif
+    gpio_reset_pin(GPIO_NUM_13);
+    gpio_reset_pin(GPIO_NUM_15);
+    digitalWrite(12, HIGH);
+    pinMode(12, OUTPUT);
+    digitalWrite(13, HIGH);
+    pinMode(13, OUTPUT);
+    digitalWrite(6, HIGH);
+    pinMode(6, OUTPUT);
+    digitalWrite(4, LOW);
+    pinMode(4, INPUT);
+    pinMode(5, INPUT);
+    pinMode(15, INPUT);
+}
+
+static void pingequaHydraOnDeselect() {
+    if (!UseTCA8418) return;
+    if (bruceConfigPins.CC1101_bus.cs == GPIO_NUM_13) bruceConfigPins.CC1101_bus.cs = GPIO_NUM_NC;
+    digitalWrite(4, LOW);
+    pinMode(4, INPUT);
+    pinMode(5, INPUT);
+    if (bruceConfigPins.rfidModule != ST25R3916_SPI_MODULE) pinMode(6, INPUT);
+    pinMode(13, INPUT);
+    pinMode(15, INPUT);
 }
 volatile bool kb_interrupt = false;
 void IRAM_ATTR gpio_isr_handler(void *arg) {
@@ -227,10 +263,34 @@ void _post_setup_gpio() {
     applyBoardDefault(bruceConfigPins.NRF24_bus.cs, brucePinsSetupDefaults.NRF24_bus.cs, (gpio_num_t)6);
     applyBoardDefault(bruceConfigPins.NRF24_bus.io0, brucePinsSetupDefaults.NRF24_bus.io0, (gpio_num_t)4);
 
-    pinMode(bruceConfigPins.NRF24_bus.cs, OUTPUT);
-    pinMode(bruceConfigPins.LoRa_bus.cs, OUTPUT);
-    digitalWrite(bruceConfigPins.NRF24_bus.cs, HIGH);
-    digitalWrite(bruceConfigPins.LoRa_bus.cs, HIGH);
+    if (bruceConfigPins.NRF24_bus.cs >= 0) pinMode(bruceConfigPins.NRF24_bus.cs, INPUT_PULLUP);
+#if !defined(LITE_VERSION)
+    if (bruceConfigPins.LoRa_bus.cs >= 0) pinMode(bruceConfigPins.LoRa_bus.cs, INPUT_PULLUP);
+#endif
+
+    const BruceConfigPins::SPIPins hydraCc = {
+        GPIO_NUM_40, GPIO_NUM_39, GPIO_NUM_14, GPIO_NUM_13, GPIO_NUM_5, GPIO_NUM_NC
+    };
+    const BruceConfigPins::SPIPins hydraNrf = {
+        GPIO_NUM_40, GPIO_NUM_39, GPIO_NUM_14, GPIO_NUM_6, GPIO_NUM_4, GPIO_NUM_NC
+    };
+    auto makeHydra = [&](const char *label, float freq, int range) {
+        BruceConfigPins::SPIPinPreset p;
+        p.label = label;
+        p.pins = hydraCc;
+        p.wiringQrUrl = "https://wiki.pingequa.com/hydra-rf";
+        p.hasCompanionPins = true;
+        p.companionPins = hydraNrf;
+        p.defaultFreq = freq;
+        p.defaultScanRange = range;
+        p.bandSwitchPin = 15;
+        p.onSelect = &pingequaHydraOnSelect;
+        p.onDeselect = &pingequaHydraOnDeselect;
+        return p;
+    };
+    bruceConfigPins.CC1101_presets.push_back(makeHydra("PINGEQUA Hydra 424", 433.92f, 1));
+    bruceConfigPins.CC1101_presets.push_back(makeHydra("PINGEQUA Hydra 824", 868.35f, 2));
+    bruceConfigPins.CC1101_presets.push_back(makeHydra("PINGEQUA Hydra 924", 915.00f, 2));
 
     tca.matrix(7, 8);
     tca.flush();

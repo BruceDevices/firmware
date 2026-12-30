@@ -128,6 +128,7 @@ void stopBLEJammer() {
     if (CHECK_NRF_SPI(mode)) {
         NRFradio.stopConstCarrier();
         NRFradio.powerDown(); // FIX: explicit power-down for clean shutdown
+        nrf_release_bus();
     }
     bleJammingActive = false;
     isHopping = false;

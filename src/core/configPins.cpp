@@ -470,6 +470,56 @@ void BruceConfigPins::setNrf24Pins(SPIPins value) {
     saveFile();
 }
 
+int BruceConfigPins::findActiveCC1101PresetIndex() const {
+    if (rfModule != CC1101_SPI_MODULE) return -1;
+    int bestIdx = -1;
+    float bestFreqDiff = 1e9f;
+    for (size_t i = 0; i < CC1101_presets.size(); i++) {
+        const SPIPinPreset &preset = CC1101_presets[i];
+        const SPIPins &p = preset.pins;
+        if (CC1101_bus.sck != p.sck || CC1101_bus.miso != p.miso || CC1101_bus.mosi != p.mosi ||
+            CC1101_bus.cs != p.cs || CC1101_bus.io0 != p.io0) {
+            continue;
+        }
+        if (bestIdx < 0) {
+            bestIdx = (int)i;
+            if (preset.defaultFreq > 0.0f) bestFreqDiff = fabsf(preset.defaultFreq - rfFreq);
+            continue;
+        }
+        if (preset.defaultFreq > 0.0f) {
+            const float diff = fabsf(preset.defaultFreq - rfFreq);
+            if (diff < bestFreqDiff) {
+                bestFreqDiff = diff;
+                bestIdx = (int)i;
+            }
+        }
+    }
+    return bestIdx;
+}
+
+const BruceConfigPins::SPIPinPreset *BruceConfigPins::findActiveCC1101Preset() const {
+    const int idx = findActiveCC1101PresetIndex();
+    return (idx >= 0) ? &CC1101_presets[idx] : nullptr;
+}
+
+void BruceConfigPins::applyCC1101Preset(const SPIPinPreset &preset, bool save) {
+    const SPIPinPreset *oldPreset = findActiveCC1101Preset();
+    if (oldPreset && oldPreset->onDeselect && oldPreset->onDeselect != preset.onDeselect) {
+        oldPreset->onDeselect();
+    }
+    CC1101_bus = preset.pins;
+    NRF24_bus = preset.hasCompanionPins ? preset.companionPins : preset.pins;
+    validateSpiPins(CC1101_bus);
+    validateSpiPins(NRF24_bus);
+    if (preset.defaultFreq > 0.0f) rfFreq = preset.defaultFreq;
+    if (preset.defaultScanRange >= 0) {
+        rfScanRange = preset.defaultScanRange;
+        validateRfScanRangeValue();
+    }
+    if (preset.onSelect) preset.onSelect();
+    if (save) saveFile();
+}
+
 void BruceConfigPins::setPn532Pins(SPIPins value) {
     PN532_bus = value;
     validateSpiPins(PN532_bus);

@@ -6,14 +6,19 @@
 #include "modules/NRF24/nrf_mousejack.h"
 #include "modules/NRF24/nrf_spectrum.h"
 
+static void runNrf24Action(void (*fn)()) {
+    fn();
+    nrf_release_bus();
+}
+
 void NRF24Menu::optionsMenu() {
     options.clear();
     options.push_back({"Information", nrf_info});
-    options.push_back({"Spectrum", nrf_spectrum});
+    options.push_back({"Spectrum", []() { runNrf24Action(nrf_spectrum); }});
     #if !defined(LITE_VERSION)
-    options.push_back({"MouseJack", nrf_mousejack});
+    options.push_back({"MouseJack", []() { runNrf24Action(nrf_mousejack); }});
     #endif
-    options.push_back({"NRF Jammer", nrf_jammer});
+    options.push_back({"NRF Jammer", []() { runNrf24Action(nrf_jammer); }});
 
     if (!bruceConfigPins.NRF24_presets.empty())
         options.push_back({"Config pins", [this]() { configMenu(); }});
@@ -39,7 +44,9 @@ void NRF24Menu::configMenu() {
         options.push_back(
             {bruceConfigPins.NRF24_presets[i].label,
              [this, i]() {
-                 bruceConfigPins.setNrf24Pins(bruceConfigPins.NRF24_presets[i].pins);
+                 const auto &preset = bruceConfigPins.NRF24_presets[i];
+                 if (preset.hasCompanionPins) bruceConfigPins.CC1101_bus = preset.companionPins;
+                 bruceConfigPins.setNrf24Pins(preset.pins);
              }}
         );
     }

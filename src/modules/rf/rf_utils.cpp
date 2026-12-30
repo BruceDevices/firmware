@@ -234,11 +234,48 @@ void RfCodes::keeloq_step(uint16_t step) {
 
 // split_string + KeeloqKeystore moved to protocols/rf_keeloq.cpp.
 
+static int s_rfBandSwitchPinCache = -1;
+static uint8_t s_rfBandCache = 0xFF;
+
+static void parkSharedSpiCompanionCs(const BruceConfigPins::SPIPins &activeBus) {
+    auto parkIfShared = [&](const BruceConfigPins::SPIPins &other) {
+        if (other.sck == activeBus.sck && other.miso == activeBus.miso && other.mosi == activeBus.mosi &&
+            other.cs >= 0 && other.cs != activeBus.cs) {
+            digitalWrite(other.cs, HIGH);
+            pinMode(other.cs, OUTPUT);
+        }
+    };
+    parkIfShared(bruceConfigPins.NRF24_bus);
+    parkIfShared(bruceConfigPins.SDCARD_bus);
+}
+
+void applyActiveRfBandSwitch(float frequencyMHz) {
+    if (bruceConfigPins.rfModule != CC1101_SPI_MODULE) return;
+    const auto *preset = bruceConfigPins.findActiveCC1101Preset();
+    if (!preset || preset->bandSwitchPin < 0) {
+        s_rfBandSwitchPinCache = -1;
+        s_rfBandCache = 0xFF;
+        return;
+    }
+    const uint8_t band = (frequencyMHz < 360.0f) ? 0 : ((frequencyMHz <= 600.0f) ? 1 : 2);
+    if (s_rfBandSwitchPinCache == preset->bandSwitchPin && s_rfBandCache == band) return;
+    pinMode(preset->bandSwitchPin, OUTPUT);
+    digitalWrite(preset->bandSwitchPin, (band == 0) ? LOW : HIGH);
+    ELECHOUSE_cc1101.SpiWriteReg(CC1101_IOCFG2, (band == 2) ? 0x6F : 0x2F);
+    s_rfBandSwitchPinCache = preset->bandSwitchPin;
+    s_rfBandCache = band;
+    delayMicroseconds(50);
+}
+
 bool initRfModule(String mode, float frequency) {
     // use default frequency if no one is passed
     if (!frequency) frequency = bruceConfigPins.rfFreq;
 
     if (bruceConfigPins.rfModule == CC1101_SPI_MODULE) { // CC1101 in use
+        if (const auto *preset = bruceConfigPins.findActiveCC1101Preset(); preset && preset->onSelect) {
+            preset->onSelect();
+        }
+        parkSharedSpiCompanionCs(bruceConfigPins.CC1101_bus);
 #ifdef CAP_CC1101_POWER_EN
         // M5Stack Cap CC1101: POWER_EN gates the whole cap, and the cap's ST25R3916
         // hangs off this same SPI bus, so park its CS high before we talk to the radio.
@@ -263,6 +300,8 @@ bool initRfModule(String mode, float frequency) {
             initCC1101once(NULL);
         }
         ELECHOUSE_cc1101.Init();
+        ELECHOUSE_cc1101.SpiWriteReg(CC1101_IOCFG1, 0x2E); // High-Z GDO1/MISO when CS is inactive
+        s_rfBandCache = 0xFF;                              // Init() resets IOCFG2
         if (ELECHOUSE_cc1101.getCC1101()) { // Check the CC1101 Spi connection.
             Serial.println("cc1101 Connection OK");
         } else {
@@ -458,6 +497,7 @@ void setMHZ(float frequency) {
 
         if (preciseCalibration && previousMode != 0) ELECHOUSE_cc1101.setSidle();
 
+        applyActiveRfBandSwitch(frequency);
         ELECHOUSE_cc1101.setMHZ(frequency);
 
         if (preciseCalibration) {
