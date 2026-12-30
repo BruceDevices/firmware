@@ -4,7 +4,7 @@
 #include "nrf_common.h"
 #include <globals.h>
 
-static constexpr unsigned long NRF_SAFETY_TIMEOUT_MS = 30000UL;
+static constexpr unsigned long NRF_SAFETY_TIMEOUT_MS = 0UL;
 
 static void shuffleChannels(uint8_t *arr, size_t count) {
     for (size_t i = count - 1; i > 0; i--) {
