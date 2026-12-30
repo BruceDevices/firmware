@@ -259,7 +259,7 @@ void sump_menu() {
             {"Start", []() { sump_server_run(sumpBaud, sumpUsb); }},
         };
         addOptionToMainMenu();
-        loopOptions(options, MENU_TYPE_SUBMENU, "SUMP Mode");
+        if (loopOptions(options, MENU_TYPE_SUBMENU, "SUMP Mode") < 0) return;
     }
 }
 #endif
