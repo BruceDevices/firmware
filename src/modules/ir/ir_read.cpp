@@ -77,11 +77,6 @@ static String getParsedProtocolName(const decode_results &r) {
 }
 
 void IrRead::setup() {
-    irrecv.enableIRIn();
-
-#ifdef USE_BOOST
-    hal_pmic_enable_otg();
-#endif
     const std::vector<std::pair<String, int>> pins = IR_RX_PINS;
     int count = 0;
     for (auto pin : pins) {
@@ -89,7 +84,36 @@ void IrRead::setup() {
     }
     if (count == 0) gsetIrRxPin(true);
 
+#if defined(ARDUINO_M5STICK_S3)
+    // G42 feeds an active-LOW open-collector receiver: keep the internal
+    // pull-up and wait for the line to settle HIGH before arming the ISR,
+    // otherwise power-on inrush produces a burst of ghost captures.
+    setup_ir_pin(bruceConfigPins.irRx, INPUT_PULLUP);
+    unsigned long settleStart = millis();
+    unsigned long highSince = 0;
+    while (millis() - settleStart < 350) {
+        if (check(EscPress)) {
+            returnToMenu = true;
+            return;
+        }
+        if (digitalRead(bruceConfigPins.irRx) == HIGH) {
+            if (highSince == 0) highSince = millis();
+            if (millis() - highSince >= 30) break;
+        } else {
+            highSince = 0;
+        }
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
+    irrecv.enableIRIn(true);
+#else
     setup_ir_pin(bruceConfigPins.irRx, INPUT);
+    irrecv.enableIRIn();
+#endif
+
+#ifdef USE_BOOST
+    hal_pmic_enable_otg();
+#endif
+
     if (headless) return;
     returnToMenu = true;
     std::vector<Option> quickRemoteOptions = {
