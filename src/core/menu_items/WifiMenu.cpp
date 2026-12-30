@@ -14,6 +14,7 @@
 #include "modules/wifi/evil_portal.h"
 #include "modules/wifi/sdr.h"
 #include "modules/wifi/karma_attack.h"
+#include "modules/wifi/net_tools.h"
 #include "modules/wifi/netcut.h"
 #include "modules/wifi/responder.h"
 #include "modules/wifi/scan_hosts.h"
@@ -101,6 +102,7 @@ void WifiMenu::optionsMenu() {
                                ARPScanner{esp_netinterface};
                            }
                        }});
+    options.push_back({"Net Tools", net_tools_menu});
     options.push_back({"Wireguard", wg_setup});
     options.push_back({"Responder", responder});
     options.push_back({"Brucegotchi", brucegotchi_start});
