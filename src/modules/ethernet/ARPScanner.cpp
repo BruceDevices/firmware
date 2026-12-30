@@ -245,7 +245,7 @@ ScanHostMenu:
     }
     addOptionToMainMenu();
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc exits instead of reopening the list
     options.clear();
 
     if (!returnToMenu) goto ScanHostMenu;

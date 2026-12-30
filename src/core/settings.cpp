@@ -464,7 +464,7 @@ void setCustomUIColorSettingMenu(
         return false;
     };
 
-    static uint16_t colorStorage[32];
+    static uint16_t colorStorage[64]; // green channel builds 33 entries (0 + 32 odd steps)
     int selectedIndex = 0;
     int i = 0;
     int index = 0;
@@ -892,7 +892,7 @@ void setClock() {
     };
 
     addOptionToMainMenu();
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc cancels without starting the NTP branch
 
     if (returnToMenu) return;
 
@@ -997,6 +997,7 @@ void setClock() {
 
         hr = loopOptions(options, MENU_TYPE_SUBMENU, "Set Hour");
         options.clear();
+        if (hr < 0) return; // Esc cancels manual time set
 
         for (int i = 0; i < 60; i++) {
             String tmp = String(i < 10 ? "0" : "") + String(i);
@@ -1005,13 +1006,14 @@ void setClock() {
 
         mn = loopOptions(options, MENU_TYPE_SUBMENU, "Set Minute");
         options.clear();
+        if (mn < 0) return; // Esc cancels manual time set
 
         options = {
             {"AM", [&]() { am = 0; } },
             {"PM", [&]() { am = 12; }},
         };
 
-        loopOptions(options);
+        if (loopOptions(options) < 0) return; // Esc cancels manual time set
 
 #if defined(HAS_RTC)
         TimeStruct.Hours = hr + am;
@@ -1184,7 +1186,7 @@ void setIrTxRepeats() {
     };
     addOptionToMainMenu();
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without changing repeats
 
     if (returnToMenu) return;
 
@@ -1563,6 +1565,7 @@ void setSPIPinsMenu(BruceConfigPins::SPIPins &value) {
     BruceConfigPins::SPIPins points = value;
 
 RELOAD:
+    opt = 0;
     options = {
         {String("SCK =" + String(points.sck)).c_str(), [&]() { opt = 1; }},
         {String("MISO=" + String(points.miso)).c_str(), [&]() { opt = 2; }},
@@ -1574,7 +1577,7 @@ RELOAD:
         {"Main Menu", [&]() { opt = 0; }},
     };
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without saving
     if (opt == 0) return;
     else if (opt == 7) {
         if (changed) {
@@ -1595,7 +1598,7 @@ RELOAD:
             String tmp = String(i);
             options.push_back({tmp.c_str(), [i, &sel]() { sel = (gpio_num_t)i; }});
         }
-        loopOptions(options, index);
+        if (loopOptions(options, index) < 0) goto RELOAD; // Esc keeps the old pin
         options.clear();
         if (opt == 1) points.sck = sel;
         else if (opt == 2) points.miso = sel;
@@ -1618,6 +1621,7 @@ void setUARTPinsMenu(BruceConfigPins::UARTPins &value) {
     BruceConfigPins::UARTPins points = value;
 
 RELOAD:
+    opt = 0;
     options = {
         {String("RX = " + String(points.rx)).c_str(), [&]() { opt = 1; }},
         {String("TX = " + String(points.tx)).c_str(), [&]() { opt = 2; }},
@@ -1625,7 +1629,7 @@ RELOAD:
         {"Main Menu", [&]() { opt = 0; }},
     };
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without saving
     if (opt == 0) return;
     else if (opt == 7) {
         if (changed) {
@@ -1642,7 +1646,7 @@ RELOAD:
             String tmp = String(i);
             options.push_back({tmp.c_str(), [i, &sel]() { sel = (gpio_num_t)i; }});
         }
-        loopOptions(options, index);
+        if (loopOptions(options, index) < 0) goto RELOAD; // Esc keeps the old pin
         options.clear();
         if (opt == 1) points.rx = sel;
         else if (opt == 2) points.tx = sel;
@@ -1670,6 +1674,7 @@ void setI2CPinsMenu(BruceConfigPins::I2CPins &value) {
     BruceConfigPins::I2CPins points = value;
 
 RELOAD:
+    opt = 0;
     options = {
         {String("SDA = " + String(points.sda)).c_str(), [&]() { opt = 1; }},
         {String("SCL = " + String(points.scl)).c_str(), [&]() { opt = 2; }},
@@ -1677,7 +1682,7 @@ RELOAD:
         {"Main Menu", [&]() { opt = 0; }},
     };
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without saving
     if (opt == 0) return;
     else if (opt == 7) {
         if (changed) {
@@ -1694,7 +1699,7 @@ RELOAD:
             String tmp = String(i);
             options.push_back({tmp.c_str(), [i, &sel]() { sel = (gpio_num_t)i; }});
         }
-        loopOptions(options, index);
+        if (loopOptions(options, index) < 0) goto RELOAD; // Esc keeps the old pin
         options.clear();
         if (opt == 1) points.sda = sel;
         else if (opt == 2) points.scl = sel;
@@ -1713,6 +1718,7 @@ void setSpeakerPinsMenu(BruceConfigPins::SpeakerPins &value) {
     BruceConfigPins::SpeakerPins points = value;
 
 RELOAD:
+    opt = 0;
     options = {
         {String("BCLK=" + String(points.bclk)).c_str(), [&]() { opt = 1; }},
         {String("WCLK=" + String(points.ws)).c_str(), [&]() { opt = 2; }},
@@ -1722,7 +1728,7 @@ RELOAD:
         {"Main Menu", [&]() { opt = 0; }},
     };
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without saving
     if (opt == 0) return;
     else if (opt == 7) {
         if (changed) {
@@ -1741,7 +1747,7 @@ RELOAD:
             String tmp = String(i);
             options.push_back({tmp.c_str(), [i, &sel]() { sel = (gpio_num_t)i; }});
         }
-        loopOptions(options, index);
+        if (loopOptions(options, index) < 0) goto RELOAD; // Esc keeps the old pin
         options.clear();
         if (opt == 1) points.bclk = sel;
         else if (opt == 2) points.ws = sel;
@@ -1762,6 +1768,7 @@ void setMicPinsMenu(BruceConfigPins::MicPins &value) {
     BruceConfigPins::MicPins points = value;
 
 RELOAD:
+    opt = 0;
     {
         const char *typeName = points.type == MIC_TYPE_I2S_PHILIPS ? "I2S Philips"
                                : points.type == MIC_TYPE_I2S_MSB   ? "I2S MSB"
@@ -1776,7 +1783,7 @@ RELOAD:
         };
     }
 
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc leaves without saving
     if (opt == 0) return;
     else if (opt == 7) {
         if (changed) {
@@ -1789,7 +1796,7 @@ RELOAD:
             {"I2S MSB",     [&]() { points.type = MIC_TYPE_I2S_MSB; }    },
             {"I2S Philips", [&]() { points.type = MIC_TYPE_I2S_PHILIPS; }},
         };
-        loopOptions(options, points.type);
+        if (loopOptions(options, points.type) < 0) goto RELOAD; // Esc keeps the old type
         options.clear();
         changed = true;
         goto RELOAD;
@@ -1804,7 +1811,7 @@ RELOAD:
             String tmp = String(i);
             options.push_back({tmp.c_str(), [i, &sel]() { sel = (gpio_num_t)i; }});
         }
-        loopOptions(options, index);
+        if (loopOptions(options, index) < 0) goto RELOAD; // Esc keeps the old pin
         options.clear();
         if (opt == 2) points.clk = sel;
         else if (opt == 3) points.ws = sel;
@@ -1864,7 +1871,7 @@ void setTheme() {
     if (setupSdCard()) {
         options.insert(options.begin(), {"SD Card", [&]() { fs = &SD; }});
     }
-    loopOptions(options);
+    if (loopOptions(options) < 0) return; // Esc cancels
     if (fs == nullptr) return;
 
     String filepath = loopSD(*fs, true, "JSON");
