@@ -4,6 +4,7 @@
 #include "freertos/task.h"
 #include "utils.h"
 #include <globals.h>
+#include <strings.h>
 
 QueueHandle_t cmdQueue = nullptr;
 QueueHandle_t rspQueue = nullptr;
@@ -12,6 +13,17 @@ TaskHandle_t serialcmdsTaskHandle;
 struct CmdPacket {
     char text[512]; // command size
 };
+
+static void logCommand(const String &command) {
+    const char *word = command.c_str();
+    while (*word == ' ' || *word == '\t') word++;
+    if (strncasecmp(word, "wifi", 4) == 0 && (word[4] == ' ' || word[4] == '\t')) {
+        Serial.println("COMMAND: wifi");
+    } else {
+        Serial.println("COMMAND: " + command);
+    }
+}
+
 bool parseSerialCommand(const String &command, bool waitForResponse) {
     if (!cmdQueue || !rspQueue) {
         Serial.println("Command or response queue not initialized");
@@ -40,14 +52,14 @@ void handleSerialCommands(SerialCli &serialCli) {
         if (xQueueReceive(cmdQueue, &packet, 0) == pdTRUE) {
             bool result = serialCli.parse(String(packet.text));
             xQueueSend(rspQueue, &result, 0);
-            Serial.println("COMMAND: " + String(packet.text));
+            logCommand(String(packet.text));
             Serial.printf("[CLI] Result: %s\n", result ? "TRUE" : "FALSE");
         }
     }
     if (!serialDevice->available()) return;
 
     String cmd_str = serialDevice->readStringUntil('\n');
-    Serial.println("COMMAND: " + cmd_str);
+    logCommand(cmd_str);
     serialCli.parse(cmd_str);
     serialDevice->print("# "); // prompt
 
