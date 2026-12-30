@@ -541,7 +541,7 @@ void Pn532ble::hf14aMfReadDumpMode() {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
-        while (!check(SelPress)) {
+        while (!check(SelPress) && !check(EscPress)) {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
@@ -636,7 +636,7 @@ void Pn532ble::hf14aMfuReadDumpMode() {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
-        while (!check(SelPress)) {
+        while (!check(SelPress) && !check(EscPress)) {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
@@ -701,7 +701,7 @@ void Pn532ble::hf14aMfuWriteDumpMode() {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
-        while (!check(SelPress)) {
+        while (!check(SelPress) && !check(EscPress)) {
             updateArea(area);
             vTaskDelay(pdMS_TO_TICKS(1));
         }
@@ -850,7 +850,7 @@ void Pn532ble::hf14aMfWriteDumpMode() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
@@ -953,7 +953,7 @@ void Pn532ble::hf15ReadDumpMode() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
@@ -1012,7 +1012,7 @@ void Pn532ble::hf15WriteDumpMode() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
@@ -1074,7 +1074,7 @@ void Pn532ble::loadMifareClassicDumpFile() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
@@ -1131,7 +1131,7 @@ void Pn532ble::loadMifareUltralightDumpFile() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
@@ -1188,7 +1188,7 @@ void Pn532ble::loadIso15693DumpFile() {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }
-    while (!check(SelPress)) {
+    while (!check(SelPress) && !check(EscPress)) {
         updateArea(area);
         vTaskDelay(pdMS_TO_TICKS(1));
     }

@@ -466,6 +466,10 @@ void renderJammerUI(JammerState &state) {
     padprintln("[SEL] Change Set. | [NEXT/PREV] Adjust Val. ");
 
     // Display exit instruction in top-right corner
+#if defined(HAS_TOUCH)
+    drawTouchEscButton(bruceConfig.bgColor);
+    TouchFooter();
+#endif
     tft.setTextColor(TFT_RED, bruceConfig.bgColor);
     tft.setCursor(tftWidth - 70, BORDER_PAD_Y);
     tft.print("[ESC] Exit");
