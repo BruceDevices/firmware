@@ -243,8 +243,20 @@ struct box_t {
 static SemaphoreHandle_t inputLock_ = nullptr;
 static StaticSemaphore_t inputLockStorage;
 
+// Characters typed on a remote keyboard ("nav key <hex>"), consumed by generalKeyboard
+static QueueHandle_t remoteKeyQueue = nullptr;
+static volatile bool remoteKeyboardOpen = false;
+
 void inputLockInit() {
     if (inputLock_ == nullptr) inputLock_ = xSemaphoreCreateRecursiveMutexStatic(&inputLockStorage);
+    if (remoteKeyQueue == nullptr) remoteKeyQueue = xQueueCreate(64, sizeof(uint8_t));
+}
+
+bool remoteKeyboardActive() { return remoteKeyboardOpen; }
+
+bool remoteKeyPush(uint8_t c) {
+    if (remoteKeyQueue == nullptr || !remoteKeyboardOpen) return false;
+    return xQueueSend(remoteKeyQueue, &c, pdMS_TO_TICKS(50)) == pdTRUE;
 }
 
 void inputLock() {
@@ -472,6 +484,9 @@ String generalKeyboard(
     bool redraw = true;
     long last_input_time = millis(); // used for input debouncing
     bool show_password = false;
+    bool clear_textbox = false; // remote typing changed the text, wipe old glyphs on redraw
+    if (remoteKeyQueue != nullptr) xQueueReset(remoteKeyQueue);
+    remoteKeyboardOpen = true;
     // cursor coordinates: kep track of where the next character should be printed (in screen pixels)
     int cursor_x = 0;
     int cursor_y = 0;
@@ -750,7 +765,9 @@ String generalKeyboard(
                 current_text.length() == (max_FP_size) || current_text.length() == (max_FP_size + 1))
                 tft.fillRect(3, textbox_y, tftWidth - 3, KBLH, bruceConfig.bgColor);
             // Clear all old glyphs when toggling visibility or deleting text.
-            if (mask_input) tft.fillRect(4, textbox_y + 1, tftWidth - 5, KBLH - 2, bruceConfig.bgColor);
+            if (mask_input || clear_textbox)
+                tft.fillRect(4, textbox_y + 1, tftWidth - 5, KBLH - 2, bruceConfig.bgColor);
+            clear_textbox = false;
             // write the text
             tft.setTextColor(getComplementaryColor2(bruceConfig.bgColor));
 
@@ -826,6 +843,30 @@ String generalKeyboard(
             cursor_y = textbox_text_y;
             cursor_x = BORDER_OFFSET_FROM_SCREEN_EDGE + current_text.length() * LW * FM;
         }
+        // Text typed on a remote keyboard: 0x08/0x7F deletes, CR/LF confirms
+        bool remote_ok = false;
+        uint8_t typed;
+        while (remoteKeyQueue != nullptr && xQueueReceive(remoteKeyQueue, &typed, 0) == pdTRUE) {
+            if (typed == 0x08 || typed == 0x7F) {
+                if (current_text.length() > 0) {
+                    current_text.remove(current_text.length() - 1);
+                    clear_textbox = redraw = true;
+                }
+            } else if (typed == '\r' || typed == '\n') {
+                remote_ok = true;
+                break;
+            } else if (typed >= 0x20 && current_text.length() < max_size) {
+                bool allowed = typed == ' ';
+                for (int i = 0; i < KeyboardHeight && !allowed; i++)
+                    for (int j = 0; j < KeyboardWidth && !allowed; j++)
+                        allowed = typed == (uint8_t)keys[i][j][0] || typed == (uint8_t)keys[i][j][1];
+                if (allowed) {
+                    current_text += (char)typed;
+                    clear_textbox = redraw = true;
+                }
+            }
+        }
+        if (remote_ok) break;
         // Prioritize Serial Input for navigation
         if (SerialCmdPress) { // only for Remote Control, if no type of input was detected on device
             if (check(SelPress)) {
@@ -1368,6 +1409,7 @@ String generalKeyboard(
 #endif
     }
 
+    remoteKeyboardOpen = false;
     // Resets screen when finished writing
     tft.fillScreen(bruceConfig.bgColor);
     resetTftDisplay();
