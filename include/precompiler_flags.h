@@ -46,8 +46,6 @@
 
 #ifdef HAS_2_BUTTONS
   #define HAS_1_BUTTON 1 // Uses the same 1 button logic on keyboard
-  #define HAS_3_BUTTONS 1
-  #warning "Remove HAS_3_BUTTONS after implement keyboard logic for 1 button"
 #endif
 
 #ifdef HAS_4_BUTTONS
