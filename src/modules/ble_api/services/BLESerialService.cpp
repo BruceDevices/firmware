@@ -63,6 +63,7 @@ void BLESerialService::end() {
 
     delete callbacks;
     callbacks = nullptr;
+    pService = nullptr; // recreated by setup()
     if (rxMutex && xSemaphoreTake(rxMutex, portMAX_DELAY) == pdTRUE) {
         rxBuffer.clear();
         xSemaphoreGive(rxMutex);

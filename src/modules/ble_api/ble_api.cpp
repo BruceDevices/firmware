@@ -1,6 +1,7 @@
 #if !defined(LITE_VERSION)
 #include "ble_api.hpp"
 #include <NimBLEDevice.h>
+#include "core/radio_mem.h"
 #include "modules/ble/ble_p4_compat.h"
 #include <core/USBSerial/USBSerial.h>
 #include <globals.h>
@@ -28,7 +29,16 @@ public:
 };
 
 void BLE_API::setup() {
-    NimBLEDevice::init("Bruce");
+    if (pServer) {
+        // A second setup() without end() would leak the old server and its GATT table,
+        // and NimBLE aborts on a duplicate service registration. Report and bail instead.
+        Serial.println("[BLE_API] already running, ignoring setup()");
+        return;
+    }
+    if (!radioHasMemForBle() || !radioSafeBleInit("Bruce")) {
+        Serial.println("[BLE_API] Insufficient RAM for BLE");
+        return;
+    }
     NimBLEDevice::setPower(ESP_PWR_LVL_P9); // 9 dBm, tweak if you want
 
     // Ask for the largest standard ATT MTU. The central still decides the final
@@ -52,7 +62,11 @@ void BLE_API::setup() {
 
     battery_service.setup(pServer);
     serial_service.setup(pServer);
-    serialDevice = &serial_service;
+    // Keep the USB console alive: pointing serialDevice at the BLE service alone made
+    // the CLI deaf and mute while advertising, which read as a frozen device.
+    bleConsole =
+        new TeeSerialDevice(&USBserial, &serial_service); // .bss pointer, freed only on teardown
+    serialDevice = bleConsole;
 
     BLEAdvertising *pAdvertising = pServer->getAdvertising();
     // The 128-bit NUS UUID + the 16-bit battery UUID + the name overflow the
@@ -72,9 +86,33 @@ void BLE_API::update_mtu(uint16_t mtu) {
 void BLE_API::on_disconnect() { serial_service.onDisconnected(); }
 
 void BLE_API::end() {
+    if (!pServer) {
+        Serial.println("[BLE_API] not running, ignoring end()");
+        return;
+    }
+    // Order matters: deinit(true) deletes the server object that pServer points at and
+    // aborts if the advertising/server objects are torn down in the wrong sequence. An
+    // abort here is what made the second press of "Toggle BLE API" look like a dead device.
+    Serial.println("[BLE_API] teardown: stop advertising");
+    if (pServer->getAdvertising()) { pServer->getAdvertising()->stop(); }
+    Serial.println("[BLE_API] teardown: disconnect clients");
+    pServer->disconnect(0xFFFF); // BLE_HS_CONN_HANDLE_NONE
+    delay(120);                  // let the host task reap the link
+
+    Serial.println("[BLE_API] teardown: stop services");
     battery_service.end();
     serial_service.end();
-    BLEDevice::deinit();
+
+    if (bleConsole) {
+        delete bleConsole;
+        bleConsole = nullptr;
+    }
     serialDevice = &USBserial;
+
+    // Last: this deletes the server object, so drop the pointer first.
+    pServer = nullptr;
+    Serial.println("[BLE_API] teardown: deinit");
+    BLEDevice::deinit(true); // clear all: releases every retained object
+    Serial.println("[BLE_API] teardown: done");
 }
 #endif

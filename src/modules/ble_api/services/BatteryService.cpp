@@ -35,15 +35,26 @@ void BatteryService::setup(BLEServer *pServer) {
     pService->start();
     pServer->getAdvertising()->addServiceUUID(pService->getUUID());
 
-    xTaskCreate(
-        battery_handler_task,
-        "battery_ble_handler",
-        2048,
-        battery_char,
-        tskIDLE_PRIORITY,
-        &battery_task_handle
-    );
+    // Never start a second updater: the old one would keep pointing at the freed
+    // characteristic and corrupt the GATT table on the next teardown.
+    if (battery_task_handle == nullptr) {
+        xTaskCreate(
+            battery_handler_task,
+            "battery_ble_handler",
+            2048,
+            battery_char,
+            tskIDLE_PRIORITY,
+            &battery_task_handle
+        );
+    }
 }
 
-void BatteryService::end() { vTaskDelete(battery_task_handle); }
+void BatteryService::end() {
+    // Stop the updater before the characteristic it writes to is torn down.
+    if (battery_task_handle != nullptr) {
+        vTaskDelete(battery_task_handle);
+        battery_task_handle = nullptr;
+    }
+    battery_char = nullptr;
+}
 #endif
