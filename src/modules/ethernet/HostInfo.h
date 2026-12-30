@@ -11,6 +11,7 @@ private:
     ESPNetifEthernetClient *eth_client = nullptr;
 #endif
     void setup(const Host &host);
+    String grabBanner(int port);
     /*
     std::map<int, const char *> portServices = {
         //  hmm

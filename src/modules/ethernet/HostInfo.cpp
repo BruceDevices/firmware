@@ -141,8 +141,11 @@ void HostInfo::setup(const Host &host) {
         }
 
         if (connected) {
-            area.addLine(String(port));
-            Serial.println(port, DEC);
+            String banner = grabBanner(port);
+            String line = String(port);
+            if (banner.length() > 0) line += " " + banner;
+            area.addLine(line);
+            Serial.println(line);
             area.draw();
         }
 
@@ -158,4 +161,39 @@ void HostInfo::setup(const Host &host) {
     */
 
     area.show();
+}
+
+// Read the first line a service sends after connecting (SSH, FTP, SMTP...).
+// HTTP-like ports only answer after a request, so send a minimal HEAD and
+// keep the Server header. WiFi client only for now: ESPNetifEthernetClient
+// has no read/write API yet.
+String HostInfo::grabBanner(int port) {
+    if (wifi_client == nullptr) return "";
+
+    const bool httpLike = (port == 80 || port == 8000 || port == 8080 || port == 8081 ||
+                           port == 8888 || port == 9000 || port == 9090);
+    if (httpLike) {
+        wifi_client->print("HEAD / HTTP/1.0\r\nHost: x\r\n\r\n");
+    }
+
+    String banner = "";
+    unsigned long start = millis();
+    while (millis() - start < 300 && banner.length() < 200) {
+        if (check(EscPress)) {
+            returnToMenu = true;
+            break;
+        }
+        while (wifi_client->available()) {
+            char ch = wifi_client->read();
+            if (ch == '\n') {
+                if (!httpLike) return banner.substring(0, 48);
+                if (banner.startsWith("Server:")) return banner.substring(0, 48);
+                banner = "";
+            } else if (ch != '\r' && ch >= 32 && ch < 127) {
+                banner += ch;
+            }
+        }
+        vTaskDelay(pdMS_TO_TICKS(1));
+    }
+    return httpLike ? String("") : banner.substring(0, 48);
 }
