@@ -79,6 +79,9 @@ void ScrollableTextArea::show(bool force) {
         yield();
     }
     while (!check(SelPress)) {
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+        if (check(EscPress)) break;
+#endif
         update();
         yield();
     }

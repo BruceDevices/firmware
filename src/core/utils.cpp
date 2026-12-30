@@ -1,4 +1,7 @@
 #include "utils.h"
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+#include "display.h"
+#endif
 #include "core/wifi/wifi_common.h" //to return MAC addr
 #include "scrollableTextArea.h"
 #include <Preferences.h>
@@ -243,7 +246,18 @@ void touchHeatMap(struct BruceTouchPoint t) {
     int third_x = tftWidth / 3;
     int third_y = tftHeight / 3;
 
-    // The footer band always reads as PREV/SEL/NEXT (the labels TouchFooter() draws there).
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+    // Match TouchFooter's bounds, even when menu pages disable the body zones.
+    if (guitionFourKeyFooter && t.y >= tftHeight - 1) {
+        const int cell = tftWidth / 4;
+        if (t.x < cell) PrevPress = true;
+        else if (t.x < 2 * cell) SelPress = true;
+        else if (t.x < 3 * cell) NextPress = true;
+        else EscPress = true;
+        return;
+    }
+#endif
+    // The default footer band reads as PREV/SEL/NEXT.
     // Everything above it is opt-out via touchZoneOutsideFooterEnabled, so a screen that wants to
     // hit-test raw taps itself (see loopOptions()) can turn zone-reading off without losing the footer.
     if (t.y <= tftHeight && !touchZoneOutsideFooterEnabled) return;

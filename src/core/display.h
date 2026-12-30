@@ -255,6 +255,9 @@ void drawMfkey32Icon(int x, int y);
 
 void drawMfkey64Icon(int x, int y);
 
+#if defined(DISPLAY_DEVICE_CYD_3248W535C) && defined(TOUCH_CTRL_AXS15231B)
+extern volatile bool guitionFourKeyFooter;
+#endif
 void TouchFooter(uint16_t color = bruceConfig.priColor);
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
