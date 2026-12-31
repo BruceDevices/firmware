@@ -2240,7 +2240,7 @@ bool showJpeg(FS &fs, const String &filename, int x, int y, bool center) {
     Serial.println("=====================================");
 
     delete[] data_array; // free heap before leaving
-    return true;
+    return decoded;
 }
 
 bool showJpeg(const uint8_t *data_array, size_t data_size, int x, int y, bool center) {
@@ -2259,7 +2259,7 @@ bool showJpeg(const uint8_t *data_array, size_t data_size, int x, int y, bool ce
         jpegRender(x, y);
     }
 
-    return true;
+    return decoded;
 }
 
 #if !defined(LITE_VERSION)
