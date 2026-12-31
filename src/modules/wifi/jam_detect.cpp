@@ -50,11 +50,13 @@ static void jd_start_wifi() {
     esp_err_t e = esp_wifi_init(&cfg);
     if (e != ESP_OK && e != ESP_ERR_WIFI_INIT_STATE)
         Serial.printf("[JamDetect] wifi_init: %s\n", esp_err_to_name(e));
+    wifiApplyCountryConfig();
     esp_wifi_set_storage(WIFI_STORAGE_RAM);
     esp_wifi_set_mode(WIFI_MODE_STA);
     e = esp_wifi_start();
     if (e != ESP_OK && e != ESP_ERR_WIFI_INIT_STATE)
         Serial.printf("[JamDetect] wifi_start: %s\n", esp_err_to_name(e));
+    wifiApplyTxPowerConfig();
     esp_wifi_disconnect(); // drop any STA association so channel hopping isn't locked to one channel
     esp_wifi_set_promiscuous(true);
     // CRITICAL: deauth/disassoc are management frames — capture MGMT (+DATA for
@@ -88,6 +90,14 @@ static void jd_normalize(const uint16_t *src, uint8_t *dst, uint32_t thr) {
 
 void jam_detect_setup() {
     returnToMenu = false;
+    bool anyChannelAllowed = false;
+    for (uint8_t channel : JD_CHANNELS) {
+        if (wifiChannelAllowed(channel)) anyChannelAllowed = true;
+    }
+    if (!anyChannelAllowed) {
+        displayError("No detector channels in configured range", true);
+        return;
+    }
 
     uint16_t dps[WifiSpectrumView::CH_MAX] = {0};  // last measured deauth/s per channel (latched)
     uint16_t peak[WifiSpectrumView::CH_MAX] = {0}; // peak-hold
@@ -111,6 +121,10 @@ void jam_detect_setup() {
         if (returnToMenu) break;
 
         uint8_t ch = JD_CHANNELS[idx];
+        if (!wifiChannelAllowed(ch)) {
+            idx = (idx + 1) % JD_NCH;
+            continue;
+        }
         esp_wifi_set_channel(ch, WIFI_SECOND_CHAN_NONE);
         vTaskDelay(5 / portTICK_PERIOD_MS); // brief radio settle (kept short vs the dwell)
 

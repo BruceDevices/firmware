@@ -17,6 +17,80 @@
 static TaskHandle_t timezoneTaskHandle = NULL;
 static bool wifiTransitioning = false;
 
+esp_err_t wifiApplyCountryConfig() {
+    wifi_country_t country = {};
+    memcpy(country.cc, bruceConfig.wifiCountryCode.c_str(), 2);
+    country.schan = bruceConfig.wifiChannelStart;
+    country.nchan = bruceConfig.wifiChannelCount;
+#ifdef CONFIG_ESP_PHY_MAX_TX_POWER
+    country.max_tx_power = bruceConfig.wifiTxPowerDbm;
+#endif
+    country.policy = WIFI_COUNTRY_POLICY_MANUAL;
+
+    const esp_err_t err = esp_wifi_set_country(&country);
+    if (err != ESP_OK) {
+        Serial.printf(
+            "[WiFi] Failed to apply country %s/channels %u-%u: %s\n",
+            bruceConfig.wifiCountryCode.c_str(),
+            bruceConfig.wifiChannelStart,
+            bruceConfig.wifiChannelStart + bruceConfig.wifiChannelCount - 1,
+            esp_err_to_name(err)
+        );
+    }
+    return err;
+}
+
+esp_err_t wifiApplyTxPowerConfig() {
+    const int8_t quarterDbm = static_cast<int8_t>(bruceConfig.wifiTxPowerDbm * 4);
+    const esp_err_t err = esp_wifi_set_max_tx_power(quarterDbm);
+    if (err != ESP_OK) {
+        Serial.printf(
+            "[WiFi] Failed to apply TX power %u dBm: %s\n",
+            bruceConfig.wifiTxPowerDbm,
+            esp_err_to_name(err)
+        );
+    }
+    return err;
+}
+
+bool wifiSetMode(wifi_mode_t mode) {
+    if (!WiFi.mode(mode)) return false;
+    if (mode != WIFI_MODE_NULL) {
+        wifiApplyCountryConfig();
+        wifiApplyTxPowerConfig();
+    }
+    return true;
+}
+
+bool wifiChannelAllowed(uint8_t channel) {
+    if (channel < 1 || channel > 14) return true;
+    const uint16_t lastChannel =
+        static_cast<uint16_t>(bruceConfig.wifiChannelStart) + bruceConfig.wifiChannelCount - 1;
+    return channel >= bruceConfig.wifiChannelStart && channel <= lastChannel;
+}
+
+uint8_t wifiConstrainChannel(uint8_t channel) {
+    return wifiChannelAllowed(channel) ? channel : bruceConfig.wifiChannelStart;
+}
+
+size_t wifiNextAllowedChannelIndex(
+    const uint8_t *channels, size_t channelCount, size_t startIndex, int direction
+) {
+    if (!channels || channelCount == 0) return channelCount;
+    int step = direction < 0 ? -1 : 1;
+    for (size_t offset = 0; offset < channelCount; offset++) {
+        size_t index =
+            (startIndex + static_cast<size_t>(step * static_cast<int>(offset) + static_cast<int>(channelCount))) %
+            channelCount;
+        if (wifiChannelAllowed(channels[index])) return index;
+    }
+    return channelCount;
+}
+
+uint8_t wifiPreferredApChannel() {
+    return wifiConstrainChannel(6);
+}
+
 esp_err_t wifiRawTx(wifi_interface_t ifx, const void *frame, int len, uint8_t retries) {
     esp_err_t err = esp_wifi_80211_tx(ifx, frame, len, false);
     for (uint8_t i = 0; err == ESP_ERR_NO_MEM && i < retries; i++) {
@@ -110,7 +184,7 @@ bool _connectToWifiNetwork(const String &ssid, const String &pwd, int32_t channe
     drawMainBorderWithTitle("WiFi Connect");
     padprintln("");
     padprint("Connecting to: " + ssid + ".");
-    WiFi.mode(WIFI_MODE_STA);
+    wifiSetMode(WIFI_MODE_STA);
     RAM_LOG("wifi post-mode");
     vTaskDelay(10 / portTICK_PERIOD_MS);
     WiFi.begin(ssid.c_str(), pwd.length() > 0 ? pwd.c_str() : NULL, channel, bssid);
@@ -138,9 +212,10 @@ bool _connectToWifiNetwork(const String &ssid, const String &pwd, int32_t channe
 }
 
 bool _setupAP() {
+    if (!(WiFi.getMode() & WIFI_MODE_AP) && !wifiSetMode(WIFI_AP)) return false;
     IPAddress AP_GATEWAY(172, 0, 0, 1);
     WiFi.softAPConfig(AP_GATEWAY, AP_GATEWAY, IPAddress(255, 255, 255, 0));
-    WiFi.softAP(bruceConfig.wifiAp.ssid, bruceConfig.wifiAp.pwd, 6, 0, 4, false);
+    WiFi.softAP(bruceConfig.wifiAp.ssid, bruceConfig.wifiAp.pwd, wifiPreferredApChannel(), 0, 4, false);
     wifiIP = WiFi.softAPIP().toString(); // update global var
     Serial.println("IP: " + wifiIP);
     wifiConnected = true;
@@ -161,7 +236,7 @@ void wifiDisconnect() {
     }
 #ifndef CONFIG_IDF_TARGET_ESP32P4
     if (mode != WIFI_MODE_NULL) {
-        WiFi.mode(WIFI_OFF);
+        wifiSetMode(WIFI_OFF);
         vTaskDelay(10 / portTICK_PERIOD_MS);
     }
 #endif
@@ -187,7 +262,7 @@ bool wifiConnectMenu(wifi_mode_t mode) {
 
     switch (mode) {
         case WIFI_AP: // access point
-            WiFi.mode(WIFI_AP);
+            wifiSetMode(WIFI_AP);
             return _setupAP();
             break;
 
@@ -197,7 +272,7 @@ bool wifiConnectMenu(wifi_mode_t mode) {
                 displayError(radioLowRamError("Low RAM: free BLE/SD"), true);
                 return false;
             }
-            WiFi.mode(WIFI_MODE_STA);
+            wifiSetMode(WIFI_MODE_STA);
 
             // wifiMACMenu();
             applyConfiguredMAC();
@@ -315,7 +390,7 @@ void wifiConnectTask(void *pvParameters) {
         return;
     }
 
-    WiFi.mode(WIFI_MODE_STA);
+    wifiSetMode(WIFI_MODE_STA);
     int nets = WiFi.scanNetworks();
     String ssid;
     String pwd;
@@ -377,7 +452,10 @@ bool wifiConnecttoKnownNet(void) {
 
     bool result = false;
     int nets;
-    // WiFi.mode(WIFI_MODE_STA);
+    if (!wifiSetMode(WIFI_MODE_STA)) {
+        displayError("Failed starting WiFi", true);
+        return false;
+    }
     displayTextLine("Scanning Networks..");
     WiFi.disconnect(true, true);
     vTaskDelay(10 / portTICK_PERIOD_MS);

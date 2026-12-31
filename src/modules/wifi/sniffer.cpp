@@ -1299,13 +1299,24 @@ void sniffer_setup() {
     nvs_flash_init();
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
+    wifiApplyCountryConfig();
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
+
+    const size_t wifiChannelCount = sizeof(all_wifi_channels);
+    size_t initialChannel =
+        wifiNextAllowedChannelIndex(all_wifi_channels, wifiChannelCount, ch, 1);
+    if (initialChannel == wifiChannelCount) {
+        displayError("No sniffer channels in configured range", true);
+        wifiDisconnect();
+        return;
+    }
+    ch = initialChannel;
 
     wifi_config_t wifi_config;
     strlcpy((char *)wifi_config.ap.ssid, "BruceSniffer", sizeof(wifi_config.ap.ssid));
     strlcpy((char *)wifi_config.ap.password, "brucenet", sizeof(wifi_config.ap.password));
     wifi_config.ap.ssid_len = strlen("BruceSniffer");
-    wifi_config.ap.channel = 1;                   // Channel
+    wifi_config.ap.channel = all_wifi_channels[ch]; // Channel
     wifi_config.ap.authmode = WIFI_AUTH_WPA2_PSK; // auth mode
     wifi_config.ap.ssid_hidden = 1;               // 1 to hidden SSID, 0 to visivle
     wifi_config.ap.max_connection = 2;            // Max connections
@@ -1315,6 +1326,7 @@ void sniffer_setup() {
     ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_AP));
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &wifi_config));
     ESP_ERROR_CHECK(esp_wifi_start());
+    wifiApplyTxPowerConfig();
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_promiscuous_rx_cb(sniffer);
     wifi_second_chan_t secondCh = (wifi_second_chan_t)NULL;
@@ -1360,8 +1372,9 @@ void sniffer_setup() {
         if (check(NextPress)) {
             esp_wifi_set_promiscuous(false);
             esp_wifi_set_promiscuous_rx_cb(nullptr);
-            ch++; // increase channel
-            if (ch >= sizeof(all_wifi_channels)) ch = 0;
+            ch = wifiNextAllowedChannelIndex(
+                all_wifi_channels, wifiChannelCount, (ch + 1) % wifiChannelCount, 1
+            );
             wifi_second_chan_t secondCh = (wifi_second_chan_t)NULL;
             esp_wifi_set_channel(all_wifi_channels[ch], secondCh);
             redraw = true;
@@ -1398,8 +1411,12 @@ void sniffer_setup() {
             esp_wifi_set_promiscuous(false);
             esp_wifi_set_promiscuous_rx_cb(nullptr);
 
-            if (ch == 0) ch = sizeof(all_wifi_channels) - 1;
-            else ch--; // decrease channel
+            ch = wifiNextAllowedChannelIndex(
+                all_wifi_channels,
+                wifiChannelCount,
+                (ch == 0) ? wifiChannelCount - 1 : ch - 1,
+                -1
+            );
             wifi_second_chan_t secondCh = (wifi_second_chan_t)NULL;
             esp_wifi_set_channel(all_wifi_channels[ch], secondCh);
             redraw = true;

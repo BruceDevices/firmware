@@ -147,7 +147,7 @@ bool reconnectToWiFi(const String &ssid, const String &bssid) {
 }
 
 void restoreWiFiState(const WiFiState &state) {
-    WiFi.mode(state.wifi_mode);
+    wifiSetMode(state.wifi_mode);
     vTaskDelay(pdMS_TO_TICKS(50));
     if (state.was_connected && state.ssid.length() > 0) { reconnectToWiFi(state.ssid, state.bssid); }
     if (state.ap_active && state.ap_ssid.length() > 0) {
@@ -284,7 +284,7 @@ bool initializeDeauthMode(int channel, WiFiState &savedState) {
     delay(10);
 
     if (WiFi.getMode() != WIFI_MODE_AP) {
-        if (!WiFi.mode(WIFI_MODE_AP)) {
+        if (!wifiSetMode(WIFI_MODE_AP)) {
             displayError("Failed to set AP mode", true);
             return false;
         }
@@ -307,10 +307,10 @@ bool initializeDeauthMode(int channel, WiFiState &savedState) {
         WiFi.disconnect(true);
         delay(100);
 #ifndef CONFIG_IDF_TARGET_ESP32P4
-        WiFi.mode(WIFI_OFF);
+        wifiSetMode(WIFI_OFF);
         delay(100);
 #endif
-        WiFi.mode(WIFI_AP);
+        wifiSetMode(WIFI_AP);
         delay(100);
         apStarted = WiFi.softAP(currentSsid.c_str(), emptyString, channel, 0, 1, false);
     }
@@ -684,7 +684,7 @@ void stationDeauth(Host host, const uint8_t *apBssidIn) {
     }
 
     wifiDisconnect();
-    WiFi.mode(savedState.wifi_mode);
+    wifiSetMode(savedState.wifi_mode);
 
     tft.fillRect(0, tftHeight - 60, tftWidth, 60, TFT_BLACK);
     padprintln("Attack stopped.");
@@ -798,7 +798,7 @@ void runDeauthAll(uint8_t *targetMAC, int channel) {
     }
 
     wifiDisconnect();
-    WiFi.mode(savedState.wifi_mode);
+    wifiSetMode(savedState.wifi_mode);
     delay(500);
     tft.fillRect(0, tftHeight - 60, tftWidth, 60, TFT_BLACK);
     padprintln("Attack stopped.");
@@ -987,7 +987,7 @@ void runDeauthTargetList(const std::vector<Host> &targets, uint8_t *targetMAC, i
     }
 
     wifiDisconnect();
-    WiFi.mode(savedState.wifi_mode);
+    wifiSetMode(savedState.wifi_mode);
     delay(500);
     tft.fillRect(0, tftHeight - 60, tftWidth, 60, TFT_BLACK);
     padprintln("Attack stopped.");

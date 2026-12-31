@@ -151,7 +151,7 @@ esp_err_t pwngridAdvertise(uint8_t channel, const String &face) {
     // Channel switch not working?
     // vTaskDelay(500 / portTICK_PERIOD_MS);
     if (_chan != channel) {
-        esp_err_t err = esp_wifi_set_channel(channel, WIFI_SECOND_CHAN_NONE);
+        esp_err_t err = esp_wifi_set_channel(wifiConstrainChannel(channel), WIFI_SECOND_CHAN_NONE);
         if (err != ESP_OK) {
             ESP_LOGE("pwngrid", "Failed to set channel %d: %s", channel, esp_err_to_name(err));
         }
@@ -320,6 +320,7 @@ bool initPwngrid() {
         Serial.printf("[PWN] esp_wifi_init failed: %s\n", esp_err_to_name(err));
         return false;
     }
+    wifiApplyCountryConfig();
 
     esp_wifi_set_storage(WIFI_STORAGE_RAM);
     if (esp_wifi_set_mode(WIFI_MODE_AP) != ESP_OK) { return false; }
@@ -328,11 +329,12 @@ bool initPwngrid() {
         Serial.printf("[PWN] esp_wifi_start failed: %s\n", esp_err_to_name(err));
         return false;
     }
+    wifiApplyTxPowerConfig();
     esp_wifi_set_promiscuous_filter(&filter);
     esp_wifi_set_promiscuous(true);
     esp_wifi_set_promiscuous_rx_cb(pwnSnifferCallback);
     // random(0, 14) could yield channel 0, which esp_wifi rejects
-    esp_wifi_set_channel(random(1, 15), WIFI_SECOND_CHAN_NONE);
+    esp_wifi_set_channel(wifiConstrainChannel(random(1, 15)), WIFI_SECOND_CHAN_NONE);
     vTaskDelay(1 / portTICK_RATE_MS);
     return true;
 }

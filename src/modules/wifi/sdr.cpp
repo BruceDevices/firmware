@@ -470,6 +470,7 @@ static bool sdr_wifi_start(void) {
         Serial.printf("[SDR] wifi_init: %s\n", esp_err_to_name(e));
         return false;
     }
+    wifiApplyCountryConfig();
     esp_wifi_set_storage(WIFI_STORAGE_RAM);
     esp_wifi_set_mode(WIFI_MODE_STA);
     e = esp_wifi_start();
@@ -477,6 +478,7 @@ static bool sdr_wifi_start(void) {
         Serial.printf("[SDR] wifi_start: %s\n", esp_err_to_name(e));
         return false;
     }
+    wifiApplyTxPowerConfig();
     esp_wifi_disconnect();
     return true;
 }

@@ -45,7 +45,7 @@ JSValue native_wifiConnect(JSContext *ctx, JSValue *this_val, int argc, JSValue 
     bool r = false;
     Serial.println(String("Connecting to: ") + (ssid ? ssid : ""));
 
-    WiFi.mode(WIFI_MODE_STA);
+    if (!wifiSetMode(WIFI_MODE_STA)) return JS_NewBool(false);
     if (argc > 2 && JS_IsString(ctx, argv[2])) {
         JSCStringBuf psb;
         const char *pwd = JS_ToCString(ctx, argv[2], &psb);
@@ -74,7 +74,7 @@ JSValue native_wifiConnect(JSContext *ctx, JSValue *this_val, int argc, JSValue 
 }
 
 JSValue native_wifiScan(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
-    WiFi.mode(WIFI_MODE_STA);
+    wifiSetMode(WIFI_MODE_STA);
     int nets = WiFi.scanNetworks();
     JSValue arr = JS_NewArray(ctx, nets);
     uint32_t idx = 0;

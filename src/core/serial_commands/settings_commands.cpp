@@ -66,6 +66,49 @@ uint32_t settingsCallback(cmd *c) {
     if (setting_name == "tmz") bruceConfig.setTmz(setting_value.toFloat());
     if (setting_name == "soundEnabled") bruceConfig.setSoundEnabled(setting_value.toInt());
     if (setting_name == "wifiAtStartup") bruceConfig.setWifiAtStartup(setting_value.toInt());
+    if (setting_name == "wifiCountryCode") {
+        if (!bruceConfig.setWifiCountryCode(setting_value)) {
+            serialDevice->println("Invalid or unsupported WiFi country code: " + setting_value);
+            return false;
+        }
+        serialDevice->println(
+            "wifiCountryCode = " + bruceConfig.wifiCountryCode + " (reboot required)"
+        );
+        return true;
+    }
+    if (setting_name == "wifiChannelStart" || setting_name == "wifiChannelCount") {
+        int value = setting_value.toInt();
+        if (value < 1 || value > 14) {
+            serialDevice->println("Invalid WiFi channel value; expected 1-14");
+            return false;
+        }
+        uint8_t start = setting_name == "wifiChannelStart"
+                            ? static_cast<uint8_t>(value)
+                            : bruceConfig.wifiChannelStart;
+        uint8_t count = setting_name == "wifiChannelCount"
+                            ? static_cast<uint8_t>(value)
+                            : bruceConfig.wifiChannelCount;
+        if (!bruceConfig.setWifiChannelRange(start, count)) {
+            serialDevice->println("Invalid WiFi 2.4 GHz channel range: " + String(start) + "," + String(count));
+            return false;
+        }
+        serialDevice->println(
+            "wifiChannelStart/count = " + String(start) + "/" + String(count) + " (reboot required)"
+        );
+        return true;
+    }
+    if (setting_name == "wifiTxPowerDbm") {
+        int powerDbm = setting_value.toInt();
+        if (powerDbm < 2 || powerDbm > 20 ||
+            !bruceConfig.setWifiTxPowerDbm(static_cast<uint8_t>(powerDbm))) {
+            serialDevice->println("Invalid WiFi TX power; expected 2-20 dBm");
+            return false;
+        }
+        serialDevice->println(
+            "wifiTxPowerDbm = " + String(bruceConfig.wifiTxPowerDbm) + " (reboot required)"
+        );
+        return true;
+    }
     if (setting_name == "webUI") {
         bruceConfig.setWebUICreds(
             setting_value.substring(0, setting_value.indexOf(",")),

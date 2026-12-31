@@ -4,6 +4,7 @@
 #include "core/display.h"
 #include "core/mykeyboard.h"
 #include "core/wifi/webInterface.h"
+#include "core/wifi/wifi_common.h"
 #include <Arduino.h>
 #include <WiFi.h>
 #include <globals.h>
@@ -196,7 +197,10 @@ void collectStats(ChannelStats *stats, DisplayAp *displayAps, int networks, uint
 void dual_band_analyzer_setup() {
     returnToMenu = false;
     cleanlyStopWebUiForWiFiFeature();
-    WiFi.mode(WIFI_STA);
+    if (!wifiSetMode(WIFI_STA)) {
+        displayError("Failed starting WiFi", true);
+        return;
+    }
     WiFi.setBandMode(WIFI_BAND_MODE_5G_ONLY);
 
     ChannelStats stats[CHANNEL_COUNT];

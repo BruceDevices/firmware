@@ -70,7 +70,7 @@ void Wardriving::setup() {
 }
 
 void Wardriving::begin_wifi() {
-    WiFi.mode(WIFI_STA);
+    wifiSetMode(WIFI_STA);
     WiFi.disconnect();
 }
 

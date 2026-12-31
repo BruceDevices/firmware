@@ -102,6 +102,11 @@ void setGpsBaudrateMenu();
 
 void setNetworkCredsMenu();
 
+void setWifiRadioMenu();
+void setWifiCountryMenu();
+void setWifiChannelRangeMenu();
+void setWifiTxPowerMenu();
+
 void setBadUSBBLEMenu();
 void setBadUSBBLEKeyboardLayoutMenu();
 void setBadUSBBLEKeyDelayMenu();
