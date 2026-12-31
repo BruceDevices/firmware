@@ -283,6 +283,7 @@ String getOptionsJSON() {
                       "\", \"options\":[";
     int i = 0;
     int sel = 0;
+    const std::vector<Option> &options = *menuOptions; // the menu currently shown
     for (auto opt : options) {
         response += "{\"n\":" + String(i) + ",\"label\":\"" + opt.label + "\"}";
         if (opt.hovered) sel = i;

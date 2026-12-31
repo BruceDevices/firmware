@@ -167,6 +167,8 @@ extern BruceTouchPoint touchPoint;
 extern volatile bool touchZoneOutsideFooterEnabled;
 extern keyStroke KeyStroke;
 extern std::vector<Option> options;
+// Options of the menu loopOptions() is currently showing (read by the serial/WebUI remote control).
+extern std::vector<Option> *menuOptions;
 
 template <typename R, typename... Args>
 std::function<void()> lambdaHelper(R (*callback)(Args...), std::decay_t<Args>... args) {

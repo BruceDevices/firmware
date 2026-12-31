@@ -234,7 +234,7 @@ void optionsList() {
     int i = 0;
     Serial.println("\nActual Menu: " + menuOptionLabel);
     Serial.println("Options available: ");
-    for (auto opt : options) {
+    for (auto opt : *menuOptions) { // the menu currently shown
         String txt = (opt.hovered ? ">" : " ") + String(i) + " - " + opt.label;
         Serial.println(txt);
         i++;
@@ -312,6 +312,7 @@ uint32_t optionsCallback(cmd *c) {
     Argument arg = cmd.getArgument("run");
     // int opt = arg.getValue().startsWith("-") ? -1 : arg.getValue().toInt();
     int opt = arg.getValue().toInt();
+    std::vector<Option> &options = *menuOptions; // the menu currently shown
 
     if (opt >= 0 && opt < options.size()) {
         // wakeUpScreen(); // Do not wakeup screen if it is dimmed and using Remote control

@@ -719,6 +719,15 @@ int loopOptions(
     bool prevTouchZoneOutsideFooterEnabled = touchZoneOutsideFooterEnabled;
     if (useTapToSelect) touchZoneOutsideFooterEnabled = false;
 
+    // Publish the list shown here to the serial/WebUI remote control ("options", "optionsJSON").
+    // Many submenus pass a local vector, so the global `options` would list a stale menu.
+    // Restored on every return, so the parent menu is listed again and no dangling pointer stays.
+    struct MenuOptionsScope {
+        std::vector<Option> *prev;
+        explicit MenuOptionsScope(std::vector<Option> *current) : prev(menuOptions) { menuOptions = current; }
+        ~MenuOptionsScope() { menuOptions = prev; }
+    } menuOptionsScope(&options);
+
     auto findFirstEnabled = [&]() -> int {
         for (size_t i = 0; i < options.size(); i++) {
             if (options[i].enabled) return static_cast<int>(i);
