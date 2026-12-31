@@ -71,6 +71,7 @@ JsonDocument BruceConfig::toJson() const {
     setting["devMode"] = devMode;
     setting["colorInverted"] = colorInverted;
     setting["mainMenuStyle"] = mainMenuStyle;
+    setting["menuArrowsVertical"] = menuArrowsVertical;
 
     setting["badUSBBLEKeyboardLayout"] = badUSBBLEKeyboardLayout;
     setting["badUSBBLEKeyDelay"] = badUSBBLEKeyDelay;
@@ -401,6 +402,12 @@ void BruceConfig::fromFile(bool checkFS) {
     }
     if (!setting["mainMenuStyle"].isNull()) {
         mainMenuStyle = setting["mainMenuStyle"].as<int>();
+    } else {
+        count++;
+        log_e("Fail");
+    }
+    if (!setting["menuArrowsVertical"].isNull()) {
+        menuArrowsVertical = setting["menuArrowsVertical"].as<int>() ? 1 : 0;
     } else {
         count++;
         log_e("Fail");
@@ -824,6 +831,11 @@ void BruceConfig::setMainMenuStyle(int value) {
 void BruceConfig::validateMainMenuStyle() {
     if (mainMenuStyle < MAIN_MENU_CAROUSEL || mainMenuStyle > MAIN_MENU_GRID)
         mainMenuStyle = MAIN_MENU_CAROUSEL;
+}
+
+void BruceConfig::setMenuArrowsVertical(int value) {
+    menuArrowsVertical = value ? 1 : 0;
+    saveFile();
 }
 
 void BruceConfig::setBadUSBBLEKeyboardLayout(int value) {

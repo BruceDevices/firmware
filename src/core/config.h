@@ -27,6 +27,14 @@ enum EvilPortalPasswordMode { FULL_PASSWORD = 0, FIRST_LAST_CHAR = 1, HIDE_PASSW
 // CAROUSEL shows one big icon at a time, GRID exposes every module as a selectable cell
 enum MainMenuStyle { MAIN_MENU_CAROUSEL = 0, MAIN_MENU_GRID = 1 };
 
+// Initial carousel arrow direction; a board can start with vertical arrows by
+// defining MENU_ARROWS_VERTICAL. Users change it in Config > Display & UI.
+#if defined(MENU_ARROWS_VERTICAL)
+#define DEFAULT_MENU_ARROWS_VERTICAL 1
+#else
+#define DEFAULT_MENU_ARROWS_VERTICAL 0
+#endif
+
 class BruceConfig : public BruceTheme {
 public:
     struct WiFiCredential {
@@ -107,6 +115,7 @@ public:
 
     int colorInverted = DEFAULT_COLOR_INVERTED;
     int mainMenuStyle = MAIN_MENU_CAROUSEL;
+    int menuArrowsVertical = DEFAULT_MENU_ARROWS_VERTICAL; // carousel arrows: 0 left/right, 1 up/down
     int badUSBBLEKeyboardLayout = 0;
     uint16_t badUSBBLEKeyDelay = 10;
     bool badUSBBLEShowOutput = true;
@@ -217,6 +226,7 @@ public:
     void validateColorInverted();
     void setMainMenuStyle(int value);
     void validateMainMenuStyle();
+    void setMenuArrowsVertical(int value);
     void setBadUSBBLEKeyboardLayout(int value);
     void validateBadUSBBLEKeyboardLayout();
     void setBadUSBBLEKeyDelay(uint16_t value);
