@@ -13,6 +13,7 @@
 #include "core/wifi/wifi_common.h"
 #include "current_year.h"
 #include "modules/ble/ble_common.h"
+#include "modules/wifi/c5_companion_parser.h"
 #include <cctype>
 
 #define MAX_WAIT 5000
@@ -36,14 +37,22 @@ static bool parseMacToU64(const String &mac, uint64_t &out) {
     out = value;
     return true;
 }
-Wardriving::Wardriving(bool scanWiFi, bool scanBLE) {
+Wardriving::Wardriving(bool scanWiFi, bool scanBLE, bool scanC5) {
     this->scanWiFi = scanWiFi;
     this->scanBLE = scanBLE;
+#if BRUCE_HAS_C5_WARDRIVING
+    this->scanC5 = scanC5;
+#else
+    (void)scanC5;
+#endif
     setup();
 }
 
 Wardriving::~Wardriving() {
     if (gpsConnected) end();
+#if BRUCE_HAS_C5_WARDRIVING
+    end_c5();
+#endif
     ioExpander.turnPinOnOff(IO_EXP_GPS, LOW);
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
     hal_pmic_disable_otg();
@@ -53,12 +62,25 @@ Wardriving::~Wardriving() {
 void Wardriving::setup() {
     wifiNetworkCount = 0;
     bluetoothDeviceCount = 0;
+#if BRUCE_HAS_C5_WARDRIVING
+    c5NetworkCount = 0;
+    c5ConsecutiveErrors = 0;
+    c5InBackoff = false;
+    c5BackoffUntilMs = 0;
+#endif
     ioExpander.turnPinOnOff(IO_EXP_GPS, HIGH);
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
     hal_pmic_enable_otg();
 #endif
     display_banner();
     padprintln("Initializing...");
+
+#if BRUCE_HAS_C5_WARDRIVING
+    if (scanC5 && !begin_c5()) {
+        returnToMenu = true;
+        return;
+    }
+#endif
 
     loadAlertMACs();
     begin_wifi();
@@ -97,6 +119,94 @@ bool Wardriving::begin_gps() {
     return true;
 }
 
+#if BRUCE_HAS_C5_WARDRIVING
+bool Wardriving::begin_c5() {
+    padprintln("Probing C5+ companion...");
+    UartLeaseErr leaseErr = UartLeaseErr::Ok;
+    if (!c5Session.open(true, &leaseErr)) {
+        displayError(uartLeaseErrToStr(leaseErr), true);
+        return false;
+    }
+
+    C5CompanionInfo info;
+    auto cancelCb = [](void *ctx) -> bool {
+        (void)ctx;
+        return check(EscPress) || returnToMenu;
+    };
+    C5ScanStatus st = c5Session.probe(info, C5P_PROBE_TIMEOUT_MS, cancelCb, nullptr);
+    if (st != C5ScanStatus::Ok || !info.valid) {
+        c5Session.close();
+        if (st != C5ScanStatus::Aborted) {
+            char err[64];
+            snprintf(
+                err,
+                sizeof(err),
+                "C5+ not found (RX:%d TX:%d)",
+                (int)bruceConfigPins.uart_bus.rx,
+                (int)bruceConfigPins.uart_bus.tx
+            );
+            displayError(err, true);
+        }
+        return false;
+    }
+    if (!info.supports5g) {
+        c5Session.close();
+        displayError("C5+ lacks 5 GHz", true);
+        return false;
+    }
+
+    c5Connected = true;
+    padprintf("C5+ Ready (%s)\n", info.chip);
+    return true;
+}
+
+void Wardriving::end_c5() {
+    c5Session.close();
+    c5Connected = false;
+}
+
+bool Wardriving::writeC5ApRecord(File &file, const C5ApInfo &ap) {
+    if (ap.freqMhz <= 0) return false;
+
+    enforceRegisteredMACLimit();
+    if (registeredMACs.find(ap.bssidKey) != registeredMACs.end()) return false;
+
+    registeredMACs.insert(ap.bssidKey);
+    char cleanSsid[C5P_CSV_SSID_BUF_LEN];
+    sanitizeWigleCsvSsid(ap.ssid, cleanSsid, sizeof(cleanSsid));
+
+    char buffer[512];
+    snprintf(
+        buffer,
+        sizeof(buffer),
+        "%s,\"%s\",[%s],%04d-%02d-%02d %02d:%02d:%02d,%ld,%ld,%ld,%f,%f,%f,%f,,,WIFI\n",
+        ap.bssid,
+        cleanSsid,
+        c5EncToWigleAuth(ap.enc),
+        gps.date.year(),
+        gps.date.month(),
+        gps.date.day(),
+        gps.time.hour(),
+        gps.time.minute(),
+        gps.time.second(),
+        (long)ap.channel,
+        (long)ap.freqMhz,
+        (long)ap.rssi,
+        gps.location.lat(),
+        gps.location.lng(),
+        gps.altitude.meters(),
+        gps.hdop.hdop() * 1.0
+    );
+    file.print(buffer);
+
+    if (!alertMACs.empty()) { checkForAlert(String(ap.bssid), "WiFi", String(ap.ssid)); }
+
+    c5NetworkCount++;
+    if ((c5NetworkCount & 0x1F) == 0) vTaskDelay(1);
+    return true;
+}
+#endif
+
 void Wardriving::end() {
     if (scanWiFi) wifiDisconnect();
     if (scanBLE) {
@@ -104,6 +214,10 @@ void Wardriving::end() {
         pBLEScan = nullptr;
         bleInitialized = false;
     }
+
+#if BRUCE_HAS_C5_WARDRIVING
+    end_c5();
+#endif
 
     GPSserial.end();
     restorePins();
@@ -117,7 +231,7 @@ void Wardriving::loop() {
     while (1) {
         display_banner();
 
-        if (GPSserial.available() > 0) {
+        if (GPSserial.available() > 0 || gps.location.isUpdated()) {
             count = 0;
             while (GPSserial.available() > 0) gps.encode(GPSserial.read());
             String txt = "GPS Read: ";
@@ -132,6 +246,7 @@ void Wardriving::loop() {
                 padprintln("GPS location updated");
                 set_position();
                 scanWiFiBLE();
+                if (returnToMenu) return end();
             } else {
                 padprintln("GPS location not updated");
                 dump_gps_data();
@@ -174,6 +289,9 @@ void Wardriving::display_banner() {
     if (filename != "") padprintln("File: " + filename.substring(0, filename.length() - 4));
     String txt = "Found";
     if (scanWiFi) txt += " WiFi: " + String(wifiNetworkCount);
+#if BRUCE_HAS_C5_WARDRIVING
+    if (scanC5) txt += " 5G: " + String(c5NetworkCount);
+#endif
     if (scanBLE) txt += " BLE: " + String(bluetoothDeviceCount);
     padprint(txt);
     if (foundMACAddressCount) padprint(" Alert: " + String(foundMACAddressCount));
@@ -259,6 +377,45 @@ void Wardriving::scanWiFiBLE() {
         vTaskDelay(50 / portTICK_PERIOD_MS);
     }
 
+#if BRUCE_HAS_C5_WARDRIVING
+    static constexpr uint32_t C5_REPROBE_BACKOFF_MS = 30000;
+    bool c5ScanStarted = false;
+    uint32_t c5Found = 0;
+    auto c5CancelCb = [](void *ctx) -> bool {
+        auto *self = static_cast<Wardriving *>(ctx);
+        while (self->GPSserial.available() > 0) { self->gps.encode(self->GPSserial.read()); }
+        if (check(EscPress) || returnToMenu) {
+            returnToMenu = true;
+            return true;
+        }
+        return false;
+    };
+    if (scanC5 && c5Connected) {
+        bool c5ReadyForScan = true;
+        if (c5InBackoff) {
+            if ((int32_t)(millis() - c5BackoffUntilMs) < 0) {
+                c5ReadyForScan = false;
+            } else {
+                C5CompanionInfo reprobeInfo;
+                C5ScanStatus reprobeSt =
+                    c5Session.probe(reprobeInfo, C5P_PROBE_TIMEOUT_MS, c5CancelCb, this);
+                if (reprobeSt == C5ScanStatus::Aborted) {
+                    file.close();
+                    return;
+                }
+                if (reprobeSt == C5ScanStatus::Ok && reprobeInfo.valid && reprobeInfo.supports5g) {
+                    c5ConsecutiveErrors = 0;
+                    c5InBackoff = false;
+                } else {
+                    c5BackoffUntilMs = millis() + C5_REPROBE_BACKOFF_MS;
+                    c5ReadyForScan = false;
+                }
+            }
+        }
+        if (c5ReadyForScan) { c5ScanStarted = c5Session.startScanAsync(C5ScanBand::Band5G); }
+    }
+#endif
+
     int networksFound = scanWiFi ? scanWiFiNetworks() : 0;
     int bleFound = 0;
     if (networksFound > 0) {
@@ -273,6 +430,9 @@ void Wardriving::scanWiFiBLE() {
 
                 if (macKeyOk) registeredMACs.insert(macKey); // Adds MAC to cache
                 int32_t channel = WiFi.channel(i);
+                String rawSsid = WiFi.SSID(i);
+                char cleanSsid[C5P_CSV_SSID_BUF_LEN];
+                sanitizeWigleCsvSsid(rawSsid.c_str(), cleanSsid, sizeof(cleanSsid));
 
                 char buffer[512];
                 snprintf(
@@ -280,7 +440,7 @@ void Wardriving::scanWiFiBLE() {
                     sizeof(buffer),
                     "%s,\"%s\",[%s],%04d-%02d-%02d %02d:%02d:%02d,%ld,%ld,%ld,%f,%f,%f,%f,,,WIFI\n",
                     macAddress.c_str(),
-                    WiFi.SSID(i).c_str(),
+                    cleanSsid,
                     auth_mode_to_string(WiFi.encryptionType(i)).c_str(),
                     gps.date.year(),
                     gps.date.month(),
@@ -288,9 +448,9 @@ void Wardriving::scanWiFiBLE() {
                     gps.time.hour(),
                     gps.time.minute(),
                     gps.time.second(),
-                    channel,
-                    channel != 14 ? 2407 + (channel * 5) : 2484,
-                    WiFi.RSSI(i),
+                    (long)channel,
+                    (long)wifiChannelToFrequencyMhz(channel),
+                    (long)WiFi.RSSI(i),
                     gps.location.lat(),
                     gps.location.lng(),
                     gps.altitude.meters(),
@@ -299,7 +459,7 @@ void Wardriving::scanWiFiBLE() {
                 file.print(buffer);
 
                 // Check for alert
-                checkForAlert(macAddress, "WiFi", WiFi.SSID(i));
+                checkForAlert(macAddress, "WiFi", rawSsid);
 
                 wifiNetworkCount++;
             }
@@ -310,8 +470,68 @@ void Wardriving::scanWiFiBLE() {
     // Free scan results from heap as soon as we finish consuming them
     if (scanWiFi) {
         WiFi.scanDelete();
+#if BRUCE_HAS_C5_WARDRIVING
+        if (!c5ScanStarted) vTaskDelay(120 / portTICK_PERIOD_MS);
+#else
         vTaskDelay(120 / portTICK_PERIOD_MS);
+#endif
     }
+
+#if BRUCE_HAS_C5_WARDRIVING
+    if (scanC5 && c5Connected && c5ScanStarted) {
+        struct C5WardriveCtx {
+            Wardriving *self;
+            File *file;
+            uint32_t uniqueAdded;
+        } wdCtx = {this, &file, 0};
+
+        auto apCb = [](const C5ApInfo &ap, void *ctx) {
+            auto *w = static_cast<C5WardriveCtx *>(ctx);
+            if (w->self->writeC5ApRecord(*w->file, ap)) { w->uniqueAdded++; }
+        };
+
+        uint32_t c5Received = 0;
+        C5ScanStatus c5St = c5Session.collectScanResults(
+            apCb,
+            &wdCtx,
+            &c5Received,
+            nullptr,
+            nullptr,
+            0,
+            C5P_SCAN_TIMEOUT_MS,
+            c5CancelCb,
+            this
+        );
+        c5Found = c5Received;
+        if (c5St == C5ScanStatus::Ok) {
+            c5ConsecutiveErrors = 0;
+            c5InBackoff = false;
+        } else if (c5St == C5ScanStatus::Aborted) {
+            file.close();
+            return;
+        } else {
+            if (c5ConsecutiveErrors < 255) c5ConsecutiveErrors++;
+            padprintf("C5+ warn: %s\n", c5ScanStatusToStr(c5St));
+            if (c5ConsecutiveErrors >= 3) {
+                C5CompanionInfo reprobeInfo;
+                C5ScanStatus reprobeSt =
+                    c5Session.probe(reprobeInfo, C5P_PROBE_TIMEOUT_MS, c5CancelCb, this);
+                if (reprobeSt == C5ScanStatus::Ok && reprobeInfo.valid && reprobeInfo.supports5g) {
+                    c5ConsecutiveErrors = 0;
+                    c5InBackoff = false;
+                } else if (reprobeSt == C5ScanStatus::Aborted) {
+                    file.close();
+                    return;
+                } else {
+                    c5InBackoff = true;
+                    c5BackoffUntilMs = millis() + C5_REPROBE_BACKOFF_MS;
+                    padprintln("C5+ paused 30s");
+                }
+            }
+        }
+        if (scanWiFi) vTaskDelay(120 / portTICK_PERIOD_MS);
+    }
+#endif
 
     if (scanBLE) {
         if (!bleInitialized || pBLEScan == nullptr) {
@@ -420,12 +640,22 @@ void Wardriving::scanWiFiBLE() {
     }
 
 scan_summary:
+#if BRUCE_HAS_C5_WARDRIVING
+    if (scanWiFi || scanBLE || scanC5) {
+        String summary = "Scan done.";
+        if (scanWiFi) summary += " WiFi: " + String(networksFound);
+        if (scanC5) summary += " 5G: " + String(c5Found);
+        if (scanBLE) summary += " BLE: " + String(bleFound);
+        padprintln(summary);
+    }
+#else
     if (scanWiFi || scanBLE) {
         String summary = "Scan done.";
         if (scanWiFi) summary += " WiFi: " + String(networksFound);
         if (scanBLE) summary += " BLE: " + String(bleFound);
         padprintln(summary);
     }
+#endif
 
     file.close();
 }
@@ -494,19 +724,7 @@ void Wardriving::create_filename() {
 }
 
 void Wardriving::releasePins() {
-    rxPinReleased = false;
-    if (bruceConfigPins.CC1101_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-        bruceConfigPins.NRF24_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-#if !defined(LITE_VERSION)
-        bruceConfigPins.W5500_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-        bruceConfigPins.LoRa_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-#endif
-        bruceConfigPins.SDCARD_bus.checkConflict(bruceConfigPins.gps_bus.rx)) {
-        // T-Embed CC1101 and T-Display S3 Touch ties this pin to the NRF24 CS;
-        // switch it to input so the GPS UART can drive it.
-        pinMode(bruceConfigPins.gps_bus.rx, INPUT);
-        rxPinReleased = true;
-    }
+    gpsPinState = uartReleaseSpiPins(bruceConfigPins.gps_bus.rx, bruceConfigPins.gps_bus.tx, true);
 }
 
 void Wardriving::checkForAlert(const String &macAddress, const String &deviceType, const String &deviceName) {
@@ -527,33 +745,4 @@ void Wardriving::checkForAlert(const String &macAddress, const String &deviceTyp
     }
 }
 
-void Wardriving::restorePins() {
-    if (rxPinReleased) {
-        if (bruceConfigPins.CC1101_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-            bruceConfigPins.NRF24_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-#if !defined(LITE_VERSION)
-            bruceConfigPins.W5500_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-            bruceConfigPins.LoRa_bus.checkConflict(bruceConfigPins.gps_bus.rx) ||
-#endif
-            bruceConfigPins.SDCARD_bus.checkConflict(bruceConfigPins.gps_bus.rx)) {
-            // Restore the original board state after leaving the GPS app s
-            // o the radio/other peripherals behave as expected
-            pinMode(bruceConfigPins.gps_bus.rx, OUTPUT);
-            if (bruceConfigPins.gps_bus.rx == bruceConfigPins.CC1101_bus.cs ||
-                bruceConfigPins.gps_bus.rx == bruceConfigPins.NRF24_bus.cs ||
-#if !defined(LITE_VERSION)
-                bruceConfigPins.gps_bus.rx == bruceConfigPins.W5500_bus.cs ||
-                bruceConfigPins.gps_bus.rx == bruceConfigPins.W5500_bus.cs ||
-#endif
-                bruceConfigPins.gps_bus.rx == bruceConfigPins.SDCARD_bus.cs) {
-                // If it is conflicting to an SPI CS pin, keep it HIGH
-                digitalWrite(bruceConfigPins.gps_bus.rx, HIGH);
-            } else {
-                // If it is conflicting with any other SPI pin, keep it LOW
-                // Avoids CC1101 Jamming and nRF24 radio to keep enabled
-                digitalWrite(bruceConfigPins.gps_bus.rx, LOW);
-            }
-        }
-        rxPinReleased = false;
-    }
-}
+void Wardriving::restorePins() { uartRestoreSpiPins(gpsPinState); }

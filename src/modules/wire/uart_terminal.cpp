@@ -1,6 +1,7 @@
 #if !defined(LITE_VERSION)
 #include "uart_terminal.h"
 
+#include "core/bus_HAL.h"
 #include "core/display.h"
 #include <globals.h>
 #include "core/mykeyboard.h"
@@ -32,6 +33,7 @@ constexpr size_t UART_TERM_INPUT_LEN = 128;
 static uint32_t uartBaud = 115200;
 // Set while a serial-command UART session is open, so the UI terminal refuses to steal Serial1
 static bool wireUartActive = false;
+static Serial1Lease wireUartLease;
 
 /*********************************************************************
 **  Function: uart_select_baudrate
@@ -81,20 +83,14 @@ static void uart_terminal_run() {
         displayError("UART busy (serial cmd)", true);
         return;
     }
-    if (USBserial.getSerialOutput() == &Serial1) {
-        displayError("(E) UART already in use", true);
-        return;
-    }
 
     BruceConfigPins::UARTPins pins = bruceConfigPins.uart_bus;
-    if (pins.rx < 0 || pins.tx < 0) {
-        displayError("Set RX/TX pins first", true);
+    UartLeaseErr leaseErr = UartLeaseErr::Ok;
+    Serial1Lease uartLease = acquireSerial1Lease(uartBaud, pins.rx, pins.tx, 4096, false, &leaseErr);
+    if (!uartLease) {
+        displayError(uartLeaseErrToStr(leaseErr), true);
         return;
     }
-
-    Serial1.end();
-    Serial1.setRxBufferSize(4096); // ride out screen redraws at high baudrates
-    Serial1.begin(uartBaud, SERIAL_8N1, pins.rx, pins.tx);
 
     drawMainBorderWithTitle("UART Terminal");
     tft.setTextSize(FP);
@@ -205,7 +201,7 @@ static void uart_terminal_run() {
         vTaskDelay(pdMS_TO_TICKS(2));
     }
 
-    Serial1.end();
+    uartLease.release();
     check(SelPress); // Enter on keyboards also raises SelPress; don't leak it into the menu
 }
 
@@ -216,12 +212,10 @@ bool wire_uart_begin(uint32_t baud, int8_t rx, int8_t tx) {
     if (baud < UART_BAUD_MIN || baud > UART_BAUD_MAX) return false;
     if (rx < 0) rx = (int8_t)bruceConfigPins.uart_bus.rx;
     if (tx < 0) tx = (int8_t)bruceConfigPins.uart_bus.tx;
-    if (rx < 0 || tx < 0) return false;
     if (wireUartActive) wire_uart_end();
 
-    Serial1.end();
-    Serial1.setRxBufferSize(4096);
-    Serial1.begin(baud, SERIAL_8N1, rx, tx);
+    wireUartLease = acquireSerial1Lease(baud, rx, tx, 4096, false);
+    if (!wireUartLease) return false;
     uartBaud = baud;
     wireUartActive = true;
     return true;
@@ -229,7 +223,7 @@ bool wire_uart_begin(uint32_t baud, int8_t rx, int8_t tx) {
 
 void wire_uart_end() {
     wireUartActive = false;
-    Serial1.end();
+    wireUartLease.release();
 }
 
 int wire_uart_send(const String &text) {

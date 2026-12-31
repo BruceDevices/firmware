@@ -199,6 +199,11 @@ public:
         const char *wiringQrUrl = nullptr;
     };
 
+    struct UARTPinPreset {
+        const char *label;
+        UARTPins pins;
+    };
+
     const char *filepath = "/brucePins.conf";
 
     // SPI Buses
@@ -229,6 +234,8 @@ public:
     I2CPins sys_i2c;
     I2CPins i2c_bus = {(gpio_num_t)GROVE_SDA, (gpio_num_t)GROVE_SCL};
     UARTPins uart_bus;
+    const UARTPinPreset *uart_presets = nullptr;
+    uint8_t uart_presets_count = 0;
     UARTPins gps_bus;
     // BadUSB CH9329 UART (used on devices without native USB-OTG)
     UARTPins badusb_bus;
