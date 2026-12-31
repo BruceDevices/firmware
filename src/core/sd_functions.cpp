@@ -303,6 +303,25 @@ bool copyFile(FS fs, String path) {
 bool pasteFile(FS fs, String path) {
     // Using Global Buffer
 
+    String destPath = path;
+    if (!destPath.endsWith("/")) destPath += "/";
+    destPath += fileToCopy.substring(fileToCopy.lastIndexOf('/') + 1);
+
+    // Pasting into the folder the file came from would open the same file for reading and
+    // writing (FILE_WRITE truncates it to 0 bytes first), so paste it as a copy instead.
+    if (destPath == fileToCopy) {
+        const int dot = destPath.lastIndexOf('.');
+        const bool hasExt = dot > destPath.lastIndexOf('/') + 1;
+        const String base = hasExt ? destPath.substring(0, dot) : destPath;
+        const String ext = hasExt ? destPath.substring(dot) : "";
+        int n = 1;
+        do {
+            destPath = base + "_copy" + (n > 1 ? String(n) : "") + ext;
+            n++;
+        } while (fs.exists(destPath) && n < 100);
+        if (fs.exists(destPath)) return false;
+    }
+
     // Abrir o arquivo original
     File sourceFile = fs.open(fileToCopy, FILE_READ);
     if (!sourceFile) {
@@ -311,7 +330,7 @@ bool pasteFile(FS fs, String path) {
     }
 
     // Criar o arquivo de destino
-    File destFile = fs.open(path + "/" + fileToCopy.substring(fileToCopy.lastIndexOf('/') + 1), FILE_WRITE);
+    File destFile = fs.open(destPath, FILE_WRITE);
     if (!destFile) {
         // Serial.println("Falha ao criar o arquivo de destino");
         sourceFile.close();
