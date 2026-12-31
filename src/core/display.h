@@ -256,6 +256,10 @@ void drawMfkey32Icon(int x, int y);
 void drawMfkey64Icon(int x, int y);
 
 void TouchFooter(uint16_t color = bruceConfig.priColor);
+// 1 = status-bar clock shows HH:MM:SS (Bruce default); 0 = HH:MM. Refresh stays at 30 s either way.
+#ifndef STATUS_BAR_CLOCK_SECONDS
+#define STATUS_BAR_CLOCK_SECONDS 1
+#endif
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
 

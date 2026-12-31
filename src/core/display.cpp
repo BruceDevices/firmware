@@ -1766,7 +1766,14 @@ void drawStatusBar(bool showBattery) {
 #else
         updateTimeStr(rtc.getTimeStruct());
 #endif
+#if STATUS_BAR_CLOCK_SECONDS
         tft.print(timeStr);
+#else
+        // Drop ":SS" from "HH:MM:SS[ AM]" -> "HH:MM[ AM]"
+        char hm[sizeof(timeStr)];
+        snprintf(hm, sizeof(hm), "%.5s%s", timeStr, strlen(timeStr) > 8 ? timeStr + 8 : "");
+        tft.print(hm);
+#endif
     } else {
         setTftDisplay(BORDER_PAD_X, STATUS_TEXT_Y, bruceConfig.priColor, FP, bruceConfig.bgColor);
         tft.print("BRUCE " + String(BRUCE_VERSION));
