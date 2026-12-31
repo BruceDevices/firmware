@@ -118,12 +118,21 @@ static void drawGradientButton(
     tft.drawRoundRect(x, y, w, h, r, borderColor);
 }
 
+int touchFooterHeight() {
+#if defined(HAS_TOUCH)
+    return bruceConfig.touchFooter ? TOUCH_FOOTER_HEIGHT : 0;
+#else
+    return 0;
+#endif
+}
+
 /***************************************************************************************
 ** Function name: TouchFooter
 ** Description:   Draw touch screen footer
 ***************************************************************************************/
 void TouchFooter(uint16_t color) {
 #if defined(HAS_TOUCH)
+    if (!bruceConfig.touchFooter) return; // hidden by the user: no footer, no reserved band
     const int third = tftWidth / 3;
     const int gap = 2;
     // Fixed size, ending 1 px above the bottom of the screen; the main border stays clear of them

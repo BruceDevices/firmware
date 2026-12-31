@@ -107,6 +107,7 @@ public:
 
     int colorInverted = DEFAULT_COLOR_INVERTED;
     int mainMenuStyle = MAIN_MENU_CAROUSEL;
+    int touchFooter = 1; // touch boards: show the PREV/SEL/NEXT footer
     int badUSBBLEKeyboardLayout = 0;
     uint16_t badUSBBLEKeyDelay = 10;
     bool badUSBBLEShowOutput = true;
@@ -217,6 +218,7 @@ public:
     void validateColorInverted();
     void setMainMenuStyle(int value);
     void validateMainMenuStyle();
+    void setTouchFooter(int value);
     void setBadUSBBLEKeyboardLayout(int value);
     void validateBadUSBBLEKeyboardLayout();
     void setBadUSBBLEKeyDelay(uint16_t value);

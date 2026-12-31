@@ -64,16 +64,19 @@ void ConfigMenu::optionsMenu() {
 void ConfigMenu::displayUIMenu() {
     while (true) {
         std::vector<Option> localOptions = {
-            {"Brightness",  [this]() { setBrightnessMenu(); }               },
-            {"Dim Time",    [this]() { setDimmerTimeMenu(); }               },
-            {"Orientation", [this]() { lambdaHelper(gsetRotation, true)(); }},
-            {"Menu Layout", [this]() { setMainMenuStyleMenu(); }            },
-            {"UI Color",    [this]() { setUIColor(); }                      },
-            {"UI Theme",    [this]() { setTheme(); }                        },
-#if defined(HAS_RESISTIVE_TOUCH)
-            {"Calibrate Touch", []() { calibrateTouch(); }                  },
+            {"Brightness",      [this]() { setBrightnessMenu(); }               },
+            {"Dim Time",        [this]() { setDimmerTimeMenu(); }               },
+            {"Orientation",     [this]() { lambdaHelper(gsetRotation, true)(); }},
+            {"Menu Layout",     [this]() { setMainMenuStyleMenu(); }            },
+#if defined(HAS_TOUCH)
+            {"Touch Footer",    [this]() { setTouchFooterMenu(); }              },
 #endif
-            {"Back",        []() {}                                         },
+            {"UI Color",        [this]() { setUIColor(); }                      },
+            {"UI Theme",        [this]() { setTheme(); }                        },
+#if defined(HAS_RESISTIVE_TOUCH)
+            {"Calibrate Touch", []() { calibrateTouch(); }                      },
+#endif
+            {"Back",            []() {}                                         },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Display & UI");

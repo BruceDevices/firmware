@@ -256,6 +256,9 @@ void drawMfkey32Icon(int x, int y);
 void drawMfkey64Icon(int x, int y);
 
 void TouchFooter(uint16_t color = bruceConfig.priColor);
+// Height reserved at the bottom for TouchFooter(): TOUCH_FOOTER_HEIGHT on touch boards
+// while the footer is enabled in Config > Display & UI, else 0.
+int touchFooterHeight();
 
 void MegaFooter(uint16_t color = bruceConfig.priColor);
 
