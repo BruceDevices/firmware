@@ -121,7 +121,7 @@ void display_signal_data(RfCodes received, bool headless = false);
 
 bool rfSaveSignal(float frequency, RfCodes codes, bool raw, char *key, bool autoSave = false);
 
-String rf_scan(float start_freq, float stop_freq, int max_loops = -1);
+String rf_scan(float start_freq, float stop_freq, int timeout_ms = -1);
 // Keeps native ProtoPirate reception armed while the previous capture is decoded.
 // Other callers retain the one-shot lifecycle by omitting this optional session.
 class RfReceiveSession {
