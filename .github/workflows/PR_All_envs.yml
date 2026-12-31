@@ -56,6 +56,7 @@ jobs:
           - { env: "lilygo-t-embed",                  family: "ESP32-S3",}
           - { env: "lilygo-t-deck",                   family: "ESP32-S3",}
           - { env: "lilygo-t-watch-s3",               family: "ESP32-S3",}
+          - { env: "waveshare-s3-amoled-206",         family: "ESP32-S3",}
           - { env: "lilygo-t-watch-ultra",            family: "ESP32-S3",}
           - { env: "lilygo-t-deck-pro",               family: "ESP32-S3",}
           - { env: "lilygo-t-deck-epd-pro",           family: "ESP32-S3",}

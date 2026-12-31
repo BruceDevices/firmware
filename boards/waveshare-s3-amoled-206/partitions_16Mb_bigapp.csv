@@ -1,0 +1,7 @@
+# Name,     Type, SubType,   Offset,   Size,    Flags
+# Waveshare ESP32-S3-Touch-AMOLED-2.06: 7 MB app slot (custom_16Mb.csv has 4.4 MB,
+# ~99% used by current builds). Fits 16 MB; on a 32 MB chip the top 16 MB stay unused.
+nvs,        data, nvs,       0x9000,   0x6000,
+factory,    app,  factory,   0x10000,  0x700000,
+spiffs,     data, spiffs,    0x710000, 0x8E0000,
+coredump,   data, coredump,  0xFF0000, 0x10000,
