@@ -11,6 +11,7 @@
 #include "core/bus_HAL.h"
 #include "core/powerSave.h"
 #include "core/utils.h"
+#include "hal/inputs/touch.h"
 #include <M5Unified.h>
 #include <interface.h>
 #include <soc/gpio_reg.h>
@@ -114,12 +115,13 @@ void _setBrightness(uint8_t brightval) { M5.Display.setBrightness(brightval); }
 **********************************************************************/
 void InputHandler(void) {
     static unsigned long tm = 0;
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
     if (!trylockSysI2CBus()) return; // RFID driver mid-transaction - retry next tick
     M5.update();
     unlockSysI2CBus();
     auto t = M5.Touch.getDetail();
-    if (t.isPressed() || t.isHolding()) {
+    const bool touched = t.isPressed() || t.isHolding();
+    if (touched) {
         tm = millis();
 
         if (bruceConfigPins.rotation == 3) {
@@ -136,16 +138,11 @@ void InputHandler(void) {
             t.x = t.y;
             t.y = (tftHeight + TOUCH_FOOTER_HEIGHT) - tmp;
         }
-
-        if (!wakeUpScreen()) AnyKeyPress = true;
-        else return;
-
-        // Touch point global variable
-        touchPoint.x = t.x;
-        touchPoint.y = t.y;
-        touchPoint.pressed = true;
-        touchHeatMap(touchPoint);
     }
+    BruceTouchPoint point{};
+    point.x = t.x;
+    point.y = t.y;
+    hal_touch_update(touched, point);
 }
 
 /*********************************************************************

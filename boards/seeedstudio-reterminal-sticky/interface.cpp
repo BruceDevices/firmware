@@ -352,10 +352,11 @@ void InputHandler(void) {
         if (!fingerDown || (LongPress && millis() - touchTm >= 200)) {
             fingerDown = true;
             touchTm = millis();
-            hal_touch_apply(t);
         }
+        hal_touch_update(true, t);
     } else if (fingerDown && millis() - lastSeen > TOUCH_RELEASE_MS) {
         fingerDown = false;
+        hal_touch_update(false, t);
     }
 }
 

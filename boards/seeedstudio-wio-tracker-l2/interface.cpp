@@ -256,7 +256,7 @@ void InputHandler(void) {
     // Only touch the expander when it flags an input change
     if (expReady && digitalRead(EXP_INT) == LOW) wakeBtnDown = !expander.digitalRead(EXP_WAKE_BTN);
 
-    if (millis() - tm < 200 && !LongPress) return;
+    if (millis() - tm < 20 && !LongPress) return;
 
     bool bootDown = digitalRead(BOOT_BTN) == LOW;
     if (bootDown && !bootWasDown) {

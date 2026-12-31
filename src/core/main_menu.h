@@ -51,6 +51,8 @@ public:
 
     // Grid layout rendering (bruceConfig.mainMenuStyle == MAIN_MENU_GRID)
     void drawGrid(int index);
+    void drawGridPressed(int index, bool pressed);
+    void drawGridPagePressed(int y, bool pressed);
     int gridIndexOf(MenuItemInterface *item);
 
     // Registered as gridPageTapHandler (see display.h) so loopOptions() can offer a page-up/down
@@ -72,7 +74,7 @@ private:
     };
 
     void buildGridLayout(int itemCount);
-    void drawGridCell(int index, bool selected);
+    void drawGridCell(int index, bool selected, bool pressed = false);
     void drawGridScrollBar();
 
     int _currentIndex = 0;

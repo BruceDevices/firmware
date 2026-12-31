@@ -254,7 +254,7 @@ void _setBrightness(uint8_t brightval) {
 **********************************************************************/
 void InputHandler(void) {
     static unsigned long tm = 0;
-    if (millis() - tm > 200 || LongPress) {
+    if (millis() - tm > 20 || LongPress) {
         BruceTouchPoint t;
         if (hal_touch_read(touchCfg(), t)) {
             tm = millis();

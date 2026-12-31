@@ -9,6 +9,14 @@ bool hal_touch_init(const DeviceTouch &cfg, uint8_t i2c_addr = 0x5D, bool xpt_sh
 
 bool hal_touch_read(const DeviceTouch &cfg, BruceTouchPoint &out);
 
+bool hal_touch_sample_due();
+
+bool hal_touch_update(bool touched, const BruceTouchPoint &point, bool wakeUp = true);
+
+bool hal_touch_consume_event(BruceTouchPoint &out);
+
+bool hal_touch_poll(const DeviceTouch &cfg, bool wakeUp = true);
+
 void hal_touch_set_home_button(int16_t x, int16_t y, void (*cb)(void *user_data), void *user_data = nullptr);
 
 void hal_touch_disable_auto_sleep();

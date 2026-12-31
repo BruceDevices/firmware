@@ -55,7 +55,7 @@ void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 
 void InputHandler(void) {
     static unsigned long lastTouch = 0;
-    if (millis() - lastTouch > 200 || LongPress) {
+    if (millis() - lastTouch > 20 || LongPress) {
         BruceTouchPoint t;
         if (hal_touch_read(touchCfg(), t)) {
             lastTouch = millis();
