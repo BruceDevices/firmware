@@ -359,6 +359,21 @@ void setMainMenuStyleMenu() {
     loopOptions(options, bruceConfig.mainMenuStyle);
 }
 
+/*********************************************************************
+**  Function: setKeyboardLayoutMenu
+**  On-screen keyboard: standard rows, or each row split in two so the
+**  keys are twice as wide (narrow or portrait screens)
+**********************************************************************/
+void setKeyboardLayoutMenu() {
+    options = {
+        {"Standard",  []() { bruceConfig.setKeyboardWide(0); }, bruceConfig.keyboardWide == 0},
+        {"Wide Keys", []() { bruceConfig.setKeyboardWide(1); }, bruceConfig.keyboardWide == 1},
+    };
+    addOptionToMainMenu();
+
+    loopOptions(options, bruceConfig.keyboardWide);
+}
+
 uint16_t alterOneColorChannel565(uint16_t color, int newR, int newG, int newB) {
     uint8_t r = (color >> 11) & 0x1F;
     uint8_t g = (color >> 5) & 0x3F;

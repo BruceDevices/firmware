@@ -27,6 +27,7 @@ void calibrateTouch();
 void setUIColor();
 
 void setMainMenuStyleMenu();
+void setKeyboardLayoutMenu();
 
 bool setCustomUIColorMenu();
 
