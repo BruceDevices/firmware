@@ -880,20 +880,16 @@ static void bleSpamSaveConfig(const BleSpamConfig &config) {
 #endif
 }
 
-static uint32_t bleSpamMsStep(uint32_t ms) {
-    // <= (not <) so stepping away from 20 in either direction uses step 1 —
-    // otherwise decrementing from exactly 20 used the 10-199 bracket's step
-    // (10) and jumped straight to 10, skipping 11-19, while incrementing from
-    // 19 stayed on step 1. Keeps the whole 10-20 range at increments of 1.
-    if (ms <= 20) return 1;
-    if (ms < 200) return 10;
-    if (ms < 1000) return 50;
+static uint32_t bleSpamMsStep(uint32_t ms, int direction) {
+    if (direction > 0 ? ms < 20 : ms <= 20) return 1;
+    if (direction > 0 ? ms < 200 : ms <= 200) return 10;
+    if (direction > 0 ? ms < 1000 : ms <= 1000) return 50;
     return 500;
 }
 
 static uint32_t bleSpamAdjustMs(uint32_t ms, int direction) {
     if (direction == 0) return ms;
-    uint32_t step = bleSpamMsStep(ms);
+    uint32_t step = bleSpamMsStep(ms, direction);
     int32_t next = static_cast<int32_t>(ms) + direction * static_cast<int32_t>(step);
     if (next < 1) next = 1;
     if (next > 10000) next = 10000;
