@@ -30,9 +30,12 @@ struct AudioPlaybackInfo {
 bool playAudioFile(FS *fs, String filepath, PlaybackMode mode = PLAYBACK_BLOCKING);
 bool playAudioRTTTLString(String song, PlaybackMode mode = PLAYBACK_BLOCKING);
 bool tts(String text, PlaybackMode mode = PLAYBACK_BLOCKING);
-bool isAudioFile(String filePath);
-void playTone(unsigned int frequency, unsigned long duration = 0UL, short waveType = 0);
-void _tone(unsigned int frequency, unsigned long duration = 0UL);
+bool isAudioFile(const String &filePath);
+void playTone(
+    unsigned int frequency, unsigned long duration = 0UL, short waveType = 0,
+    PlaybackMode mode = PLAYBACK_BLOCKING
+);
+void _tone(unsigned int frequency, unsigned long duration = 0UL, PlaybackMode mode = PLAYBACK_BLOCKING);
 
 // NEW: Async playback control API
 bool stopAudioPlayback();                    // Stop current playback

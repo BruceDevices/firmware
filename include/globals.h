@@ -38,33 +38,14 @@ extern RTC_DateTypeDef _date;
 #endif
 
 // Declaração dos objetos TFT
-#if defined(HAS_SCREEN)
-#include <display/tft.h>
+#include <DisplayDrivers.h>
 #include <tftLogger.h>
 extern tft_logger tft;
 extern tft_sprite sprite;
 extern tft_sprite draw;
-#else
-#include <tftLogger.h>
-extern tft_logger tft;
-extern SerialDisplayClass &sprite;
-extern SerialDisplayClass &draw;
-#endif
 
-#ifdef USE_BQ27220_VIA_I2C
-#include <bq27220.h>
-extern BQ27220 bq;
-#endif
-
-#ifdef USE_BQ25896
-#include <XPowersLib.h>
-extern XPowersPPM PPM;
-#endif
-
-#ifdef USE_BOOST /// to avoid t embed toggle otg on some codes
-#include <XPowersLib.h>
-extern XPowersPPM PPM;
-#endif
+#include "hal/power/gauge.h"
+#include "hal/power/pmic.h"
 
 extern int8_t interpreter_state; // -1 - stopped, 0 - background, 1 - waiting for foreground, 2 - foreground
 
@@ -77,7 +58,7 @@ extern StartupApp startupApp;
 
 extern char timeStr[16];
 extern SPIClass sdcardSPI;
-extern SPIClass CC_NRF_SPI;
+extern SPIClass AUX_SPI;
 extern bool clock_set;
 extern time_t localTime;
 extern struct tm *timeInfo;
@@ -109,13 +90,30 @@ struct Option {
     void *hoverPointer;
     bool hovered; // return to the remote (webui or app) if it is hovered on the loopoptions
 
+    bool hasColor = false;
+    uint16_t color = 0;
+
+    // On-screen bounding box of this item in its most recent draw, for tap-to-select hit-testing
+    // (see loopOptions()). Populated by drawOptions()/drawGridCell(); zero/unused otherwise.
+    uint16_t x = 0, y = 0, w = 0, h = 0;
+    bool contain(int px, int py) const { return px >= x && px < x + w && py >= y && py < y + h; }
+
     Option(
-        String lbl, const std::function<void()> &op, bool sel = false,
+        const char *lbl, const std::function<void()> &op, bool sel = false,
+        bool (*hov)(void *hoverPointer, bool shouldRender) = nullptr, void *ptr = nullptr, bool hvrd = false,
+        bool en = true, bool hasClr = false, uint16_t clr = 0
+    )
+        : label(lbl), operation(op), selected(sel), enabled(en), hover(hov), hoverPointer(ptr), hovered(hvrd),
+          hasColor(hasClr), color(clr) {}
+
+    Option(
+        const String &lbl, const std::function<void()> &op, bool sel = false,
         bool (*hov)(void *hoverPointer, bool shouldRender) =
             nullptr, // hover lambda returns true if it already handled rendering
-        void *ptr = nullptr, bool hvrd = false, bool en = true
+        void *ptr = nullptr, bool hvrd = false, bool en = true, bool hasClr = false, uint16_t clr = 0
     )
-        : label(lbl), operation(op), selected(sel), enabled(en), hover(hov), hoverPointer(ptr), hovered(hvrd) {}
+        : label(lbl), operation(op), selected(sel), enabled(en), hover(hov), hoverPointer(ptr), hovered(hvrd),
+          hasColor(hasClr), color(clr) {}
 };
 
 struct keyStroke { // DO NOT CHANGE IT!!!!!
@@ -139,9 +137,9 @@ struct keyStroke { // DO NOT CHANGE IT!!!!!
         fn = false;
         del = false;
         enter = false;
-        bool alt = false;
-        bool ctrl = false;
-        bool gui = false;
+        alt = false;
+        ctrl = false;
+        gui = false;
         modifiers = 0;
         word.clear();
         hid_keys.clear();
@@ -149,7 +147,7 @@ struct keyStroke { // DO NOT CHANGE IT!!!!!
     }
 };
 
-struct TouchPoint {
+struct BruceTouchPoint {
     bool pressed = false;
     uint16_t x;
     uint16_t y;
@@ -162,12 +160,16 @@ struct TouchPoint {
     }
 };
 
-extern TouchPoint touchPoint;
+extern BruceTouchPoint touchPoint;
+// true (default): touchHeatMap() maps taps anywhere on screen into zone-based Prev/Sel/Next/Esc/Up/Down,
+// same as physical buttons. A screen that wants to hit-test raw taps itself (e.g. tap-to-select in
+// loopOptions) sets this false while it runs; the TouchFooter band keeps working either way.
+extern volatile bool touchZoneOutsideFooterEnabled;
 extern keyStroke KeyStroke;
 extern std::vector<Option> options;
 
 template <typename R, typename... Args>
-std::function<void()> lambdaHelper(R (*callback)(Args...), Args... args) {
+std::function<void()> lambdaHelper(R (*callback)(Args...), std::decay_t<Args>... args) {
     return [=]() { (void)callback(args...); };
 }
 
@@ -219,30 +221,50 @@ extern String menuOptionLabel;
 extern volatile int EncoderLedChange;
 #endif
 
-extern TaskHandle_t xHandle;
-extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
+// Net pending rotary encoder steps, independent from NextPress/PrevPress,
+// so a consumer can apply a whole backlog at once instead of one per redraw.
+extern volatile int32_t RotaryNetSteps;
 
-#ifndef USE_TFT_eSPI_TOUCH
+#ifdef HAS_ENCODER
+static inline int32_t drainRotarySteps() {
+    int32_t steps = RotaryNetSteps;
+    RotaryNetSteps -= steps;
+    return steps;
+}
+#endif
+
+extern TaskHandle_t xHandle;
+
+// Recursive mutex shared by the InputHandler task (writer) and its consumers (check(),
+// _getKeyPress()). The consumers wait on it instead of suspending the input task, so neither
+// side is ever frozen mid-update (or mid SPI transfer when the touchscreen shares the display bus).
+void inputLockInit();
+void inputLock();
+void inputUnlock();
+
+extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
     if (!btn) return false;
-    vTaskSuspend(xHandle);
+#ifdef HAS_ENCODER
+    // NextPress/PrevPress here are rotary-encoder-derived, not raw mechanical
+    // button reads -- the encoder's own quadrature decode already rejects
+    // bounce, so they need no extra handling.
+    if (&btn == &NextPress || &btn == &PrevPress) {
+        if (resetButtonStatus) {
+            btn = false;
+            AnyKeyPress = false;
+            SerialCmdPress = false;
+        }
+        return true;
+    }
+#endif
+    inputLock();
     if (resetButtonStatus) {
         btn = false;
         AnyKeyPress = false;
         SerialCmdPress = false;
     }
-    delay(10);
-    vTaskResume(xHandle);
+    inputUnlock();
     return true;
-#else
-
-    InputHandler();
-    if (!btn) return false;
-    btn = false;
-    AnyKeyPress = false;
-    SerialCmdPress = false;
-    return true;
-
-#endif
 }
 
 extern gpio_num_t mic_bclk_pin; // used to configure Cardputer ADV Microphone

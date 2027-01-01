@@ -26,6 +26,8 @@
 #include "USBHIDKeyboard.h"
 
 ESP_EVENT_DEFINE_BASE(ARDUINO_USB_HID_KEYBOARD_EVENTS);
+volatile uint8_t USBHIDKeyboard::_hostLeds = 0;
+volatile bool USBHIDKeyboard::_hasEventHandler = false;
 esp_err_t arduino_usb_event_post(
     esp_event_base_t event_base, int32_t event_id, void *event_data, size_t event_data_size,
     TickType_t ticks_to_wait
@@ -70,11 +72,17 @@ void USBHIDKeyboard::onEvent(esp_event_handler_t callback) {
     onEvent(ARDUINO_USB_HID_KEYBOARD_ANY_EVENT, callback);
 }
 void USBHIDKeyboard::onEvent(arduino_usb_hid_keyboard_event_t event, esp_event_handler_t callback) {
+    _hasEventHandler = true;
     arduino_usb_event_handler_register_with(ARDUINO_USB_HID_KEYBOARD_EVENTS, event, callback, this);
 }
 
 void USBHIDKeyboard::_onOutput(uint8_t report_id, const uint8_t *buffer, uint16_t len) {
     if (report_id == HID_REPORT_ID_KEYBOARD) {
+        if (buffer == nullptr || len < 1) return;
+        _hostLeds = buffer[0];
+        // Only post when a handler is registered: nothing in Bruce listens, and posting to an
+        // event loop that does not exist can block this TinyUSB callback.
+        if (!_hasEventHandler) return;
         arduino_usb_hid_keyboard_event_data_t p;
         p.leds = buffer[0];
         arduino_usb_event_post(

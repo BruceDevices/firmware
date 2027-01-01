@@ -1,0 +1,38 @@
+REM_BLOCK
+============================================================
+File: 13_led.txt
+Feature: LED_R, LED_G, LED_RGB (custom colour), LED_OFF
+============================================================
+
+SETUP:
+  Board: ONLY boards with an RGB LED.
+
+EXPECTED ON DEVICE:
+  LED red, green, orange (255 128 0), purple (built from variables), then off
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PASS: LED sequence sent
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * On other boards the device prints UNKNOWN COMMAND. That is not a bug for this test.
+  * After the script ends the LED returns to the colour/effect set in the LED settings.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+LED_R
+DELAY 1000
+LED_G
+DELAY 1000
+LED_RGB 255 128 0
+DELAY 1000
+VAR $A = 128
+VAR $B = 0
+LED_RGB $A $B ( $A + 127 )
+DELAY 1000
+LED_OFF
+STRINGLN PASS: LED sequence sent

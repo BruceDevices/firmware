@@ -7,6 +7,7 @@
  */
 
 #include "RFIDInterface.h"
+#include "core/bus_HAL.h"
 #define private public
 #include <Adafruit_PN532.h>
 #undef private
@@ -50,11 +51,16 @@ public:
     int write_ndef();
     int emulate() override;
     int load();
-    int save(String filename);
+    int save(const String &filename);
+    String emulationCaveat() const override;
+
+    // Bus the PN532 talks through in I2C modes (nullptr in SPI mode or before begin()).
+    TwoWire *i2cWire() const { return _i2cLease.wire(); }
 
 private:
     bool _use_i2c;
     CONNECTION_TYPE _connection_type;
+    I2CLease _i2cLease; // sys_i2c or i2c_bus, whichever the PN532 answered on
 
     /////////////////////////////////////////////////////////////////////////////////////
     // Converters
@@ -73,6 +79,7 @@ private:
     int read_mifare_classic_data_sector(byte sector);
     int authenticate_mifare_classic(byte block);
     int read_mifare_ultralight_data_blocks();
+    int read_ndef_t4t_data();
 
     int write_data_blocks();
     bool write_mifare_classic_data_block(int block, String data);

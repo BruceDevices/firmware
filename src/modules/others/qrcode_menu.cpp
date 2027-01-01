@@ -29,8 +29,8 @@ String calculate_crc(String input) {
     return crc_str;
 }
 
-void qrcode_display(String qrcodeUrl) {
-#ifdef HAS_SCREEN
+void qrcode_display(const String &qrcodeUrl) {
+#ifndef USE_DUMMY_TFT
     QRcode qrcode(&tft);
     qrcode.init();
     qrcode.create(qrcodeUrl);

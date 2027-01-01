@@ -3,8 +3,21 @@
 #include "sd_functions.h"
 #include <ArduinoJson.h>
 
+// Factory UI colours. A board may override them with -D (e.g. black on white for
+// e-paper); a theme file or the user's own config still wins once loaded.
+#ifndef DEFAULT_PRICOLOR
 #define DEFAULT_PRICOLOR 0xA80F
+#endif
+#ifndef DEFAULT_SECCOLOR
 #define DEFAULT_SECCOLOR 0xCB76
+#endif
+// Secondary colour used before any config is read (historically primary - 0x2000).
+#ifndef DEFAULT_BOOT_SECCOLOR
+#define DEFAULT_BOOT_SECCOLOR (DEFAULT_PRICOLOR - 0x2000)
+#endif
+#ifndef DEFAULT_BGCOLOR
+#define DEFAULT_BGCOLOR 0x0000
+#endif
 
 struct themeFiles {
     String wifi = "";
@@ -25,6 +38,7 @@ struct themeFiles {
     String boot_img = "";
     String boot_sound = "";
     String lora = "";
+    String wire = "";
 };
 
 struct themeInfo {
@@ -51,6 +65,7 @@ struct themeInfo {
     bool boot_img = false;
     bool boot_sound = false;
     bool lora = false;
+    bool wire = false;
     int gifDuration = 0;
 
     // Theme file paths, colors and border
@@ -64,16 +79,16 @@ public:
 
     // Theme colors in RGB565 format
     uint16_t priColor = DEFAULT_PRICOLOR;
-    uint16_t secColor = DEFAULT_PRICOLOR - 0x2000;
-    uint16_t bgColor = 0x0000;
+    uint16_t secColor = DEFAULT_BOOT_SECCOLOR;
+    uint16_t bgColor = DEFAULT_BGCOLOR;
 
     // UI Color
     void _setUiColor(uint16_t primary, uint16_t *secondary = nullptr, uint16_t *background = nullptr);
 
     bool openThemeFile(FS *fs, String filepath, bool overwriteConfigSettings);
     bool validateImgFile(FS *fs, String filepath);
-    String getThemeItemImg(String item) {
-        return themePath.substring(0, themePath.lastIndexOf('/')) + "/" + item;
+    const String& getThemeItemImg(const String& item) const {
+        return item;
     };
     void removeTheme(void);
     FS *themeFS(void);

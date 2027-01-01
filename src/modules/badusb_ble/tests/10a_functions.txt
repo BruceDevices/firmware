@@ -1,0 +1,72 @@
+REM_BLOCK
+============================================================
+File: 10a_functions.txt
+Feature: FUNCTION, calls as statements, RETURN in IF and assignment, nested calls, global variables
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PASS: global shared across calls
+PASS: return TRUE used in IF
+PASS: return integer expression
+PASS: nested call return value
+PASS: nested call global update
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Every line must start with PASS:. Any FAIL: line is a failure.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+VAR $G = 0
+FUNCTION ADD_ONE()
+$G = ( $G + 1 )
+RETURN TRUE
+END_FUNCTION
+FUNCTION DOUBLE_G()
+RETURN ( $G * 2 )
+END_FUNCTION
+FUNCTION INNER()
+$G = ( $G + 100 )
+RETURN TRUE
+END_FUNCTION
+FUNCTION OUTER()
+INNER()
+RETURN ( $G + 10 )
+END_FUNCTION
+REM Two calls as statements: G goes from 0 to 2
+ADD_ONE()
+ADD_ONE()
+IF ( $G == 2 ) THEN
+STRINGLN PASS: global shared across calls
+ELSE
+STRINGLN FAIL: global shared across calls
+END_IF
+REM Return TRUE used directly in IF: G goes from 2 to 3
+IF ( ADD_ONE() == TRUE ) THEN
+STRINGLN PASS: return TRUE used in IF
+ELSE
+STRINGLN FAIL: return TRUE used in IF
+END_IF
+REM Return integer expression used in assignment: G is 3, so 6
+VAR $X = DOUBLE_G()
+IF ( $X == 6 ) THEN
+STRINGLN PASS: return integer expression
+ELSE
+STRINGLN FAIL: return integer expression
+END_IF
+REM OUTER calls INNER (G becomes 103) and returns G + 10 = 113
+VAR $Y = OUTER()
+IF ( $Y == 113 ) THEN
+STRINGLN PASS: nested call return value
+ELSE
+STRINGLN FAIL: nested call return value
+END_IF
+IF ( $G == 103 ) THEN
+STRINGLN PASS: nested call global update
+ELSE
+STRINGLN FAIL: nested call global update
+END_IF

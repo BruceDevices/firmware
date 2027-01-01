@@ -1,0 +1,58 @@
+REM_BLOCK
+============================================================
+File: 12_random_jitter.txt
+Feature: RANDOM_* commands (one random character each), $_RANDOM_INT with min and max set to 5, jitter
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+<a random lowercase letter>
+<a random uppercase letter>
+<a random letter, either case>
+<a random digit>
+<one of !@#$%^&*()>
+<any random character>
+PASS: random range check
+The quick brown fox jumps over the lazy dog
+jitter sentence done
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Lines in <angle brackets> are placeholders: their values differ every run.
+  * The fox sentence is typed with uneven, jittered timing. "jitter sentence done" is typed at normal speed.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+RANDOM_LOWERCASE_LETTER
+ENTER
+RANDOM_UPPERCASE_LETTER
+ENTER
+RANDOM_LETTER
+ENTER
+RANDOM_NUMBER
+ENTER
+RANDOM_SPECIAL
+ENTER
+RANDOM_CHAR
+ENTER
+REM Range check: min and max both 5, so $_RANDOM_INT must be 5
+$_RANDOM_MIN = 5
+$_RANDOM_MAX = 5
+VAR $R = $_RANDOM_INT
+IF ( $R == 5 ) THEN
+STRINGLN PASS: random range check
+ELSE
+STRINGLN FAIL: random range check
+END_IF
+REM Restore the default random range (0-9)
+$_RANDOM_MIN = 0
+$_RANDOM_MAX = 9
+REM Jitter: random extra delay between key presses (max 60 ms)
+$_JITTER_ENABLED = TRUE
+$_JITTER_MAX = 60
+STRINGLN The quick brown fox jumps over the lazy dog
+$_JITTER_ENABLED = FALSE
+STRINGLN jitter sentence done

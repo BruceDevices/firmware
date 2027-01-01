@@ -1,0 +1,22 @@
+REM_BLOCK
+============================================================
+File: 15b_stop_payload.txt
+Feature: STOP_PAYLOAD ends the script.
+============================================================
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+STOP test: the line after STOP_PAYLOAD must NOT appear
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * The FAIL line in the script must NEVER be typed.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+STRINGLN STOP test: the line after STOP_PAYLOAD must NOT appear
+STOP_PAYLOAD
+STRINGLN FAIL: STOP_PAYLOAD did not end the script

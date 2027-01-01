@@ -1,0 +1,51 @@
+REM_BLOCK
+============================================================
+File: 14_wait_for_lock.txt
+Feature: WAIT_FOR_CAPS_CHANGE, WAIT_FOR_NUM_CHANGE, $_CAPSLOCK_ON, $_NUMLOCK_ON (MANUAL TEST)
+============================================================
+
+SETUP:
+  When the editor shows PRESS ... ON THE HOST NOW, press that lock key ONCE on the HOST keyboard.
+  At the final prompt press Caps Lock and Num Lock once each to restore them.
+
+EXPECTED EDITOR TEXT (exactly this, one line each):
+----------------------------------------
+PRESS CAPS LOCK ON THE HOST NOW
+PASS: caps lock changed
+PRESS NUM LOCK ON THE HOST NOW
+PASS: num lock changed
+PRESS CAPS LOCK AND NUM LOCK AGAIN TO RESTORE
+restore done
+----------------------------------------
+
+NOTES (commentary, NOT part of the expected text):
+  * Works whatever the starting state of the host locks is: it compares the state before and after your key press.
+  * Ignore letter case: Caps Lock inverts it while on (e.g. "pass: CAPS LOCK CHANGED").
+  * Esc aborts a wait.
+  * NOT SUPPORTED on the CH9329 serial keyboard: it prints a message and continues. Expect FAIL lines there.
+============================================================
+END_REM
+REM ########################################################
+REM ################   SCRIPT STARTS HERE   ################
+REM ########################################################
+DELAY 1000
+VAR $CAPS0 = $_CAPSLOCK_ON
+VAR $NUM0 = $_NUMLOCK_ON
+STRINGLN PRESS CAPS LOCK ON THE HOST NOW
+WAIT_FOR_CAPS_CHANGE
+IF ( $_CAPSLOCK_ON != $CAPS0 ) THEN
+STRINGLN PASS: caps lock changed
+ELSE
+STRINGLN FAIL: caps lock changed
+END_IF
+STRINGLN PRESS NUM LOCK ON THE HOST NOW
+WAIT_FOR_NUM_CHANGE
+IF ( $_NUMLOCK_ON != $NUM0 ) THEN
+STRINGLN PASS: num lock changed
+ELSE
+STRINGLN FAIL: num lock changed
+END_IF
+STRINGLN PRESS CAPS LOCK AND NUM LOCK AGAIN TO RESTORE
+WAIT_FOR_CAPS_CHANGE
+WAIT_FOR_NUM_CHANGE
+STRINGLN restore done

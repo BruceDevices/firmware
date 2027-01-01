@@ -17,10 +17,6 @@
 
 #define MAX_WAIT 5000
 
-#if __has_include(<NimBLEExtAdvertising.h>)
-#define NIMBLE_V2_PLUS 1
-#endif
-
 static bool parseMacToU64(const String &mac, uint64_t &out) {
     uint64_t value = 0;
     int nibbles = 0;
@@ -50,7 +46,7 @@ Wardriving::~Wardriving() {
     if (gpsConnected) end();
     ioExpander.turnPinOnOff(IO_EXP_GPS, LOW);
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
-    PPM.disableOTG();
+    hal_pmic_disable_otg();
 #endif
 }
 
@@ -59,7 +55,7 @@ void Wardriving::setup() {
     bluetoothDeviceCount = 0;
     ioExpander.turnPinOnOff(IO_EXP_GPS, HIGH);
 #ifdef USE_BOOST /// ENABLE 5V OUTPUT
-    PPM.enableOTG();
+    hal_pmic_enable_otg();
 #endif
     display_banner();
     padprintln("Initializing...");
@@ -104,11 +100,7 @@ bool Wardriving::begin_gps() {
 void Wardriving::end() {
     if (scanWiFi) wifiDisconnect();
     if (scanBLE) {
-#if defined(CONFIG_IDF_TARGET_ESP32C5)
-        esp_bt_controller_deinit();
-#else
         BLEDevice::deinit(true);
-#endif
         pBLEScan = nullptr;
         bleInitialized = false;
     }

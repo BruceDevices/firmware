@@ -1,3 +1,4 @@
+#include "modules/wifi/wifite.h"
 #include "WifiMenu.h"
 #include "core/display.h"
 #include "core/settings.h"
@@ -6,11 +7,13 @@
 #include "core/wifi/wg.h"
 #include "core/wifi/wifi_common.h"
 #include "core/wifi/wifi_mac.h"
+#include "core/iq_record_gate.h"
 #include "modules/ethernet/ARPScanner.h"
 #include "modules/wifi/ap_info.h"
 #include "modules/wifi/clients.h"
 #include "modules/wifi/evil_portal.h"
 #include "modules/wifi/jammer_identifier.h"
+#include "modules/wifi/sdr.h"
 #include "modules/wifi/karma_attack.h"
 #include "modules/wifi/netcut.h"
 #include "modules/wifi/responder.h"
@@ -20,6 +23,11 @@
 
 #ifndef LITE_VERSION
 #include "modules/pwnagotchi/pwnagotchi.h"
+#include "modules/wifi/channel_analyzer.h"
+#if defined(CONFIG_IDF_TARGET_ESP32C5)
+#include "modules/wifi/dual_band_analyzer.h"
+#endif
+#include "modules/wifi/jam_detect.h"
 #include "modules/wifi/wifi_recover.h"
 #endif
 
@@ -45,7 +53,7 @@ void WifiMenu::optionsMenu() {
     options.clear();
     // Note: WiFi features will cleanly stop WebUI automatically when they start
     // User can navigate menu normally even with WebUI active
-    if (WiFi.status() != WL_CONNECTED) {
+    if (!WiFi.isConnected() && !WiFi.AP.started()) {
         options = {
             {"Connect to Wifi", lambdaHelper(wifiConnectMenu, WIFI_STA)},
             {"Start WiFi AP", [=]() {
@@ -55,7 +63,7 @@ void WifiMenu::optionsMenu() {
         };
     }
     if (WiFi.getMode() != WIFI_MODE_NULL) { options.push_back({"Turn Off WiFi", wifiDisconnect}); }
-    if (WiFi.getMode() == WIFI_MODE_STA || WiFi.getMode() == WIFI_MODE_APSTA) {
+    if (WiFi.getMode() & WIFI_MODE_STA && WiFi.isConnected()) {
         options.push_back({"AP info", displayAPInfo});
     }
     options.push_back({"Wifi Atks", wifi_atk_menu});
@@ -73,9 +81,17 @@ void WifiMenu::optionsMenu() {
     options.push_back({"TelNET", telnet_setup});
     options.push_back({"SSH", lambdaHelper(ssh_setup, String(""))});
     options.push_back({"Sniffer", sniffer_setup});
+    options.push_back({"Channel Analyzer", channel_analyzer_setup});
+#if defined(CONFIG_IDF_TARGET_ESP32C5)
+    options.push_back({"Dual Band Analyzer", dual_band_analyzer_setup});
+#endif
+    options.push_back({"Jam Detect", jam_detect_setup});
+#if !defined(BRUCE_IQ_RECORD_UNAVAILABLE)
+    options.push_back({"IQ Record", sdr_menu});
+#endif
     options.push_back({"Scan Hosts", [=]() {
                            bool doScan = true;
-                           if (!wifiConnected) doScan = wifiConnectMenu();
+                           if (!WiFi.isConnected()) doScan = wifiConnectMenu();
 
                            if (doScan) {
                                esp_netif_t *esp_netinterface =
@@ -90,6 +106,9 @@ void WifiMenu::optionsMenu() {
     options.push_back({"Wireguard", wg_setup});
     options.push_back({"Responder", responder});
     options.push_back({"Brucegotchi", brucegotchi_start});
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+    options.push_back({"WiFite", wifite_menu});
+#endif
     options.push_back({"WiFi Pass Recovery", wifi_recover_menu});
 #endif
 
