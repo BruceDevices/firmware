@@ -90,10 +90,12 @@ void ScrollableTextArea::update(bool force) {
 #ifdef HAS_ENCODER
     int32_t rotarySteps = drainRotarySteps();
     if (rotarySteps != 0) {
+#ifndef BRUCE_ROTARY_POLLING
         check(PrevPress);
         check(NextPress);
         check(UpPress);
         check(DownPress);
+#endif
         while (rotarySteps > 0) {
             scrollUp();
             rotarySteps--;
@@ -103,10 +105,12 @@ void ScrollableTextArea::update(bool force) {
             rotarySteps++;
         }
         vTaskDelay(4 / portTICK_PERIOD_MS);
+#ifndef BRUCE_ROTARY_POLLING
         PrevPress = false;
         NextPress = false;
         UpPress = false;
         DownPress = false;
+#endif
     }
 #endif
 

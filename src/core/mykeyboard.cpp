@@ -1281,8 +1281,10 @@ String generalKeyboard(
             } else {
                 int32_t rotarySteps = drainRotarySteps();
                 if (rotarySteps != 0 && touchPoint.pressed == false) {
+#ifndef BRUCE_ROTARY_POLLING
                     check(NextPress);
                     check(PrevPress);
+#endif
                     while (rotarySteps < 0) {
                         if (EscPress) {
                             y++;
@@ -1312,10 +1314,12 @@ String generalKeyboard(
 
                         rotarySteps++;
                         yield();
+#ifndef BRUCE_ROTARY_POLLING
                         PrevPress = false;
                         NextPress = false;
                         UpPress = false;
                         DownPress = false;
+#endif
                         redraw = true;
                     }
                     while (rotarySteps > 0) {
@@ -1349,10 +1353,12 @@ String generalKeyboard(
 
                         rotarySteps--;
                         vTaskDelay(4 / portTICK_PERIOD_MS);
+#ifndef BRUCE_ROTARY_POLLING
                         PrevPress = false;
                         NextPress = false;
                         UpPress = false;
                         DownPress = false;
+#endif
                         redraw = true;
                     }
                 }

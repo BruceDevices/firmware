@@ -225,7 +225,44 @@ extern volatile int EncoderLedChange;
 // so a consumer can apply a whole backlog at once instead of one per redraw.
 extern volatile int32_t RotaryNetSteps;
 
-#ifdef HAS_ENCODER
+#ifdef BRUCE_ROTARY_POLLING
+// Use Bruce's existing recursive input mutex for the physical wheel queue.
+// Flags are a notification of pending detents, not a second counter.
+void inputLock();
+void inputUnlock();
+extern int8_t RotaryPublishedDirection;
+
+static inline void rotaryClearPublished() {
+    if (RotaryPublishedDirection > 0) PrevPress = false;
+    else if (RotaryPublishedDirection < 0) NextPress = false;
+    RotaryPublishedDirection = 0;
+}
+
+// Caller holds inputLock(). Other input sources retain their normal flags.
+static inline void rotaryPublishPending() {
+    rotaryClearPublished();
+    if (RotaryNetSteps > 0) {
+        PrevPress = true;
+        RotaryPublishedDirection = 1;
+    } else if (RotaryNetSteps < 0) {
+        NextPress = true;
+        RotaryPublishedDirection = -1;
+    }
+    if (RotaryPublishedDirection != 0) AnyKeyPress = true;
+}
+
+static inline int32_t drainRotarySteps() {
+    inputLock();
+    const int32_t steps = RotaryNetSteps;
+    RotaryNetSteps = 0;
+    const bool published = RotaryPublishedDirection != 0;
+    rotaryClearPublished();
+    if (published && !PrevPress && !NextPress && !UpPress && !DownPress &&
+        !SelPress && !EscPress && !SerialCmdPress) AnyKeyPress = false;
+    inputUnlock();
+    return steps;
+}
+#elif defined(HAS_ENCODER)
 static inline int32_t drainRotarySteps() {
     int32_t steps = RotaryNetSteps;
     RotaryNetSteps -= steps;
@@ -243,6 +280,27 @@ void inputLock();
 void inputUnlock();
 
 extern inline bool check(volatile bool &btn, bool resetButtonStatus = true) {
+#ifdef BRUCE_ROTARY_POLLING
+    if (&btn == &PrevPress || &btn == &NextPress) {
+        inputLock();
+        const int32_t direction = (&btn == &PrevPress) ? 1 : -1;
+        const bool pending = direction > 0 ? RotaryNetSteps > 0 : RotaryNetSteps < 0;
+        // Preserve independent non-wheel presses when no physical step matches.
+        const bool pressed = pending || (btn && RotaryPublishedDirection != direction);
+        if (pressed && resetButtonStatus) {
+            if (pending) {
+                RotaryNetSteps -= direction;
+                rotaryPublishPending();
+            } else {
+                btn = false;
+            }
+            if (RotaryNetSteps == 0) AnyKeyPress = false;
+            SerialCmdPress = false;
+        }
+        inputUnlock();
+        return pressed;
+    }
+#endif
     if (!btn) return false;
 #ifdef HAS_ENCODER
     // NextPress/PrevPress here are rotary-encoder-derived, not raw mechanical
